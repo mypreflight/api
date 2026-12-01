@@ -91,7 +91,7 @@
     "seed": "ts-node --transpile-only prisma/seed/seed.ts"
   },
   "overrides": {
-    "minimatch": "^11.0.4",
+    "minimatch": "^11.0.10",
     "hono": "^4.12.25",
     "lodash": "^4.17.23",
     "multer": "^2.5.0",
