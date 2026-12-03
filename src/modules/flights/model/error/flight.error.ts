@@ -269,6 +269,34 @@ export class GsxAutomationDisabledError extends UnprocessableError {
   }
 }
 
+export class GroundHandlingRequiresTransponderError extends ForbiddenError {
+  constructor() {
+    super('Only the Transponder can report ground handling progress.');
+  }
+}
+
+export class GroundHandlingReportableByCaptainOnlyError extends ForbiddenError {
+  constructor() {
+    super("Only the flight's captain can report its ground handling progress.");
+  }
+}
+
+export class InvalidStatusToReportBoardingProgressError extends UnprocessableError {
+  constructor() {
+    super(
+      'Cannot report boarding progress for flight, because flight is not between check-in and off-block.',
+    );
+  }
+}
+
+export class InvalidStatusToReportDeboardingProgressError extends UnprocessableError {
+  constructor() {
+    super(
+      'Cannot report deboarding progress for flight, because flight is not between on-block and closing.',
+    );
+  }
+}
+
 export class InvalidStatusToStartBoardingError extends UnprocessableError {
   constructor() {
     super('Cannot start boarding for flight, because flight is checked in.');

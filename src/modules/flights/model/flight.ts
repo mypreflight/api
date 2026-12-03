@@ -58,12 +58,15 @@ import {
   InvalidStatusToUpdateDepartureParkingPositionError,
   InvalidStatusToUpdateDepartureRunwayError,
   InvalidStatusToUpdateLoadsheetError,
+  InvalidStatusToReportBoardingProgressError,
+  InvalidStatusToReportDeboardingProgressError,
   PreliminaryLoadsheetMissingError,
   ScheduledFlightCannotBeRemovedError,
   StaleCheckInHasMovedOnError,
 } from './error/flight.error';
 import { UnresolvedEmergencyCannotCloseFlightError } from './error/emergency.error';
 import { FlightHasUnacceptedDelayError } from './error/delay.error';
+import { GroundHandlingService } from './ground-handling';
 import { InvalidStatusToReportDiversionError } from './error/diversion.error';
 
 export type FlightActor = {
@@ -160,6 +163,28 @@ const PREDICTION_LOCKS: ReadonlyArray<{
   },
 ];
 
+const GROUND_HANDLING_WINDOWS: Record<
+  GroundHandlingService,
+  { statuses: readonly FlightStatus[]; error: StatusError }
+> = {
+  [GroundHandlingService.Boarding]: {
+    statuses: [
+      FlightStatus.CheckedIn,
+      FlightStatus.BoardingStarted,
+      FlightStatus.BoardingFinished,
+    ],
+    error: InvalidStatusToReportBoardingProgressError,
+  },
+  [GroundHandlingService.Deboarding]: {
+    statuses: [
+      FlightStatus.OnBlock,
+      FlightStatus.OffboardingStarted,
+      FlightStatus.OffboardingFinished,
+    ],
+    error: InvalidStatusToReportDeboardingProgressError,
+  },
+};
+
 const DIVERTIBLE: readonly FlightStatus[] = [
   FlightStatus.TaxiingOut,
   FlightStatus.InCruise,
@@ -188,6 +213,10 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
 
   get isDiverted(): boolean {
     return this.state.isDiversionDeclared;
+  }
+
+  get captainId(): string | null {
+    return this.state.captainId;
   }
 
   snapshot(): FlightSnapshot {
@@ -535,6 +564,14 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
 
     if (takeoffTime && reportedAt < takeoffTime) {
       throw new FixFuelReportedBeforeTakeoffError();
+    }
+  }
+
+  assertCanReportGroundHandling(service: GroundHandlingService): void {
+    const window = GROUND_HANDLING_WINDOWS[service];
+
+    if (!window.statuses.includes(this.state.status)) {
+      throw new window.error();
     }
   }
 
