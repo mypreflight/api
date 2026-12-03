@@ -13,6 +13,7 @@ export function configureCors(app: INestApplication): void {
     methods: 'GET,POST,PUT,DELETE,PATCH,OPTIONS',
     allowedHeaders: 'Content-Type, Authorization',
     exposedHeaders: 'X-Total-Count',
+    maxAge: 7200,
   });
 }
 
