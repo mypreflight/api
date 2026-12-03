@@ -37,7 +37,7 @@ export class GetFlightAction {
   @ApiOkResponse({ type: GetFlightResponse })
   @ApiBadRequestResponse({ type: GenericBadRequestResponse })
   @ApiNotFoundResponse({ type: GenericNotFoundResponse })
-  @AllowClient(SessionClient.Transponder)
+  @AllowClient(SessionClient.Web, SessionClient.Transponder)
   @Get(':id')
   @SkipAuth()
   @UseInterceptors(PerFlightCacheInterceptor)

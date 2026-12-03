@@ -29,7 +29,7 @@ export class RefreshTokenAction {
     description: 'JWT refresh token is invalid, outdated or missing',
     type: UnauthorizedResponse,
   })
-  @AllowClient(SessionClient.Transponder)
+  @AllowClient(SessionClient.Web, SessionClient.Transponder)
   @Post('/refresh')
   @HttpCode(HttpStatus.OK)
   async refreshToken(@Req() req: AuthorizedRequest): Promise<SignInResponse> {

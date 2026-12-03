@@ -56,7 +56,7 @@ export class StartBoardingAction {
   @ApiUnauthorizedResponse({ type: UnauthorizedResponse })
   @ApiForbiddenResponse({ type: ForbiddenResponse })
   @ApiNotFoundResponse({ type: GenericNotFoundResponse })
-  @AllowClient(SessionClient.Transponder)
+  @AllowClient(SessionClient.Web, SessionClient.Transponder)
   @Post('/:id/start-boarding')
   @HttpCode(HttpStatus.NO_CONTENT)
   @Role(UserRole.CabinCrew)

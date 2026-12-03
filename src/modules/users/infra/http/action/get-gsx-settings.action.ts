@@ -30,7 +30,7 @@ export class GetGsxSettingsAction {
     description: 'User is not authorized (token is missing)',
     type: UnauthorizedResponse,
   })
-  @AllowClient(SessionClient.Transponder)
+  @AllowClient(SessionClient.Web, SessionClient.Transponder)
   @Get('/me/gsx-settings')
   async run(@Req() request: AuthorizedRequest): Promise<GsxSettings> {
     const query = new GetUserGsxSettingsQuery(request.user.sub);

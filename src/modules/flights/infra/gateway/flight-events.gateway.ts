@@ -20,13 +20,27 @@ import {
 import { FlightEventResponse } from '../http/request/event.dto';
 import { ListEventsQuery } from '../../application/query/events/list-events.query';
 import { FlightSubscriptionDto } from './request/flight-subscription.dto';
+import { GroundHandlingResponse } from '../http/request/ground-handling.dto';
+import { ListGroundHandlingQuery } from '../../application/query/list-ground-handling.query';
 import { SessionClient } from '../../../auth/model/session-client';
+
+type FlightMessages = {
+  'flight.event': FlightEventResponse;
+  'flight.ground-handling': GroundHandlingResponse;
+};
+
+type BufferedMessage = {
+  [Name in keyof FlightMessages]: {
+    name: Name;
+    payload: FlightMessages[Name];
+  };
+}[keyof FlightMessages];
 
 export type AuthedSocket = Socket & {
   data: {
     user: JwtUser;
     buffering?: boolean;
-    buffer?: FlightEventResponse[];
+    buffer?: BufferedMessage[];
   };
 };
 
@@ -102,7 +116,14 @@ export class FlightEventsGateway implements OnGatewayConnection {
       const history = await this.queryBus.execute(
         new ListEventsQuery(body.flightId),
       );
+      const groundHandling = await this.queryBus.execute(
+        new ListGroundHandlingQuery(body.flightId),
+      );
       socket.emit('flight.events', history);
+
+      for (const handling of groundHandling) {
+        socket.emit('flight.ground-handling', handling);
+      }
     } catch (e) {
       socket.data.buffering = false;
       socket.data.buffer = undefined;
@@ -117,8 +138,8 @@ export class FlightEventsGateway implements OnGatewayConnection {
     const buffered = socket.data.buffer ?? [];
     socket.data.buffering = false;
     socket.data.buffer = undefined;
-    for (const event of buffered) {
-      socket.emit('flight.event', event);
+    for (const message of buffered) {
+      socket.emit(message.name, message.payload);
     }
   }
 
@@ -135,6 +156,23 @@ export class FlightEventsGateway implements OnGatewayConnection {
     flightId: string,
     event: FlightEventResponse,
   ): Promise<void> {
+    await this.publish(flightId, { name: 'flight.event', payload: event });
+  }
+
+  async publishGroundHandling(
+    flightId: string,
+    handling: GroundHandlingResponse,
+  ): Promise<void> {
+    await this.publish(flightId, {
+      name: 'flight.ground-handling',
+      payload: handling,
+    });
+  }
+
+  private async publish(
+    flightId: string,
+    message: BufferedMessage,
+  ): Promise<void> {
     const room = flightRoom(flightId);
     const sockets = (await this.server
       .in(room)
@@ -142,9 +180,9 @@ export class FlightEventsGateway implements OnGatewayConnection {
 
     for (const socket of sockets) {
       if (socket.data.buffering) {
-        (socket.data.buffer ??= []).push(event);
+        (socket.data.buffer ??= []).push(message);
       } else {
-        socket.emit('flight.event', event);
+        socket.emit(message.name, message.payload);
       }
     }
   }

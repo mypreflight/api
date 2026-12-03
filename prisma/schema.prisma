@@ -350,6 +350,7 @@ model Flight {
   cargoShipments           FlightCargoShipment[]
   notocs                   FlightNotoc[]
   loadsheets               FlightLoadsheet[]
+  groundHandling           FlightGroundHandling[]
   pinnedCabinVersion       CabinLayoutVersion?    @relation(fields: [cabinLayout, cabinLayoutRevision], references: [layoutId, revision])
 
   @@index([captainId, completedAt])
@@ -1528,6 +1529,36 @@ model FlightCargoShipment {
   @@index([flightId, transferRole])
   @@index([unitId])
   @@map("flight_cargo_shipment")
+}
+
+model FlightGroundHandling {
+  id          String                @id @default(uuid()) @db.Uuid
+  flightId    String                @db.Uuid
+  service     GroundHandlingService
+  state       GroundHandlingState
+  startedAt   DateTime
+  lastSeenAt  DateTime
+  completedAt DateTime?
+  passengers  Json?
+  bagsPercent Int?
+  holds       Json                  @default("[]")
+
+  flight Flight @relation(fields: [flightId], references: [id], onDelete: Cascade)
+
+  @@unique([flightId, service])
+  @@map("flight_ground_handling")
+}
+
+enum GroundHandlingService {
+  boarding
+  deboarding
+}
+
+enum GroundHandlingState {
+  requested
+  performing
+  completed
+  bypassed
 }
 
 model FlightNotoc {

@@ -7,6 +7,7 @@ import { SimbriefModule } from '../../core/provider/simbrief/simbrief.module';
 import { FlightsRepository } from './infra/database/repository/flights.repository';
 import { FlightLoadsheetsRepository } from './infra/database/repository/flight-loadsheets.repository';
 import { EventsRepository } from './infra/database/repository/events.repository';
+import { GroundHandlingRepository } from './infra/database/repository/ground-handling.repository';
 import { DiversionRepository } from './infra/database/repository/diversion.repository';
 import { EmergencyRepository } from './infra/database/repository/emergency.repository';
 import { SendFlightBriefingListener } from './application/event/internal/send-flight-briefing.listener';
@@ -37,6 +38,7 @@ import { ReportFixFuelAction } from './infra/http/action/route/report-fix-fuel.a
 import { MarkFlightAsReadyAction } from './infra/http/action/lifecycle/mark-flight-as-ready.action';
 import { CheckInPilotAction } from './infra/http/action/lifecycle/check-in-pilot.action';
 import { StartBoardingAction } from './infra/http/action/lifecycle/start-boarding.action';
+import { ReportGroundHandlingAction } from './infra/http/action/lifecycle/report-ground-handling.action';
 import { FinishBoardingAction } from './infra/http/action/lifecycle/finish-boarding.action';
 import { ReportOffBlockAction } from './infra/http/action/lifecycle/report-off-block.action';
 import { ReportTakeoffAction } from './infra/http/action/lifecycle/report-takeoff.action';
@@ -73,6 +75,7 @@ import { RemoveStaleCheckInHandler } from './application/command/remove-stale-ch
 import { ListStaleCheckInsHandler } from './application/query/list-stale-check-ins.query';
 import { CheckInPilotForFlightHandler } from './application/command/check-in-pilot.command';
 import { StartBoardingHandler } from './application/command/start-boarding.command';
+import { ReportGroundHandlingHandler } from './application/command/report-ground-handling.command';
 import { FinishBoardingHandler } from './application/command/finish-boarding.command';
 import { ReportOffBlockHandler } from './application/command/report-off-block.command';
 import { ReportTakeoffHandler } from './application/command/report-takeoff.command';
@@ -103,6 +106,7 @@ import { UpdateArrivalParkingPositionHandler } from './application/command/updat
 import { UpdateArrivalRunwayHandler } from './application/command/update-arrival-runway.command';
 import { ReportFixFuelHandler } from './application/command/report-fix-fuel.command';
 import { ListEventsHandler } from './application/query/events/list-events.query';
+import { ListGroundHandlingHandler } from './application/query/list-ground-handling.query';
 import { GetDiversionHandler } from './application/query/diversion/get-diversion.query';
 import { ReportFlightDiversionHandler } from './application/command/diversion/report-flight-diversion.command';
 import { UpdateFlightDiversionHandler } from './application/command/diversion/update-flight-diversion.command';
@@ -164,6 +168,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     MarkFlightAsReadyAction,
     CheckInPilotAction,
     StartBoardingAction,
+    ReportGroundHandlingAction,
     FinishBoardingAction,
     ReportOffBlockAction,
     ReportTakeoffAction,
@@ -203,6 +208,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     FlightsRepository,
     FlightLoadsheetsRepository,
     EventsRepository,
+    GroundHandlingRepository,
     DiversionRepository,
     EmergencyRepository,
     DeclareEmergencyHandler,
@@ -220,6 +226,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     ListStaleCheckInsHandler,
     CheckInPilotForFlightHandler,
     StartBoardingHandler,
+    ReportGroundHandlingHandler,
     FinishBoardingHandler,
     ReportOffBlockHandler,
     ReportTakeoffHandler,
@@ -250,6 +257,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     UpdateArrivalRunwayHandler,
     ReportFixFuelHandler,
     ListEventsHandler,
+    ListGroundHandlingHandler,
     GetDiversionHandler,
     ReportFlightDiversionHandler,
     UpdateFlightDiversionHandler,

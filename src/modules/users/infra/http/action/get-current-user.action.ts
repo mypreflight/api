@@ -36,7 +36,7 @@ export class GetCurrentUserAction {
   })
   @CacheKey(CACHE_KEYS.USER_ME)
   @CacheTTL(CACHE_TTL_MS.USER_ME)
-  @AllowClient(SessionClient.Transponder)
+  @AllowClient(SessionClient.Web, SessionClient.Transponder)
   @Get('/me')
   run(@Req() request: AuthorizedRequest): Promise<GetOwnUserDto> {
     const query = new GetOwnUserQuery(request.user.sub);

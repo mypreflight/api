@@ -20,6 +20,7 @@ type ReceivedEvents = {
   history: unknown[];
   historyReceived: boolean;
   events: unknown[];
+  groundHandling: unknown[];
   disconnected: boolean;
   connectError: Error | null;
 };
@@ -28,6 +29,7 @@ let received: ReceivedEvents = {
   history: [],
   historyReceived: false,
   events: [],
+  groundHandling: [],
   disconnected: false,
   connectError: null,
 };
@@ -43,6 +45,9 @@ function trackSocket(s: Socket): void {
   });
   s.on('flight.event', (payload: unknown) => {
     received.events.push(payload);
+  });
+  s.on('flight.ground-handling', (payload: unknown) => {
+    received.groundHandling.push(payload);
   });
   s.on('disconnect', () => {
     received.disconnected = true;
@@ -150,6 +155,24 @@ Then(
 );
 
 Then(
+  'I should receive {int} ground handling message(s) within {int}ms',
+  async (count: number, timeoutMs: number) => {
+    await waitFor(() => received.groundHandling.length >= count, timeoutMs);
+  },
+);
+
+Then('the received ground handling should be:', function (docString: string) {
+  deepCompare(received.groundHandling, JSON.parse(docString));
+});
+
+Then(
+  'the last received ground handling should be:',
+  function (docString: string) {
+    deepCompare(received.groundHandling.at(-1), JSON.parse(docString));
+  },
+);
+
+Then(
   'the WebSocket connection should be rejected within {int}ms',
   async (timeoutMs: number) => {
     await waitFor(
@@ -171,6 +194,7 @@ After(() => {
     history: [],
     historyReceived: false,
     events: [],
+    groundHandling: [],
     disconnected: false,
     connectError: null,
   };

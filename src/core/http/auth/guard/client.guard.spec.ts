@@ -32,8 +32,24 @@ function guardWith(metadata: Metadata): ClientGuard {
 }
 
 describe('ClientGuard', () => {
-  it('lets the browser through everywhere', () => {
+  it('lets the browser through where no client is named', () => {
     expect(guardWith({}).canActivate(contextFor(SessionClient.Web))).toBe(true);
+  });
+
+  it('lets the browser through where it is named', () => {
+    const guard = guardWith({
+      allowedClients: [SessionClient.Web, SessionClient.Transponder],
+    });
+
+    expect(guard.canActivate(contextFor(SessionClient.Web))).toBe(true);
+  });
+
+  it('refuses the browser where only the Transponder is allowed', () => {
+    const guard = guardWith({ allowedClients: [SessionClient.Transponder] });
+
+    expect(() => guard.canActivate(contextFor(SessionClient.Web))).toThrow(
+      ClientNotAllowedError,
+    );
   });
 
   it('lets a request without a token through', () => {

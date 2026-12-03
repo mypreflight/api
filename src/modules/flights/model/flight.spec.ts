@@ -23,6 +23,7 @@ import {
   TakeoffWasReportedEvent,
 } from '../../../core/domain/events/dto/flight.events';
 import { Flight, FlightActor } from './flight';
+import { GroundHandlingService } from './ground-handling';
 import {
   FIXTURE_AIRCRAFT_ID,
   FIXTURE_DEPARTURE_ID,
@@ -50,6 +51,8 @@ import {
   InvalidStatusToPredictOnBlockError,
   InvalidStatusToPredictTakeoffError,
   InvalidStatusToReportArrivedError,
+  InvalidStatusToReportBoardingProgressError,
+  InvalidStatusToReportDeboardingProgressError,
   InvalidStatusToReportFixFuelError,
   InvalidStatusToReportOffBlockError,
   InvalidStatusToReportOnBlockError,
@@ -660,6 +663,48 @@ describe('Flight', () => {
         flightIn(FlightStatus.TaxiingIn).assertCanReportFixFuel(AT),
       ).toThrow(InvalidStatusToReportFixFuelError);
     });
+
+    it.each(LIFECYCLE)(
+      'takes boarding progress only from check-in until off-block, here %s',
+      (status) => {
+        const open = [
+          FlightStatus.CheckedIn,
+          FlightStatus.BoardingStarted,
+          FlightStatus.BoardingFinished,
+        ];
+        const check = () =>
+          flightIn(status).assertCanReportGroundHandling(
+            GroundHandlingService.Boarding,
+          );
+
+        if (open.includes(status)) {
+          expect(check).not.toThrow();
+        } else {
+          expect(check).toThrow(InvalidStatusToReportBoardingProgressError);
+        }
+      },
+    );
+
+    it.each(LIFECYCLE)(
+      'takes deboarding progress only from on-block until closing, here %s',
+      (status) => {
+        const open = [
+          FlightStatus.OnBlock,
+          FlightStatus.OffboardingStarted,
+          FlightStatus.OffboardingFinished,
+        ];
+        const check = () =>
+          flightIn(status).assertCanReportGroundHandling(
+            GroundHandlingService.Deboarding,
+          );
+
+        if (open.includes(status)) {
+          expect(check).not.toThrow();
+        } else {
+          expect(check).toThrow(InvalidStatusToReportDeboardingProgressError);
+        }
+      },
+    );
 
     it.each(LIFECYCLE)('decides whether a %s flight can divert', (status) => {
       const divertible = [FlightStatus.TaxiingOut, FlightStatus.InCruise];
