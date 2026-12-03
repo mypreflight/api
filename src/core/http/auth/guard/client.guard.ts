@@ -6,6 +6,8 @@ import { SessionClient } from '../../../../modules/auth/model/session-client';
 import { JwtUser } from '../../../../modules/auth/infra/http/request/jwt-user.dto';
 import { ClientNotAllowedError } from '../../../../modules/auth/model/error/auth.error';
 
+const DEFAULT_CLIENTS: readonly SessionClient[] = [SessionClient.Web];
+
 @Injectable()
 export class ClientGuard implements CanActivate {
   constructor(private readonly reflector: Reflector) {}
@@ -13,7 +15,7 @@ export class ClientGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
     const user = context.switchToHttp().getRequest<{ user?: JwtUser }>().user;
 
-    if (user === undefined || user.client === SessionClient.Web) {
+    if (user === undefined) {
       return true;
     }
 
@@ -26,7 +28,7 @@ export class ClientGuard implements CanActivate {
       this.reflector.getAllAndOverride<SessionClient[]>(
         ALLOWED_CLIENTS_KEY,
         targets,
-      ) ?? [];
+      ) ?? DEFAULT_CLIENTS;
 
     if (isPublic || allowedClients.includes(user.client)) {
       return true;

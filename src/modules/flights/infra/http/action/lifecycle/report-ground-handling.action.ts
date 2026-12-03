@@ -37,7 +37,6 @@ import {
   ReportGroundHandlingDto,
   toGroundHandlingReport,
 } from '../../request/ground-handling.dto';
-import { GroundHandlingRequiresTransponderError } from '../../../../model/error/flight.error';
 
 @ApiTags('flight actions')
 @ApiExtraModels(GroundHandlingResponse)
@@ -74,12 +73,6 @@ export class ReportGroundHandlingAction {
     @Body() body: ReportGroundHandlingDto,
     @Req() request: AuthorizedRequest,
   ): Promise<void> {
-    if (
-      (request.user.client ?? SessionClient.Web) !== SessionClient.Transponder
-    ) {
-      throw new GroundHandlingRequiresTransponderError();
-    }
-
     await this.commandBus.execute(
       new ReportGroundHandlingCommand(
         id,

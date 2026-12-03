@@ -269,12 +269,6 @@ export class GsxAutomationDisabledError extends UnprocessableError {
   }
 }
 
-export class GroundHandlingRequiresTransponderError extends ForbiddenError {
-  constructor() {
-    super('Only the Transponder can report ground handling progress.');
-  }
-}
-
 export class GroundHandlingReportableByCaptainOnlyError extends ForbiddenError {
   constructor() {
     super("Only the flight's captain can report its ground handling progress.");
