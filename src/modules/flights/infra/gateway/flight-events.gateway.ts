@@ -24,10 +24,17 @@ import { GroundHandlingResponse } from '../http/request/ground-handling.dto';
 import { ListGroundHandlingQuery } from '../../application/query/list-ground-handling.query';
 import { SessionClient } from '../../../auth/model/session-client';
 
-type BufferedMessage = {
-  name: 'flight.event' | 'flight.ground-handling';
-  payload: FlightEventResponse | GroundHandlingResponse;
+type FlightMessages = {
+  'flight.event': FlightEventResponse;
+  'flight.ground-handling': GroundHandlingResponse;
 };
+
+type BufferedMessage = {
+  [Name in keyof FlightMessages]: {
+    name: Name;
+    payload: FlightMessages[Name];
+  };
+}[keyof FlightMessages];
 
 export type AuthedSocket = Socket & {
   data: {

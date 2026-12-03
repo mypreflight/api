@@ -5,11 +5,11 @@ import {
   IsArray,
   IsEnum,
   IsInt,
+  IsOptional,
   IsString,
   Length,
   Max,
   Min,
-  ValidateIf,
   ValidateNested,
 } from 'class-validator';
 import {
@@ -18,6 +18,7 @@ import {
   GroundHandlingService,
   GroundHandlingState,
 } from '../../../model/ground-handling';
+import { toIsoStringOrNull } from '../../../../../core/utils/date';
 
 export class GroundHandlingCountDto {
   @ApiProperty({ description: 'How many are done so far', example: 87 })
@@ -55,7 +56,7 @@ export class GroundHandlingHoldDto extends GroundHandlingCountDto {
     required: false,
     type: Number,
   })
-  @ValidateIf((_, value) => value !== undefined && value !== null)
+  @IsOptional()
   @IsInt()
   @Min(1)
   trip?: number | null;
@@ -67,7 +68,7 @@ export class GroundHandlingHoldDto extends GroundHandlingCountDto {
     required: false,
     type: Number,
   })
-  @ValidateIf((_, value) => value !== undefined && value !== null)
+  @IsOptional()
   @IsInt()
   @Min(1)
   trips?: number | null;
@@ -97,7 +98,7 @@ export class ReportGroundHandlingDto {
     nullable: true,
     required: false,
   })
-  @ValidateIf((_, value) => value !== undefined && value !== null)
+  @IsOptional()
   @ValidateNested()
   @Type(() => GroundHandlingCountDto)
   passengers?: GroundHandlingCountDto | null;
@@ -109,7 +110,7 @@ export class ReportGroundHandlingDto {
     required: false,
     type: Number,
   })
-  @ValidateIf((_, value) => value !== undefined && value !== null)
+  @IsOptional()
   @IsInt()
   @Min(0)
   @Max(100)
@@ -117,16 +118,17 @@ export class ReportGroundHandlingDto {
 
   @ApiProperty({
     description:
-      'Cargo per hold, as GSX counts it. Leave it out or send an empty list when GSX publishes none: the stored holds are kept',
+      'Cargo per hold, as GSX counts it. Leave it out, or send `null` or an empty list, when GSX publishes none: the stored holds are kept',
     type: [GroundHandlingHoldDto],
+    nullable: true,
     required: false,
   })
-  @ValidateIf((_, value) => value !== undefined)
+  @IsOptional()
   @IsArray()
   @ArrayMaxSize(8)
   @ValidateNested({ each: true })
   @Type(() => GroundHandlingHoldDto)
-  holds?: GroundHandlingHoldDto[];
+  holds?: GroundHandlingHoldDto[] | null;
 }
 
 export function toGroundHandlingReport(
@@ -263,14 +265,14 @@ export function toGroundHandlingResponse(
     state: snapshot.state,
     startedAt: snapshot.startedAt.toISOString(),
     lastSeenAt: snapshot.lastSeenAt.toISOString(),
-    completedAt: iso(snapshot.completedAt),
+    completedAt: toIsoStringOrNull(snapshot.completedAt),
     passengers:
       snapshot.passengers === null
         ? null
         : {
             done: snapshot.passengers.done,
             total: snapshot.passengers.total,
-            estimatedDoneAt: iso(estimate.passengers),
+            estimatedDoneAt: toIsoStringOrNull(estimate.passengers),
           },
     bagsPercent: snapshot.bagsPercent,
     holds: snapshot.holds.map((hold, index) => ({
@@ -280,12 +282,8 @@ export function toGroundHandlingResponse(
       total: hold.total,
       trip: hold.trip,
       trips: hold.trips,
-      estimatedDoneAt: iso(estimate.holds[index]),
+      estimatedDoneAt: toIsoStringOrNull(estimate.holds[index]),
     })),
-    estimatedCompletionAt: iso(estimate.completion),
+    estimatedCompletionAt: toIsoStringOrNull(estimate.completion),
   };
-}
-
-function iso(date: Date | null): string | null {
-  return date === null ? null : date.toISOString();
 }
