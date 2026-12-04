@@ -81,8 +81,10 @@ someone who is in the same server, so a linked account that never joined receive
 switch on. Linking can join you to the server in the same approval step; if that join fails, the link still stands
 and you can join later with an invite. Your account screen shows whether you are currently a member.
 
-Signing in with Discord works only for an account that has already been linked. It never creates a new MyPreflight
-account, so the first step is always linking from an account you are signed in to.
+Only pilot accounts can link Discord, unlink it, sign in with it or change its switches; Operations and admin
+accounts are refused, and the rich presence is a pilot's too. Signing in with Discord works only for an account that
+has already been linked. It never creates a new MyPreflight account, so the first step is always linking from an
+account you are signed in to.
 
 Unlinking asks for your password and never removes you from the server. MyPreflight stores no Discord access token —
 approving the link grants it for that one moment and it is discarded immediately afterwards, which is why joining

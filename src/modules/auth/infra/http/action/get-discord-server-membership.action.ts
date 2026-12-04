@@ -4,6 +4,7 @@ import { GetDiscordServerMembershipQuery } from '../../../application/query/get-
 import { DiscordServerMembershipResponse } from '../request/discord-sign-in.dto';
 import {
   ApiBearerAuth,
+  ApiForbiddenResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
@@ -11,6 +12,9 @@ import {
 } from '@nestjs/swagger';
 import { UnauthorizedResponse } from '../../../../../core/http/response/unauthorized.response';
 import { AuthorizedRequest } from '../../../../../core/http/request/authorized.request';
+import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.response';
+import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
+import { UserRole } from '../../../../users/model/user-role';
 
 @ApiTags('user')
 @Controller('/api/v1/user/me')
@@ -29,7 +33,12 @@ export class GetDiscordServerMembershipAction {
   @ApiBearerAuth('jwt')
   @ApiOkResponse({ type: DiscordServerMembershipResponse })
   @ApiUnauthorizedResponse({ type: UnauthorizedResponse })
+  @ApiForbiddenResponse({
+    description: 'Only pilots can use this',
+    type: ForbiddenResponse,
+  })
   @Get('/discord/server-membership')
+  @Role(UserRole.CabinCrew)
   async getDiscordServerMembership(
     @Req() req: AuthorizedRequest,
   ): Promise<DiscordServerMembershipResponse> {

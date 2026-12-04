@@ -1,15 +1,28 @@
 Feature: Manage own GSX settings
 
-  Scenario: As an admin I can read my GSX settings
-    Given I am signed in as "admin"
+  Scenario: As operations I cannot read my GSX settings
+    Given I am signed in as "operations"
     When I send a "GET" request to "/api/v1/user/me/gsx-settings"
-    Then the response status should be 200
+    Then the response status should be 403
     And the response body should contain:
       """json
       {
-        "integrationEnabled": false,
-        "autoBoardingEnabled": true,
-        "autoDeboardingEnabled": true
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+      """
+
+  Scenario: As an admin I cannot read my GSX settings
+    Given I am signed in as "admin"
+    When I send a "GET" request to "/api/v1/user/me/gsx-settings"
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
       }
       """
 
@@ -238,7 +251,7 @@ Feature: Manage own GSX settings
       }
       """
     Then the response status should be 200
-    Given I am signed in as "admin"
+    Given I am signed in as "Michael Doe"
     When I send a "GET" request to "/api/v1/user/me/gsx-settings"
     Then the response status should be 200
     And the response body should contain:
@@ -315,6 +328,42 @@ Feature: Manage own GSX settings
       }
       """
     And I set database to initial state
+
+  Scenario: As operations I cannot change my GSX settings
+    Given I am signed in as "operations"
+    When I send a "PATCH" request to "/api/v1/user/me/gsx-settings" with body:
+      """json
+      {
+        "integrationEnabled": true
+      }
+      """
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+      """
+
+  Scenario: As an admin I cannot change my GSX settings
+    Given I am signed in as "admin"
+    When I send a "PATCH" request to "/api/v1/user/me/gsx-settings" with body:
+      """json
+      {
+        "integrationEnabled": true
+      }
+      """
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+      """
 
   Scenario: As an unauthorized user I cannot change GSX settings
     When I send a "PATCH" request to "/api/v1/user/me/gsx-settings" with body:

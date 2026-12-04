@@ -23,6 +23,8 @@ import { GenericNotFoundResponse } from '../../../../../core/http/response/not-f
 import { UnauthorizedResponse } from '../../../../../core/http/response/unauthorized.response';
 import { DecideDeviceAuthorizationCommand } from '../../../application/command/decide-device-authorization.command';
 import { DeviceAuthorizationStatus } from '../../../model/device-authorization.model';
+import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
+import { UserRole } from '../../../../users/model/user-role';
 
 @ApiTags('auth')
 @Controller('/api/v1/auth')
@@ -42,6 +44,7 @@ export class ApproveDeviceAuthorizationAction {
   @ApiNotFoundResponse({ type: GenericNotFoundResponse })
   @Post('/device/:userCode/approve')
   @HttpCode(HttpStatus.NO_CONTENT)
+  @Role(UserRole.CabinCrew)
   async run(
     @Param('userCode') userCode: string,
     @Req() request: AuthorizedRequest,

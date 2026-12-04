@@ -14,6 +14,7 @@ import {
   ApiBearerAuth,
   ApiBody,
   ApiConflictResponse,
+  ApiForbiddenResponse,
   ApiNoContentResponse,
   ApiOperation,
   ApiTags,
@@ -23,6 +24,9 @@ import { GenericBadRequestResponse } from '../../../../../core/http/response/bad
 import { GenericConflictResponse } from '../../../../../core/http/response/conflict.response';
 import { UnauthorizedResponse } from '../../../../../core/http/response/unauthorized.response';
 import { AuthorizedRequest } from '../../../../../core/http/request/authorized.request';
+import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.response';
+import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
+import { UserRole } from '../../../../users/model/user-role';
 
 @ApiTags('user')
 @Controller('/api/v1/user/me')
@@ -46,6 +50,10 @@ export class UnlinkDiscordAccountAction {
     type: GenericBadRequestResponse<UnlinkDiscordAccountRequest>,
   })
   @ApiUnauthorizedResponse({ type: UnauthorizedResponse })
+  @ApiForbiddenResponse({
+    description: 'Only pilots can use this',
+    type: ForbiddenResponse,
+  })
   @ApiConflictResponse({
     description:
       'No Discord account is linked, or the account has no password to sign in with afterwards',
@@ -53,6 +61,7 @@ export class UnlinkDiscordAccountAction {
   })
   @Post('/unlink-discord-account')
   @HttpCode(HttpStatus.NO_CONTENT)
+  @Role(UserRole.CabinCrew)
   async unlinkDiscordAccount(
     @Req() req: AuthorizedRequest,
     @Body() body: UnlinkDiscordAccountRequest,

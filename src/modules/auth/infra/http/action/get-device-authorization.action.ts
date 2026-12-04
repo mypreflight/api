@@ -15,6 +15,8 @@ import { GenericNotFoundResponse } from '../../../../../core/http/response/not-f
 import { UnauthorizedResponse } from '../../../../../core/http/response/unauthorized.response';
 import { GetDeviceAuthorizationQuery } from '../../../application/query/get-device-authorization.query';
 import { DeviceAuthorizationDetails } from '../../../model/device-authorization.model';
+import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
+import { UserRole } from '../../../../users/model/user-role';
 
 @ApiTags('auth')
 @Controller('/api/v1/auth')
@@ -37,6 +39,7 @@ export class GetDeviceAuthorizationAction {
   @ApiForbiddenResponse({ type: ForbiddenResponse })
   @ApiNotFoundResponse({ type: GenericNotFoundResponse })
   @Get('/device/:userCode')
+  @Role(UserRole.CabinCrew)
   async run(
     @Param('userCode') userCode: string,
   ): Promise<DeviceAuthorizationDetails> {

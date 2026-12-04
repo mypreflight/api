@@ -1,4 +1,4 @@
-Feature: As a user I can let a device sign in as me
+Feature: As a cabin crew I can let the Transponder sign in as me
 
   Scenario: As a cabin crew I let the Transponder sign in as me
     Given I am signed in as "cabin crew"
@@ -20,13 +20,31 @@ Feature: As a user I can let a device sign in as me
       """
     And I set database to initial state
 
-  Scenario: As an admin I let the Transponder sign in as me
+  Scenario: As operations I cannot let the Transponder sign in as me
+    Given I am signed in as "operations"
+    When I send a "POST" request to "/api/v1/auth/device/SFCD-NLVQ/approve"
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+      """
+
+  Scenario: As an admin I cannot let the Transponder sign in as me
     Given I am signed in as "admin"
-    When I send a "POST" request to "/api/v1/auth/device/sfcd-nlvq/approve"
-    Then the response status should be 204
-    When I send a "GET" request to "/api/v1/auth/device/SFCD-NLVQ"
-    Then the response status should be 404
-    And I set database to initial state
+    When I send a "POST" request to "/api/v1/auth/device/SFCD-NLVQ/approve"
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+      """
 
   Scenario: As a cabin crew I cannot approve the same sign-in twice
     Given I am signed in as "cabin crew"

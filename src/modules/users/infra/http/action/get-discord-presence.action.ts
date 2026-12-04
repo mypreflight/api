@@ -1,6 +1,7 @@
 import { Controller, Get, HttpStatus, Req, Res } from '@nestjs/common';
 import {
   ApiBearerAuth,
+  ApiForbiddenResponse,
   ApiNoContentResponse,
   ApiOkResponse,
   ApiOperation,
@@ -15,6 +16,9 @@ import { UnauthorizedResponse } from '../../../../../core/http/response/unauthor
 import { AuthorizedRequest } from '../../../../../core/http/request/authorized.request';
 import { AllowClient } from '../../../../../core/http/auth/decorator/allow-client.decorator';
 import { SessionClient } from '../../../../auth/model/session-client';
+import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.response';
+import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
+import { UserRole } from '../../../model/user-role';
 
 @ApiTags('user')
 @Controller('/api/v1/user')
@@ -33,8 +37,13 @@ export class GetDiscordPresenceAction {
     description: 'User is not authorized (token is missing)',
     type: UnauthorizedResponse,
   })
+  @ApiForbiddenResponse({
+    description: 'Only pilots can use this',
+    type: ForbiddenResponse,
+  })
   @AllowClient(SessionClient.Web, SessionClient.Transponder)
   @Get('/me/discord-presence')
+  @Role(UserRole.CabinCrew)
   async run(
     @Req() request: AuthorizedRequest,
     @Res({ passthrough: true }) response: Response,
