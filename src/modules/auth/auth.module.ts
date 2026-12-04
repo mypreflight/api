@@ -6,7 +6,16 @@ import { SignOutAction } from './infra/http/action/sign-out.action';
 import { JwtModule } from '@nestjs/jwt';
 import { UsersModule } from '../users/users.module';
 import { APP_GUARD } from '@nestjs/core';
-import { JwtTokenGuard } from '../../core/http/auth/guard/jwt-token.guard';
+import { PassportModule } from '@nestjs/passport';
+import {
+  AccessTokenGuard,
+  JwtTokenGuard,
+  RefreshTokenGuard,
+} from '../../core/http/auth/guard/jwt-token.guard';
+import { JwtAccessStrategy } from '../../core/http/auth/strategy/jwt-access.strategy';
+import { JwtRefreshStrategy } from '../../core/http/auth/strategy/jwt-refresh.strategy';
+import { LocalStrategy } from './infra/http/strategy/local.strategy';
+import { VerifyCredentialsHandler } from './application/query/verify-credentials.query';
 import {
   JWT_ALGORITHM,
   JwtTokenVerifier,
@@ -95,11 +104,18 @@ import { RevokeSessionHandler } from './application/command/revoke-session.comma
     ListSessionsHandler,
     RevokeSessionHandler,
     JwtTokenVerifier,
+    JwtAccessStrategy,
+    JwtRefreshStrategy,
+    LocalStrategy,
+    VerifyCredentialsHandler,
+    AccessTokenGuard,
+    RefreshTokenGuard,
     { provide: APP_GUARD, useClass: JwtTokenGuard },
     { provide: APP_GUARD, useClass: ClientGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
   ],
   imports: [
+    PassportModule,
     UsersModule,
     PrismaModule,
     GoogleModule,

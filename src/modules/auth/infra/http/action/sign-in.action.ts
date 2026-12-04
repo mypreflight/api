@@ -1,8 +1,18 @@
-import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import {
+  Controller,
+  HttpCode,
+  HttpStatus,
+  Post,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
+import { Request } from 'express';
 import { CommandBus } from '@nestjs/cqrs';
 import { SignInCommand } from '../../../application/command/sign-in.command';
 import { SignInRequest, SignInResponse } from '../request/sign-in.dto';
 import { SkipAuth } from '../../../../../core/http/auth/decorator/skip-auth.decorator';
+import { LocalAuthGuard } from '../guard/local-auth.guard';
+import { GetUserDto } from '../../../../users/infra/http/request/get-user.dto';
 import {
   ApiBadRequestResponse,
   ApiBody,
@@ -34,10 +44,13 @@ export class SignInAction {
     type: UnauthorizedResponse,
   })
   @SkipAuth()
+  @UseGuards(LocalAuthGuard)
   @Post('/sign-in')
   @HttpCode(HttpStatus.OK)
-  async signIn(@Body() body: SignInRequest): Promise<SignInResponse> {
-    const command = new SignInCommand(body.email, body.password);
+  async signIn(
+    @Req() request: Request & { user: GetUserDto },
+  ): Promise<SignInResponse> {
+    const command = new SignInCommand(request.user);
 
     return this.commandBus.execute(command);
   }

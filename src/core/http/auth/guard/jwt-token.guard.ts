@@ -1,25 +1,28 @@
-import {
-  CanActivate,
-  ExecutionContext,
-  Injectable,
-  UnauthorizedException,
-} from '@nestjs/common';
-import { Request } from 'express';
+import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
+import { AuthGuard } from '@nestjs/passport';
+import { Request } from 'express';
 import { IS_PUBLIC_KEY } from '../decorator/skip-auth.decorator';
 import { USES_REFRESH_TOKEN_KEY } from '../decorator/uses-refresh-token.decorator';
-import { JwtTokenType } from '../../../../modules/auth/infra/http/request/jwt-user.dto';
-import { CannotUseTokenTypeError } from '../../../../modules/auth/model/error/auth.error';
-import { JwtTokenVerifier } from '../jwt-token.verifier';
+import { ACCESS_TOKEN_STRATEGY } from '../strategy/jwt-access.strategy';
+import { REFRESH_TOKEN_STRATEGY } from '../strategy/jwt-refresh.strategy';
+import { extractBearerToken } from '../strategy/jwt-strategy.options';
+
+@Injectable()
+export class AccessTokenGuard extends AuthGuard(ACCESS_TOKEN_STRATEGY) {}
+
+@Injectable()
+export class RefreshTokenGuard extends AuthGuard(REFRESH_TOKEN_STRATEGY) {}
 
 @Injectable()
 export class JwtTokenGuard implements CanActivate {
   constructor(
-    private readonly verifier: JwtTokenVerifier,
     private readonly reflector: Reflector,
+    private readonly accessTokenGuard: AccessTokenGuard,
+    private readonly refreshTokenGuard: RefreshTokenGuard,
   ) {}
 
-  async canActivate(context: ExecutionContext): Promise<boolean> {
+  canActivate(context: ExecutionContext): Promise<boolean> {
     const targets = [context.getHandler(), context.getClass()];
     const isPublic = this.reflector.getAllAndOverride<boolean>(
       IS_PUBLIC_KEY,
@@ -29,35 +32,16 @@ export class JwtTokenGuard implements CanActivate {
       USES_REFRESH_TOKEN_KEY,
       targets,
     );
-    const request = context.switchToHttp().getRequest();
-    const token = this.extractTokenFromHeader(request);
+    const request = context.switchToHttp().getRequest<Request>();
 
-    if (!token) {
-      if (isPublic) {
-        return true;
-      }
-      throw new UnauthorizedException();
+    if (isPublic && extractBearerToken(request) === null) {
+      return Promise.resolve(true);
     }
 
-    try {
-      // 💡 We're assigning the payload to the request object here
-      // so that we can access it in our route handlers
-      request['user'] = await this.verifier.verify(
-        token,
-        usesRefreshToken ? JwtTokenType.Refresh : JwtTokenType.Access,
-      );
-    } catch (e: any) {
-      if (e instanceof CannotUseTokenTypeError) {
-        throw e;
-      }
+    const guard = usesRefreshToken
+      ? this.refreshTokenGuard
+      : this.accessTokenGuard;
 
-      throw new UnauthorizedException();
-    }
-    return true;
-  }
-
-  private extractTokenFromHeader(request: Request): string | undefined {
-    const [type, token] = request.headers.authorization?.split(' ') ?? [];
-    return type === 'Bearer' ? token : undefined;
+    return guard.canActivate(context) as Promise<boolean>;
   }
 }
