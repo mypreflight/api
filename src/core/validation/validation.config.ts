@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   INestApplication,
+  Type,
   ValidationPipe,
 } from '@nestjs/common';
 import { createResponseFromErrorsList } from './exception.factory';
@@ -12,6 +13,13 @@ export function createValidationPipe(): ValidationPipe {
     transform: true,
     exceptionFactory: (errors) =>
       new BadRequestException(createResponseFromErrorsList(errors)),
+  });
+}
+
+export async function validateBody(dto: Type, body: unknown): Promise<void> {
+  await createValidationPipe().transform(body, {
+    type: 'body',
+    metatype: dto,
   });
 }
 

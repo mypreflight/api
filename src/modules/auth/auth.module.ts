@@ -17,6 +17,11 @@ import { JwtRefreshStrategy } from '../../core/http/auth/strategy/jwt-refresh.st
 import { LocalStrategy } from './infra/http/strategy/local.strategy';
 import { GoogleStrategy } from './infra/http/strategy/google.strategy';
 import { DiscordStrategy } from './infra/http/strategy/discord.strategy';
+import { GoogleAccountStrategy } from './infra/http/strategy/google-account.strategy';
+import { DiscordAccountStrategy } from './infra/http/strategy/discord-account.strategy';
+import { DeviceCodeStrategy } from './infra/http/strategy/device-code.strategy';
+import { VerifyGoogleAccountHandler } from './application/query/verify-google-account.query';
+import { VerifyDiscordAccountHandler } from './application/query/verify-discord-account.query';
 import { VerifyGoogleSignInHandler } from './application/query/verify-google-sign-in.query';
 import { VerifyDiscordSignInHandler } from './application/query/verify-discord-sign-in.query';
 import { VerifyCredentialsHandler } from './application/query/verify-credentials.query';
@@ -109,9 +114,14 @@ import { RevokeSessionHandler } from './application/command/revoke-session.comma
     LocalStrategy,
     GoogleStrategy,
     DiscordStrategy,
+    GoogleAccountStrategy,
+    DiscordAccountStrategy,
+    DeviceCodeStrategy,
     VerifyCredentialsHandler,
     VerifyGoogleSignInHandler,
     VerifyDiscordSignInHandler,
+    VerifyGoogleAccountHandler,
+    VerifyDiscordAccountHandler,
     AccessTokenGuard,
     RefreshTokenGuard,
     { provide: APP_GUARD, useClass: JwtTokenGuard },
