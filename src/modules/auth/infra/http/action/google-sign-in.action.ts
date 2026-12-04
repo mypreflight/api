@@ -1,9 +1,18 @@
-import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import {
+  Controller,
+  HttpCode,
+  HttpStatus,
+  Post,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
-import { SignInWithGoogleCommand } from '../../../application/command/sign-in-with-google.command';
+import { SignInCommand } from '../../../application/command/sign-in.command';
 import { SignInResponse } from '../request/sign-in.dto';
 import { GoogleSignInRequest } from '../request/google-sign-in.dto';
 import { SkipAuth } from '../../../../../core/http/auth/decorator/skip-auth.decorator';
+import { GoogleAuthGuard } from '../guard/google-auth.guard';
+import { VerifiedSignInRequest } from '../request/verified-sign-in.request';
 import {
   ApiBadRequestResponse,
   ApiBody,
@@ -37,12 +46,13 @@ export class GoogleSignInAction {
     type: UnauthorizedResponse,
   })
   @SkipAuth()
+  @UseGuards(GoogleAuthGuard)
   @Post('/google')
   @HttpCode(HttpStatus.OK)
   async signInWithGoogle(
-    @Body() body: GoogleSignInRequest,
+    @Req() request: VerifiedSignInRequest,
   ): Promise<SignInResponse> {
-    const command = new SignInWithGoogleCommand(body.idToken);
+    const command = new SignInCommand(request.user);
 
     return this.commandBus.execute(command);
   }

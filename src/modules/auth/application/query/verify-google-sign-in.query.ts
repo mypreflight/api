@@ -1,25 +1,23 @@
-import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
+import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
 import { UsersRepository } from '../../../users/infra/database/repository/users.repository';
+import { GetUserDto } from '../../../users/infra/http/request/get-user.dto';
 import { GoogleIdentityClient } from '../../../../core/provider/google/client/google-identity.client';
-import { SessionService } from '../../infra/service/session.service';
-import { SignInResponse } from '../../infra/http/request/sign-in.dto';
 import { GoogleAccountNotLinkedError } from '../../model/error/google-auth.error';
 
-export class SignInWithGoogleCommand {
+export class VerifyGoogleSignInQuery {
   constructor(public readonly idToken: string) {}
 }
 
-@CommandHandler(SignInWithGoogleCommand)
-export class SignInWithGoogleHandler implements ICommandHandler<SignInWithGoogleCommand> {
+@QueryHandler(VerifyGoogleSignInQuery)
+export class VerifyGoogleSignInHandler implements IQueryHandler<VerifyGoogleSignInQuery> {
   constructor(
     private readonly users: UsersRepository,
     private readonly googleIdentityClient: GoogleIdentityClient,
-    private readonly sessionService: SessionService,
   ) {}
 
-  async execute(command: SignInWithGoogleCommand): Promise<SignInResponse> {
+  async execute(query: VerifyGoogleSignInQuery): Promise<GetUserDto> {
     const identity = await this.googleIdentityClient.verifyIdToken(
-      command.idToken,
+      query.idToken,
     );
     const user = await this.users.findByGoogleId(identity.googleId);
 
@@ -27,6 +25,6 @@ export class SignInWithGoogleHandler implements ICommandHandler<SignInWithGoogle
       throw new GoogleAccountNotLinkedError();
     }
 
-    return this.sessionService.open(user);
+    return user;
   }
 }

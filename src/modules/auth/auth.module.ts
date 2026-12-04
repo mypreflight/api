@@ -15,6 +15,10 @@ import {
 import { JwtAccessStrategy } from '../../core/http/auth/strategy/jwt-access.strategy';
 import { JwtRefreshStrategy } from '../../core/http/auth/strategy/jwt-refresh.strategy';
 import { LocalStrategy } from './infra/http/strategy/local.strategy';
+import { GoogleStrategy } from './infra/http/strategy/google.strategy';
+import { DiscordStrategy } from './infra/http/strategy/discord.strategy';
+import { VerifyGoogleSignInHandler } from './application/query/verify-google-sign-in.query';
+import { VerifyDiscordSignInHandler } from './application/query/verify-discord-sign-in.query';
 import { VerifyCredentialsHandler } from './application/query/verify-credentials.query';
 import {
   JWT_ALGORITHM,
@@ -34,10 +38,8 @@ import { UnlinkDiscordAccountAction } from './infra/http/action/unlink-discord-a
 import { GetDiscordServerMembershipAction } from './infra/http/action/get-discord-server-membership.action';
 import { SessionService } from './infra/service/session.service';
 import { SignInHandler } from './application/command/sign-in.command';
-import { SignInWithGoogleHandler } from './application/command/sign-in-with-google.command';
 import { LinkGoogleAccountHandler } from './application/command/link-google-account.command';
 import { UnlinkGoogleAccountHandler } from './application/command/unlink-google-account.command';
-import { SignInWithDiscordHandler } from './application/command/sign-in-with-discord.command';
 import { LinkDiscordAccountHandler } from './application/command/link-discord-account.command';
 import { UnlinkDiscordAccountHandler } from './application/command/unlink-discord-account.command';
 import { GetDiscordServerMembershipHandler } from './application/query/get-discord-server-membership.query';
@@ -86,10 +88,8 @@ import { RevokeSessionHandler } from './application/command/revoke-session.comma
     DeviceAuthorizationRepository,
     SessionService,
     SignInHandler,
-    SignInWithGoogleHandler,
     LinkGoogleAccountHandler,
     UnlinkGoogleAccountHandler,
-    SignInWithDiscordHandler,
     LinkDiscordAccountHandler,
     UnlinkDiscordAccountHandler,
     GetDiscordServerMembershipHandler,
@@ -107,7 +107,11 @@ import { RevokeSessionHandler } from './application/command/revoke-session.comma
     JwtAccessStrategy,
     JwtRefreshStrategy,
     LocalStrategy,
+    GoogleStrategy,
+    DiscordStrategy,
     VerifyCredentialsHandler,
+    VerifyGoogleSignInHandler,
+    VerifyDiscordSignInHandler,
     AccessTokenGuard,
     RefreshTokenGuard,
     { provide: APP_GUARD, useClass: JwtTokenGuard },
