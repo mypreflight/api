@@ -322,7 +322,7 @@ export async function loadUsers(tx: Prisma.TransactionClient): Promise<void> {
     name: 'Grace Doe',
     email: 'grace.doe@example.com',
     emailConfirmedAt: CONFIRMED_AT,
-    role: UserRole.Operations,
+    role: UserRole.CabinCrew,
     password: null,
     googleId: '117645320198734512096',
     googleEmail: 'grace.doe@gmail.com',

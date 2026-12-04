@@ -1,6 +1,7 @@
 import { Controller, Get, Req } from '@nestjs/common';
 import {
   ApiBearerAuth,
+  ApiForbiddenResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
@@ -11,6 +12,9 @@ import { DiscordSettings } from '../../../model/discord-settings.model';
 import { GetUserDiscordSettingsQuery } from '../../../application/query/get-user-discord-settings.query';
 import { UnauthorizedResponse } from '../../../../../core/http/response/unauthorized.response';
 import { AuthorizedRequest } from '../../../../../core/http/request/authorized.request';
+import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.response';
+import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
+import { UserRole } from '../../../model/user-role';
 
 @ApiTags('user')
 @Controller('/api/v1/user')
@@ -28,7 +32,12 @@ export class GetDiscordSettingsAction {
     description: 'User is not authorized (token is missing)',
     type: UnauthorizedResponse,
   })
+  @ApiForbiddenResponse({
+    description: 'Only pilots can use this',
+    type: ForbiddenResponse,
+  })
   @Get('/me/discord-settings')
+  @Role(UserRole.CabinCrew)
   async run(@Req() request: AuthorizedRequest): Promise<DiscordSettings> {
     const query = new GetUserDiscordSettingsQuery(request.user.sub);
 

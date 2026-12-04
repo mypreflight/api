@@ -5,8 +5,12 @@ import { GetUserDto } from '../../../users/infra/http/request/get-user.dto';
 import { SignInResponse } from '../http/request/sign-in.dto';
 import { JwtTokenType, JwtUser } from '../http/request/jwt-user.dto';
 import { SessionRepository } from '../database/repository/session.repository';
-import { SessionNoLongerValidError } from '../../model/error/auth.error';
+import {
+  SessionNoLongerValidError,
+  TransponderNeedsPilotError,
+} from '../../model/error/auth.error';
 import { SessionClient } from '../../model/session-client';
+import { UserRole } from '../../../users/model/user-role';
 
 const DAY_IN_SECONDS = 24 * 60 * 60;
 
@@ -31,6 +35,10 @@ export class SessionService {
     client: SessionClient = SessionClient.Web,
     deviceName: string | null = null,
   ): Promise<SignInResponse> {
+    if (!this.mayHoldSession(user, client)) {
+      throw new TransponderNeedsPilotError();
+    }
+
     const sessionId = v4();
 
     const { expiresAt, ...tokens } = await this.issueTokens(
@@ -55,6 +63,11 @@ export class SessionService {
 
     if (session === null || session.userId !== user.id) {
       throw new SessionNoLongerValidError();
+    }
+
+    if (!this.mayHoldSession(user, session.client)) {
+      await this.close(sessionId);
+      throw new TransponderNeedsPilotError();
     }
 
     const { expiresAt, ...tokens } = await this.issueTokens(
@@ -90,6 +103,12 @@ export class SessionService {
     await this.sessionRepository.removeAllSessionsForUserExcept(
       userId,
       sessionId,
+    );
+  }
+
+  private mayHoldSession(user: GetUserDto, client: SessionClient): boolean {
+    return (
+      client !== SessionClient.Transponder || user.role === UserRole.CabinCrew
     );
   }
 

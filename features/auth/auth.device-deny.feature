@@ -1,4 +1,4 @@
-Feature: As a user I can decline a device sign-in
+Feature: As a cabin crew I can decline a Transponder sign-in
 
   Scenario: As a cabin crew I decline a sign-in I did not start
     Given I am signed in as "cabin crew"
@@ -21,13 +21,31 @@ Feature: As a user I can decline a device sign-in
       """
     And I set database to initial state
 
-  Scenario: As an admin I decline a sign-in I did not start
+  Scenario: As operations I cannot decline a sign-in
+    Given I am signed in as "operations"
+    When I send a "POST" request to "/api/v1/auth/device/SFCD-NLVQ/deny"
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+      """
+
+  Scenario: As an admin I cannot decline a sign-in
     Given I am signed in as "admin"
     When I send a "POST" request to "/api/v1/auth/device/SFCD-NLVQ/deny"
-    Then the response status should be 204
-    When I send a "GET" request to "/api/v1/auth/device/SFCD-NLVQ"
-    Then the response status should be 404
-    And I set database to initial state
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+      """
 
   Scenario Outline: As a cabin crew I cannot decline a sign-in that <case>
     Given I am signed in as "cabin crew"

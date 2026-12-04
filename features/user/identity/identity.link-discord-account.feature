@@ -1,7 +1,7 @@
-Feature: As a signed-in user I can link my Discord account to receive flight briefings
+Feature: As a cabin crew I can link my Discord account to receive flight briefings
 
-  Scenario: As operations I can link my Discord account and join the server in one pass
-    Given I am signed in as "operations"
+  Scenario: As a cabin crew I can link my Discord account and join the server in one pass
+    Given I am signed in as "Alan Doe"
     When I send a "POST" request to "/api/v1/user/me/link-discord-account" with body:
       """json
       {
@@ -28,21 +28,21 @@ Feature: As a signed-in user I can link my Discord account to receive flight bri
     And the response body should contain:
       """json
       {
-        "id": "721ab705-8608-4386-86b4-2f391a3655a7",
-        "name": "Alice Doe",
-        "email": "operations@example.com",
-        "role": "Operations",
-        "pilotLicenseId": null,
-        "currentFlightId": null,
-        "homeAirportId": null,
-        "lastAirportId": null,
+        "id": "725f5df2-0c78-4fe8-89a2-52566c89cf7f",
+        "name": "Alan Doe",
+        "email": "alan.doe@example.com",
+        "role": "CabinCrew",
+        "pilotLicenseId": "UK-34560",
+        "currentFlightId": "006f0754-1ed7-4ae1-9f91-fae2d446a6e7",
+        "homeAirportId": "f35c094a-bec5-4803-be32-bd80a14b441a",
+        "lastAirportId": "f35c094a-bec5-4803-be32-bd80a14b441a",
         "lastAirportUpdatedAt": null,
         "simbriefUserId": null,
-        "defaultWeatherSource": "say_intentions",
+        "defaultWeatherSource": "aviation_weather_gov",
         "defaultAtisSource": "say_intentions",
         "emails": [
           {
-            "email": "operations@example.com",
+            "email": "alan.doe@example.com",
             "isConfirmed": true,
             "active": true
           }
@@ -61,8 +61,8 @@ Feature: As a signed-in user I can link my Discord account to receive flight bri
       """
     And I set database to initial state
 
-  Scenario: As operations I can link my Discord account without joining the server
-    Given I am signed in as "operations"
+  Scenario: As a cabin crew I can link my Discord account without joining the server
+    Given I am signed in as "Alan Doe"
     When I send a "POST" request to "/api/v1/user/me/link-discord-account" with body:
       """json
       {
@@ -85,8 +85,8 @@ Feature: As a signed-in user I can link my Discord account to receive flight bri
       """
     And I set database to initial state
 
-  Scenario: As operations linking an account already in the server I am told it was there
-    Given I am signed in as "operations"
+  Scenario: As a cabin crew linking an account already in the server I am told it was there
+    Given I am signed in as "Alan Doe"
     When I send a "POST" request to "/api/v1/user/me/link-discord-account" with body:
       """json
       {
@@ -111,7 +111,7 @@ Feature: As a signed-in user I can link my Discord account to receive flight bri
     And I set database to initial state
 
   Scenario: A server join the bot is not allowed to perform leaves the link standing
-    Given I am signed in as "operations"
+    Given I am signed in as "Alan Doe"
     When I send a "POST" request to "/api/v1/user/me/link-discord-account" with body:
       """json
       {
@@ -138,21 +138,21 @@ Feature: As a signed-in user I can link my Discord account to receive flight bri
     And the response body should contain:
       """json
       {
-        "id": "721ab705-8608-4386-86b4-2f391a3655a7",
-        "name": "Alice Doe",
-        "email": "operations@example.com",
-        "role": "Operations",
-        "pilotLicenseId": null,
-        "currentFlightId": null,
-        "homeAirportId": null,
-        "lastAirportId": null,
+        "id": "725f5df2-0c78-4fe8-89a2-52566c89cf7f",
+        "name": "Alan Doe",
+        "email": "alan.doe@example.com",
+        "role": "CabinCrew",
+        "pilotLicenseId": "UK-34560",
+        "currentFlightId": "006f0754-1ed7-4ae1-9f91-fae2d446a6e7",
+        "homeAirportId": "f35c094a-bec5-4803-be32-bd80a14b441a",
+        "lastAirportId": "f35c094a-bec5-4803-be32-bd80a14b441a",
         "lastAirportUpdatedAt": null,
         "simbriefUserId": null,
-        "defaultWeatherSource": "say_intentions",
+        "defaultWeatherSource": "aviation_weather_gov",
         "defaultAtisSource": "say_intentions",
         "emails": [
           {
-            "email": "operations@example.com",
+            "email": "alan.doe@example.com",
             "isConfirmed": true,
             "active": true
           }
@@ -171,8 +171,8 @@ Feature: As a signed-in user I can link my Discord account to receive flight bri
       """
     And I set database to initial state
 
-  Scenario: As operations I cannot request a server join the authorization does not cover
-    Given I am signed in as "operations"
+  Scenario: As a cabin crew I cannot request a server join the authorization does not cover
+    Given I am signed in as "Alan Doe"
     When I send a "POST" request to "/api/v1/user/me/link-discord-account" with body:
       """json
       {
@@ -212,8 +212,8 @@ Feature: As a signed-in user I can link my Discord account to receive flight bri
       }
       """
 
-  Scenario: As operations I cannot link a Discord account another user already linked
-    Given I am signed in as "operations"
+  Scenario: As a cabin crew I cannot link a Discord account another user already linked
+    Given I am signed in as "Alan Doe"
     When I send a "POST" request to "/api/v1/user/me/link-discord-account" with body:
       """json
       {
@@ -232,8 +232,8 @@ Feature: As a signed-in user I can link my Discord account to receive flight bri
       }
       """
 
-  Scenario: As operations I cannot link by replaying an authorization code Discord already spent
-    Given I am signed in as "operations"
+  Scenario: As a cabin crew I cannot link by replaying an authorization code Discord already spent
+    Given I am signed in as "Alan Doe"
     When I send a "POST" request to "/api/v1/user/me/link-discord-account" with body:
       """json
       {
@@ -252,8 +252,8 @@ Feature: As a signed-in user I can link my Discord account to receive flight bri
       }
       """
 
-  Scenario: As operations I cannot redirect an authorization code to a URI this deployment does not allow
-    Given I am signed in as "operations"
+  Scenario: As a cabin crew I cannot redirect an authorization code to a URI this deployment does not allow
+    Given I am signed in as "Alan Doe"
     When I send a "POST" request to "/api/v1/user/me/link-discord-account" with body:
       """json
       {
@@ -269,6 +269,46 @@ Feature: As a signed-in user I can link my Discord account to receive flight bri
         "message": "Redirect URI is not allowed.",
         "error": "Bad Request",
         "statusCode": 400
+      }
+      """
+
+  Scenario: As operations I cannot link a Discord account
+    Given I am signed in as "operations"
+    When I send a "POST" request to "/api/v1/user/me/link-discord-account" with body:
+      """json
+      {
+        "code": "valid-nojoin-code",
+        "redirectUri": "http://localhost:5173/auth/discord/callback",
+        "codeVerifier": "dBjftJeZ4CVPmB92K27uhbUJU1p1r1wiuGHEeQzW1ok"
+      }
+      """
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+      """
+
+  Scenario: As an admin I cannot link a Discord account
+    Given I am signed in as "admin"
+    When I send a "POST" request to "/api/v1/user/me/link-discord-account" with body:
+      """json
+      {
+        "code": "valid-nojoin-code",
+        "redirectUri": "http://localhost:5173/auth/discord/callback",
+        "codeVerifier": "dBjftJeZ4CVPmB92K27uhbUJU1p1r1wiuGHEeQzW1ok"
+      }
+      """
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
       }
       """
 

@@ -47,3 +47,9 @@ export class DeviceAuthorizationDeniedError extends ForbiddenError {
     super('Device sign-in was declined.');
   }
 }
+
+export class TransponderNeedsPilotError extends ForbiddenError {
+  constructor() {
+    super('Only pilots can sign in to the Transponder.');
+  }
+}

@@ -1,17 +1,28 @@
 Feature: Manage own Discord settings
 
-  Scenario: As an admin I can read my Discord settings
-    Given I am signed in as "admin"
+  Scenario: As operations I cannot read my Discord settings
+    Given I am signed in as "operations"
     When I send a "GET" request to "/api/v1/user/me/discord-settings"
-    Then the response status should be 200
+    Then the response status should be 403
     And the response body should contain:
       """json
       {
-        "briefingsEnabled": true,
-        "preliminaryLoadsheetEnabled": true,
-        "finalLoadsheetEnabled": true,
-        "delayUpdatesEnabled": true,
-        "richPresenceEnabled": false
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+      """
+
+  Scenario: As an admin I cannot read my Discord settings
+    Given I am signed in as "admin"
+    When I send a "GET" request to "/api/v1/user/me/discord-settings"
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
       }
       """
 
@@ -259,7 +270,25 @@ Feature: Manage own Discord settings
       }
       """
 
-  Scenario: As an admin I can turn briefings off
+  Scenario: As operations I cannot change my Discord settings
+    Given I am signed in as "operations"
+    When I send a "PATCH" request to "/api/v1/user/me/discord-settings" with body:
+      """json
+      {
+        "briefingsEnabled": false
+      }
+      """
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+      """
+
+  Scenario: As an admin I cannot change my Discord settings
     Given I am signed in as "admin"
     When I send a "PATCH" request to "/api/v1/user/me/discord-settings" with body:
       """json
@@ -267,18 +296,15 @@ Feature: Manage own Discord settings
         "briefingsEnabled": false
       }
       """
-    Then the response status should be 200
+    Then the response status should be 403
     And the response body should contain:
       """json
       {
-        "briefingsEnabled": false,
-        "preliminaryLoadsheetEnabled": true,
-        "finalLoadsheetEnabled": true,
-        "delayUpdatesEnabled": true,
-        "richPresenceEnabled": false
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
       }
       """
-    And I set database to initial state
 
   Scenario: As a cabin crew I cannot set a message to a value that is not a boolean
     Given I am signed in as "cabin crew"

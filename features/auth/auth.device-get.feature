@@ -1,4 +1,4 @@
-Feature: As a user I can see a device sign-in waiting for my approval
+Feature: As a cabin crew I can see a Transponder sign-in waiting for my approval
 
   Scenario: As a cabin crew I see the Transponder asking to sign in
     Given I am signed in as "cabin crew"
@@ -15,18 +15,29 @@ Feature: As a user I can see a device sign-in waiting for my approval
       }
       """
 
-  Scenario: As an admin I see the Transponder asking to sign in
-    Given I am signed in as "admin"
+  Scenario: As operations I cannot see the Transponder asking to sign in
+    Given I am signed in as "operations"
     When I send a "GET" request to "/api/v1/auth/device/SFCD-NLVQ"
-    Then the response status should be 200
+    Then the response status should be 403
     And the response body should contain:
       """json
       {
-        "userCode": "SFCD-NLVQ",
-        "client": "transponder",
-        "deviceName": "SIM-PC",
-        "createdAt": "2026-11-01T10:00:00.000Z",
-        "expiresAt": "2036-01-01T00:00:00.000Z"
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+      """
+
+  Scenario: As an admin I cannot see the Transponder asking to sign in
+    Given I am signed in as "admin"
+    When I send a "GET" request to "/api/v1/auth/device/SFCD-NLVQ"
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
       }
       """
 

@@ -3,6 +3,7 @@ import {
   ApiBadRequestResponse,
   ApiBearerAuth,
   ApiBody,
+  ApiForbiddenResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
@@ -16,6 +17,9 @@ import { GetUserGsxSettingsQuery } from '../../../application/query/get-user-gsx
 import { GenericBadRequestResponse } from '../../../../../core/http/response/bad-request.response';
 import { UnauthorizedResponse } from '../../../../../core/http/response/unauthorized.response';
 import { AuthorizedRequest } from '../../../../../core/http/request/authorized.request';
+import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.response';
+import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
+import { UserRole } from '../../../model/user-role';
 
 @ApiTags('user')
 @Controller('/api/v1/user')
@@ -41,7 +45,12 @@ export class UpdateGsxSettingsAction {
     description: 'User is not authorized (token is missing)',
     type: UnauthorizedResponse,
   })
+  @ApiForbiddenResponse({
+    description: 'Only pilots can use this',
+    type: ForbiddenResponse,
+  })
   @Patch('/me/gsx-settings')
+  @Role(UserRole.CabinCrew)
   async run(
     @Body() body: UpdateGsxSettingsDto,
     @Req() request: AuthorizedRequest,

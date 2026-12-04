@@ -4,6 +4,7 @@ import { DiscordIdentityClient } from '../../../../core/provider/discord/client/
 import { SessionService } from '../../infra/service/session.service';
 import { SignInResponse } from '../../infra/http/request/sign-in.dto';
 import { DiscordAccountNotLinkedError } from '../../model/error/discord-auth.error';
+import { UserRole } from '../../../users/model/user-role';
 
 export class SignInWithDiscordCommand {
   constructor(
@@ -34,7 +35,7 @@ export class SignInWithDiscordHandler implements ICommandHandler<SignInWithDisco
     );
     const user = await this.users.findByDiscordId(identity.discordId);
 
-    if (user === null) {
+    if (user === null || user.role !== UserRole.CabinCrew) {
       throw new DiscordAccountNotLinkedError();
     }
 

@@ -18,6 +18,7 @@ import {
   ApiBearerAuth,
   ApiBody,
   ApiConflictResponse,
+  ApiForbiddenResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
@@ -27,6 +28,9 @@ import { GenericBadRequestResponse } from '../../../../../core/http/response/bad
 import { GenericConflictResponse } from '../../../../../core/http/response/conflict.response';
 import { UnauthorizedResponse } from '../../../../../core/http/response/unauthorized.response';
 import { AuthorizedRequest } from '../../../../../core/http/request/authorized.request';
+import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.response';
+import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
+import { UserRole } from '../../../../users/model/user-role';
 
 @ApiTags('user')
 @Controller('/api/v1/user/me')
@@ -50,6 +54,10 @@ export class LinkDiscordAccountAction {
     type: GenericBadRequestResponse<LinkDiscordAccountRequest>,
   })
   @ApiUnauthorizedResponse({ type: UnauthorizedResponse })
+  @ApiForbiddenResponse({
+    description: 'Only pilots can use this',
+    type: ForbiddenResponse,
+  })
   @ApiConflictResponse({
     description:
       'User already linked a Discord account, or this Discord account belongs to another user',
@@ -58,6 +66,7 @@ export class LinkDiscordAccountAction {
   @ApiBadGatewayResponse({ description: 'Discord did not answer' })
   @Post('/link-discord-account')
   @HttpCode(HttpStatus.OK)
+  @Role(UserRole.CabinCrew)
   async linkDiscordAccount(
     @Req() req: AuthorizedRequest,
     @Body() body: LinkDiscordAccountRequest,

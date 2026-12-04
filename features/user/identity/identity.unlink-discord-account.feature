@@ -141,8 +141,8 @@ Feature: As a signed-in user I can unlink my Discord account to stop briefing me
       """
     And I set database to initial state
 
-  Scenario: As operations with no linked Discord account I cannot unlink one
-    Given I am signed in as "operations"
+  Scenario: As a cabin crew with no linked Discord account I cannot unlink one
+    Given I am signed in as "Alan Doe"
     When I send a "POST" request to "/api/v1/user/me/unlink-discord-account" with body:
       """json
       {
@@ -159,7 +159,25 @@ Feature: As a signed-in user I can unlink my Discord account to stop briefing me
       }
       """
 
-  Scenario: As an admin with no linked Discord account I cannot unlink one
+  Scenario: As operations I cannot unlink a Discord account
+    Given I am signed in as "operations"
+    When I send a "POST" request to "/api/v1/user/me/unlink-discord-account" with body:
+      """json
+      {
+        "currentPassword": "P@$$w0rd"
+      }
+      """
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+      """
+
+  Scenario: As an admin I cannot unlink a Discord account
     Given I am signed in as "admin"
     When I send a "POST" request to "/api/v1/user/me/unlink-discord-account" with body:
       """json
@@ -167,13 +185,13 @@ Feature: As a signed-in user I can unlink my Discord account to stop briefing me
         "currentPassword": "P@$$w0rd"
       }
       """
-    Then the response status should be 409
+    Then the response status should be 403
     And the response body should contain:
       """json
       {
-        "message": "User has no linked Discord account.",
-        "error": "Conflict",
-        "statusCode": 409
+        "message": "Forbidden resource",
+        "error": "Forbidden",
+        "statusCode": 403
       }
       """
 

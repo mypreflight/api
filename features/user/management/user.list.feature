@@ -77,7 +77,7 @@ Feature: List users
           "id": "59bd52f0-6523-4a04-b1f7-96098db05fd0",
           "name": "Grace Doe",
           "email": "grace.doe@example.com",
-          "role": "Operations",
+          "role": "CabinCrew",
           "pilotLicenseId": null,
           "currentFlightId": null,
           "homeAirportId": null,
