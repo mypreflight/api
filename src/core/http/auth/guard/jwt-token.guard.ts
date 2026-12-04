@@ -4,31 +4,31 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { ConfigService } from '@nestjs/config';
 import { Request } from 'express';
 import { Reflector } from '@nestjs/core';
 import { IS_PUBLIC_KEY } from '../decorator/skip-auth.decorator';
-import {
-  JwtTokenType,
-  JwtUser,
-} from '../../../../modules/auth/infra/http/request/jwt-user.dto';
+import { USES_REFRESH_TOKEN_KEY } from '../decorator/uses-refresh-token.decorator';
+import { JwtTokenType } from '../../../../modules/auth/infra/http/request/jwt-user.dto';
 import { CannotUseTokenTypeError } from '../../../../modules/auth/model/error/auth.error';
-import { SessionClient } from '../../../../modules/auth/model/session-client';
+import { JwtTokenVerifier } from '../jwt-token.verifier';
 
 @Injectable()
 export class JwtTokenGuard implements CanActivate {
   constructor(
-    private readonly jwtService: JwtService,
+    private readonly verifier: JwtTokenVerifier,
     private readonly reflector: Reflector,
-    private readonly config: ConfigService,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
-      context.getHandler(),
-      context.getClass(),
-    ]);
+    const targets = [context.getHandler(), context.getClass()];
+    const isPublic = this.reflector.getAllAndOverride<boolean>(
+      IS_PUBLIC_KEY,
+      targets,
+    );
+    const usesRefreshToken = this.reflector.getAllAndOverride<boolean>(
+      USES_REFRESH_TOKEN_KEY,
+      targets,
+    );
     const request = context.switchToHttp().getRequest();
     const token = this.extractTokenFromHeader(request);
 
@@ -42,20 +42,10 @@ export class JwtTokenGuard implements CanActivate {
     try {
       // 💡 We're assigning the payload to the request object here
       // so that we can access it in our route handlers
-      const payload = await this.jwtService.verifyAsync<JwtUser>(token, {
-        publicKey: this.config.getOrThrow<string>('JWT_PUBLIC_KEY'),
-      });
-
-      const isRefreshEndpoint = request.url === '/api/v1/auth/refresh';
-
-      if (!this.isCorrectType(payload.type, isRefreshEndpoint)) {
-        throw new CannotUseTokenTypeError(payload.type);
-      }
-
-      request['user'] = {
-        ...payload,
-        client: payload.client ?? SessionClient.Web,
-      };
+      request['user'] = await this.verifier.verify(
+        token,
+        usesRefreshToken ? JwtTokenType.Refresh : JwtTokenType.Access,
+      );
     } catch (e: any) {
       if (e instanceof CannotUseTokenTypeError) {
         throw e;
@@ -64,15 +54,6 @@ export class JwtTokenGuard implements CanActivate {
       throw new UnauthorizedException();
     }
     return true;
-  }
-
-  private isCorrectType(
-    type: JwtTokenType,
-    isRefreshEndpoint: boolean,
-  ): boolean {
-    return isRefreshEndpoint
-      ? type === JwtTokenType.Refresh
-      : type === JwtTokenType.Access;
   }
 
   private extractTokenFromHeader(request: Request): string | undefined {

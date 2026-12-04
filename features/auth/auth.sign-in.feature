@@ -89,3 +89,45 @@ Feature: As a user I can send credentials and get JWT access token and JWT refre
         "statusCode": 401
       }
       """
+
+  Scenario: I cannot sign in without a password
+    When I send a "POST" request to "/api/v1/auth/sign-in" with body:
+      """json
+      {
+        "email": "admin@example.com"
+      }
+      """
+    Then the response status should be 400
+    And the response body should contain:
+      """json
+      {
+        "statusCode": 400,
+        "message": "Request validation failed.",
+        "error": "Bad Request",
+        "violations": {
+          "password": ["password must be a string", "password should not be empty"]
+        }
+      }
+      """
+
+  Scenario: I cannot sign in with a field the sign-in does not take
+    When I send a "POST" request to "/api/v1/auth/sign-in" with body:
+      """json
+      {
+        "email": "admin@example.com",
+        "password": "P@$$w0rd",
+        "remember": true
+      }
+      """
+    Then the response status should be 400
+    And the response body should contain:
+      """json
+      {
+        "statusCode": 400,
+        "message": "Request validation failed.",
+        "error": "Bad Request",
+        "violations": {
+          "remember": ["property remember should not exist"]
+        }
+      }
+      """
