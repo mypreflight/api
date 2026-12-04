@@ -1,12 +1,11 @@
-import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
+import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
 import { UsersRepository } from '../../../users/infra/database/repository/users.repository';
+import { GetUserDto } from '../../../users/infra/http/request/get-user.dto';
 import { DiscordIdentityClient } from '../../../../core/provider/discord/client/discord-identity.client';
-import { SessionService } from '../../infra/service/session.service';
-import { SignInResponse } from '../../infra/http/request/sign-in.dto';
 import { DiscordAccountNotLinkedError } from '../../model/error/discord-auth.error';
 import { UserRole } from '../../../users/model/user-role';
 
-export class SignInWithDiscordCommand {
+export class VerifyDiscordSignInQuery {
   constructor(
     public readonly code: string,
     public readonly redirectUri: string,
@@ -14,16 +13,15 @@ export class SignInWithDiscordCommand {
   ) {}
 }
 
-@CommandHandler(SignInWithDiscordCommand)
-export class SignInWithDiscordHandler implements ICommandHandler<SignInWithDiscordCommand> {
+@QueryHandler(VerifyDiscordSignInQuery)
+export class VerifyDiscordSignInHandler implements IQueryHandler<VerifyDiscordSignInQuery> {
   constructor(
     private readonly users: UsersRepository,
     private readonly discordIdentityClient: DiscordIdentityClient,
-    private readonly sessionService: SessionService,
   ) {}
 
-  async execute(command: SignInWithDiscordCommand): Promise<SignInResponse> {
-    const { code, redirectUri, codeVerifier } = command;
+  async execute(query: VerifyDiscordSignInQuery): Promise<GetUserDto> {
+    const { code, redirectUri, codeVerifier } = query;
 
     const authorization = await this.discordIdentityClient.exchangeCode(
       code,
@@ -39,6 +37,6 @@ export class SignInWithDiscordHandler implements ICommandHandler<SignInWithDisco
       throw new DiscordAccountNotLinkedError();
     }
 
-    return this.sessionService.open(user);
+    return user;
   }
 }

@@ -1,8 +1,8 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { DeviceAuthorizationRepository } from '../../infra/database/repository/device-authorization.repository';
 import { UsersRepository } from '../../../users/infra/database/repository/users.repository';
-import { SessionService } from '../../infra/service/session.service';
-import { SignInResponse } from '../../infra/http/request/sign-in.dto';
+import { GetUserDto } from '../../../users/infra/http/request/get-user.dto';
+import { SessionClient } from '../../model/session-client';
 import {
   DeviceAuthorizationStatus,
   hashDeviceCode,
@@ -16,21 +16,25 @@ export class RedeemDeviceAuthorizationCommand {
   constructor(public readonly deviceCode: string) {}
 }
 
-export type DeviceTokenResult =
+export type DeviceSignIn =
   | { status: DeviceAuthorizationStatus.Pending }
-  | { status: DeviceAuthorizationStatus.Approved; tokens: SignInResponse };
+  | {
+      status: DeviceAuthorizationStatus.Approved;
+      user: GetUserDto;
+      client: SessionClient;
+      deviceName: string | null;
+    };
 
 @CommandHandler(RedeemDeviceAuthorizationCommand)
 export class RedeemDeviceAuthorizationHandler implements ICommandHandler<RedeemDeviceAuthorizationCommand> {
   constructor(
     private readonly deviceAuthorizations: DeviceAuthorizationRepository,
     private readonly users: UsersRepository,
-    private readonly sessionService: SessionService,
   ) {}
 
   async execute(
     command: RedeemDeviceAuthorizationCommand,
-  ): Promise<DeviceTokenResult> {
+  ): Promise<DeviceSignIn> {
     const authorization =
       await this.deviceAuthorizations.findLiveByDeviceCodeHash(
         hashDeviceCode(command.deviceCode),
@@ -61,13 +65,11 @@ export class RedeemDeviceAuthorizationHandler implements ICommandHandler<RedeemD
       throw new DeviceAuthorizationNotFoundError();
     }
 
-    const user = await this.users.findById(authorization.userId);
-    const tokens = await this.sessionService.open(
-      user,
-      authorization.client,
-      authorization.deviceName,
-    );
-
-    return { status: DeviceAuthorizationStatus.Approved, tokens };
+    return {
+      status: DeviceAuthorizationStatus.Approved,
+      user: await this.users.findById(authorization.userId),
+      client: authorization.client,
+      deviceName: authorization.deviceName,
+    };
   }
 }

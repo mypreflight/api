@@ -1,10 +1,10 @@
 import {
-  Body,
   Controller,
   HttpCode,
   HttpStatus,
   Post,
   Req,
+  UseGuards,
 } from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
 import { LinkGoogleAccountCommand } from '../../../application/command/link-google-account.command';
@@ -21,7 +21,8 @@ import {
 import { GenericBadRequestResponse } from '../../../../../core/http/response/bad-request.response';
 import { GenericConflictResponse } from '../../../../../core/http/response/conflict.response';
 import { UnauthorizedResponse } from '../../../../../core/http/response/unauthorized.response';
-import { AuthorizedRequest } from '../../../../../core/http/request/authorized.request';
+import { GoogleAccountGuard } from '../guard/google-account.guard';
+import { GoogleAccountRequest } from '../request/verified-sign-in.request';
 
 @ApiTags('user')
 @Controller('/api/v1/user/me')
@@ -47,13 +48,14 @@ export class LinkGoogleAccountAction {
       'User already linked a Google account, or this Google account belongs to another user',
     type: GenericConflictResponse,
   })
+  @UseGuards(GoogleAccountGuard)
   @Post('/link-google-account')
   @HttpCode(HttpStatus.NO_CONTENT)
-  async linkGoogleAccount(
-    @Req() req: AuthorizedRequest,
-    @Body() body: GoogleSignInRequest,
-  ): Promise<void> {
-    const command = new LinkGoogleAccountCommand(req.user.sub, body.idToken);
+  async linkGoogleAccount(@Req() req: GoogleAccountRequest): Promise<void> {
+    const command = new LinkGoogleAccountCommand(
+      req.user.sub,
+      req.googleAccount,
+    );
 
     await this.commandBus.execute(command);
   }

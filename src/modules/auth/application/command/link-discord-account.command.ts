@@ -8,13 +8,12 @@ import {
 } from '../../../../core/provider/discord/types/discord-identity.types';
 import { DiscordServerJoinNotAuthorizedError } from '../../../../core/provider/discord/error/discord-identity.error';
 import { LinkDiscordAccountResponse } from '../../infra/http/request/discord-sign-in.dto';
+import { DiscordAccount } from '../query/verify-discord-account.query';
 
 export class LinkDiscordAccountCommand {
   constructor(
     public readonly userId: string,
-    public readonly code: string,
-    public readonly redirectUri: string,
-    public readonly codeVerifier: string,
+    public readonly account: DiscordAccount,
     public readonly joinServer: boolean,
   ) {}
 }
@@ -29,21 +28,12 @@ export class LinkDiscordAccountHandler implements ICommandHandler<LinkDiscordAcc
   async execute(
     command: LinkDiscordAccountCommand,
   ): Promise<LinkDiscordAccountResponse> {
-    const { userId, code, redirectUri, codeVerifier, joinServer } = command;
-
-    const authorization = await this.discordIdentityClient.exchangeCode(
-      code,
-      redirectUri,
-      codeVerifier,
-    );
+    const { userId, account, joinServer } = command;
+    const { authorization, identity } = account;
 
     if (joinServer && !authorization.scopes.includes(GUILDS_JOIN_SCOPE)) {
       throw new DiscordServerJoinNotAuthorizedError();
     }
-
-    const identity = await this.discordIdentityClient.getCurrentUser(
-      authorization.accessToken,
-    );
 
     await this.users.linkDiscordAccount(userId, identity);
 
