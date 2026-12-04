@@ -13,6 +13,7 @@ import { UnauthorizedResponse } from '../../../../../core/http/response/unauthor
 import { AuthorizedRequest } from '../../../../../core/http/request/authorized.request';
 import { AllowClient } from '../../../../../core/http/auth/decorator/allow-client.decorator';
 import { SessionClient } from '../../../model/session-client';
+import { UsesRefreshToken } from '../../../../../core/http/auth/decorator/uses-refresh-token.decorator';
 
 @ApiTags('auth')
 @Controller('/api/v1/auth')
@@ -30,6 +31,7 @@ export class RefreshTokenAction {
     type: UnauthorizedResponse,
   })
   @AllowClient(SessionClient.Web, SessionClient.Transponder)
+  @UsesRefreshToken()
   @Post('/refresh')
   @HttpCode(HttpStatus.OK)
   async refreshToken(@Req() req: AuthorizedRequest): Promise<SignInResponse> {

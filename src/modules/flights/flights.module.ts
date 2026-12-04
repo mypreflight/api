@@ -111,6 +111,7 @@ import { GetDiversionHandler } from './application/query/diversion/get-diversion
 import { ReportFlightDiversionHandler } from './application/command/diversion/report-flight-diversion.command';
 import { UpdateFlightDiversionHandler } from './application/command/diversion/update-flight-diversion.command';
 import { FlightEventsGateway } from './infra/gateway/flight-events.gateway';
+import { JwtTokenVerifier } from '../../core/http/auth/jwt-token.verifier';
 import { RecordFlightEventListener } from './application/event/internal/record-flight-event.listener';
 import { FlightCacheListener } from './application/event/internal/flight-cache.listener';
 import { OffBlockDelayListener } from './application/event/internal/off-block-delay.listener';
@@ -262,6 +263,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     ReportFlightDiversionHandler,
     UpdateFlightDiversionHandler,
     FlightEventsGateway,
+    JwtTokenVerifier,
     RecordFlightEventListener,
     FlightCacheListener,
     OffBlockDelayListener,
