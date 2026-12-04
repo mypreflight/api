@@ -1,6 +1,4 @@
 import { Logger, UsePipes, ValidationPipe } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { ConfigService } from '@nestjs/config';
 import { QueryBus } from '@nestjs/cqrs';
 import {
   ConnectedSocket,
@@ -17,6 +15,7 @@ import {
   JwtTokenType,
   JwtUser,
 } from '../../../auth/infra/http/request/jwt-user.dto';
+import { JwtTokenVerifier } from '../../../../core/http/auth/jwt-token.verifier';
 import { FlightEventResponse } from '../http/request/event.dto';
 import { ListEventsQuery } from '../../application/query/events/list-events.query';
 import { FlightSubscriptionDto } from './request/flight-subscription.dto';
@@ -60,9 +59,8 @@ export class FlightEventsGateway implements OnGatewayConnection {
   @WebSocketServer() server!: Namespace;
 
   constructor(
-    private readonly jwtService: JwtService,
+    private readonly tokenVerifier: JwtTokenVerifier,
     private readonly queryBus: QueryBus,
-    private readonly config: ConfigService,
   ) {}
 
   async handleConnection(socket: AuthedSocket): Promise<void> {
@@ -76,26 +74,19 @@ export class FlightEventsGateway implements OnGatewayConnection {
     }
 
     try {
-      const payload = await this.jwtService.verifyAsync<JwtUser>(token, {
-        publicKey: this.config.getOrThrow<string>('JWT_PUBLIC_KEY'),
-      });
+      const user = await this.tokenVerifier.verify(token, JwtTokenType.Access);
 
-      if (payload.type !== JwtTokenType.Access) {
+      if (!allowedRoles.has(user.role)) {
         socket.disconnect(true);
         return;
       }
 
-      if (!allowedRoles.has(payload.role)) {
+      if (user.client !== SessionClient.Web) {
         socket.disconnect(true);
         return;
       }
 
-      if ((payload.client ?? SessionClient.Web) !== SessionClient.Web) {
-        socket.disconnect(true);
-        return;
-      }
-
-      socket.data.user = payload;
+      socket.data.user = user;
     } catch {
       socket.disconnect(true);
     }

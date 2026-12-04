@@ -7,6 +7,10 @@ import { JwtModule } from '@nestjs/jwt';
 import { UsersModule } from '../users/users.module';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtTokenGuard } from '../../core/http/auth/guard/jwt-token.guard';
+import {
+  JWT_ALGORITHM,
+  JwtTokenVerifier,
+} from '../../core/http/auth/jwt-token.verifier';
 import { RolesGuard } from '../../core/http/auth/guard/roles.guard';
 import { PrismaModule } from '../../core/provider/prisma/prisma.module';
 import { SessionRepository } from './infra/database/repository/session.repository';
@@ -90,6 +94,7 @@ import { RevokeSessionHandler } from './application/command/revoke-session.comma
     GetDeviceAuthorizationHandler,
     ListSessionsHandler,
     RevokeSessionHandler,
+    JwtTokenVerifier,
     { provide: APP_GUARD, useClass: JwtTokenGuard },
     { provide: APP_GUARD, useClass: ClientGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
@@ -106,7 +111,7 @@ import { RevokeSessionHandler } from './application/command/revoke-session.comma
         privateKey: config.getOrThrow<string>('JWT_PRIVATE_KEY'),
         publicKey: config.getOrThrow<string>('JWT_PUBLIC_KEY'),
         signOptions: {
-          algorithm: 'ES256',
+          algorithm: JWT_ALGORITHM,
         },
       }),
     }),
