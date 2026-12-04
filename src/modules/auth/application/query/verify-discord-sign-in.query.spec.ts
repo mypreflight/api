@@ -1,21 +1,19 @@
 import {
-  SignInWithDiscordCommand,
-  SignInWithDiscordHandler,
-} from './sign-in-with-discord.command';
+  VerifyDiscordSignInHandler,
+  VerifyDiscordSignInQuery,
+} from './verify-discord-sign-in.query';
 import { DiscordAccountNotLinkedError } from '../../model/error/discord-auth.error';
 import { UserRole } from '../../../users/model/user-role';
 
 const DISCORD_ID = '100000000000000100';
-const TOKENS = { accessToken: 'access', refreshToken: 'refresh' };
 
-describe('SignInWithDiscordHandler', () => {
+describe('VerifyDiscordSignInHandler', () => {
   let users: { findByDiscordId: jest.Mock };
   let discord: { exchangeCode: jest.Mock; getCurrentUser: jest.Mock };
-  let sessions: { open: jest.Mock };
-  let handler: SignInWithDiscordHandler;
+  let handler: VerifyDiscordSignInHandler;
 
-  function command() {
-    return new SignInWithDiscordCommand(
+  function query() {
+    return new VerifyDiscordSignInQuery(
       'valid-code',
       'http://localhost:5173/auth/discord/callback',
       'verifier',
@@ -28,29 +26,28 @@ describe('SignInWithDiscordHandler', () => {
       exchangeCode: jest.fn().mockResolvedValue({ accessToken: 'discord' }),
       getCurrentUser: jest.fn().mockResolvedValue({ discordId: DISCORD_ID }),
     };
-    sessions = { open: jest.fn().mockResolvedValue(TOKENS) };
-    handler = new SignInWithDiscordHandler(
-      users as never,
-      discord as never,
-      sessions as never,
-    );
+    handler = new VerifyDiscordSignInHandler(users as never, discord as never);
   });
 
-  it('signs a pilot in', async () => {
+  it('returns the pilot who linked the Discord account', async () => {
     const pilot = { id: 'pilot', role: UserRole.CabinCrew };
     users.findByDiscordId.mockResolvedValue(pilot);
 
-    await expect(handler.execute(command())).resolves.toEqual(TOKENS);
-    expect(sessions.open).toHaveBeenCalledWith(pilot);
+    await expect(handler.execute(query())).resolves.toBe(pilot);
+    expect(discord.exchangeCode).toHaveBeenCalledWith(
+      'valid-code',
+      'http://localhost:5173/auth/discord/callback',
+      'verifier',
+    );
+    expect(users.findByDiscordId).toHaveBeenCalledWith(DISCORD_ID);
   });
 
   it('refuses a Discord account nobody linked', async () => {
     users.findByDiscordId.mockResolvedValue(null);
 
-    await expect(handler.execute(command())).rejects.toThrow(
+    await expect(handler.execute(query())).rejects.toThrow(
       DiscordAccountNotLinkedError,
     );
-    expect(sessions.open).not.toHaveBeenCalled();
   });
 
   it.each([UserRole.Operations, UserRole.Admin])(
@@ -58,10 +55,9 @@ describe('SignInWithDiscordHandler', () => {
     async (role) => {
       users.findByDiscordId.mockResolvedValue({ id: 'staff', role });
 
-      await expect(handler.execute(command())).rejects.toThrow(
+      await expect(handler.execute(query())).rejects.toThrow(
         DiscordAccountNotLinkedError,
       );
-      expect(sessions.open).not.toHaveBeenCalled();
     },
   );
 });

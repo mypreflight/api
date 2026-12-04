@@ -1,10 +1,11 @@
 import {
-  Body,
   Controller,
   HttpCode,
   HttpStatus,
   Post,
+  Req,
   Res,
+  UseGuards,
 } from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
 import {
@@ -22,10 +23,9 @@ import { SkipAuth } from '../../../../../core/http/auth/decorator/skip-auth.deco
 import { GenericBadRequestResponse } from '../../../../../core/http/response/bad-request.response';
 import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.response';
 import { GenericNotFoundResponse } from '../../../../../core/http/response/not-found.response';
-import {
-  DeviceTokenResult,
-  RedeemDeviceAuthorizationCommand,
-} from '../../../application/command/redeem-device-authorization.command';
+import { SignInCommand } from '../../../application/command/sign-in.command';
+import { DeviceCodeAuthGuard } from '../guard/device-code-auth.guard';
+import { DeviceSignInRequest } from '../request/verified-sign-in.request';
 import {
   DeviceAuthorizationPending,
   DeviceAuthorizationStatus,
@@ -51,21 +51,23 @@ export class RedeemDeviceAuthorizationAction {
   @ApiForbiddenResponse({ type: ForbiddenResponse })
   @ApiNotFoundResponse({ type: GenericNotFoundResponse })
   @SkipAuth()
+  @UseGuards(DeviceCodeAuthGuard)
   @Post('/device/token')
   @HttpCode(HttpStatus.OK)
   async run(
-    @Body() body: RedeemDeviceAuthorizationRequest,
+    @Req() request: DeviceSignInRequest,
     @Res({ passthrough: true }) response: Response,
   ): Promise<SignInResponse | DeviceAuthorizationPending> {
-    const command = new RedeemDeviceAuthorizationCommand(body.deviceCode);
-    const result: DeviceTokenResult = await this.commandBus.execute(command);
+    const signIn = request.user;
 
-    if (result.status === DeviceAuthorizationStatus.Pending) {
+    if (signIn.status === DeviceAuthorizationStatus.Pending) {
       response.status(HttpStatus.ACCEPTED);
 
-      return { status: result.status };
+      return { status: signIn.status };
     }
 
-    return result.tokens;
+    return this.commandBus.execute(
+      new SignInCommand(signIn.user, signIn.client, signIn.deviceName),
+    );
   }
 }

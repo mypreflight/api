@@ -6,7 +6,25 @@ import { SignOutAction } from './infra/http/action/sign-out.action';
 import { JwtModule } from '@nestjs/jwt';
 import { UsersModule } from '../users/users.module';
 import { APP_GUARD } from '@nestjs/core';
-import { JwtTokenGuard } from '../../core/http/auth/guard/jwt-token.guard';
+import { PassportModule } from '@nestjs/passport';
+import {
+  AccessTokenGuard,
+  JwtTokenGuard,
+  RefreshTokenGuard,
+} from '../../core/http/auth/guard/jwt-token.guard';
+import { JwtAccessStrategy } from '../../core/http/auth/strategy/jwt-access.strategy';
+import { JwtRefreshStrategy } from '../../core/http/auth/strategy/jwt-refresh.strategy';
+import { LocalStrategy } from './infra/http/strategy/local.strategy';
+import { GoogleStrategy } from './infra/http/strategy/google.strategy';
+import { DiscordStrategy } from './infra/http/strategy/discord.strategy';
+import { GoogleAccountStrategy } from './infra/http/strategy/google-account.strategy';
+import { DiscordAccountStrategy } from './infra/http/strategy/discord-account.strategy';
+import { DeviceCodeStrategy } from './infra/http/strategy/device-code.strategy';
+import { VerifyGoogleAccountHandler } from './application/query/verify-google-account.query';
+import { VerifyDiscordAccountHandler } from './application/query/verify-discord-account.query';
+import { VerifyGoogleSignInHandler } from './application/query/verify-google-sign-in.query';
+import { VerifyDiscordSignInHandler } from './application/query/verify-discord-sign-in.query';
+import { VerifyCredentialsHandler } from './application/query/verify-credentials.query';
 import {
   JWT_ALGORITHM,
   JwtTokenVerifier,
@@ -25,10 +43,8 @@ import { UnlinkDiscordAccountAction } from './infra/http/action/unlink-discord-a
 import { GetDiscordServerMembershipAction } from './infra/http/action/get-discord-server-membership.action';
 import { SessionService } from './infra/service/session.service';
 import { SignInHandler } from './application/command/sign-in.command';
-import { SignInWithGoogleHandler } from './application/command/sign-in-with-google.command';
 import { LinkGoogleAccountHandler } from './application/command/link-google-account.command';
 import { UnlinkGoogleAccountHandler } from './application/command/unlink-google-account.command';
-import { SignInWithDiscordHandler } from './application/command/sign-in-with-discord.command';
 import { LinkDiscordAccountHandler } from './application/command/link-discord-account.command';
 import { UnlinkDiscordAccountHandler } from './application/command/unlink-discord-account.command';
 import { GetDiscordServerMembershipHandler } from './application/query/get-discord-server-membership.query';
@@ -77,10 +93,8 @@ import { RevokeSessionHandler } from './application/command/revoke-session.comma
     DeviceAuthorizationRepository,
     SessionService,
     SignInHandler,
-    SignInWithGoogleHandler,
     LinkGoogleAccountHandler,
     UnlinkGoogleAccountHandler,
-    SignInWithDiscordHandler,
     LinkDiscordAccountHandler,
     UnlinkDiscordAccountHandler,
     GetDiscordServerMembershipHandler,
@@ -95,11 +109,27 @@ import { RevokeSessionHandler } from './application/command/revoke-session.comma
     ListSessionsHandler,
     RevokeSessionHandler,
     JwtTokenVerifier,
+    JwtAccessStrategy,
+    JwtRefreshStrategy,
+    LocalStrategy,
+    GoogleStrategy,
+    DiscordStrategy,
+    GoogleAccountStrategy,
+    DiscordAccountStrategy,
+    DeviceCodeStrategy,
+    VerifyCredentialsHandler,
+    VerifyGoogleSignInHandler,
+    VerifyDiscordSignInHandler,
+    VerifyGoogleAccountHandler,
+    VerifyDiscordAccountHandler,
+    AccessTokenGuard,
+    RefreshTokenGuard,
     { provide: APP_GUARD, useClass: JwtTokenGuard },
     { provide: APP_GUARD, useClass: ClientGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
   ],
   imports: [
+    PassportModule,
     UsersModule,
     PrismaModule,
     GoogleModule,

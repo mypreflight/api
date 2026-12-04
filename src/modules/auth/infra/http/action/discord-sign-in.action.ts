@@ -1,9 +1,18 @@
-import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import {
+  Controller,
+  HttpCode,
+  HttpStatus,
+  Post,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
-import { SignInWithDiscordCommand } from '../../../application/command/sign-in-with-discord.command';
+import { SignInCommand } from '../../../application/command/sign-in.command';
 import { SignInResponse } from '../request/sign-in.dto';
 import { DiscordAuthorizationRequest } from '../request/discord-sign-in.dto';
 import { SkipAuth } from '../../../../../core/http/auth/decorator/skip-auth.decorator';
+import { DiscordAuthGuard } from '../guard/discord-auth.guard';
+import { VerifiedSignInRequest } from '../request/verified-sign-in.request';
 import {
   ApiBadGatewayResponse,
   ApiBadRequestResponse,
@@ -39,16 +48,13 @@ export class DiscordSignInAction {
   })
   @ApiBadGatewayResponse({ description: 'Discord did not answer' })
   @SkipAuth()
+  @UseGuards(DiscordAuthGuard)
   @Post('/discord')
   @HttpCode(HttpStatus.OK)
   async signInWithDiscord(
-    @Body() body: DiscordAuthorizationRequest,
+    @Req() request: VerifiedSignInRequest,
   ): Promise<SignInResponse> {
-    const command = new SignInWithDiscordCommand(
-      body.code,
-      body.redirectUri,
-      body.codeVerifier,
-    );
+    const command = new SignInCommand(request.user);
 
     return this.commandBus.execute(command);
   }

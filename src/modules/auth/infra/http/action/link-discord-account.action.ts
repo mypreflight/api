@@ -5,6 +5,7 @@ import {
   HttpStatus,
   Post,
   Req,
+  UseGuards,
 } from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
 import { LinkDiscordAccountCommand } from '../../../application/command/link-discord-account.command';
@@ -27,7 +28,8 @@ import {
 import { GenericBadRequestResponse } from '../../../../../core/http/response/bad-request.response';
 import { GenericConflictResponse } from '../../../../../core/http/response/conflict.response';
 import { UnauthorizedResponse } from '../../../../../core/http/response/unauthorized.response';
-import { AuthorizedRequest } from '../../../../../core/http/request/authorized.request';
+import { DiscordAccountGuard } from '../guard/discord-account.guard';
+import { DiscordAccountRequest } from '../request/verified-sign-in.request';
 import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.response';
 import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
 import { UserRole } from '../../../../users/model/user-role';
@@ -64,18 +66,17 @@ export class LinkDiscordAccountAction {
     type: GenericConflictResponse,
   })
   @ApiBadGatewayResponse({ description: 'Discord did not answer' })
+  @UseGuards(DiscordAccountGuard)
   @Post('/link-discord-account')
   @HttpCode(HttpStatus.OK)
   @Role(UserRole.CabinCrew)
   async linkDiscordAccount(
-    @Req() req: AuthorizedRequest,
+    @Req() req: DiscordAccountRequest,
     @Body() body: LinkDiscordAccountRequest,
   ): Promise<LinkDiscordAccountResponse> {
     const command = new LinkDiscordAccountCommand(
       req.user.sub,
-      body.code,
-      body.redirectUri,
-      body.codeVerifier,
+      req.discordAccount,
       body.joinServer ?? false,
     );
 
