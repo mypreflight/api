@@ -1906,8 +1906,8 @@ Feature: Update flight preliminary loadsheet
         "issuedAt": "2026-01-01T00:00:00.000Z",
         "flightCrew": {
           "pilots": 2,
-          "reliefPilots": 0,
-          "cabinCrew": 5
+          "reliefPilots": 1,
+          "cabinCrew": 12
         },
         "passengers": 150,
         "passengersByCabin": {

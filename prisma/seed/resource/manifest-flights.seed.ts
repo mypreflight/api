@@ -183,7 +183,7 @@ function loadsheetFor(spec: ManifestFlightSpec): Loadsheet {
     cargo + spec.passengers * (STANDARD_PASSENGER_TONNES + baggagePerPassenger);
 
   return {
-    flightCrew: { pilots: 2, reliefPilots: 0, cabinCrew: 5 },
+    flightCrew: { pilots: 2, reliefPilots: 1, cabinCrew: 12 },
     passengers: spec.passengers,
     passengersByCabin: spec.passengersByCabin ?? null,
     cargo,

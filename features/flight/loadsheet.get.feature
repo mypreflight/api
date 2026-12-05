@@ -15,7 +15,7 @@ Feature: Read the loadsheets of a flight
           "flightCrew": {
             "pilots": 2,
             "reliefPilots": 0,
-            "cabinCrew": 6
+            "cabinCrew": 4
           },
           "passengers": 296,
           "passengersByCabin": null,
@@ -48,7 +48,7 @@ Feature: Read the loadsheets of a flight
           "flightCrew": {
             "pilots": 2,
             "reliefPilots": 0,
-            "cabinCrew": 6
+            "cabinCrew": 4
           },
           "passengers": 294,
           "passengersByCabin": null,
@@ -153,7 +153,7 @@ Feature: Read the loadsheets of a flight
           "flightCrew": {
             "pilots": 2,
             "reliefPilots": 0,
-            "cabinCrew": 6
+            "cabinCrew": 4
           },
           "passengers": 294,
           "passengersByCabin": null,
@@ -198,7 +198,7 @@ Feature: Read the loadsheets of a flight
         "flightCrew": {
           "pilots": 2,
           "reliefPilots": 0,
-          "cabinCrew": 6
+          "cabinCrew": 4
         },
         "passengers": 294,
         "passengersByCabin": null,

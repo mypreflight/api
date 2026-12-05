@@ -1182,6 +1182,7 @@ enum OperatorGroup {
 }
 
 enum CrewRole {
+  cpt
   fo
   pu
   fa

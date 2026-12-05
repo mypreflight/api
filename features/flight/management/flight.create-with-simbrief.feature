@@ -270,7 +270,8 @@ Feature: Create a flight with Simbrief
         "pilot": null
       }
       """
-    When I send a "GET" request to "/api/v1/operator/40b1b34e-aea1-4cec-acbe-f2bf97c06d7d/crew"
+    And I remember the response body property "id" as "flightId"
+    When I send a "GET" request to "/api/v1/flight/{{flightId}}/crew"
     Then the response status should be 200
     And the response body should contain:
       """json

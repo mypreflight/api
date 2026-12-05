@@ -37,6 +37,14 @@ Feature: Unassign a crew member from a flight
           "operatorId": "1f630d38-ad24-47cc-950b-3783e71bbd10",
           "role": "fa",
           "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "2bd7218a-fe4c-4cc2-95fd-96b18a340dc4",
+          "name": "Olivia Bennett",
+          "email": "olivia.bennett@americanairlines.com",
+          "operatorId": "1f630d38-ad24-47cc-950b-3783e71bbd10",
+          "role": "fa",
+          "createdAt": "2026-01-01T00:00:00.000Z"
         }
       ]
       """
@@ -46,11 +54,27 @@ Feature: Unassign a crew member from a flight
       """json
       [
         {
+          "id": "3386268e-9b4f-4fe0-bd4a-668ed0a3bc9c",
+          "name": "Daniel Hughes",
+          "email": "daniel.hughes@americanairlines.com",
+          "operatorId": "1f630d38-ad24-47cc-950b-3783e71bbd10",
+          "role": "fo",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
           "id": "447c5e6d-0e88-4362-ab12-285677d5bbd3",
           "name": "James Carter",
           "email": "james.carter@americanairlines.com",
           "operatorId": "1f630d38-ad24-47cc-950b-3783e71bbd10",
           "role": "fo",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "a5823272-d5b6-45c5-a2e6-610cc1837b3d",
+          "name": "Karen Mitchell",
+          "email": "karen.mitchell@americanairlines.com",
+          "operatorId": "1f630d38-ad24-47cc-950b-3783e71bbd10",
+          "role": "pu",
           "createdAt": "2026-01-01T00:00:00.000Z"
         },
         {
@@ -65,6 +89,46 @@ Feature: Unassign a crew member from a flight
           "id": "6a0ecac2-4771-422b-8de2-5936c2546341",
           "name": "Emily Ross",
           "email": "emily.ross@americanairlines.com",
+          "operatorId": "1f630d38-ad24-47cc-950b-3783e71bbd10",
+          "role": "fa",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "58382bc5-9fc8-44f1-aeba-1eaa02ff6ab6",
+          "name": "Jessica Ward",
+          "email": "jessica.ward@americanairlines.com",
+          "operatorId": "1f630d38-ad24-47cc-950b-3783e71bbd10",
+          "role": "fa",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "49654fa2-c128-4745-b3e7-cfa36328ad9e",
+          "name": "Laura Chen",
+          "email": "laura.chen@americanairlines.com",
+          "operatorId": "1f630d38-ad24-47cc-950b-3783e71bbd10",
+          "role": "fa",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "dbb6d402-3849-4fae-a6aa-0d43dbadffdd",
+          "name": "Megan Foster",
+          "email": "megan.foster@americanairlines.com",
+          "operatorId": "1f630d38-ad24-47cc-950b-3783e71bbd10",
+          "role": "fa",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "2bd7218a-fe4c-4cc2-95fd-96b18a340dc4",
+          "name": "Olivia Bennett",
+          "email": "olivia.bennett@americanairlines.com",
+          "operatorId": "1f630d38-ad24-47cc-950b-3783e71bbd10",
+          "role": "fa",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "b1450f80-47a6-484e-a03b-160eeb0ca8ab",
+          "name": "Rachel Kim",
+          "email": "rachel.kim@americanairlines.com",
           "operatorId": "1f630d38-ad24-47cc-950b-3783e71bbd10",
           "role": "fa",
           "createdAt": "2026-01-01T00:00:00.000Z"
