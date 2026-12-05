@@ -61,10 +61,10 @@ describe('parseWindComponent', () => {
 
 describe('parseStepClimbs', () => {
   it('reads each fix with the altitude it climbs to', () => {
-    expect(parseStepClimbs('KJFK/0350/ALLRY/0360/BEXET/0370')).toEqual([
-      { ident: 'KJFK', altitude: 35000 },
-      { ident: 'ALLRY', altitude: 36000 },
-      { ident: 'BEXET', altitude: 37000 },
+    expect(parseStepClimbs('KBOS/0330/HFD/0350/SAX/0370')).toEqual([
+      { ident: 'KBOS', altitude: 33000 },
+      { ident: 'HFD', altitude: 35000 },
+      { ident: 'SAX', altitude: 37000 },
     ]);
   });
 
