@@ -91,24 +91,13 @@ export class FinishBoardingAction {
   async run(
     @UuidParam('id') id: string,
     @Req() request: AuthorizedRequest,
-    @Body() body: unknown,
+    @Body() body: Partial<Loadsheet> = {},
   ): Promise<void> {
-    const loadsheet = isEmptyBody(body)
-      ? null
-      : await validateBody(Loadsheet, body);
+    const loadsheet =
+      Object.keys(body).length === 0
+        ? null
+        : await validateBody(Loadsheet, body);
     const command = new FinishBoardingCommand(id, request.user.sub, loadsheet);
     await this.commandBus.execute(command);
   }
-}
-
-function isEmptyBody(body: unknown): boolean {
-  if (body === undefined || body === null) {
-    return true;
-  }
-
-  return (
-    typeof body === 'object' &&
-    !Array.isArray(body) &&
-    Object.keys(body).length === 0
-  );
 }
