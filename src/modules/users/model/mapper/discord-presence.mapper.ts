@@ -102,5 +102,5 @@ function appendTime(
     return label;
   }
 
-  return `${label}, ${event} at ${formatUtcTime(time)} UTC`;
+  return `${label}, ${event} at ${formatUtcTime(time)}z`;
 }
