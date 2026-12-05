@@ -8,6 +8,7 @@ import { FlightsRepository } from './infra/database/repository/flights.repositor
 import { FlightLoadsheetsRepository } from './infra/database/repository/flight-loadsheets.repository';
 import { EventsRepository } from './infra/database/repository/events.repository';
 import { GroundHandlingRepository } from './infra/database/repository/ground-handling.repository';
+import { TransponderStatusRepository } from './infra/cache/transponder-status.repository';
 import { DiversionRepository } from './infra/database/repository/diversion.repository';
 import { EmergencyRepository } from './infra/database/repository/emergency.repository';
 import { SendFlightBriefingListener } from './application/event/internal/send-flight-briefing.listener';
@@ -28,6 +29,7 @@ import { ListFlightLoadsheetsAction } from './infra/http/action/loadsheet/list-f
 import { UpdateScheduledTimesheetAction } from './infra/http/action/timesheet/update-scheduled-timesheet.action';
 import { UpdatePredictedTimesheetAction } from './infra/http/action/timesheet/update-predicted-timesheet.action';
 import { ChangeFlightVisibilityAction } from './infra/http/action/tracking/change-flight-visibility.action';
+import { ReportTransponderStatusAction } from './infra/http/action/tracking/report-transponder-status.action';
 import { UpdateFlightAction } from './infra/http/action/flight/update-flight.action';
 import { UpdateAtcCallsignAction } from './infra/http/action/flight/update-atc-callsign.action';
 import { UpdateDepartureParkingPositionAction } from './infra/http/action/parking-position/update-departure-parking-position.action';
@@ -76,6 +78,7 @@ import { ListStaleCheckInsHandler } from './application/query/list-stale-check-i
 import { CheckInPilotForFlightHandler } from './application/command/check-in-pilot.command';
 import { StartBoardingHandler } from './application/command/start-boarding.command';
 import { ReportGroundHandlingHandler } from './application/command/report-ground-handling.command';
+import { ReportTransponderStatusHandler } from './application/command/report-transponder-status.command';
 import { FinishBoardingHandler } from './application/command/finish-boarding.command';
 import { ReportOffBlockHandler } from './application/command/report-off-block.command';
 import { ReportTakeoffHandler } from './application/command/report-takeoff.command';
@@ -107,6 +110,7 @@ import { UpdateArrivalRunwayHandler } from './application/command/update-arrival
 import { ReportFixFuelHandler } from './application/command/report-fix-fuel.command';
 import { ListEventsHandler } from './application/query/events/list-events.query';
 import { ListGroundHandlingHandler } from './application/query/list-ground-handling.query';
+import { GetTransponderStatusHandler } from './application/query/get-transponder-status.query';
 import { GetDiversionHandler } from './application/query/diversion/get-diversion.query';
 import { ReportFlightDiversionHandler } from './application/command/diversion/report-flight-diversion.command';
 import { UpdateFlightDiversionHandler } from './application/command/diversion/update-flight-diversion.command';
@@ -161,6 +165,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     UpdateScheduledTimesheetAction,
     UpdatePredictedTimesheetAction,
     ChangeFlightVisibilityAction,
+    ReportTransponderStatusAction,
     UpdateDepartureParkingPositionAction,
     UpdateArrivalParkingPositionAction,
     UpdateDepartureRunwayAction,
@@ -210,6 +215,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     FlightLoadsheetsRepository,
     EventsRepository,
     GroundHandlingRepository,
+    TransponderStatusRepository,
     DiversionRepository,
     EmergencyRepository,
     DeclareEmergencyHandler,
@@ -228,6 +234,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     CheckInPilotForFlightHandler,
     StartBoardingHandler,
     ReportGroundHandlingHandler,
+    ReportTransponderStatusHandler,
     FinishBoardingHandler,
     ReportOffBlockHandler,
     ReportTakeoffHandler,
@@ -259,6 +266,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     ReportFixFuelHandler,
     ListEventsHandler,
     ListGroundHandlingHandler,
+    GetTransponderStatusHandler,
     GetDiversionHandler,
     ReportFlightDiversionHandler,
     UpdateFlightDiversionHandler,

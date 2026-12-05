@@ -37,6 +37,7 @@ export const CACHE_TTL_MS = {
   STATS_ACTIVITY: 60_000,
   OPERATORS_LIST_RECENT: 60_000,
   OCEANIC_TRACKS: 900_000,
+  TRANSPONDER_STATUS: 45_000,
 };
 
 export function cacheByUser(key: string, userId: string): string {
@@ -77,6 +78,10 @@ export const flightDelayCacheKeys = (flightId: string): string[] =>
 
 export const flightCrewCacheKeys = (flightId: string): string[] =>
   flightScopedCacheKeys(flightId, FLIGHT_CACHE_RESOURCE.crew);
+
+export function transponderStatusCacheKey(flightId: string): string {
+  return `flight:${flightId}:transponder-status`;
+}
 
 export function airportOsmPullCacheKey(airportId: string): string {
   return `airport:${airportId}:osm-pull`;
