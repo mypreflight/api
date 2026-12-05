@@ -311,6 +311,14 @@ export class InvalidStatusToFinishBoardingError extends UnprocessableError {
   }
 }
 
+export class NoPreliminaryLoadsheetToAcceptError extends UnprocessableError {
+  constructor() {
+    super(
+      'Cannot finish boarding. There is no preliminary loadsheet to accept.',
+    );
+  }
+}
+
 export class InvalidStatusToReportOffBlockError extends UnprocessableError {
   constructor() {
     super('Cannot report off-block for flight that not finished boarding.');
