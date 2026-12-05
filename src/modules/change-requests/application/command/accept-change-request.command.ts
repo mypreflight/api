@@ -3,7 +3,10 @@ import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-
 import { ChangeRequestWasDecidedEvent } from '../../../../core/domain/events/dto/change-request.event';
 import { ChangeRequestsRepository } from '../../infra/database/change-requests.repository';
 import { ChangeRequestTargets } from '../target/change-request-targets';
-import { pick, touchedFields } from '../../model/change-request.diff';
+import {
+  pick,
+  touchedFields,
+} from '../../model/calculation/change-request-diff.calculation';
 import {
   ChangeRequestResource,
   ChangeRequestStatus,
@@ -13,6 +16,7 @@ import {
   ChangeRequestNotFoundError,
   ChangeRequestNotPendingError,
 } from '../../model/error/change-request.error';
+import { assertCanDecideChangeRequest } from '../../model/policy/change-request.policy';
 
 export class AcceptChangeRequestCommand {
   constructor(
@@ -36,9 +40,7 @@ export class AcceptChangeRequestHandler implements ICommandHandler<AcceptChangeR
     if (!request) {
       throw new ChangeRequestNotFoundError();
     }
-    if (request.status !== ChangeRequestStatus.pending) {
-      throw new ChangeRequestNotPendingError();
-    }
+    assertCanDecideChangeRequest(request.status);
 
     await this.accept(request, decidedById);
 

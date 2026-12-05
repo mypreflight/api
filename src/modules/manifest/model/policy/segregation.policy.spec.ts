@@ -1,16 +1,17 @@
 import {
   compartmentAccepts,
   conflicts,
-  dryIceKgOf,
   mayJoinCompartment,
-  SEGREGATION_PAIRS,
+  canShareUnit,
 } from './segregation.policy';
+import { dryIceKgOf } from '../calculation/cold-chain.calculation';
+import { SEGREGATION_PAIRS } from '../segregation.model';
 import { SpecialHandlingCode } from '../commodity.model';
 import { findCommodityById } from '../../data/cargo-commodities';
 import { findHoldLayoutByType } from '../../data/cargo-holds';
-import { compartmentsOf, defaultVariantOf } from '../hold-layout.model';
+import { compartmentsOf, defaultVariantOf } from '../mapper/hold-layout.mapper';
 import { COMMODITIES } from '../../data/cargo-commodities';
-import { FOODSTUFF_CODES, LIVE_ANIMAL_CODES } from './segregation.policy';
+import { FOODSTUFF_CODES, LIVE_ANIMAL_CODES } from '../segregation.model';
 import { conflictingPairs, conflictingPairsWithin } from './segregation.policy';
 
 const heatedAndVentilated = compartmentsOf(
@@ -302,5 +303,24 @@ describe('conflictingPairs', () => {
     expect(conflictingPairs(candidate, loaded).length > 0).toBe(
       conflicts(candidate, loaded),
     );
+  });
+});
+
+describe('canShareUnit', () => {
+  it('refuses to share a unit between dangerous goods and anything else', () => {
+    const paint = findCommodityById('paint')!;
+    const roses = findCommodityById('flowers-roses')!;
+    const tulips = findCommodityById('flowers-tulips')!;
+
+    expect(canShareUnit(paint, roses)).toBe(false);
+    expect(canShareUnit(paint, paint)).toBe(true);
+    expect(canShareUnit(roses, tulips)).toBe(true);
+  });
+
+  it('refuses to share a unit across temperature regimes', () => {
+    const roses = findCommodityById('flowers-roses')!;
+    const wafers = findCommodityById('semiconductor-wafers')!;
+
+    expect(canShareUnit(roses, wafers)).toBe(false);
   });
 });

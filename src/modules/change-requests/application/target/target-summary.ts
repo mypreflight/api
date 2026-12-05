@@ -6,7 +6,7 @@ import {
   ChangeRequestTargetAirport,
   ChangeRequestTargetSummary,
 } from '../../model/change-request.model';
-import { AirportSummaries } from '../../model/change-request-target';
+import { AirportSummaries } from '../../model/change-request-target.model';
 
 export function nullWhenNotFound<T>(lookup: Promise<T>): Promise<T | null> {
   return lookup.catch((error) => {

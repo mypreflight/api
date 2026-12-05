@@ -12,7 +12,7 @@ import {
 import { UnauthorizedResponse } from '../../../../../core/http/response/unauthorized.response';
 import { AuthorizedRequest } from '../../../../../core/http/request/authorized.request';
 import { AllowClient } from '../../../../../core/http/auth/decorator/allow-client.decorator';
-import { SessionClient } from '../../../model/session-client';
+import { SessionClient } from '../../../model/session-client.model';
 import { UsesRefreshToken } from '../../../../../core/http/auth/decorator/uses-refresh-token.decorator';
 
 @ApiTags('auth')

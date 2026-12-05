@@ -18,7 +18,7 @@ import { ForbiddenResponse } from '../../../../../../core/http/response/forbidde
 import { GenericNotFoundResponse } from '../../../../../../core/http/response/not-found.response';
 import { UnauthorizedResponse } from '../../../../../../core/http/response/unauthorized.response';
 import { UuidParam } from '../../../../../../core/validation/uuid.param';
-import { UserRole } from '../../../../../users/model/user-role';
+import { UserRole } from '../../../../../users/model/user-role.model';
 import { PullAirportOsmDataQuery } from '../../../../application/query/osm/pull-airport-osm-data.query';
 import {
   GetAirportOsmProposalResponse,

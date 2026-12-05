@@ -15,10 +15,10 @@ import { GetDiscordPresenceQuery } from '../../../application/query/get-discord-
 import { UnauthorizedResponse } from '../../../../../core/http/response/unauthorized.response';
 import { AuthorizedRequest } from '../../../../../core/http/request/authorized.request';
 import { AllowClient } from '../../../../../core/http/auth/decorator/allow-client.decorator';
-import { SessionClient } from '../../../../auth/model/session-client';
+import { SessionClient } from '../../../../auth/model/session-client.model';
 import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.response';
 import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
-import { UserRole } from '../../../model/user-role';
+import { UserRole } from '../../../model/user-role.model';
 
 @ApiTags('user')
 @Controller('/api/v1/user')

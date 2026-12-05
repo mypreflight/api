@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
 import { Rotation, RotationStatus } from '../../../model/rotation.model';
 import { FlightStatus } from '../../../../flights/model/flight.model';
+import { elapsedMinutes } from '../../../../../core/utils/date';
 
 const airportPreview = {
   select: { id: true, iataCode: true, icaoCode: true, name: true },
@@ -263,7 +264,7 @@ export class RotationsRepository {
         offBlockTime: leg.offBlockTime,
         onBlockTime: leg.onBlockTime,
         blockTime: Math.round(
-          (leg.onBlockTime.getTime() - leg.offBlockTime.getTime()) / 60000,
+          elapsedMinutes(leg.offBlockTime, leg.onBlockTime),
         ),
         flight: leg.flight
           ? { ...leg.flight, status: leg.flight.status as FlightStatus }

@@ -8,7 +8,7 @@ import {
   NotocDocument,
   NotocStageName,
 } from '../../model/notoc.model';
-import { notocChanges } from '../../model/notoc-delta';
+import { notocChanges } from '../../model/calculation/notoc-delta.calculation';
 import {
   NotocNotIssuedError,
   NotocReadableByCaptainOnlyError,
@@ -17,7 +17,7 @@ import {
   FlightManifestContext,
   GetFlightManifestContextQuery,
 } from '../../../flights/application/query/get-flight-manifest-context.query';
-import { UserRole } from '../../../users/model/user-role';
+import { UserRole } from '../../../users/model/user-role.model';
 import { NotocStage } from 'prisma/client/client';
 
 export class GetFlightNotocQuery extends Query<FlightNotoc> {

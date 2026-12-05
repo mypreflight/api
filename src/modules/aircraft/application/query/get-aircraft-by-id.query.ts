@@ -10,7 +10,7 @@ import { AssertOperatorExistsQuery } from '../../../operators/application/assert
 import { findAirframeByType } from '../../../airframes/data/airframes';
 import { AirframeNotFoundError } from '../../../airframes/model/error/airframe.error';
 import { AircraftState } from '../../model/aircraft.model';
-import { toAircraftCabinLayout } from '../../model/cabin-layout-assignment';
+import { toAircraftCabinLayout } from '../../model/mapper/cabin-layout-assignment.mapper';
 
 export class GetAircraftByIdQuery extends Query<GetAircraftResponse> {
   constructor(

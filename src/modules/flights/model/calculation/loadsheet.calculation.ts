@@ -1,8 +1,9 @@
 import { Loadsheet } from '../loadsheet.model';
-import { STANDARD_ADULT_KG } from '../../../manifest/model/baggage';
+import { STANDARD_ADULT_KG } from '../../../manifest/model/baggage.model';
+import { roundTo } from '../../../../core/utils/number';
 
 export function roundToTons(value: number): number {
-  return Math.round(value * 1000) / 1000;
+  return roundTo(value, 3);
 }
 
 export function plannedPassengerMass(loadsheet: Loadsheet): number {

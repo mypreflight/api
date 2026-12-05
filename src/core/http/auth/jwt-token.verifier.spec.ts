@@ -7,7 +7,7 @@ import {
   JwtUser,
 } from '../../../modules/auth/infra/http/request/jwt-user.dto';
 import { CannotUseTokenTypeError } from '../../../modules/auth/model/error/auth.error';
-import { SessionClient } from '../../../modules/auth/model/session-client';
+import { SessionClient } from '../../../modules/auth/model/session-client.model';
 
 const { privateKey, publicKey } = generateKeyPairSync('ec', {
   namedCurve: 'P-256',

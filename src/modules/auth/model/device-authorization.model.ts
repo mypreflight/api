@@ -1,6 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { createHash, randomBytes, randomInt } from 'node:crypto';
-import { SessionClient } from './session-client';
+import { SessionClient } from './session-client.model';
 
 export enum DeviceAuthorizationStatus {
   Pending = 'pending',
@@ -14,9 +13,9 @@ export const DEVICE_AUTHORIZATION_POLL_INTERVAL_SECONDS = 5;
 
 export const DEVICE_ACTIVATION_PATH = '/activate';
 
-const USER_CODE_ALPHABET = 'BCDFGHJKLMNPQRSTVWXZ';
+export const USER_CODE_ALPHABET = 'BCDFGHJKLMNPQRSTVWXZ';
 
-const USER_CODE_LENGTH = 8;
+export const USER_CODE_LENGTH = 8;
 
 export type DeviceAuthorizationRecord = {
   id: string;
@@ -28,31 +27,6 @@ export type DeviceAuthorizationRecord = {
   createdAt: Date;
   expiresAt: Date;
 };
-
-export function generateDeviceCode(): string {
-  return randomBytes(32).toString('base64url');
-}
-
-export function hashDeviceCode(deviceCode: string): string {
-  return createHash('sha256').update(deviceCode).digest('hex');
-}
-
-export function generateUserCode(): string {
-  return Array.from(
-    { length: USER_CODE_LENGTH },
-    () => USER_CODE_ALPHABET[randomInt(USER_CODE_ALPHABET.length)],
-  ).join('');
-}
-
-export function normalizeUserCode(userCode: string): string {
-  return userCode.toUpperCase().replace(/[\s-]/g, '');
-}
-
-export function formatUserCode(userCode: string): string {
-  const half = USER_CODE_LENGTH / 2;
-
-  return `${userCode.slice(0, half)}-${userCode.slice(half)}`;
-}
 
 export class DeviceAuthorizationStart {
   @ApiProperty({

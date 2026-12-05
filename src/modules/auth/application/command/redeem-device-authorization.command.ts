@@ -2,11 +2,9 @@ import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { DeviceAuthorizationRepository } from '../../infra/database/repository/device-authorization.repository';
 import { UsersRepository } from '../../../users/infra/database/repository/users.repository';
 import { GetUserDto } from '../../../users/infra/http/request/get-user.dto';
-import { SessionClient } from '../../model/session-client';
-import {
-  DeviceAuthorizationStatus,
-  hashDeviceCode,
-} from '../../model/device-authorization.model';
+import { SessionClient } from '../../model/session-client.model';
+import { DeviceAuthorizationStatus } from '../../model/device-authorization.model';
+import { hashDeviceCode } from '../../model/calculation/device-code.calculation';
 import {
   DeviceAuthorizationDeniedError,
   DeviceAuthorizationNotFoundError,

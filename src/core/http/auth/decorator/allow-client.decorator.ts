@@ -1,5 +1,5 @@
 import { SetMetadata } from '@nestjs/common';
-import { SessionClient } from '../../../../modules/auth/model/session-client';
+import { SessionClient } from '../../../../modules/auth/model/session-client.model';
 
 export const ALLOWED_CLIENTS_KEY = 'allowedClients';
 export const AllowClient = (...clients: SessionClient[]) =>

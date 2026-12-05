@@ -1,6 +1,6 @@
 import { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { UserRole } from '../../../../modules/users/model/user-role';
+import { UserRole } from '../../../../modules/users/model/user-role.model';
 import { ROLE_KEY } from '../decorator/role.decorator';
 
 @Injectable()

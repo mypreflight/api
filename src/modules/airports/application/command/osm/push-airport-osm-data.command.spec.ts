@@ -4,7 +4,7 @@ import {
 } from '../../../../../core/provider/osm/type/osm.types';
 import { AirportSnapshot } from '../../../infra/service/osm-airport-data.service';
 import { DataQuality } from '../../../model/airport.model';
-import { CurrentAirportData } from '../../../model/osm-upgrade.diff';
+import { CurrentAirportData } from '../../../model/osm-upgrade.model';
 import { PushOutcome } from '../../../model/osm-upgrade.model';
 import {
   PushAirportOsmDataCommand,

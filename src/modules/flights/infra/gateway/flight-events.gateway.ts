@@ -9,7 +9,7 @@ import {
   WebSocketServer,
 } from '@nestjs/websockets';
 import type { Namespace, Socket } from 'socket.io';
-import { UserRole } from '../../../users/model/user-role';
+import { UserRole } from '../../../users/model/user-role.model';
 import { getWebsocketCorsOptions } from '../../../../core/http/cors/cors.config';
 import {
   JwtTokenType,
@@ -21,7 +21,7 @@ import { ListEventsQuery } from '../../application/query/events/list-events.quer
 import { FlightSubscriptionDto } from './request/flight-subscription.dto';
 import { GroundHandlingResponse } from '../http/request/ground-handling.dto';
 import { ListGroundHandlingQuery } from '../../application/query/list-ground-handling.query';
-import { SessionClient } from '../../../auth/model/session-client';
+import { SessionClient } from '../../../auth/model/session-client.model';
 
 type FlightMessages = {
   'flight.event': FlightEventResponse;

@@ -13,7 +13,7 @@ import { Role } from '../../../../../../core/http/auth/decorator/role.decorator'
 import { GenericBadRequestResponse } from '../../../../../../core/http/response/bad-request.response';
 import { ForbiddenResponse } from '../../../../../../core/http/response/forbidden.response';
 import { UnauthorizedResponse } from '../../../../../../core/http/response/unauthorized.response';
-import { UserRole } from '../../../../../users/model/user-role';
+import { UserRole } from '../../../../../users/model/user-role.model';
 import { ListCitiesQuery } from '../../../../application/query/city/list-cities.query';
 import { ListCitiesResponse } from '../../../../model/city.model';
 import { ListCitiesFilters } from '../../request/city.dto';

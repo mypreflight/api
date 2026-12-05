@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Coordinates } from './airport.model';
 
 export enum ProposedStatus {
   Added = 'added',
@@ -244,4 +245,44 @@ export class AirportOsmPushResult {
     type: [PushedChange],
   })
   changes!: PushedChange[];
+}
+
+export interface CurrentRunway {
+  designator: string;
+  length: number;
+  width: number;
+  trueHeading: number | null;
+  elevation: number | null;
+  surfaceType: string;
+  coordinates: Coordinates;
+}
+
+export interface CurrentTerminal {
+  shortName: string;
+  shape: Coordinates[] | null;
+}
+
+/** Linked by name, not id: OpenStreetMap references them that way. */
+
+export interface CurrentParkingPosition {
+  name: string;
+  terminal: string | null;
+  location: string;
+  coordinates: Coordinates | null;
+}
+
+export interface CurrentGate {
+  name: string;
+  terminal: string | null;
+  parkingPosition: string | null;
+  coordinates: Coordinates | null;
+}
+
+export interface CurrentAirportData {
+  location: Coordinates | null;
+  shape: Coordinates[] | null;
+  runways: CurrentRunway[];
+  terminals: CurrentTerminal[];
+  parkingPositions: CurrentParkingPosition[];
+  gates: CurrentGate[];
 }

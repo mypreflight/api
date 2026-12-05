@@ -10,34 +10,36 @@ import {
 import { Continent } from '../../../src/modules/airports/model/airport.model';
 import { currentLoadsheet } from './loadsheet.seed';
 import { AirportType } from '../../../src/modules/airports/model/airport.model';
-import { offeredCommodities } from '../../../src/modules/manifest/model/commodity-selection';
-import { offeredCommoditiesFor } from '../../../src/modules/manifest/model/policy/cargo-aircraft-only.policy';
+import { offeredCommodities } from '../../../src/modules/manifest/model/calculation/commodity-selection.calculation';
+import { offeredCommoditiesFor } from '../../../src/modules/manifest/model/calculation/commodity-selection.calculation';
 import {
   ambientFromMetar,
   upgradeOfferedSolutions,
-} from '../../../src/modules/manifest/model/cold-chain';
+} from '../../../src/modules/manifest/model/calculation/cold-chain.calculation';
 import {
-  ColdChainContext,
-  CompartmentUsage,
   looseSlotsOf,
-  MAX_DANGEROUS_GOODS_PER_FLIGHT,
-  OccupiedPositions,
   planBaggageUnits,
   planCargoLoad,
   slotsOf,
-} from '../../../src/modules/manifest/model/cargo-packing';
-import { planBaggage } from '../../../src/modules/manifest/model/baggage';
-import { awbPrefixFor } from '../../../src/modules/manifest/model/awb';
+} from '../../../src/modules/manifest/model/calculation/cargo-packing.calculation';
+import { OccupiedPositions } from '../../../src/modules/manifest/model/aggregate/occupied-positions.aggregate';
+import {
+  ColdChainContext,
+  CompartmentUsage,
+  MAX_DANGEROUS_GOODS_PER_FLIGHT,
+} from '../../../src/modules/manifest/model/cargo-packing.model';
+import { planBaggage } from '../../../src/modules/manifest/model/calculation/baggage.calculation';
+import { awbPrefixFor } from '../../../src/modules/manifest/model/calculation/awb.calculation';
 import {
   CargoAirport,
   JourneyContext,
-} from '../../../src/modules/manifest/model/shipment-journey';
-import { tradePartyFactory } from '../../../src/modules/manifest/model/trade-party';
-import { toNewCargoUnit } from '../../../src/modules/manifest/model/cargo-unit-write';
-import { resolvePassengerLocale } from '../../../src/modules/manifest/model/passenger-name';
-import { resolveHoldVariant } from '../../../src/modules/manifest/model/hold-variant-resolution';
-import { composeFlightCargoManifest } from '../../../src/modules/manifest/model/cargo-manifest.read';
-import { composeNotoc } from '../../../src/modules/manifest/model/notoc';
+} from '../../../src/modules/manifest/model/shipment-journey.model';
+import { tradePartyFactory } from '../../../src/modules/manifest/model/calculation/trade-party.calculation';
+import { toNewCargoUnit } from '../../../src/modules/manifest/model/mapper/cargo-unit-write.mapper';
+import { resolvePassengerLocale } from '../../../src/modules/manifest/model/calculation/passenger-name.calculation';
+import { resolveHoldVariant } from '../../../src/modules/manifest/model/mapper/hold-variant.mapper';
+import { composeFlightCargoManifest } from '../../../src/modules/manifest/model/mapper/cargo-manifest.mapper';
+import { composeNotoc } from '../../../src/modules/manifest/model/mapper/notoc.mapper';
 import { NOTOC_FORM_VERSION } from '../../../src/modules/manifest/model/notoc.model';
 import { seededNotocHeader } from './notoc-header.seed';
 import {

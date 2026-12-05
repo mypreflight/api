@@ -1,7 +1,7 @@
 import { Query, QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { GetAirportResponse } from '../../infra/http/request/airport.dto';
 import { AirportsRepository } from '../../infra/database/airports.repository';
-import { toCountryRef } from '../../../countries/model/country.model';
+import { toCountryRef } from '../../../countries/model/mapper/country.mapper';
 import { Continent, Coordinates, DataQuality } from '../../model/airport.model';
 import { AirportNotFoundError } from '../../model/error/airport.error';
 

@@ -1,6 +1,6 @@
 import { FlightStatus } from '../flight.model';
 import { GroundHandlingService } from '../ground-handling.model';
-import { SessionClient } from '../../../auth/model/session-client';
+import { SessionClient } from '../../../auth/model/session-client.model';
 import { assertWithin } from './lifecycle.policy';
 import { StatusError, StatusWindow } from '../flight.model';
 import {

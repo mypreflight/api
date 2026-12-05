@@ -4,7 +4,7 @@ import {
   AerolopaCabin,
   AerolopaSeatComment,
 } from '../../../core/provider/aerolopa/type/aerolopa.types';
-import { CabinDeckName } from './layout-version';
+import { CabinDeckName } from './layout-version.model';
 
 export class CabinSeatMapCanvas {
   @ApiProperty({ example: 800 })

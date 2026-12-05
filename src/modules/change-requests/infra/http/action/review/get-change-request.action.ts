@@ -10,7 +10,7 @@ import {
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
-import { UserRole } from '../../../../../users/model/user-role';
+import { UserRole } from '../../../../../users/model/user-role.model';
 import { Role } from '../../../../../../core/http/auth/decorator/role.decorator';
 import { UuidParam } from '../../../../../../core/validation/uuid.param';
 import { GenericNotFoundResponse } from '../../../../../../core/http/response/not-found.response';

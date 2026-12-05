@@ -10,7 +10,7 @@ import {
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { UserRole } from '../../../../users/model/user-role';
+import { UserRole } from '../../../../users/model/user-role.model';
 import { UnassignCrewMemberFromFlightCommand } from '../../../application/command/unassign-crew-member-from-flight.command';
 import { GetFlightQuery } from '../../../../flights/application/query/get-flight.query';
 import { assertCanModifyCrew } from '../../../../flights/model/policy/crew.policy';

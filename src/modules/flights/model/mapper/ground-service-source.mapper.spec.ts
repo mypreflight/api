@@ -1,4 +1,4 @@
-import { SessionClient } from '../../../auth/model/session-client';
+import { SessionClient } from '../../../auth/model/session-client.model';
 import { GsxSourceRequiresTransponderError } from '../error/flight.error';
 import { isRequestedByGsx } from './ground-service-source.mapper';
 import { GroundServiceSource } from '../ground-handling.model';

@@ -21,7 +21,7 @@ import { ReconcileFlightCargoManifestCommand } from '../../../manifest/applicati
 import { AirportType } from '../../../airports/model/airport.model';
 import { scheduledFlightHours } from '../../model/calculation/timesheet.calculation';
 import { IssueNotocCommand } from '../../../manifest/application/command/issue-notoc.command';
-import { notocHeaderContextOf } from '../../../manifest/model/notoc-header';
+import { notocHeaderContextOf } from '../../../manifest/model/mapper/notoc-header.mapper';
 import { AcknowledgeNotocCommand } from '../../../manifest/application/command/acknowledge-notoc.command';
 import { NotocStageName } from '../../../manifest/model/notoc.model';
 import { GetCurrentLoadsheetQuery } from '../query/get-current-loadsheet.query';

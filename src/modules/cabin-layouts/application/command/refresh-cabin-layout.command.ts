@@ -4,7 +4,7 @@ import { AerolopaSeatMap } from '../../../../core/provider/aerolopa/type/aerolop
 import { CabinLayoutsRepository } from '../../infra/database/repository/cabin-layouts.repository';
 import { CabinLayoutNotFoundError } from '../../model/error/cabin-layout.error';
 import { CabinLayoutRefreshResult } from '../../model/cabin-seat-map.model';
-import { assembleVersion } from '../../model/layout-version';
+import { assembleVersion } from '../../model/mapper/layout-version.mapper';
 
 export class RefreshCabinLayoutCommand extends Command<CabinLayoutRefreshResult> {
   constructor(public readonly layoutId: string) {

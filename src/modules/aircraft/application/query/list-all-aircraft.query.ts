@@ -9,7 +9,7 @@ import { AircraftRepository } from '../../infra/database/repository/aircraft.rep
 import { findAirframeByType } from '../../../airframes/data/airframes';
 import { AirframeNotFoundError } from '../../../airframes/model/error/airframe.error';
 import { AircraftState } from '../../model/aircraft.model';
-import { toAircraftCabinLayout } from '../../model/cabin-layout-assignment';
+import { toAircraftCabinLayout } from '../../model/mapper/cabin-layout-assignment.mapper';
 
 export class ListAllAircraftQuery extends Query<GetAircraftResponse[]> {
   constructor(public readonly operatorId: string) {

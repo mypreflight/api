@@ -14,7 +14,7 @@ import {
 import { withPlannedPassengerMass } from '../../model/calculation/loadsheet.calculation';
 import { GetSeatCapacityQuery } from '../../../manifest/application/query/get-seat-capacity.query';
 import { SeatCapacityExceededError } from '../../../manifest/model/error/manifest.error';
-import { assertBreakdownFitsCabins } from '../../../manifest/model/manifest-generation';
+import { assertBreakdownFitsCabins } from '../../../manifest/model/policy/manifest.policy';
 import { CabinCapacity } from '../../../cabin-layouts/model/cabin-capacity.model';
 import { GetCurrentLoadsheetQuery } from '../query/get-current-loadsheet.query';
 

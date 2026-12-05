@@ -19,7 +19,7 @@ import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.r
 import { GenericNotFoundResponse } from '../../../../../core/http/response/not-found.response';
 import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
 import { v4 } from 'uuid';
-import { UserRole } from '../../../../users/model/user-role';
+import { UserRole } from '../../../../users/model/user-role.model';
 import {
   CreateAircraftRequest,
   GetAircraftResponse,

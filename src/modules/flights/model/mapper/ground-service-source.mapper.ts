@@ -1,5 +1,5 @@
 import { GroundServiceSource } from '../../../../core/domain/events/dto/flight.events';
-import { SessionClient } from '../../../auth/model/session-client';
+import { SessionClient } from '../../../auth/model/session-client.model';
 import {
   assertCanAutomateWithGsx,
   assertCanClaimGsxFrom,

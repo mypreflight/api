@@ -16,8 +16,8 @@ import { AirportType } from '../../../../airports/model/airport.model';
 import { PilotCheckedInEvent } from '../../../../../core/domain/events/dto/flight.events';
 import { FlightEventScope } from '../../../model/event.model';
 import { GetNotifiableLoadSummaryQuery } from '../../../../manifest/application/query/get-notifiable-load-summary.query';
-import { NotifiableLoadSummary } from '../../../../manifest/model/notoc';
-import { ColdChainRisk } from '../../../../manifest/model/cold-chain';
+import { NotifiableLoadSummary } from '../../../../manifest/model/notoc.model';
+import { ColdChainRisk } from '../../../../manifest/model/cold-chain.model';
 
 const FLIGHT_ID = 'b3899775-278e-4496-add1-21385a13d93e';
 const PILOT_ID = '629be07f-5e65-429a-9d69-d34b99185f50';

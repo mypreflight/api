@@ -8,7 +8,7 @@ import { GetParkingPositionResponse } from '../../../airports/infra/http/request
 import {
   AirportSummaries,
   ChangeRequestTarget,
-} from '../../model/change-request-target';
+} from '../../model/change-request-target.model';
 import {
   ChangeRequestChanges,
   ChangeRequestResource,
@@ -18,7 +18,7 @@ import {
   PARKING_POSITION_FIELDS,
   ParkingPositionValues,
 } from '../../model/parking-position-change.model';
-import { FieldReferences } from '../../model/change-request.diff';
+import { FieldReferences } from '../../model/change-request.model';
 import { ChangeRequestTargetNotFoundError } from '../../model/error/change-request.error';
 import { nullWhenNotFound, summarizeTarget } from './target-summary';
 import { terminalShortName } from './reference-labels';

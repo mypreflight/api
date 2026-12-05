@@ -4,7 +4,7 @@ import {
   UnauthorizedError,
 } from '../../../../core/errors/domain-error';
 import { JwtTokenType } from '../../infra/http/request/jwt-user.dto';
-import { SESSION_CLIENT_NAMES, SessionClient } from '../session-client';
+import { SESSION_CLIENT_NAMES, SessionClient } from '../session-client.model';
 
 export class CannotUseTokenTypeError extends UnauthorizedError {
   constructor(type: JwtTokenType) {

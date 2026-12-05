@@ -3,7 +3,7 @@ import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { ListStaleCheckInsQuery } from '../../../flights/application/query/list-stale-check-ins.query';
 import { RemoveStaleCheckInCommand } from '../../../flights/application/command/remove-stale-check-in.command';
-import { staleCheckInCutoff } from '../../model/stale-check-in.constants';
+import { staleCheckInCutoff } from '../../model/calculation/stale-check-in.calculation';
 import {
   EVERY_5_MINUTES_SECONDS,
   ScheduledJobs,

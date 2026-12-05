@@ -10,18 +10,16 @@ import {
   Prisma,
 } from '../../client/client';
 import { findCommodityById } from '../../../src/modules/manifest/data/cargo-commodities';
-import {
-  assessColdChain,
-  ColdChainAssessment,
-} from '../../../src/modules/manifest/model/cold-chain';
+import { assessColdChain } from '../../../src/modules/manifest/model/calculation/cold-chain.calculation';
+import { ColdChainAssessment } from '../../../src/modules/manifest/model/cold-chain.model';
 import {
   DangerousGoodsProfile,
   SpecialHandlingCode,
 } from '../../../src/modules/manifest/model/commodity.model';
-import { dryIceKgOf } from '../../../src/modules/manifest/model/policy/segregation.policy';
-import { LoadUnitKind } from '../../../src/modules/manifest/model/cargo-packing';
-import { UldType } from '../../../src/modules/manifest/model/uld';
-import { TransferRole } from '../../../src/modules/manifest/model/shipment-journey';
+import { dryIceKgOf } from '../../../src/modules/manifest/model/calculation/cold-chain.calculation';
+import { LoadUnitKind } from '../../../src/modules/manifest/model/cargo-packing.model';
+import { UldType } from '../../../src/modules/manifest/model/uld.model';
+import { TransferRole } from '../../../src/modules/manifest/model/shipment-journey.model';
 import {
   CargoContentClassName,
   CargoShipmentStatusName,
@@ -34,8 +32,8 @@ import {
   HoldPositionSide as HoldPositionSideName,
   LoadingPosition,
 } from '../../../src/modules/manifest/model/hold-layout.model';
-import { loadingPositionOfRow } from '../../../src/modules/manifest/model/cargo-unit-position';
-import { composeNotoc } from '../../../src/modules/manifest/model/notoc';
+import { loadingPositionOfRow } from '../../../src/modules/manifest/model/mapper/cargo-unit-position.mapper';
+import { composeNotoc } from '../../../src/modules/manifest/model/mapper/notoc.mapper';
 import { NOTOC_FORM_VERSION } from '../../../src/modules/manifest/model/notoc.model';
 import { AirportType } from '../../../src/modules/airports/model/airport.model';
 import { seededNotocHeader } from './notoc-header.seed';

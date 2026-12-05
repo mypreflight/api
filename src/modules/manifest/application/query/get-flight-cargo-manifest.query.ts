@@ -8,7 +8,7 @@ import {
   CargoShipmentStatusName,
   FlightCargoManifest,
 } from '../../model/cargo-manifest.model';
-import { UserRole } from '../../../users/model/user-role';
+import { UserRole } from '../../../users/model/user-role.model';
 import { GetFlightCargoLoadQuery } from './get-flight-cargo-load.query';
 
 export class GetFlightCargoManifestQuery extends Query<FlightCargoManifest> {

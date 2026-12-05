@@ -3,7 +3,7 @@ import { AerolopaClient } from '../../../../core/provider/aerolopa/client/aerolo
 import { AerolopaSeatMap } from '../../../../core/provider/aerolopa/type/aerolopa.types';
 import { CabinLayoutsRepository } from '../../infra/database/repository/cabin-layouts.repository';
 import { CabinLayoutNotFoundError } from '../../model/error/cabin-layout.error';
-import { assembleVersion } from '../../model/layout-version';
+import { assembleVersion } from '../../model/mapper/layout-version.mapper';
 
 export class EnsureCabinLayoutVersionCommand extends Command<void> {
   constructor(public readonly layoutId: string) {

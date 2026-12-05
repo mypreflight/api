@@ -5,7 +5,7 @@ import {
   changesAnything,
   diffChangeRequest,
   pick,
-} from '../../model/change-request.diff';
+} from '../../model/calculation/change-request-diff.calculation';
 import {
   ChangeRequestChanges,
   ChangeRequestResource,

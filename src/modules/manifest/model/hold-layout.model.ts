@@ -195,44 +195,47 @@ export class AircraftHoldLayout {
   variants!: HoldVariant[];
 }
 
-export function findVariant(
-  layout: AircraftHoldLayout,
-  id: string,
-): HoldVariant | undefined {
-  return layout.variants.find((variant) => variant.id === id);
-}
+export type HoldPositionTemplate = {
+  rows: number;
+  sides: HoldPositionSide[];
+  acceptedBases: UldBaseCode[];
+  acceptedContours: UldContourCode[];
+  maxWeightKg: number;
+};
 
-export function defaultVariantOf(layout: AircraftHoldLayout): HoldVariant {
-  return layout.variants.find((variant) => variant.isDefault)!;
-}
+export type HoldPositionOverride = {
+  row: number;
+  side: HoldPositionSide;
+  acceptedBases?: UldBaseCode[];
+  acceptedContours?: UldContourCode[];
+  maxWeightKg?: number;
+};
 
-export function compartmentsOf(variant: HoldVariant): HoldCompartment[] {
-  return variant.decks.flatMap((deck) => deck.compartments);
-}
+export type SourceCompartment = {
+  number: number;
+  name: HoldCompartmentName;
+  loading: CompartmentLoading;
+  maxWeightKg: number;
+  volumeM3: number;
+  heated: boolean;
+  ventilated: boolean;
+  doorSide: CargoDoorSide;
+  positionTemplate?: HoldPositionTemplate;
+  positionOverrides?: HoldPositionOverride[];
+};
 
-export function samePosition(
-  one: LoadingPosition,
-  other: LoadingPosition,
-): boolean {
-  return (
-    one.deck === other.deck &&
-    one.compartment === other.compartment &&
-    one.row === other.row &&
-    one.side === other.side
-  );
-}
+export type SourceDeck = {
+  deck: CargoDeck;
+  compartments: SourceCompartment[];
+};
 
-export function loadingPositionOf({
-  deck,
-  compartment,
-  row,
-  side,
-}: LoadingPosition): LoadingPosition {
-  return { deck, compartment, row, side };
-}
+export type SourceVariant = {
+  id: string;
+  isDefault: boolean;
+  decks: SourceDeck[];
+};
 
-export function positionsOf(variant: HoldVariant): HoldPosition[] {
-  return compartmentsOf(variant).flatMap(
-    (compartment) => compartment.positions,
-  );
-}
+export type SourceHoldLayout = {
+  type: string;
+  variants: SourceVariant[];
+};

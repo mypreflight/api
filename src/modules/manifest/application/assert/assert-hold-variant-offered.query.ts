@@ -1,5 +1,5 @@
 import { IQueryHandler, Query, QueryHandler } from '@nestjs/cqrs';
-import { assertHoldVariantOffered } from '../../model/hold-variant-resolution';
+import { assertHoldVariantOffered } from '../../model/policy/hold-layout.policy';
 
 export class AssertHoldVariantOfferedQuery extends Query<void> {
   constructor(

@@ -20,7 +20,7 @@ import {
   WeatherSource,
 } from '../../../model/airport-weather.model';
 import { WeatherReport } from '../../../infra/database/airport-weather.repository';
-import { withoutReportTypeToken } from '../../../model/report-type-token';
+import { withoutReportTypeToken } from '../../../model/mapper/report-type-token.mapper';
 import { getErrorMessage } from '../../../../../core/utils/error-message';
 import { AtisRunwaysResolver } from '../../../infra/service/atis-runways.resolver';
 

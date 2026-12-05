@@ -3,7 +3,7 @@ import { StaleCheckInRemovalService } from './stale-check-in-removal.service';
 import { ScheduledJobs } from '../../../../core/scheduling/scheduled-jobs.service';
 import { ListStaleCheckInsQuery } from '../../../flights/application/query/list-stale-check-ins.query';
 import { RemoveStaleCheckInCommand } from '../../../flights/application/command/remove-stale-check-in.command';
-import { staleCheckInCutoff } from '../../model/stale-check-in.constants';
+import { staleCheckInCutoff } from '../../model/calculation/stale-check-in.calculation';
 
 const NOW = new Date('2026-11-18T12:00:00.000Z');
 

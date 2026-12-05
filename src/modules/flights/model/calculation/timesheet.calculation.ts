@@ -1,4 +1,6 @@
 import { DEFAULT_FLIGHT_HOURS, Schedule } from '../timesheet.model';
+import { elapsedMinutes } from '../../../../core/utils/date';
+import { roundTo } from '../../../../core/utils/number';
 
 export const scheduledFlightHours = (
   schedule: Partial<Schedule> | undefined,
@@ -7,14 +9,9 @@ export const scheduledFlightHours = (
     return DEFAULT_FLIGHT_HOURS;
   }
 
-  const minutes =
-    (new Date(schedule.onBlockTime).getTime() -
-      new Date(schedule.offBlockTime).getTime()) /
-    60000;
+  const minutes = elapsedMinutes(schedule.offBlockTime, schedule.onBlockTime);
 
-  return minutes > 0
-    ? Math.round((minutes / 60) * 10) / 10
-    : DEFAULT_FLIGHT_HOURS;
+  return minutes > 0 ? roundTo(minutes / 60, 1) : DEFAULT_FLIGHT_HOURS;
 };
 
 export function minutesBetween(
@@ -25,7 +22,5 @@ export function minutesBetween(
     return null;
   }
 
-  const minutes = (new Date(to).getTime() - new Date(from).getTime()) / 60000;
-
-  return Math.round(minutes);
+  return Math.round(elapsedMinutes(from, to));
 }

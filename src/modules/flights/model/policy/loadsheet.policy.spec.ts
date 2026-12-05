@@ -8,7 +8,7 @@ import {
   PayloadBelowLoadError,
 } from '../error/flight.error';
 import { Loadsheet } from '../loadsheet.model';
-import { STANDARD_ADULT_KG } from '../../../manifest/model/baggage';
+import { STANDARD_ADULT_KG } from '../../../manifest/model/baggage.model';
 
 function loadsheet(overrides: Partial<Loadsheet>): Loadsheet {
   return {

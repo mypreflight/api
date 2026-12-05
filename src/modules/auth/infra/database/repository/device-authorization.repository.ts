@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
-import { SessionClient } from '../../../model/session-client';
+import { SessionClient } from '../../../model/session-client.model';
 import {
   DeviceAuthorizationRecord,
   DeviceAuthorizationStatus,

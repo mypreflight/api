@@ -13,7 +13,7 @@ import { scheduledFlightHours } from '../../../../flights/model/calculation/time
 import { GenerateFlightManifestCommand } from '../../command/generate-flight-manifest.command';
 import { GenerateFlightCargoManifestCommand } from '../../command/generate-flight-cargo-manifest.command';
 import { IssueNotocCommand } from '../../command/issue-notoc.command';
-import { notocHeaderContextOf } from '../../../model/notoc-header';
+import { notocHeaderContextOf } from '../../../model/mapper/notoc-header.mapper';
 import { NotocStageName } from '../../../model/notoc.model';
 
 @Injectable()

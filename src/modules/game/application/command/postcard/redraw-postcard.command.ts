@@ -1,10 +1,7 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { PostcardsRepository } from '../../../infra/database/postcard/postcards.repository';
-import {
-  PostcardArtAlreadyBeingDrawnError,
-  PostcardNotFoundError,
-} from '../../../model/postcard/error/postcard.error';
-import { PostcardStatus } from '../../../model/postcard/postcard.model';
+import { PostcardNotFoundError } from '../../../model/postcard/error/postcard.error';
+import { assertCanRedrawPostcard } from '../../../model/postcard/policy/postcard.policy';
 import { GeneratePostcardCommand } from './generate-postcard.command';
 import { CommandBus } from '@nestjs/cqrs';
 
@@ -28,9 +25,7 @@ export class RedrawPostcardHandler implements ICommandHandler<RedrawPostcardComm
       throw new PostcardNotFoundError();
     }
 
-    if (postcard.status === PostcardStatus.Pending && postcard.artUuid) {
-      throw new PostcardArtAlreadyBeingDrawnError();
-    }
+    assertCanRedrawPostcard(postcard.status, postcard.artUuid);
 
     const generate = new GeneratePostcardCommand(
       postcard.cityId,

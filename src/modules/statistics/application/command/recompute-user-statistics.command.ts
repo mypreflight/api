@@ -3,7 +3,7 @@ import { CommandHandler, ICommandHandler, QueryBus } from '@nestjs/cqrs';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import type { Cache } from 'cache-manager';
 import { StatisticsRepository } from '../../infra/database/statistics.repository';
-import { computeProjections } from '../../model/compute-projections';
+import { computeProjections } from '../../model/calculation/projections.calculation';
 import { GetCompletedFlightsByCaptainQuery } from '../../../flights/application/query/get-completed-flights-by-captain.query';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
 import { UserStatisticsChangedEvent } from '../../../../core/domain/events/dto/statistics.event';
@@ -11,7 +11,7 @@ import {
   periodStatsCacheKey,
   userStatsCacheKeys,
 } from '../../../../core/cache/cache.key';
-import { utcDayString } from '../../model/period';
+import { toIsoDate } from '../../../../core/utils/date';
 
 export class RecomputeUserStatisticsCommand {
   constructor(public readonly userId: string) {}
@@ -44,7 +44,7 @@ export class RecomputeUserStatisticsHandler implements ICommandHandler<Recompute
   private async bustCaches(userId: string): Promise<void> {
     const keys = [
       ...userStatsCacheKeys(userId),
-      periodStatsCacheKey(userId, utcDayString(new Date())),
+      periodStatsCacheKey(userId, toIsoDate(new Date())),
     ];
 
     await Promise.all(keys.map((key) => this.cacheManager.del(key)));

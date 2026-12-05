@@ -72,3 +72,11 @@ export class CabinLayoutSyncResult {
   })
   skipped!: number;
 }
+
+export interface CollapsedLayout {
+  id: string;
+  airlineIata: string;
+  aircraftIata: string;
+  variant: string | null;
+  sourceSlugs: string[];
+}

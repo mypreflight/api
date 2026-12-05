@@ -1,7 +1,7 @@
 import { IQueryHandler, Query, QueryHandler } from '@nestjs/cqrs';
 import { CabinLayoutsRepository } from '../../infra/database/repository/cabin-layouts.repository';
 import { CabinLayoutSuggestionList } from '../../model/cabin-layout-suggestion.model';
-import { rankCabinLayoutSuggestions } from '../../model/suggestion-ranking';
+import { rankCabinLayoutSuggestions } from '../../model/calculation/suggestion-ranking.calculation';
 
 export class SuggestCabinLayoutsQuery extends Query<CabinLayoutSuggestionList> {
   constructor(

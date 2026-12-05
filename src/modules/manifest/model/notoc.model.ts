@@ -10,7 +10,7 @@ import {
   TemperatureRegime,
   TemperatureSolution,
 } from './commodity.model';
-import { ColdChainReason, ColdChainRisk } from './cold-chain';
+import { ColdChainReason, ColdChainRisk } from './cold-chain.model';
 import {
   COLD_CHAIN_REASON_SCHEMA,
   ColdChainHotTransferReason,
@@ -618,3 +618,63 @@ export class FlightNotoc {
   })
   changes!: NotocChangeSet | null;
 }
+
+export const NOTIFIABLE_HANDLING_CODES: SpecialHandlingCode[] = [
+  SpecialHandlingCode.LiveAnimals,
+  SpecialHandlingCode.LiveAnimalsHold,
+  SpecialHandlingCode.HatchingEggs,
+  SpecialHandlingCode.HumanRemains,
+  SpecialHandlingCode.LivingOrgans,
+  SpecialHandlingCode.Valuable,
+  SpecialHandlingCode.Pharmaceuticals,
+  SpecialHandlingCode.Heavy,
+  SpecialHandlingCode.Outsized,
+  SpecialHandlingCode.MunitionsOfWar,
+  SpecialHandlingCode.SportingWeapons,
+  SpecialHandlingCode.DiplomaticMail,
+  SpecialHandlingCode.Wet,
+  SpecialHandlingCode.Obnoxious,
+  SpecialHandlingCode.Perishable,
+  SpecialHandlingCode.PerishableMeat,
+  SpecialHandlingCode.PerishableSeafood,
+  SpecialHandlingCode.PerishableFlowers,
+  SpecialHandlingCode.PerishableProduce,
+  SpecialHandlingCode.Cool,
+  SpecialHandlingCode.Frozen,
+  SpecialHandlingCode.ControlledRoomTemperature,
+  SpecialHandlingCode.ActiveTemperatureControl,
+];
+
+export const DANGEROUS_GOODS_IMP_CODES: SpecialHandlingCode[] = [
+  SpecialHandlingCode.ExplosivesOther,
+  SpecialHandlingCode.ExplosivesDivision14S,
+  SpecialHandlingCode.ExplosivesDivision14G,
+  SpecialHandlingCode.FlammableGas,
+  SpecialHandlingCode.NonFlammableGas,
+  SpecialHandlingCode.ToxicGas,
+  SpecialHandlingCode.FlammableLiquid,
+  SpecialHandlingCode.FlammableSolid,
+  SpecialHandlingCode.SpontaneouslyCombustible,
+  SpecialHandlingCode.DangerousWhenWet,
+  SpecialHandlingCode.Oxidizer,
+  SpecialHandlingCode.OrganicPeroxide,
+  SpecialHandlingCode.Toxic,
+  SpecialHandlingCode.InfectiousSubstance,
+  SpecialHandlingCode.RadioactiveWhite,
+  SpecialHandlingCode.RadioactiveYellow,
+  SpecialHandlingCode.Corrosive,
+  SpecialHandlingCode.MiscellaneousDangerousGoods,
+  SpecialHandlingCode.LithiumIon,
+  SpecialHandlingCode.LithiumMetal,
+  SpecialHandlingCode.LithiumIonInEquipment,
+  SpecialHandlingCode.LithiumMetalInEquipment,
+  SpecialHandlingCode.DryIce,
+  SpecialHandlingCode.Magnetised,
+];
+
+export type NotifiableLoadSummary = {
+  dangerousGoodsCount: number;
+  cargoAircraftOnlyCount: number;
+  specialLoadCount: number;
+  worstColdChainRisk: ColdChainRisk | null;
+};

@@ -7,7 +7,7 @@ import { GetTerminalResponse } from '../../../airports/infra/http/request/termin
 import {
   AirportSummaries,
   ChangeRequestTarget,
-} from '../../model/change-request-target';
+} from '../../model/change-request-target.model';
 import {
   ChangeRequestChanges,
   ChangeRequestResource,
@@ -17,7 +17,7 @@ import {
   TERMINAL_FIELDS,
   TerminalValues,
 } from '../../model/terminal-change.model';
-import { FieldReferences } from '../../model/change-request.diff';
+import { FieldReferences } from '../../model/change-request.model';
 import { ChangeRequestTargetNotFoundError } from '../../model/error/change-request.error';
 import { nullWhenNotFound, summarizeTarget } from './target-summary';
 

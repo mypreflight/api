@@ -1,4 +1,4 @@
-import { SessionClient } from '../../../model/session-client';
+import { SessionClient } from '../../../model/session-client.model';
 
 export enum JwtTokenType {
   Access = 'access',

@@ -2,7 +2,7 @@ import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { GetUserDto } from '../../../users/infra/http/request/get-user.dto';
 import { SessionService } from '../../infra/service/session.service';
 import { SignInResponse } from '../../infra/http/request/sign-in.dto';
-import { SessionClient } from '../../model/session-client';
+import { SessionClient } from '../../model/session-client.model';
 
 export class SignInCommand {
   constructor(

@@ -1,8 +1,8 @@
 import { ApiExtraModels, ApiProperty, getSchemaPath } from '@nestjs/swagger';
 import { CargoDeck, LoadingPosition } from './hold-layout.model';
-import { LoadUnitKind } from './cargo-packing';
-import { UldType } from './uld';
-import { TransferRole } from './shipment-journey';
+import { LoadUnitKind } from './cargo-packing.model';
+import { UldType } from './uld.model';
+import { TransferRole } from './shipment-journey.model';
 import { COMMODITY_IDS } from '../data/cargo-commodities';
 import { HOLD_VARIANT_IDS } from '../data/hold-identifiers';
 import {
@@ -21,9 +21,9 @@ import {
   ColdChainAssessment,
   ColdChainReasonKind,
   ColdChainRisk,
-} from './cold-chain';
-import { BaggageSource } from './baggage';
-import { OffloadReason } from './cargo-reconciliation';
+} from './cold-chain.model';
+import { BaggageSource } from './baggage.model';
+import { OffloadReason } from './cargo-reconciliation.model';
 
 export enum CargoContentClassName {
   Cargo = 'cargo',

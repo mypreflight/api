@@ -1,21 +1,19 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { RotationsRepository } from '../../infra/database/repository/rotations.repository';
-import { Rotation, RotationStatus } from '../../model/rotation.model';
+import { Rotation } from '../../model/rotation.model';
 import {
-  LegAirportsFrozenError,
-  LegLockedError,
-  RotationImmutableError,
   RotationLegNotFoundError,
   RotationNotFoundError,
 } from '../../model/error/rotation.error';
 import {
-  assertChainContinuous,
   assertLegValid,
-  isFlightPreCheckIn,
-  LegShape,
-} from '../../model/rotation.rules';
+  assertCanMoveLegAirports,
+  assertCanReshapeLeg,
+  assertCanUpdateLeg,
+  assertLegUnlocked,
+} from '../../model/policy/rotation.policy';
+import { LegShape } from '../../model/rotation.model';
 import { UpdateLegRequest } from '../../infra/http/request/rotation.request';
-import { RotationLeg } from '../../model/rotation-leg.model';
 
 export class UpdateLegCommand {
   constructor(
@@ -43,21 +41,16 @@ export class UpdateLegHandler implements ICommandHandler<UpdateLegCommand> {
       throw new RotationLegNotFoundError();
     }
 
-    if (rotation.status === RotationStatus.Finished) {
-      throw new RotationImmutableError();
-    }
-
-    if (this.hasCheckedIn(leg)) {
-      throw new LegLockedError();
-    }
+    assertCanUpdateLeg(rotation.status);
+    assertLegUnlocked(leg.flight?.status ?? null);
 
     const changesAirports =
       (data.departureId !== undefined &&
         data.departureId !== leg.departure.id) ||
       (data.arrivalId !== undefined && data.arrivalId !== leg.arrival.id);
 
-    if (rotation.status !== RotationStatus.Draft && changesAirports) {
-      throw new LegAirportsFrozenError();
+    if (changesAirports) {
+      assertCanMoveLegAirports(rotation.status);
     }
 
     const merged: LegShape = {
@@ -69,27 +62,16 @@ export class UpdateLegHandler implements ICommandHandler<UpdateLegCommand> {
 
     assertLegValid(merged);
 
-    if (rotation.status !== RotationStatus.Draft) {
-      this.assertChainStillValid(rotation, legId, merged);
-    }
+    assertCanReshapeLeg(rotation.status, [
+      ...this.otherLegs(rotation, legId),
+      merged,
+    ]);
 
     await this.repository.updateLeg(rotationId, legId, data, command.actorId);
   }
 
-  private hasCheckedIn(leg: RotationLeg): boolean {
-    if (!leg.flight) {
-      return false;
-    }
-
-    return !isFlightPreCheckIn(leg.flight.status);
-  }
-
-  private assertChainStillValid(
-    rotation: Rotation,
-    legId: string,
-    merged: LegShape,
-  ): void {
-    const others = rotation.legs
+  private otherLegs(rotation: Rotation, legId: string): LegShape[] {
+    return rotation.legs
       .filter((candidate) => candidate.id !== legId)
       .map(
         (candidate): LegShape => ({
@@ -99,7 +81,5 @@ export class UpdateLegHandler implements ICommandHandler<UpdateLegCommand> {
           onBlockTime: candidate.onBlockTime,
         }),
       );
-
-    assertChainContinuous([...others, merged]);
   }
 }

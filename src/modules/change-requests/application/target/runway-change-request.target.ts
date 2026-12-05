@@ -7,14 +7,14 @@ import { GetRunwayResponse } from '../../../airports/infra/http/request/runway.d
 import {
   AirportSummaries,
   ChangeRequestTarget,
-} from '../../model/change-request-target';
+} from '../../model/change-request-target.model';
 import {
   ChangeRequestChanges,
   ChangeRequestResource,
   ChangeRequestTargetSummary,
 } from '../../model/change-request.model';
 import { RUNWAY_FIELDS, RunwayValues } from '../../model/runway-change.model';
-import { FieldReferences } from '../../model/change-request.diff';
+import { FieldReferences } from '../../model/change-request.model';
 import { ChangeRequestTargetNotFoundError } from '../../model/error/change-request.error';
 import { nullWhenNotFound, summarizeTarget } from './target-summary';
 

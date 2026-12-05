@@ -14,7 +14,7 @@ import {
 import {
   continentName,
   findCountryOrThrow,
-} from '../../../../countries/model/country.model';
+} from '../../../../countries/model/mapper/country.mapper';
 import { getErrorMessage } from '../../../../../core/utils/error-message';
 
 export class GeneratePostcardCommand {

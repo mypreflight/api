@@ -1,14 +1,15 @@
 import { CommandHandler, ICommandHandler, QueryBus } from '@nestjs/cqrs';
 import { NotocRepository } from '../../infra/database/repository/notoc.repository';
 import { PassengersRepository } from '../../infra/database/repository/passengers.repository';
-import { NotifiablePassenger } from '../../model/notoc-passengers';
+import { NotifiablePassenger } from '../../model/notoc-passengers.model';
 import {
   PassengerSpecialService,
   PassengerStatus,
 } from '../../model/manifest.model';
-import { composeNotoc } from '../../model/notoc';
+import { composeNotoc } from '../../model/mapper/notoc.mapper';
 import { NotocStageName } from '../../model/notoc.model';
-import { NotocHeaderContext, notocHeaderFor } from '../../model/notoc-header';
+import { notocHeaderFor } from '../../model/mapper/notoc-header.mapper';
+import { NotocHeaderContext } from '../../model/notoc-header.model';
 import {
   FlightCargoManifest,
   CargoShipmentStatusName,

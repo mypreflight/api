@@ -10,10 +10,10 @@ import {
   cabinSizesOf,
   planReconciliation,
   targetPerCabin,
-} from '../../model/manifest-generation';
-import { passengerNameFactory } from '../../model/passenger-name';
+} from '../../model/calculation/manifest-generation.calculation';
+import { passengerNameFactory } from '../../model/calculation/passenger-name.calculation';
 import { PassengerStatus } from '../../model/manifest.model';
-import { seatsOf } from '../../model/seat-map.reader';
+import { seatsOf } from '../../model/mapper/seat-map.mapper';
 import { GetPassengerLocaleQuery } from '../query/get-passenger-locale.query';
 import {
   FlightManifestContext,

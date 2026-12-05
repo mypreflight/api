@@ -19,7 +19,7 @@ import { UnauthorizedResponse } from '../../../../../core/http/response/unauthor
 import { AuthorizedRequest } from '../../../../../core/http/request/authorized.request';
 import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.response';
 import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
-import { UserRole } from '../../../model/user-role';
+import { UserRole } from '../../../model/user-role.model';
 
 @ApiTags('user')
 @Controller('/api/v1/user')

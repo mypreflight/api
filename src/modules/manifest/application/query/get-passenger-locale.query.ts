@@ -1,5 +1,5 @@
 import { IQueryHandler, Query, QueryBus, QueryHandler } from '@nestjs/cqrs';
-import { resolvePassengerLocale } from '../../model/passenger-name';
+import { resolvePassengerLocale } from '../../model/calculation/passenger-name.calculation';
 import { GetOperatorByIdQuery } from '../../../operators/application/query/get-operator-by-id.query';
 import { Operator } from '../../../operators/model/operator.model';
 import { GetAirportCountryByIataCodeQuery } from '../../../airports/application/query/get-airport-country-by-iata-code.query';

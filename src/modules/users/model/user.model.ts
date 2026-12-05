@@ -7,7 +7,7 @@ import {
   IsUUID,
   Matches,
 } from 'class-validator';
-import { UserRole } from './user-role';
+import { UserRole } from './user-role.model';
 import { WeatherSource } from '../../airports/model/airport-weather.model';
 
 export class User {

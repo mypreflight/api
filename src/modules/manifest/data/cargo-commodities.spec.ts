@@ -6,7 +6,6 @@ import {
 import {
   DRILL_LETTERS,
   DRILL_NUMBERS,
-  drillNumberForHazardClass,
   ExplosiveDivision,
   HandlingRemark,
   HazardClass,
@@ -18,8 +17,9 @@ import {
   TemperatureRegime,
   TemperatureSolution,
 } from '../model/commodity.model';
+import { drillNumberForHazardClass } from '../model/mapper/emergency-drill.mapper';
 import { Continent } from '../../airports/model/airport.model';
-import { isGeneric } from '../model/commodity-selection';
+import { isGeneric } from '../model/calculation/commodity-selection.calculation';
 
 const MIN_DENSITY = 30;
 const MAX_DENSITY = 2000;

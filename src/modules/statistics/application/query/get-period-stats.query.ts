@@ -6,7 +6,7 @@ import {
 } from '../../model/statistics.model';
 import { StatisticsRepository } from '../../infra/database/statistics.repository';
 import { UserCountryVisitRepository } from '../../infra/database/user-country-visit.repository';
-import { findCountryOrThrow } from '../../../countries/model/country.model';
+import { findCountryOrThrow } from '../../../countries/model/mapper/country.mapper';
 import {
   UserStatsByAirport,
   UserStatsByType,
@@ -17,11 +17,11 @@ import {
   currentWeek,
   currentYear,
   isWithin,
-  Period,
   previousMonth,
   previousWeek,
   previousYear,
-} from '../../model/period';
+} from '../../model/calculation/period.calculation';
+import { Period } from '../../model/period.model';
 
 export class GetPeriodStatsQuery extends Query<GetPeriodStatsResponse> {
   constructor(

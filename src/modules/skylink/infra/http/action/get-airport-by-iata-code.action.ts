@@ -17,7 +17,7 @@ import { AirportResponse } from '../../../dto/airport.dto';
 import { UnauthorizedResponse } from '../../../../../core/http/response/unauthorized.response';
 import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.response';
 import { GenericNotFoundResponse } from '../../../../../core/http/response/not-found.response';
-import { UserRole } from '../../../../users/model/user-role';
+import { UserRole } from '../../../../users/model/user-role.model';
 
 @ApiTags('skylink')
 @Controller('api/v1/skylink')

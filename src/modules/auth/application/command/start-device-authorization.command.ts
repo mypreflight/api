@@ -6,12 +6,14 @@ import {
   DEVICE_AUTHORIZATION_LIFETIME_SECONDS,
   DEVICE_AUTHORIZATION_POLL_INTERVAL_SECONDS,
   DeviceAuthorizationStart,
-  formatUserCode,
+} from '../../model/device-authorization.model';
+import { formatUserCode } from '../../model/mapper/user-code.mapper';
+import {
   generateDeviceCode,
   generateUserCode,
   hashDeviceCode,
-} from '../../model/device-authorization.model';
-import { SessionClient } from '../../model/session-client';
+} from '../../model/calculation/device-code.calculation';
+import { SessionClient } from '../../model/session-client.model';
 
 export class StartDeviceAuthorizationCommand {
   constructor(

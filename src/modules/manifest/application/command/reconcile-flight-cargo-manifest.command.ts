@@ -4,43 +4,51 @@ import {
   CargoUnitRow,
   CargoUnitTotals,
 } from '../../infra/database/repository/cargo.repository';
-import { loadingPositionOfRow } from '../../model/cargo-unit-position';
+import { loadingPositionOfRow } from '../../model/mapper/cargo-unit-position.mapper';
 import {
   AircraftHold,
   GetAircraftHoldQuery,
 } from '../../../aircraft/application/query/get-aircraft-hold.query';
-import { resolveHoldVariant } from '../../model/hold-variant-resolution';
+import { resolveHoldVariant } from '../../model/mapper/hold-variant.mapper';
 import { HoldVariant } from '../../model/hold-layout.model';
-import { capacityOf, maxWeightByVolume } from '../../model/hold-capacity';
+import {
+  capacityOf,
+  maxWeightByVolume,
+} from '../../model/calculation/hold-capacity.calculation';
 import {
   HoldVolumeCapacityExceededError,
   HoldWeightCapacityExceededError,
   RetainedCargoExceedsFinalTonnageError,
 } from '../../model/error/cargo.error';
-import { offeredCommodities } from '../../model/commodity-selection';
-import { offeredCommoditiesFor } from '../../model/policy/cargo-aircraft-only.policy';
+import { offeredCommodities } from '../../model/calculation/commodity-selection.calculation';
+import { offeredCommoditiesFor } from '../../model/calculation/commodity-selection.calculation';
 import {
   ambientFromMetar,
   upgradeOfferedSolutions,
-} from '../../model/cold-chain';
+} from '../../model/calculation/cold-chain.calculation';
+import {
+  looseSlotsOf,
+  planCargoLoad,
+  slotsOf,
+} from '../../model/calculation/cargo-packing.calculation';
+import { OccupiedPositions } from '../../model/aggregate/occupied-positions.aggregate';
 import {
   ColdChainContext,
   CompartmentUsage,
-  looseSlotsOf,
   MAX_DANGEROUS_GOODS_PER_FLIGHT,
-  OccupiedPositions,
-  planCargoLoad,
-  slotsOf,
-} from '../../model/cargo-packing';
+} from '../../model/cargo-packing.model';
 import {
   planCargoReconciliation,
-  ReconcilableUnit,
   retainedCargoKg,
-} from '../../model/cargo-reconciliation';
-import { awbPrefixFor } from '../../model/awb';
-import { CargoAirport, JourneyContext } from '../../model/shipment-journey';
-import { tradePartyFactory } from '../../model/trade-party';
-import { toNewCargoUnit } from '../../model/cargo-unit-write';
+} from '../../model/calculation/cargo-reconciliation.calculation';
+import { ReconcilableUnit } from '../../model/cargo-reconciliation.model';
+import { awbPrefixFor } from '../../model/calculation/awb.calculation';
+import {
+  CargoAirport,
+  JourneyContext,
+} from '../../model/shipment-journey.model';
+import { tradePartyFactory } from '../../model/calculation/trade-party.calculation';
+import { toNewCargoUnit } from '../../model/mapper/cargo-unit-write.mapper';
 import { findCommodityById } from '../../data/cargo-commodities';
 import {
   OffloadPriority,
@@ -48,8 +56,8 @@ import {
   TemperatureRegime,
   TemperatureSolution,
 } from '../../model/commodity.model';
-import { ULD_SPECS, UldType } from '../../model/uld';
-import { resolvePassengerLocale } from '../../model/passenger-name';
+import { ULD_SPECS, UldType } from '../../model/uld.model';
+import { resolvePassengerLocale } from '../../model/calculation/passenger-name.calculation';
 import { CargoEndpoint } from './generate-flight-cargo-manifest.command';
 import { ListAllAirportsQuery } from '../../../airports/application/query/list-all-airports.query';
 import { GetAirportResponse } from '../../../airports/infra/http/request/airport.dto';

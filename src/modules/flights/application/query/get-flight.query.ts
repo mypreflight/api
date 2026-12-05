@@ -18,7 +18,7 @@ import {
 } from '../../../airports/model/airport.model';
 import { GetFlightResponse } from '../../infra/http/request/flight.dto';
 import { FlightsWithNotocQuery } from '../../../manifest/application/query/has-flight-notoc.query';
-import { toCountryRef } from '../../../countries/model/country.model';
+import { toCountryRef } from '../../../countries/model/mapper/country.mapper';
 
 export class GetFlightQuery extends Query<GetFlightResponse> {
   constructor(public readonly flightId: string) {

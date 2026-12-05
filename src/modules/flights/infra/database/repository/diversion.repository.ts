@@ -6,7 +6,7 @@ import {
   UpdateDiversionRequest,
 } from '../../http/request/diversion.dto';
 import { Prisma } from 'prisma/client/client';
-import { UserRole } from '../../../../users/model/user-role';
+import { UserRole } from '../../../../users/model/user-role.model';
 import { JwtUser } from '../../../../auth/infra/http/request/jwt-user.dto';
 import {
   DiversionReason,
@@ -19,7 +19,7 @@ import {
   DataQuality,
 } from '../../../../airports/model/airport.model';
 import { DiversionNotFoundError } from '../../../model/error/diversion.error';
-import { toCountryRef } from '../../../../countries/model/country.model';
+import { toCountryRef } from '../../../../countries/model/mapper/country.mapper';
 
 const diversionWithPayloadQuery = {
   id: true,

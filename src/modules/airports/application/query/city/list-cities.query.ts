@@ -1,7 +1,7 @@
 import { IQueryHandler, Query, QueryBus, QueryHandler } from '@nestjs/cqrs';
 import { CitiesRepository } from '../../../infra/database/cities.repository';
 import { ListCitiesResponse } from '../../../model/city.model';
-import { toCountryRef } from '../../../../countries/model/country.model';
+import { toCountryRef } from '../../../../countries/model/mapper/country.mapper';
 import { GetCityIdsWithPostcardQuery } from '../../../../game/application/query/postcard/get-city-ids-with-postcard.query';
 
 export class ListCitiesQuery extends Query<ListCitiesResponse> {

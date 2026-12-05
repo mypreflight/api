@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from 'prisma/client/client';
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
-import { CabinDeckName } from '../../../../cabin-layouts/model/layout-version';
+import { CabinDeckName } from '../../../../cabin-layouts/model/layout-version.model';
 import {
   PassengerSpecialService,
   PassengerStatus,

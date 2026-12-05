@@ -18,7 +18,7 @@ import { GenericNotFoundResponse } from '../../../../../core/http/response/not-f
 import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
 import { AuthorizedRequest } from '../../../../../core/http/request/authorized.request';
 import { UuidParam } from '../../../../../core/validation/uuid.param';
-import { UserRole } from '../../../../users/model/user-role';
+import { UserRole } from '../../../../users/model/user-role.model';
 import { FlightCargoManifest } from '../../../model/cargo-manifest.model';
 import { CargoManifestFilters } from '../request/cargo-manifest.request';
 import { GetFlightCargoManifestQuery } from '../../../application/query/get-flight-cargo-manifest.query';

@@ -163,34 +163,10 @@ export type ResponseCode = {
   drillLetters: DrillLetter[];
 };
 
-const DRILL_NUMBER_BY_HAZARD_CLASS: Record<HazardClass, DrillNumber> = {
-  [HazardClass.Explosives]: 1,
-  [HazardClass.FlammableGas]: 10,
-  [HazardClass.NonFlammableGas]: 2,
-  [HazardClass.ToxicGas]: 6,
-  [HazardClass.FlammableLiquid]: 3,
-  [HazardClass.FlammableSolid]: 3,
-  [HazardClass.SpontaneouslyCombustible]: 4,
-  [HazardClass.DangerousWhenWet]: 4,
-  [HazardClass.Oxidizer]: 5,
-  [HazardClass.OrganicPeroxide]: 5,
-  [HazardClass.ToxicSubstance]: 6,
-  [HazardClass.InfectiousSubstance]: 11,
-  [HazardClass.Radioactive]: 7,
-  [HazardClass.Corrosive]: 8,
-  [HazardClass.Miscellaneous]: 9,
-};
-
 export const SPECIAL_HANDLING_CODES: string[] =
   Object.values(SpecialHandlingCode);
 
 export const DRILL_LETTERS: DrillLetter[] = Object.values(DrillLetter);
-
-export function drillNumberForHazardClass(
-  hazardClass: HazardClass,
-): DrillNumber {
-  return DRILL_NUMBER_BY_HAZARD_CLASS[hazardClass];
-}
 
 export type PieceProfile = {
   minKg: number;

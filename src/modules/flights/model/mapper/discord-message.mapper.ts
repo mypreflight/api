@@ -8,6 +8,7 @@ import {
   DelayApprovalInput,
   LoadsheetInput,
 } from '../discord-message.model';
+import { elapsedMinutes, formatUtcTime } from '../../../../core/utils/date';
 
 const FLIGHT_TRACKER_EMOJI = '<:ft:1436299102626386031>';
 
@@ -186,7 +187,7 @@ export function formatBlockTime(offBlockTime: Date, onBlockTime: Date): string {
 }
 
 function blockMinutes(offBlockTime: Date, onBlockTime: Date): number {
-  return Math.floor((onBlockTime.getTime() - offBlockTime.getTime()) / 60000);
+  return Math.floor(elapsedMinutes(offBlockTime, onBlockTime));
 }
 
 function formatSchedule(schedule?: Partial<Schedule>): string | null {
@@ -227,7 +228,7 @@ function formatScheduleLine(
 }
 
 function formatTime(time: Date): string {
-  return `${time.toISOString().slice(11, 16)}z`;
+  return `${formatUtcTime(time)}z`;
 }
 
 function codeBlock(content: string): string {

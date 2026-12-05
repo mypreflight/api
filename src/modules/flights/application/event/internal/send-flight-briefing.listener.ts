@@ -30,7 +30,7 @@ import {
   BriefingWeather,
 } from '../../../model/discord-message.model';
 import { GetNotifiableLoadSummaryQuery } from '../../../../manifest/application/query/get-notifiable-load-summary.query';
-import { NotifiableLoadSummary } from '../../../../manifest/model/notoc';
+import { NotifiableLoadSummary } from '../../../../manifest/model/notoc.model';
 
 @Injectable()
 export class SendFlightBriefingListener {

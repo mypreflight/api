@@ -1,8 +1,6 @@
 import { IQueryHandler, Query, QueryBus, QueryHandler } from '@nestjs/cqrs';
-import {
-  notifiableLoadSummary,
-  NotifiableLoadSummary,
-} from '../../model/notoc';
+import { notifiableLoadSummary } from '../../model/mapper/notoc.mapper';
+import { NotifiableLoadSummary } from '../../model/notoc.model';
 import {
   CargoShipmentStatusName,
   FlightCargoManifest,

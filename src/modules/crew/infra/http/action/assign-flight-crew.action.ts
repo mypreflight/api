@@ -12,7 +12,7 @@ import {
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { UserRole } from '../../../../users/model/user-role';
+import { UserRole } from '../../../../users/model/user-role.model';
 import { Crew } from '../../../model/crew.model';
 import { AssignCrewMemberToFlightCommand } from '../../../application/command/assign-crew-member-to-flight.command';
 import { ListFlightCrewQuery } from '../../../application/query/list-flight-crew.query';

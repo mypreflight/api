@@ -12,7 +12,7 @@ import {
   PilotDto,
 } from '../../http/request/get-user.dto';
 import { User } from '../../../../../../prisma/client/client';
-import { UserRole } from '../../../model/user-role';
+import { UserRole } from '../../../model/user-role.model';
 import { WeatherSource } from '../../../../airports/model/airport-weather.model';
 import { DiscordSettings } from '../../../model/discord-settings.model';
 import { GsxSettings } from '../../../model/gsx-settings.model';
@@ -34,20 +34,13 @@ import {
   UserNotFoundError,
   UserWithGivenIdNotFoundError,
 } from '../../../model/error/user.error';
+import { isUniqueConstraintViolation } from '../../../../../core/provider/prisma/unique-constraint';
 
 // Correctness comes from explicit invalidation whenever the underlying user
 // changes (profile update, flight completion). The TTL is only a short backstop
 // for changes the app can't observe (e.g. an out-of-band DB reset), so it stays
 // small to bound staleness rather than acting as the primary cache lifetime.
 const PILOT_CARD_TTL_MS = 1000;
-
-function isUniqueConstraintViolation(error: unknown): boolean {
-  return (
-    typeof error === 'object' &&
-    error !== null &&
-    (error as { code?: string }).code === 'P2002'
-  );
-}
 
 @Injectable()
 export class UsersRepository {

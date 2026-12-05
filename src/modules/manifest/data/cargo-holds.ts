@@ -1,9 +1,6 @@
 import { AircraftHoldLayout, HoldVariant } from '../model/hold-layout.model';
-import {
-  expandCompartment,
-  SourceHoldLayout,
-  SourceVariant,
-} from '../model/hold-position-expander';
+import { expandCompartment } from '../model/mapper/hold-position.mapper';
+import { SourceHoldLayout, SourceVariant } from '../model/hold-layout.model';
 import holdLayoutData from './cargo-holds.data.json';
 
 export const HOLD_LAYOUT_SOURCE = holdLayoutData as SourceHoldLayout[];

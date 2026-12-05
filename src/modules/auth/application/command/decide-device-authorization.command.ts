@@ -1,9 +1,7 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { DeviceAuthorizationRepository } from '../../infra/database/repository/device-authorization.repository';
-import {
-  DeviceAuthorizationStatus,
-  normalizeUserCode,
-} from '../../model/device-authorization.model';
+import { DeviceAuthorizationStatus } from '../../model/device-authorization.model';
+import { normalizeUserCode } from '../../model/mapper/user-code.mapper';
 import { DeviceAuthorizationNotFoundError } from '../../model/error/auth.error';
 
 export class DecideDeviceAuthorizationCommand {

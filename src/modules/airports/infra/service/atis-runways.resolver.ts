@@ -10,7 +10,7 @@ import {
   WeatherInformationType,
   WeatherSource,
 } from '../../model/airport-weather.model';
-import { readAtisRunways } from '../../model/atis-runways';
+import { readAtisRunways } from '../../model/mapper/atis-runways.mapper';
 import { getErrorMessage } from '../../../../core/utils/error-message';
 
 const LANGUAGE_MODEL = 'gpt-6-luna';

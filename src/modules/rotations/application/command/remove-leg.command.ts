@@ -1,13 +1,13 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { RotationsRepository } from '../../infra/database/repository/rotations.repository';
-import { RotationStatus } from '../../model/rotation.model';
 import {
-  LegLockedError,
-  LegSetFrozenError,
   RotationLegNotFoundError,
   RotationNotFoundError,
 } from '../../model/error/rotation.error';
-import { isFlightPreCheckIn } from '../../model/rotation.rules';
+import {
+  assertCanChangeLegSet,
+  assertLegUnlocked,
+} from '../../model/policy/rotation.policy';
 
 export class RemoveLegCommand {
   constructor(
@@ -34,13 +34,9 @@ export class RemoveLegHandler implements ICommandHandler<RemoveLegCommand> {
       throw new RotationLegNotFoundError();
     }
 
-    if (rotation.status !== RotationStatus.Draft) {
-      throw new LegSetFrozenError();
-    }
+    assertCanChangeLegSet(rotation.status);
 
-    if (leg.flight && !isFlightPreCheckIn(leg.flight.status)) {
-      throw new LegLockedError();
-    }
+    assertLegUnlocked(leg.flight?.status ?? null);
 
     await this.repository.removeLeg(rotationId, legId, command.actorId);
   }

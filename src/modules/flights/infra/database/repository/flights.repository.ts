@@ -19,7 +19,7 @@ import {
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
 import { FlightEventType } from '../../../../../core/domain/events/dto/flight.events';
 import { AircraftCabinLayout } from '../../../../aircraft/model/cabin-layout.model';
-import { toAircraftCabinLayout } from '../../../../aircraft/model/cabin-layout-assignment';
+import { toAircraftCabinLayout } from '../../../../aircraft/model/mapper/cabin-layout-assignment.mapper';
 import {
   CreateFlightRequest,
   FlightDto,

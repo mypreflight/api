@@ -10,14 +10,14 @@ import { FindCityQuery } from '../../../airports/application/query/city/find-cit
 import {
   AirportSummaries,
   ChangeRequestTarget,
-} from '../../model/change-request-target';
+} from '../../model/change-request-target.model';
 import {
   ChangeRequestChanges,
   ChangeRequestResource,
   ChangeRequestTargetSummary,
 } from '../../model/change-request.model';
 import { AirportValues } from '../../model/airport-change.model';
-import { FieldReferences } from '../../model/change-request.diff';
+import { FieldReferences } from '../../model/change-request.model';
 import { ChangeRequestTargetNotFoundError } from '../../model/error/change-request.error';
 import { nullWhenNotFound } from './target-summary';
 

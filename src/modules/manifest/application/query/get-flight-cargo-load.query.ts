@@ -13,8 +13,8 @@ import {
   AircraftHold,
   GetAircraftHoldQuery,
 } from '../../../aircraft/application/query/get-aircraft-hold.query';
-import { resolveHoldVariant } from '../../model/hold-variant-resolution';
-import { composeFlightCargoManifest } from '../../model/cargo-manifest.read';
+import { resolveHoldVariant } from '../../model/mapper/hold-variant.mapper';
+import { composeFlightCargoManifest } from '../../model/mapper/cargo-manifest.mapper';
 import { CargoShipmentStatus } from 'prisma/client/client';
 
 export class GetFlightCargoLoadQuery extends Query<FlightCargoManifest> {

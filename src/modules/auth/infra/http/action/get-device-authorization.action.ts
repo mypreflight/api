@@ -16,7 +16,7 @@ import { UnauthorizedResponse } from '../../../../../core/http/response/unauthor
 import { GetDeviceAuthorizationQuery } from '../../../application/query/get-device-authorization.query';
 import { DeviceAuthorizationDetails } from '../../../model/device-authorization.model';
 import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
-import { UserRole } from '../../../../users/model/user-role';
+import { UserRole } from '../../../../users/model/user-role.model';
 
 @ApiTags('auth')
 @Controller('/api/v1/auth')

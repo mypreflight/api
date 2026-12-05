@@ -4,15 +4,14 @@ import {
   FlightAlreadyAttachedError,
   FlightNotAttachableError,
   RotationLegNotFoundError,
-  RotationNotActiveError,
   RotationNotFoundError,
 } from '../../model/error/rotation.error';
 import { GetFlightQuery } from '../../../flights/application/query/get-flight.query';
 import { AirportType } from '../../../airports/model/airport.model';
 import {
-  acceptsFlightChanges,
-  isFlightPreCheckIn,
-} from '../../model/rotation.rules';
+  assertCanAttachFlight,
+  assertCanChangeLegFlight,
+} from '../../model/policy/rotation.policy';
 
 export class AttachFlightToLegCommand {
   constructor(
@@ -38,9 +37,7 @@ export class AttachFlightToLegHandler implements ICommandHandler<AttachFlightToL
       throw new RotationNotFoundError();
     }
 
-    if (!acceptsFlightChanges(rotation.status)) {
-      throw new RotationNotActiveError();
-    }
+    assertCanChangeLegFlight(rotation.status);
 
     const leg = rotation.legs.find((candidate) => candidate.id === legId);
     if (!leg) {
@@ -53,11 +50,7 @@ export class AttachFlightToLegHandler implements ICommandHandler<AttachFlightToL
 
     const flight = await this.queryBus.execute(new GetFlightQuery(flightId));
 
-    if (!isFlightPreCheckIn(flight.status)) {
-      throw new FlightNotAttachableError(
-        'Only a flight that has not checked in yet can be attached to a leg.',
-      );
-    }
+    assertCanAttachFlight(flight.status);
 
     if (flight.operator.id !== rotation.operatorId) {
       throw new FlightNotAttachableError(

@@ -6,7 +6,7 @@ import {
   JwtUser,
 } from '../../../modules/auth/infra/http/request/jwt-user.dto';
 import { CannotUseTokenTypeError } from '../../../modules/auth/model/error/auth.error';
-import { SessionClient } from '../../../modules/auth/model/session-client';
+import { SessionClient } from '../../../modules/auth/model/session-client.model';
 
 export const JWT_ALGORITHM = 'ES256';
 

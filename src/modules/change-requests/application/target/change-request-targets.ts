@@ -4,7 +4,7 @@ import {
   AirportSummaries,
   ChangeRequestTarget,
   ChangeRequestTargetMap,
-} from '../../model/change-request-target';
+} from '../../model/change-request-target.model';
 import {
   AnyChangeRequest,
   ChangeRequest,

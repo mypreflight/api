@@ -15,10 +15,8 @@ import { Coordinates } from '../../../../airports/model/airport.model';
 import { CityRef } from '../../../../airports/model/city.model';
 import { AircraftCabinLayout } from '../../../model/cabin-layout.model';
 import { HOLD_VARIANT_IDS } from '../../../../manifest/data/hold-identifiers';
-import {
-  CountryRef,
-  toCountryRef,
-} from '../../../../countries/model/country.model';
+import { CountryRef } from '../../../../countries/model/country.model';
+import { toCountryRef } from '../../../../countries/model/mapper/country.mapper';
 
 export class CreateAircraftRequest {
   @ApiProperty({

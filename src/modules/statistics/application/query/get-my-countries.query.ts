@@ -1,7 +1,7 @@
 import { IQueryHandler, Query, QueryHandler } from '@nestjs/cqrs';
 import { UserCountryVisitRepository } from '../../infra/database/user-country-visit.repository';
 import { GetMyCountriesResponse } from '../../model/statistics.model';
-import { findCountryOrThrow } from '../../../countries/model/country.model';
+import { findCountryOrThrow } from '../../../countries/model/mapper/country.mapper';
 
 export class GetMyCountriesQuery extends Query<GetMyCountriesResponse> {
   constructor(public readonly userId: string) {
