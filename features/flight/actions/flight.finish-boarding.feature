@@ -647,7 +647,8 @@ Feature: Finish flight boarding
             "atc": 0,
             "wxx": 0,
             "extra": 0,
-            "tankering": 0
+            "tankering": 0,
+            "averageFuelFlow": 10.76
           }
         }
       ]
