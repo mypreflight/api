@@ -19,6 +19,7 @@ import {
   WeatherReport,
 } from './flight-plan/ofp';
 import { hashOf } from './flight-plan/ofp/text';
+import { SeededFuelPlan } from './flight-plan/fuel-plan';
 import {
   distanceNm,
   divertedPath,
@@ -391,6 +392,31 @@ function ofpInput(flight: FlightWithOfpContext, navlog: Navlog): OfpInput {
   };
 }
 
+async function fileFuelPlan(
+  tx: Prisma.TransactionClient,
+  flight: FlightWithOfpContext,
+  fuelPlan: SeededFuelPlan,
+): Promise<void> {
+  const { alternateLegs, impacts, stepClimbs, ...figures } = fuelPlan;
+  const alternates = airportsOf(flight, AirportType.DestinationAlternate)
+    .filter((airport) => airport.icaoCode in alternateLegs)
+    .map((airport, index) => ({
+      airportId: airport.id,
+      ordinal: index + 1,
+      ...alternateLegs[airport.icaoCode],
+    }));
+
+  await tx.flightFuelPlan.create({
+    data: {
+      flightId: flight.id,
+      ...figures,
+      stepClimbs: stepClimbs as unknown as Prisma.InputJsonValue,
+      alternates: { createMany: { data: alternates } },
+      impacts: { createMany: { data: impacts } },
+    },
+  });
+}
+
 async function fileNavlog(
   tx: Prisma.TransactionClient,
   flight: FlightWithContext,
@@ -401,6 +427,10 @@ async function fileNavlog(
     include: ofpContext,
   });
   const texts = ofpTexts(ofpInput(context, navlog));
+
+  if (navlog.fuelPlan !== null) {
+    await fileFuelPlan(tx, context, navlog.fuelPlan);
+  }
 
   await tx.flight.update({
     where: { id: flight.id },

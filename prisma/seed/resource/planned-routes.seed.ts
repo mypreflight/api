@@ -2143,6 +2143,10 @@ const DLH82_ETOPS_POINTS = [
     posLong: -21.20675,
     elapsedSeconds: 10869,
     condition: 'DX',
+    fuelCritical: 11220,
+    fuelDiversionBurn: 9240,
+    diversionSeconds: 4620,
+    diversionAltitude: 10000,
     diversions: [EINN],
   },
   {
@@ -2154,6 +2158,10 @@ const DLH82_ETOPS_POINTS = [
     posLong: -34.448031,
     elapsedSeconds: 14817,
     condition: 'DX',
+    fuelCritical: 21100,
+    fuelDiversionBurn: 18360,
+    diversionSeconds: 9180,
+    diversionAltitude: 10000,
     diversions: [EINN, CYQX],
   },
   {
@@ -2165,9 +2173,41 @@ const DLH82_ETOPS_POINTS = [
     posLong: -44.924689,
     elapsedSeconds: 17868,
     condition: 'DX',
+    fuelCritical: 12640,
+    fuelDiversionBurn: 10560,
+    diversionSeconds: 5280,
+    diversionAltitude: 10000,
     diversions: [CYQX],
   },
 ];
+
+function navlogFuelAt(
+  elapsedSeconds: number,
+  key: 'fuelPlannedOnBoard' | 'fuelMinimumOnBoard',
+): number | null {
+  const next = DLH82_FIXES.findIndex(
+    (fix) => fix.elapsedSeconds >= elapsedSeconds,
+  );
+
+  if (next < 1) {
+    return null;
+  }
+
+  const before = DLH82_FIXES[next - 1];
+  const after = DLH82_FIXES[next];
+  const from = before[key];
+  const to = after[key];
+
+  if (from === null || to === null) {
+    return null;
+  }
+
+  const ratio =
+    (elapsedSeconds - before.elapsedSeconds) /
+    (after.elapsedSeconds - before.elapsedSeconds);
+
+  return Math.round(from + (to - from) * ratio);
+}
 
 const DLH82_ETOPS_AIRPORTS = [
   {
@@ -2391,6 +2431,14 @@ export async function loadPlannedRoutes(
       data: {
         flightId: DLH82,
         ...data,
+        fuelEstimatedOnBoard: navlogFuelAt(
+          data.elapsedSeconds,
+          'fuelPlannedOnBoard',
+        ),
+        fuelMinimumOnBoard: navlogFuelAt(
+          data.elapsedSeconds,
+          'fuelMinimumOnBoard',
+        ),
         diversionAirports: {
           create: diversions.map((airportId, ordinal) => ({
             airportId,

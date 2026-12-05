@@ -28,7 +28,15 @@ Feature: Read the ETOPS briefing of a flight
                   "airportId": "2f1c5a84-6d3b-4e77-9a12-8c5b3e9d4f60",
                   "ordinal": 1
                 }
-              ]
+              ],
+              "fuel": {
+                "estimatedOnBoard": 31921,
+                "minimumOnBoard": 29782,
+                "critical": 11220,
+                "diversionBurn": 9240,
+                "diversionSeconds": 4620,
+                "diversionAltitude": 10000
+              }
             },
             {
               "kind": "equal_time",
@@ -50,7 +58,15 @@ Feature: Read the ETOPS briefing of a flight
                   "airportId": "8b47e2d1-3f96-4c58-b0a7-6d2e9f1c4a83",
                   "ordinal": 2
                 }
-              ]
+              ],
+              "fuel": {
+                "estimatedOnBoard": 26161,
+                "minimumOnBoard": 24022,
+                "critical": 21100,
+                "diversionBurn": 18360,
+                "diversionSeconds": 9180,
+                "diversionAltitude": 10000
+              }
             },
             {
               "kind": "exit",
@@ -68,7 +84,15 @@ Feature: Read the ETOPS briefing of a flight
                   "airportId": "8b47e2d1-3f96-4c58-b0a7-6d2e9f1c4a83",
                   "ordinal": 1
                 }
-              ]
+              ],
+              "fuel": {
+                "estimatedOnBoard": 21882,
+                "minimumOnBoard": 19743,
+                "critical": 12640,
+                "diversionBurn": 10560,
+                "diversionSeconds": 5280,
+                "diversionAltitude": 10000
+              }
             }
           ],
           "airports": [
@@ -5356,6 +5380,121 @@ Feature: Read the ETOPS briefing of a flight
                   "longitude": -52
                 }
               ]
+            }
+          ]
+        },
+        "fuelPlan": {
+          "costIndex": 30,
+          "initialAltitude": 36000,
+          "stepClimbs": [
+            {
+              "ident": "EDDF",
+              "altitude": 36000
+            },
+            {
+              "ident": "MALOT",
+              "altitude": 37000
+            },
+            {
+              "ident": "TUDEP",
+              "altitude": 40000
+            }
+          ],
+          "averageWindComponent": -43,
+          "routeDistanceNm": 3421,
+          "airDistanceNm": 3779,
+          "alternates": [
+            {
+              "airportId": "c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3",
+              "ordinal": 1,
+              "distanceNm": 187,
+              "airDistanceNm": 183,
+              "cruiseAltitude": 30000,
+              "timeSeconds": 2010,
+              "burnKg": 3546,
+              "averageWindComponent": 10
+            }
+          ],
+          "impacts": [
+            {
+              "kind": "level_minus_6000",
+              "timeSeconds": 29582,
+              "timeDifferenceSeconds": -96,
+              "tripBurnKg": 43796,
+              "burnDifferenceKg": 1026,
+              "rampFuelKg": 52712,
+              "initialAltitude": 30000,
+              "costIndex": 30
+            },
+            {
+              "kind": "level_minus_4000",
+              "timeSeconds": 29614,
+              "timeDifferenceSeconds": -64,
+              "tripBurnKg": 43369,
+              "burnDifferenceKg": 599,
+              "rampFuelKg": 52272,
+              "initialAltitude": 32000,
+              "costIndex": 30
+            },
+            {
+              "kind": "level_minus_2000",
+              "timeSeconds": 29647,
+              "timeDifferenceSeconds": -31,
+              "tripBurnKg": 43027,
+              "burnDifferenceKg": 257,
+              "rampFuelKg": 51920,
+              "initialAltitude": 34000,
+              "costIndex": 30
+            },
+            {
+              "kind": "level_plus_2000",
+              "timeSeconds": 29705,
+              "timeDifferenceSeconds": 27,
+              "tripBurnKg": 42599,
+              "burnDifferenceKg": -171,
+              "rampFuelKg": 51479,
+              "initialAltitude": 38000,
+              "costIndex": 30
+            },
+            {
+              "kind": "cost_index_higher",
+              "timeSeconds": 29441,
+              "timeDifferenceSeconds": -237,
+              "tripBurnKg": 43283,
+              "burnDifferenceKg": 513,
+              "rampFuelKg": 52183,
+              "initialAltitude": 36000,
+              "costIndex": 100
+            },
+            {
+              "kind": "cost_index_lower",
+              "timeSeconds": 30123,
+              "timeDifferenceSeconds": 445,
+              "tripBurnKg": 41915,
+              "burnDifferenceKg": -855,
+              "rampFuelKg": 50774,
+              "initialAltitude": 36000,
+              "costIndex": 0
+            },
+            {
+              "kind": "zero_fuel_weight_plus_1000",
+              "timeSeconds": 29690,
+              "timeDifferenceSeconds": 12,
+              "tripBurnKg": 43059,
+              "burnDifferenceKg": 289,
+              "rampFuelKg": 51953,
+              "initialAltitude": 36000,
+              "costIndex": 30
+            },
+            {
+              "kind": "zero_fuel_weight_minus_1000",
+              "timeSeconds": 29667,
+              "timeDifferenceSeconds": -11,
+              "tripBurnKg": 42498,
+              "burnDifferenceKg": -272,
+              "rampFuelKg": 51375,
+              "initialAltitude": 36000,
+              "costIndex": 30
             }
           ]
         }
@@ -5391,7 +5530,15 @@ Feature: Read the ETOPS briefing of a flight
                   "airportId": "2f1c5a84-6d3b-4e77-9a12-8c5b3e9d4f60",
                   "ordinal": 1
                 }
-              ]
+              ],
+              "fuel": {
+                "estimatedOnBoard": 31921,
+                "minimumOnBoard": 29782,
+                "critical": 11220,
+                "diversionBurn": 9240,
+                "diversionSeconds": 4620,
+                "diversionAltitude": 10000
+              }
             },
             {
               "kind": "equal_time",
@@ -5413,7 +5560,15 @@ Feature: Read the ETOPS briefing of a flight
                   "airportId": "8b47e2d1-3f96-4c58-b0a7-6d2e9f1c4a83",
                   "ordinal": 2
                 }
-              ]
+              ],
+              "fuel": {
+                "estimatedOnBoard": 26161,
+                "minimumOnBoard": 24022,
+                "critical": 21100,
+                "diversionBurn": 18360,
+                "diversionSeconds": 9180,
+                "diversionAltitude": 10000
+              }
             },
             {
               "kind": "exit",
@@ -5431,7 +5586,15 @@ Feature: Read the ETOPS briefing of a flight
                   "airportId": "8b47e2d1-3f96-4c58-b0a7-6d2e9f1c4a83",
                   "ordinal": 1
                 }
-              ]
+              ],
+              "fuel": {
+                "estimatedOnBoard": 21882,
+                "minimumOnBoard": 19743,
+                "critical": 12640,
+                "diversionBurn": 10560,
+                "diversionSeconds": 5280,
+                "diversionAltitude": 10000
+              }
             }
           ],
           "airports": [
@@ -10719,6 +10882,121 @@ Feature: Read the ETOPS briefing of a flight
                   "longitude": -52
                 }
               ]
+            }
+          ]
+        },
+        "fuelPlan": {
+          "costIndex": 30,
+          "initialAltitude": 36000,
+          "stepClimbs": [
+            {
+              "ident": "EDDF",
+              "altitude": 36000
+            },
+            {
+              "ident": "MALOT",
+              "altitude": 37000
+            },
+            {
+              "ident": "TUDEP",
+              "altitude": 40000
+            }
+          ],
+          "averageWindComponent": -43,
+          "routeDistanceNm": 3421,
+          "airDistanceNm": 3779,
+          "alternates": [
+            {
+              "airportId": "c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3",
+              "ordinal": 1,
+              "distanceNm": 187,
+              "airDistanceNm": 183,
+              "cruiseAltitude": 30000,
+              "timeSeconds": 2010,
+              "burnKg": 3546,
+              "averageWindComponent": 10
+            }
+          ],
+          "impacts": [
+            {
+              "kind": "level_minus_6000",
+              "timeSeconds": 29582,
+              "timeDifferenceSeconds": -96,
+              "tripBurnKg": 43796,
+              "burnDifferenceKg": 1026,
+              "rampFuelKg": 52712,
+              "initialAltitude": 30000,
+              "costIndex": 30
+            },
+            {
+              "kind": "level_minus_4000",
+              "timeSeconds": 29614,
+              "timeDifferenceSeconds": -64,
+              "tripBurnKg": 43369,
+              "burnDifferenceKg": 599,
+              "rampFuelKg": 52272,
+              "initialAltitude": 32000,
+              "costIndex": 30
+            },
+            {
+              "kind": "level_minus_2000",
+              "timeSeconds": 29647,
+              "timeDifferenceSeconds": -31,
+              "tripBurnKg": 43027,
+              "burnDifferenceKg": 257,
+              "rampFuelKg": 51920,
+              "initialAltitude": 34000,
+              "costIndex": 30
+            },
+            {
+              "kind": "level_plus_2000",
+              "timeSeconds": 29705,
+              "timeDifferenceSeconds": 27,
+              "tripBurnKg": 42599,
+              "burnDifferenceKg": -171,
+              "rampFuelKg": 51479,
+              "initialAltitude": 38000,
+              "costIndex": 30
+            },
+            {
+              "kind": "cost_index_higher",
+              "timeSeconds": 29441,
+              "timeDifferenceSeconds": -237,
+              "tripBurnKg": 43283,
+              "burnDifferenceKg": 513,
+              "rampFuelKg": 52183,
+              "initialAltitude": 36000,
+              "costIndex": 100
+            },
+            {
+              "kind": "cost_index_lower",
+              "timeSeconds": 30123,
+              "timeDifferenceSeconds": 445,
+              "tripBurnKg": 41915,
+              "burnDifferenceKg": -855,
+              "rampFuelKg": 50774,
+              "initialAltitude": 36000,
+              "costIndex": 0
+            },
+            {
+              "kind": "zero_fuel_weight_plus_1000",
+              "timeSeconds": 29690,
+              "timeDifferenceSeconds": 12,
+              "tripBurnKg": 43059,
+              "burnDifferenceKg": 289,
+              "rampFuelKg": 51953,
+              "initialAltitude": 36000,
+              "costIndex": 30
+            },
+            {
+              "kind": "zero_fuel_weight_minus_1000",
+              "timeSeconds": 29667,
+              "timeDifferenceSeconds": -11,
+              "tripBurnKg": 42498,
+              "burnDifferenceKg": -272,
+              "rampFuelKg": 51375,
+              "initialAltitude": 36000,
+              "costIndex": 30
             }
           ]
         }
@@ -10754,7 +11032,15 @@ Feature: Read the ETOPS briefing of a flight
                   "airportId": "2f1c5a84-6d3b-4e77-9a12-8c5b3e9d4f60",
                   "ordinal": 1
                 }
-              ]
+              ],
+              "fuel": {
+                "estimatedOnBoard": 31921,
+                "minimumOnBoard": 29782,
+                "critical": 11220,
+                "diversionBurn": 9240,
+                "diversionSeconds": 4620,
+                "diversionAltitude": 10000
+              }
             },
             {
               "kind": "equal_time",
@@ -10776,7 +11062,15 @@ Feature: Read the ETOPS briefing of a flight
                   "airportId": "8b47e2d1-3f96-4c58-b0a7-6d2e9f1c4a83",
                   "ordinal": 2
                 }
-              ]
+              ],
+              "fuel": {
+                "estimatedOnBoard": 26161,
+                "minimumOnBoard": 24022,
+                "critical": 21100,
+                "diversionBurn": 18360,
+                "diversionSeconds": 9180,
+                "diversionAltitude": 10000
+              }
             },
             {
               "kind": "exit",
@@ -10794,7 +11088,15 @@ Feature: Read the ETOPS briefing of a flight
                   "airportId": "8b47e2d1-3f96-4c58-b0a7-6d2e9f1c4a83",
                   "ordinal": 1
                 }
-              ]
+              ],
+              "fuel": {
+                "estimatedOnBoard": 21882,
+                "minimumOnBoard": 19743,
+                "critical": 12640,
+                "diversionBurn": 10560,
+                "diversionSeconds": 5280,
+                "diversionAltitude": 10000
+              }
             }
           ],
           "airports": [
@@ -16082,6 +16384,121 @@ Feature: Read the ETOPS briefing of a flight
                   "longitude": -52
                 }
               ]
+            }
+          ]
+        },
+        "fuelPlan": {
+          "costIndex": 30,
+          "initialAltitude": 36000,
+          "stepClimbs": [
+            {
+              "ident": "EDDF",
+              "altitude": 36000
+            },
+            {
+              "ident": "MALOT",
+              "altitude": 37000
+            },
+            {
+              "ident": "TUDEP",
+              "altitude": 40000
+            }
+          ],
+          "averageWindComponent": -43,
+          "routeDistanceNm": 3421,
+          "airDistanceNm": 3779,
+          "alternates": [
+            {
+              "airportId": "c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3",
+              "ordinal": 1,
+              "distanceNm": 187,
+              "airDistanceNm": 183,
+              "cruiseAltitude": 30000,
+              "timeSeconds": 2010,
+              "burnKg": 3546,
+              "averageWindComponent": 10
+            }
+          ],
+          "impacts": [
+            {
+              "kind": "level_minus_6000",
+              "timeSeconds": 29582,
+              "timeDifferenceSeconds": -96,
+              "tripBurnKg": 43796,
+              "burnDifferenceKg": 1026,
+              "rampFuelKg": 52712,
+              "initialAltitude": 30000,
+              "costIndex": 30
+            },
+            {
+              "kind": "level_minus_4000",
+              "timeSeconds": 29614,
+              "timeDifferenceSeconds": -64,
+              "tripBurnKg": 43369,
+              "burnDifferenceKg": 599,
+              "rampFuelKg": 52272,
+              "initialAltitude": 32000,
+              "costIndex": 30
+            },
+            {
+              "kind": "level_minus_2000",
+              "timeSeconds": 29647,
+              "timeDifferenceSeconds": -31,
+              "tripBurnKg": 43027,
+              "burnDifferenceKg": 257,
+              "rampFuelKg": 51920,
+              "initialAltitude": 34000,
+              "costIndex": 30
+            },
+            {
+              "kind": "level_plus_2000",
+              "timeSeconds": 29705,
+              "timeDifferenceSeconds": 27,
+              "tripBurnKg": 42599,
+              "burnDifferenceKg": -171,
+              "rampFuelKg": 51479,
+              "initialAltitude": 38000,
+              "costIndex": 30
+            },
+            {
+              "kind": "cost_index_higher",
+              "timeSeconds": 29441,
+              "timeDifferenceSeconds": -237,
+              "tripBurnKg": 43283,
+              "burnDifferenceKg": 513,
+              "rampFuelKg": 52183,
+              "initialAltitude": 36000,
+              "costIndex": 100
+            },
+            {
+              "kind": "cost_index_lower",
+              "timeSeconds": 30123,
+              "timeDifferenceSeconds": 445,
+              "tripBurnKg": 41915,
+              "burnDifferenceKg": -855,
+              "rampFuelKg": 50774,
+              "initialAltitude": 36000,
+              "costIndex": 0
+            },
+            {
+              "kind": "zero_fuel_weight_plus_1000",
+              "timeSeconds": 29690,
+              "timeDifferenceSeconds": 12,
+              "tripBurnKg": 43059,
+              "burnDifferenceKg": 289,
+              "rampFuelKg": 51953,
+              "initialAltitude": 36000,
+              "costIndex": 30
+            },
+            {
+              "kind": "zero_fuel_weight_minus_1000",
+              "timeSeconds": 29667,
+              "timeDifferenceSeconds": -11,
+              "tripBurnKg": 42498,
+              "burnDifferenceKg": -272,
+              "rampFuelKg": 51375,
+              "initialAltitude": 36000,
+              "costIndex": 30
             }
           ]
         }
@@ -16117,7 +16534,15 @@ Feature: Read the ETOPS briefing of a flight
                   "airportId": "2f1c5a84-6d3b-4e77-9a12-8c5b3e9d4f60",
                   "ordinal": 1
                 }
-              ]
+              ],
+              "fuel": {
+                "estimatedOnBoard": 31921,
+                "minimumOnBoard": 29782,
+                "critical": 11220,
+                "diversionBurn": 9240,
+                "diversionSeconds": 4620,
+                "diversionAltitude": 10000
+              }
             },
             {
               "kind": "equal_time",
@@ -16139,7 +16564,15 @@ Feature: Read the ETOPS briefing of a flight
                   "airportId": "8b47e2d1-3f96-4c58-b0a7-6d2e9f1c4a83",
                   "ordinal": 2
                 }
-              ]
+              ],
+              "fuel": {
+                "estimatedOnBoard": 26161,
+                "minimumOnBoard": 24022,
+                "critical": 21100,
+                "diversionBurn": 18360,
+                "diversionSeconds": 9180,
+                "diversionAltitude": 10000
+              }
             },
             {
               "kind": "exit",
@@ -16157,7 +16590,15 @@ Feature: Read the ETOPS briefing of a flight
                   "airportId": "8b47e2d1-3f96-4c58-b0a7-6d2e9f1c4a83",
                   "ordinal": 1
                 }
-              ]
+              ],
+              "fuel": {
+                "estimatedOnBoard": 21882,
+                "minimumOnBoard": 19743,
+                "critical": 12640,
+                "diversionBurn": 10560,
+                "diversionSeconds": 5280,
+                "diversionAltitude": 10000
+              }
             }
           ],
           "airports": [
@@ -21447,8 +21888,160 @@ Feature: Read the ETOPS briefing of a flight
               ]
             }
           ]
+        },
+        "fuelPlan": {
+          "costIndex": 30,
+          "initialAltitude": 36000,
+          "stepClimbs": [
+            {
+              "ident": "EDDF",
+              "altitude": 36000
+            },
+            {
+              "ident": "MALOT",
+              "altitude": 37000
+            },
+            {
+              "ident": "TUDEP",
+              "altitude": 40000
+            }
+          ],
+          "averageWindComponent": -43,
+          "routeDistanceNm": 3421,
+          "airDistanceNm": 3779,
+          "alternates": [
+            {
+              "airportId": "c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3",
+              "ordinal": 1,
+              "distanceNm": 187,
+              "airDistanceNm": 183,
+              "cruiseAltitude": 30000,
+              "timeSeconds": 2010,
+              "burnKg": 3546,
+              "averageWindComponent": 10
+            }
+          ],
+          "impacts": [
+            {
+              "kind": "level_minus_6000",
+              "timeSeconds": 29582,
+              "timeDifferenceSeconds": -96,
+              "tripBurnKg": 43796,
+              "burnDifferenceKg": 1026,
+              "rampFuelKg": 52712,
+              "initialAltitude": 30000,
+              "costIndex": 30
+            },
+            {
+              "kind": "level_minus_4000",
+              "timeSeconds": 29614,
+              "timeDifferenceSeconds": -64,
+              "tripBurnKg": 43369,
+              "burnDifferenceKg": 599,
+              "rampFuelKg": 52272,
+              "initialAltitude": 32000,
+              "costIndex": 30
+            },
+            {
+              "kind": "level_minus_2000",
+              "timeSeconds": 29647,
+              "timeDifferenceSeconds": -31,
+              "tripBurnKg": 43027,
+              "burnDifferenceKg": 257,
+              "rampFuelKg": 51920,
+              "initialAltitude": 34000,
+              "costIndex": 30
+            },
+            {
+              "kind": "level_plus_2000",
+              "timeSeconds": 29705,
+              "timeDifferenceSeconds": 27,
+              "tripBurnKg": 42599,
+              "burnDifferenceKg": -171,
+              "rampFuelKg": 51479,
+              "initialAltitude": 38000,
+              "costIndex": 30
+            },
+            {
+              "kind": "cost_index_higher",
+              "timeSeconds": 29441,
+              "timeDifferenceSeconds": -237,
+              "tripBurnKg": 43283,
+              "burnDifferenceKg": 513,
+              "rampFuelKg": 52183,
+              "initialAltitude": 36000,
+              "costIndex": 100
+            },
+            {
+              "kind": "cost_index_lower",
+              "timeSeconds": 30123,
+              "timeDifferenceSeconds": 445,
+              "tripBurnKg": 41915,
+              "burnDifferenceKg": -855,
+              "rampFuelKg": 50774,
+              "initialAltitude": 36000,
+              "costIndex": 0
+            },
+            {
+              "kind": "zero_fuel_weight_plus_1000",
+              "timeSeconds": 29690,
+              "timeDifferenceSeconds": 12,
+              "tripBurnKg": 43059,
+              "burnDifferenceKg": 289,
+              "rampFuelKg": 51953,
+              "initialAltitude": 36000,
+              "costIndex": 30
+            },
+            {
+              "kind": "zero_fuel_weight_minus_1000",
+              "timeSeconds": 29667,
+              "timeDifferenceSeconds": -11,
+              "tripBurnKg": 42498,
+              "burnDifferenceKg": -272,
+              "rampFuelKg": 51375,
+              "initialAltitude": 36000,
+              "costIndex": 30
+            }
+          ]
         }
       }
+      """
+
+  Scenario: As anyone I read the alternates of a plan in its order, the planned alternate first
+    When I send a "GET" request to "/api/v1/flight/3c8ba7a7-1085-423c-8cc3-d51f5ab0cd05/etops-briefing"
+    Then the response status should be 200
+    And the response body property "fuelPlan.alternates" should contain:
+      """json
+      [
+        {
+          "airportId": "c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3",
+          "ordinal": 1,
+          "distanceNm": 187,
+          "airDistanceNm": 183,
+          "cruiseAltitude": 30000,
+          "timeSeconds": 2010,
+          "burnKg": 3546,
+          "averageWindComponent": 10
+        },
+        {
+          "airportId": "e764251b-bb25-4e8b-8cc7-11b0397b4554",
+          "ordinal": 2,
+          "distanceNm": 100,
+          "airDistanceNm": 104,
+          "cruiseAltitude": 16000,
+          "timeSeconds": 1523,
+          "burnKg": 2280,
+          "averageWindComponent": -15
+        }
+      ]
+      """
+
+  Scenario: As anyone a flight whose plan carried no fuel figures has no fuel plan
+    When I send a "GET" request to "/api/v1/flight/e8e17e59-67d7-4a6c-a0bd-425ffa6bed66/etops-briefing"
+    Then the response status should be 200
+    And the response body property "fuelPlan" should contain:
+      """json
+      null
       """
 
   Scenario: As anyone a flight with no imported plan has no briefing

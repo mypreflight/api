@@ -5,6 +5,7 @@ import {
 } from '../../../model/etops.model';
 import { PlannedRouteResponse } from './planned-route.dto';
 import { FlightOceanicCrossingResponse } from './oceanic-crossing.dto';
+import { FuelPlanResponse } from '../../../model/fuel-plan.model';
 
 export class EtopsPlanResponse {
   @ApiPropertyOptional({
@@ -77,4 +78,12 @@ export class EtopsBriefingResponse {
     type: FlightOceanicCrossingResponse,
   })
   oceanicCrossing!: FlightOceanicCrossingResponse;
+
+  @ApiPropertyOptional({
+    description:
+      'Cruise figures, alternate legs and fuel impacts of the plan, or null for a flight whose plan carried none of them',
+    type: FuelPlanResponse,
+    nullable: true,
+  })
+  fuelPlan!: FuelPlanResponse | null;
 }

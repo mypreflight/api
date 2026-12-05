@@ -5412,6 +5412,14 @@ async function createFrankfurtToJfkFlight(
       airportType: AirportType.Destination,
     },
   });
+
+  await tx.airportsOnFlights.create({
+    data: {
+      airport: { connect: { id: 'c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3' } }, // Boston Logan Intl
+      flight: { connect: { id: flight.id } },
+      airportType: AirportType.DestinationAlternate,
+    },
+  });
 }
 
 /**

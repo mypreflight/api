@@ -25,10 +25,12 @@ export class GetEtopsBriefingAction {
   @ApiOperation({
     summary: 'Retrieve the ETOPS briefing of a flight',
     description:
-      'Returns the ETOPS plan with its points and airports, the planned route and the oceanic ' +
-      'crossing, in one document drawable as it stands. <br />' +
+      'Returns the ETOPS plan with its points and airports, the planned route, the oceanic ' +
+      'crossing and the fuel plan, in one document drawable as it stands. <br />' +
       '**NOTE:** A flight imported from a plan that does not fly ETOPS reports its route and ' +
       'crossing and no ETOPS section. <br />' +
+      '**NOTE:** A flight whose plan carried no cruise figures, alternate legs or fuel impacts ' +
+      'reports no fuel plan. <br />' +
       '**NOTE:** A flight with no imported flight plan is reported as not found.',
   })
   @ApiParam({

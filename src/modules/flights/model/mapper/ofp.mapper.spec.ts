@@ -1,5 +1,12 @@
 import { OperationalFlightPlan } from '../../../../core/provider/simbrief/type/simbrief.types';
-import { readOfpMassUnit, toKilograms, toTons } from './ofp.mapper';
+import {
+  readOfpInteger,
+  readOfpMass,
+  readOfpMassUnit,
+  readOfpNumber,
+  toKilograms,
+  toTons,
+} from './ofp.mapper';
 import { OfpMassUnit } from '../ofp.model';
 
 function plan(units?: string): OperationalFlightPlan {
@@ -56,5 +63,45 @@ describe('toTons', () => {
 
   it('leaves a mass already published in kilograms', () => {
     expect(toTons(71636, OfpMassUnit.Kilograms)).toBe(71.636);
+  });
+});
+
+describe('readOfpNumber', () => {
+  it('reads a number the plan writes as text', () => {
+    expect(readOfpNumber('0.82')).toBe(0.82);
+    expect(readOfpNumber('-38')).toBe(-38);
+  });
+
+  it('reads a value the plan leaves out, writes empty or cannot be read as null', () => {
+    expect(readOfpNumber(undefined)).toBeNull();
+    expect(readOfpNumber({})).toBeNull();
+    expect(readOfpNumber('')).toBeNull();
+    expect(readOfpNumber('  ')).toBeNull();
+    expect(readOfpNumber('AUTO')).toBeNull();
+  });
+});
+
+describe('readOfpInteger', () => {
+  it('rounds a number to the whole unit', () => {
+    expect(readOfpInteger('9179.6')).toBe(9180);
+  });
+
+  it('reads a value the plan writes empty as null', () => {
+    expect(readOfpInteger({})).toBeNull();
+  });
+});
+
+describe('readOfpMass', () => {
+  it('converts a mass published in pounds to whole kilograms', () => {
+    expect(readOfpMass('7818', OfpMassUnit.Pounds)).toBe(3546);
+  });
+
+  it('leaves a mass already published in kilograms', () => {
+    expect(readOfpMass('3546', OfpMassUnit.Kilograms)).toBe(3546);
+  });
+
+  it('reads a mass the plan leaves out or writes empty as null, not zero', () => {
+    expect(readOfpMass(undefined, OfpMassUnit.Kilograms)).toBeNull();
+    expect(readOfpMass({}, OfpMassUnit.Pounds)).toBeNull();
   });
 });

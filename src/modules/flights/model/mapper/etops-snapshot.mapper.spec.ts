@@ -6,6 +6,9 @@ import {
 } from './etops-snapshot.mapper';
 import { thresholdRingDistanceNm } from '../calculation/etops.calculation';
 import { EtopsPointKind } from '../etops.model';
+import { OfpMassUnit } from '../ofp.model';
+
+const KGS = OfpMassUnit.Kilograms;
 
 const airportIds: Record<string, string> = {
   CYYT: 'id-cyyt',
@@ -55,7 +58,7 @@ const referenceEtops: Etops = {
 
 describe('ETOPS point mapping', () => {
   it('reads the entry position from the fix, not from its adequate airport', () => {
-    const [entry] = mapEtopsPoints(referenceEtops, resolveAirportId);
+    const [entry] = mapEtopsPoints(referenceEtops, resolveAirportId, KGS);
 
     expect(entry.kind).toBe(EtopsPointKind.Entry);
     expect(entry.position.latitude).toBeCloseTo(51.754917, 5);
@@ -63,7 +66,7 @@ describe('ETOPS point mapping', () => {
   });
 
   it('names the adequate airport and the diversion airport apart at the entry point', () => {
-    const [entry] = mapEtopsPoints(referenceEtops, resolveAirportId);
+    const [entry] = mapEtopsPoints(referenceEtops, resolveAirportId, KGS);
 
     expect(entry.adequateAirportId).toBe('id-cyyt');
     expect(entry.diversionAirports).toEqual([
@@ -72,7 +75,7 @@ describe('ETOPS point mapping', () => {
   });
 
   it('reads the equal-time point from its own position fields', () => {
-    const points = mapEtopsPoints(referenceEtops, resolveAirportId);
+    const points = mapEtopsPoints(referenceEtops, resolveAirportId, KGS);
     const etp = points.find((p) => p.kind === EtopsPointKind.EqualTime);
 
     expect(etp?.position.latitude).toBeCloseTo(52.095985, 5);
@@ -80,14 +83,14 @@ describe('ETOPS point mapping', () => {
   });
 
   it('gives the equal-time point no adequate airport', () => {
-    const points = mapEtopsPoints(referenceEtops, resolveAirportId);
+    const points = mapEtopsPoints(referenceEtops, resolveAirportId, KGS);
     const etp = points.find((p) => p.kind === EtopsPointKind.EqualTime);
 
     expect(etp?.adequateAirportId).toBeNull();
   });
 
   it('names both airports at the equal-time point', () => {
-    const points = mapEtopsPoints(referenceEtops, resolveAirportId);
+    const points = mapEtopsPoints(referenceEtops, resolveAirportId, KGS);
     const etp = points.find((p) => p.kind === EtopsPointKind.EqualTime);
 
     expect(etp?.diversionAirports).toEqual([
@@ -97,7 +100,7 @@ describe('ETOPS point mapping', () => {
   });
 
   it('gives every point a position', () => {
-    const points = mapEtopsPoints(referenceEtops, resolveAirportId);
+    const points = mapEtopsPoints(referenceEtops, resolveAirportId, KGS);
 
     expect(points).not.toHaveLength(0);
     for (const point of points) {
@@ -107,13 +110,13 @@ describe('ETOPS point mapping', () => {
   });
 
   it('stores the condition as published', () => {
-    const [entry] = mapEtopsPoints(referenceEtops, resolveAirportId);
+    const [entry] = mapEtopsPoints(referenceEtops, resolveAirportId, KGS);
 
     expect(entry.condition).toBe('DC');
   });
 
   it('collects nothing from a plan without an ETOPS section', () => {
-    expect(mapEtopsPoints(undefined, resolveAirportId)).toEqual([]);
+    expect(mapEtopsPoints(undefined, resolveAirportId, KGS)).toEqual([]);
   });
 
   it('orders more than one equal-time point as the plan numbers them', () => {
@@ -126,6 +129,7 @@ describe('ETOPS point mapping', () => {
         ],
       },
       resolveAirportId,
+      KGS,
     );
     const etps = points.filter((p) => p.kind === EtopsPointKind.EqualTime);
 
@@ -133,9 +137,120 @@ describe('ETOPS point mapping', () => {
   });
 });
 
+describe('ETOPS point fuel', () => {
+  const fueledEtops: Etops = {
+    ...referenceEtops,
+    entry: {
+      ...referenceEtops.entry,
+      est_fob: '31921',
+      min_fob: '29782',
+      critical_fuel: '11640',
+      div_burn: '8760',
+      div_time: '4740',
+      div_altitude: '10000',
+    },
+    equal_time_point: {
+      pos_lat: '52.095984771429',
+      pos_long: '-33.466876671682',
+      elapsed_time: '12186',
+      etops_condition: 'DC',
+      div_airport: [{ icao_code: 'CYQX' }, { icao_code: 'EINN' }],
+      est_fob: '26161',
+      min_fob: '24022',
+      critical_fuel: '22950',
+      div_burn: '20090',
+      div_time: '9900',
+      div_altitude: '10000',
+    },
+    exit: { ...referenceEtops.exit, est_fob: {}, min_fob: '19743' },
+  };
+
+  function pointOf(
+    etops: Etops,
+    kind: EtopsPointKind,
+    unit = OfpMassUnit.Kilograms,
+  ) {
+    return mapEtopsPoints(etops, resolveAirportId, unit).find(
+      (point) => point.kind === kind,
+    );
+  }
+
+  it('reads a threshold point its own fuel figures', () => {
+    expect(pointOf(fueledEtops, EtopsPointKind.Entry)?.fuel).toEqual({
+      estimatedOnBoard: 31921,
+      minimumOnBoard: 29782,
+      critical: 11640,
+      diversionBurn: 8760,
+      diversionSeconds: 4740,
+      diversionAltitude: 10000,
+    });
+  });
+
+  it('reads an equal-time point its own fuel figures', () => {
+    expect(pointOf(fueledEtops, EtopsPointKind.EqualTime)?.fuel).toEqual({
+      estimatedOnBoard: 26161,
+      minimumOnBoard: 24022,
+      critical: 22950,
+      diversionBurn: 20090,
+      diversionSeconds: 9900,
+      diversionAltitude: 10000,
+    });
+  });
+
+  it('reports a figure the plan leaves out or writes empty as null', () => {
+    expect(pointOf(fueledEtops, EtopsPointKind.Exit)?.fuel).toEqual({
+      estimatedOnBoard: null,
+      minimumOnBoard: 19743,
+      critical: null,
+      diversionBurn: null,
+      diversionSeconds: null,
+      diversionAltitude: null,
+    });
+  });
+
+  it('converts the fuel of a plan generated in pounds to kilograms', () => {
+    const fuel = pointOf(
+      fueledEtops,
+      EtopsPointKind.EqualTime,
+      OfpMassUnit.Pounds,
+    )?.fuel;
+
+    expect(fuel?.estimatedOnBoard).toBe(11866);
+    expect(fuel?.critical).toBe(10410);
+    expect(fuel?.diversionSeconds).toBe(9900);
+    expect(fuel?.diversionAltitude).toBe(10000);
+  });
+
+  it('gives a critical point of its own the fuel the plan publishes for it', () => {
+    const critical = pointOf(
+      {
+        ...referenceEtops,
+        critical_point: {
+          fix_type: 'CP',
+          pos_lat: '48.0',
+          pos_long: '-40.0',
+          elapsed_time: '11000',
+          est_fob: '28400',
+          critical_fuel: '21900',
+        },
+      },
+      EtopsPointKind.Critical,
+    );
+
+    expect(critical?.fuel).toEqual({
+      estimatedOnBoard: 28400,
+      minimumOnBoard: null,
+      critical: 21900,
+      diversionBurn: null,
+      diversionSeconds: null,
+      diversionAltitude: null,
+    });
+  });
+});
+
 describe('ETOPS critical point resolution', () => {
   it('marks the coinciding point rather than storing a second at the same position', () => {
-    const points = mapEtopsPoints(referenceEtops, resolveAirportId);
+    const points = mapEtopsPoints(referenceEtops, resolveAirportId, KGS);
 
     expect(points).toHaveLength(3);
     expect(points.filter((p) => p.isCritical)).toHaveLength(1);
@@ -156,6 +271,7 @@ describe('ETOPS critical point resolution', () => {
         },
       },
       resolveAirportId,
+      KGS,
     );
     const critical = points.find((p) => p.isCritical);
 
@@ -176,7 +292,7 @@ describe('ETOPS critical point resolution', () => {
         },
       },
     ]) {
-      const points = mapEtopsPoints(etops, resolveAirportId);
+      const points = mapEtopsPoints(etops, resolveAirportId, KGS);
 
       expect(points.filter((p) => p.isCritical)).toHaveLength(1);
     }
@@ -186,6 +302,7 @@ describe('ETOPS critical point resolution', () => {
     const points = mapEtopsPoints(
       { ...referenceEtops, critical_point: undefined },
       resolveAirportId,
+      KGS,
     );
 
     expect(points.filter((p) => p.isCritical)).toHaveLength(0);
