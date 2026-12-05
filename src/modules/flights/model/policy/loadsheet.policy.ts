@@ -9,6 +9,7 @@ import {
   InconsistentFuelBlockError,
   InconsistentPassengerBreakdownError,
   InvalidStatusToUpdateLoadsheetError,
+  NoPreliminaryLoadsheetToAcceptError,
   PayloadBelowLoadError,
 } from '../error/flight.error';
 
@@ -20,6 +21,14 @@ export function assertCanUpdatePreliminaryLoadsheet(
     { from: FlightStatus.Created, until: FlightStatus.Ready },
     InvalidStatusToUpdateLoadsheetError,
   );
+}
+
+export function assertFinalLoadsheetAvailable(
+  loadsheet: Loadsheet | null,
+): asserts loadsheet is Loadsheet {
+  if (loadsheet === null) {
+    throw new NoPreliminaryLoadsheetToAcceptError();
+  }
 }
 
 export function assertFuelBreakdownConsistent(loadsheet: Loadsheet): void {
