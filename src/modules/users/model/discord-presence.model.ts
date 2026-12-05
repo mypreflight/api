@@ -22,7 +22,7 @@ export class DiscordPresence {
   @ApiProperty({
     description:
       'Flight status with the time it is next due at, ready to show as the activity state',
-    example: 'Cruise, landing at 13:30 UTC',
+    example: 'Cruise, landing at 13:30z',
   })
   state!: string;
 

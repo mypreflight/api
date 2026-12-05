@@ -41,7 +41,7 @@ function flight(overrides: Partial<PresenceFlight> = {}): PresenceFlight {
 describe('buildDiscordPresence', () => {
   it('publishes the route, the estimated block window and both asset keys', () => {
     expect(buildDiscordPresence(flight())).toEqual({
-      state: 'Cruise, landing at 13:30 UTC',
+      state: 'Cruise, landing at 13:30z',
       details: 'Barcelona (BCN) -> New York (JFK)',
       startTimestamp: new Date('2026-08-13T11:40:00.000Z'),
       endTimestamp: new Date('2026-08-13T13:30:00.000Z'),
@@ -57,12 +57,12 @@ describe('buildDiscordPresence', () => {
   });
 
   it.each([
-    [FlightStatus.Created, 'Planned, takeoff at 12:00 UTC'],
-    [FlightStatus.Ready, 'Ready, takeoff at 12:00 UTC'],
-    [FlightStatus.CheckedIn, 'Checked in, takeoff at 12:00 UTC'],
-    [FlightStatus.BoardingStarted, 'Boarding, takeoff at 12:00 UTC'],
-    [FlightStatus.BoardingFinished, 'Boarding complete, takeoff at 12:00 UTC'],
-    [FlightStatus.TaxiingOut, 'Taxiing out, takeoff at 12:00 UTC'],
+    [FlightStatus.Created, 'Planned, takeoff at 12:00z'],
+    [FlightStatus.Ready, 'Ready, takeoff at 12:00z'],
+    [FlightStatus.CheckedIn, 'Checked in, takeoff at 12:00z'],
+    [FlightStatus.BoardingStarted, 'Boarding, takeoff at 12:00z'],
+    [FlightStatus.BoardingFinished, 'Boarding complete, takeoff at 12:00z'],
+    [FlightStatus.TaxiingOut, 'Taxiing out, takeoff at 12:00z'],
   ])('counts down to takeoff while %s', (status, expected) => {
     expect(buildDiscordPresence(flight({ status }))?.state).toBe(expected);
   });
@@ -86,7 +86,7 @@ describe('buildDiscordPresence', () => {
     );
 
     expect(presence).toMatchObject({
-      state: 'Ready, takeoff at 12:00 UTC',
+      state: 'Ready, takeoff at 12:00z',
       startTimestamp: new Date('2026-08-13T11:40:00.000Z'),
       endTimestamp: new Date('2026-08-13T13:30:00.000Z'),
     });
@@ -106,7 +106,7 @@ describe('buildDiscordPresence', () => {
     );
 
     expect(presence).toMatchObject({
-      state: 'Cruise, landing at 14:05 UTC',
+      state: 'Cruise, landing at 14:05z',
       endTimestamp: new Date('2026-08-13T14:05:00.000Z'),
     });
   });
