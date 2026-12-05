@@ -16,8 +16,8 @@ export function createValidationPipe(): ValidationPipe {
   });
 }
 
-export async function validateBody(dto: Type, body: unknown): Promise<void> {
-  await createValidationPipe().transform(body, {
+export async function validateBody<T>(dto: Type<T>, body: unknown): Promise<T> {
+  return createValidationPipe().transform(body, {
     type: 'body',
     metatype: dto,
   });
