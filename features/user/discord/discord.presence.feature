@@ -14,7 +14,7 @@ Feature: Read own Discord rich presence
     And the response body should contain:
       """json
       {
-        "state": "Checked in, takeoff at 13:15 UTC",
+        "state": "Checked in, takeoff at 13:15z",
         "details": "Boston (BOS) -> Philadelphia (PHL)",
         "startTimestamp": "2026-01-01T13:00:00.000Z",
         "endTimestamp": "2026-01-01T14:03:00.000Z",
@@ -39,7 +39,7 @@ Feature: Read own Discord rich presence
     And the response body should contain:
       """json
       {
-        "state": "Checked in, takeoff at 13:15 UTC",
+        "state": "Checked in, takeoff at 13:15z",
         "details": "Boston (BOS) -> Philadelphia (PHL)",
         "startTimestamp": "2026-01-01T13:00:00.000Z",
         "endTimestamp": "2026-01-01T14:03:00.000Z",
@@ -63,7 +63,7 @@ Feature: Read own Discord rich presence
     And the response body should contain:
       """json
       {
-        "state": "Ready, takeoff at 18:00 UTC",
+        "state": "Ready, takeoff at 18:00z",
         "details": "New York (JFK) -> Frankfurt (FRA)",
         "startTimestamp": "2026-01-02T17:40:00.000Z",
         "endTimestamp": "2026-01-03T02:00:00.000Z",
