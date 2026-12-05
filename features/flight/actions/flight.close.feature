@@ -704,7 +704,7 @@ Feature: Close flight
           "squawk": "7700",
           "intention": "immediate-landing",
           "lastKnownPosition": { "longitude": -73.42, "latitude": 41.08 },
-          "soulsOnBoard": 291,
+          "soulsOnBoard": 289,
           "fuelEnduranceMinutes": 95,
           "dangerousGoodsOnBoard": [],
           "freeText": "Passenger in seat 24B suffering suspected cardiac arrest. CPR in progress, requesting priority handling and medical team at gate.",

@@ -35,6 +35,14 @@ Feature: List crew for a flight
           "operatorId": "1f630d38-ad24-47cc-950b-3783e71bbd10",
           "role": "fa",
           "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "2bd7218a-fe4c-4cc2-95fd-96b18a340dc4",
+          "name": "Olivia Bennett",
+          "email": "olivia.bennett@americanairlines.com",
+          "operatorId": "1f630d38-ad24-47cc-950b-3783e71bbd10",
+          "role": "fa",
+          "createdAt": "2026-01-01T00:00:00.000Z"
         }
       ]
       """
