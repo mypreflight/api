@@ -11,7 +11,10 @@ import {
 import { CargoDeck, HoldVariant, LoadingPosition } from './hold-layout.model';
 import { DangerousGoodsProfile, SpecialHandlingCode } from './commodity.model';
 import { findCommodityById } from '../data/cargo-commodities';
-import { conflictingPairsWithin, dryIceKgOf } from './segregation.policy';
+import {
+  conflictingPairsWithin,
+  dryIceKgOf,
+} from './policy/segregation.policy';
 import { ColdChainAssessment, ColdChainRisk } from './cold-chain';
 import { LoadUnitKind } from './cargo-packing';
 import { formatUldCode, UldType } from './uld';

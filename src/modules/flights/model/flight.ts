@@ -33,41 +33,35 @@ import {
 import { minutesBetween, SchedulePatch } from './timesheet.model';
 import { TimesheetScheduleName } from './timesheet.mapper';
 import {
-  FixFuelReportedBeforeTakeoffError,
-  InvalidStatusToChangeScheduleError,
-  InvalidStatusToChangeServiceTypeError,
   InvalidStatusToCheckInError,
   InvalidStatusToCloseFlightError,
   InvalidStatusToFinishBoardingError,
   InvalidStatusToFinishOffboardingError,
   InvalidStatusToMarkAsReadyError,
-  InvalidStatusToPredictArrivalError,
-  InvalidStatusToPredictOffBlockError,
-  InvalidStatusToPredictOnBlockError,
-  InvalidStatusToPredictTakeoffError,
   InvalidStatusToReportArrivedError,
-  InvalidStatusToReportFixFuelError,
   InvalidStatusToReportOffBlockError,
   InvalidStatusToReportOnBlockError,
   InvalidStatusToReportTakenOffError,
   InvalidStatusToStartBoardingError,
   InvalidStatusToStartOffboardingError,
-  InvalidStatusToUpdateArrivalParkingPositionError,
-  InvalidStatusToUpdateArrivalRunwayError,
-  InvalidStatusToUpdateAtcCallsignError,
-  InvalidStatusToUpdateDepartureParkingPositionError,
-  InvalidStatusToUpdateDepartureRunwayError,
-  InvalidStatusToUpdateLoadsheetError,
-  InvalidStatusToReportBoardingProgressError,
-  InvalidStatusToReportDeboardingProgressError,
   PreliminaryLoadsheetMissingError,
-  ScheduledFlightCannotBeRemovedError,
   StaleCheckInHasMovedOnError,
 } from './error/flight.error';
 import { UnresolvedEmergencyCannotCloseFlightError } from './error/emergency.error';
 import { FlightHasUnacceptedDelayError } from './error/delay.error';
-import { GroundHandlingService } from './ground-handling';
-import { InvalidStatusToReportDiversionError } from './error/diversion.error';
+import { StatusError } from './policy/lifecycle';
+import {
+  assertCanChangeArrivalParkingPosition,
+  assertCanChangeArrivalRunway,
+  assertCanChangeAtcCallsign,
+  assertCanChangeDepartureParkingPosition,
+  assertCanChangeDepartureRunway,
+  assertCanChangeServiceType,
+} from './policy/flight.policy';
+import {
+  assertCanPredict,
+  assertCanReschedule,
+} from './policy/timesheet.policy';
 
 export type FlightActor = {
   id: string | null;
@@ -119,77 +113,6 @@ export type FlightClosure = {
   isDelayCleared: boolean;
 };
 
-type StatusError = new () => Error;
-
-const LIFECYCLE: readonly FlightStatus[] = [
-  FlightStatus.Created,
-  FlightStatus.Ready,
-  FlightStatus.CheckedIn,
-  FlightStatus.BoardingStarted,
-  FlightStatus.BoardingFinished,
-  FlightStatus.TaxiingOut,
-  FlightStatus.InCruise,
-  FlightStatus.TaxiingIn,
-  FlightStatus.OnBlock,
-  FlightStatus.OffboardingStarted,
-  FlightStatus.OffboardingFinished,
-  FlightStatus.Closed,
-];
-
-const PREDICTION_LOCKS: ReadonlyArray<{
-  time: keyof FlightTimes;
-  lockedFrom: FlightStatus;
-  error: StatusError;
-}> = [
-  {
-    time: 'offBlockTime',
-    lockedFrom: FlightStatus.TaxiingOut,
-    error: InvalidStatusToPredictOffBlockError,
-  },
-  {
-    time: 'takeoffTime',
-    lockedFrom: FlightStatus.InCruise,
-    error: InvalidStatusToPredictTakeoffError,
-  },
-  {
-    time: 'arrivalTime',
-    lockedFrom: FlightStatus.TaxiingIn,
-    error: InvalidStatusToPredictArrivalError,
-  },
-  {
-    time: 'onBlockTime',
-    lockedFrom: FlightStatus.OnBlock,
-    error: InvalidStatusToPredictOnBlockError,
-  },
-];
-
-const GROUND_HANDLING_WINDOWS: Record<
-  GroundHandlingService,
-  { statuses: readonly FlightStatus[]; error: StatusError }
-> = {
-  [GroundHandlingService.Boarding]: {
-    statuses: [
-      FlightStatus.CheckedIn,
-      FlightStatus.BoardingStarted,
-      FlightStatus.BoardingFinished,
-    ],
-    error: InvalidStatusToReportBoardingProgressError,
-  },
-  [GroundHandlingService.Deboarding]: {
-    statuses: [
-      FlightStatus.OnBlock,
-      FlightStatus.OffboardingStarted,
-      FlightStatus.OffboardingFinished,
-    ],
-    error: InvalidStatusToReportDeboardingProgressError,
-  },
-};
-
-const DIVERTIBLE: readonly FlightStatus[] = [
-  FlightStatus.TaxiingOut,
-  FlightStatus.InCruise,
-];
-
 export class Flight extends AggregateRoot<FlightLifecycleEvent> {
   private constructor(private readonly state: FlightSnapshot) {
     super();
@@ -217,6 +140,10 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
 
   get captainId(): string | null {
     return this.state.captainId;
+  }
+
+  get actualTakeoffTime(): Date | null {
+    return this.state.timesheet.actual.takeoffTime;
   }
 
   snapshot(): FlightSnapshot {
@@ -439,51 +366,35 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
   }
 
   reschedule(actor: FlightActor, schedule: SchedulePatch): void {
-    this.expectStatus(FlightStatus.Created, InvalidStatusToChangeScheduleError);
+    assertCanReschedule(this.state.status);
 
     this.patchTimes('scheduled', schedule);
     this.apply(new ScheduledTimesheetWasUpdatedEvent(this.eventFor(actor)));
   }
 
   predict(actor: FlightActor, prediction: SchedulePatch): void {
-    for (const lock of PREDICTION_LOCKS) {
-      if (
-        prediction[lock.time] !== undefined &&
-        this.hasReached(lock.lockedFrom)
-      ) {
-        throw new lock.error();
-      }
-    }
+    assertCanPredict(this.state.status, prediction);
 
     this.patchTimes('predicted', prediction);
     this.apply(new PredictedTimesheetWasUpdatedEvent(this.eventFor(actor)));
   }
 
   changeAtcCallsign(actor: FlightActor, atcCallsign: string | null): void {
-    this.expectBefore(
-      FlightStatus.InCruise,
-      InvalidStatusToUpdateAtcCallsignError,
-    );
+    assertCanChangeAtcCallsign(this.state.status);
 
     this.state.atcCallsign = atcCallsign;
     this.apply(new AtcCallsignWasChangedEvent(this.eventFor(actor)));
   }
 
   changeDepartureRunway(actor: FlightActor, runwayId: string): void {
-    this.expectBefore(
-      FlightStatus.InCruise,
-      InvalidStatusToUpdateDepartureRunwayError,
-    );
+    assertCanChangeDepartureRunway(this.state.status);
 
     this.state.departureRunwayId = runwayId;
     this.apply(new DepartureRunwayWasChangedEvent(this.eventFor(actor)));
   }
 
   changeArrivalRunway(actor: FlightActor, runwayId: string): void {
-    this.expectBefore(
-      FlightStatus.TaxiingIn,
-      InvalidStatusToUpdateArrivalRunwayError,
-    );
+    assertCanChangeArrivalRunway(this.state.status);
 
     this.state.arrivalRunwayId = runwayId;
     this.apply(new ArrivalRunwayWasChangedEvent(this.eventFor(actor)));
@@ -493,10 +404,7 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
     actor: FlightActor,
     parkingPositionId: string,
   ): void {
-    this.expectBefore(
-      FlightStatus.BoardingStarted,
-      InvalidStatusToUpdateDepartureParkingPositionError,
-    );
+    assertCanChangeDepartureParkingPosition(this.state.status);
 
     this.state.departureParkingPositionId = parkingPositionId;
     this.apply(
@@ -508,33 +416,20 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
     actor: FlightActor,
     parkingPositionId: string,
   ): void {
-    this.expectBefore(
-      FlightStatus.OnBlock,
-      InvalidStatusToUpdateArrivalParkingPositionError,
-    );
+    assertCanChangeArrivalParkingPosition(this.state.status);
 
     this.state.arrivalParkingPositionId = parkingPositionId;
     this.apply(new ArrivalParkingPositionWasChangedEvent(this.eventFor(actor)));
   }
 
   changeServiceType(serviceType: FlightServiceType): void {
-    this.expectStatus(
-      FlightStatus.Created,
-      InvalidStatusToChangeServiceTypeError,
-    );
+    assertCanChangeServiceType(this.state.status);
 
     this.state.serviceType = serviceType;
   }
 
   changeTracking(tracking: FlightTracking): void {
     this.state.tracking = tracking;
-  }
-
-  assertCanBeRemoved(): void {
-    this.expectStatus(
-      FlightStatus.Created,
-      ScheduledFlightCannotBeRemovedError,
-    );
   }
 
   removeStaleCheckIn(): void {
@@ -550,51 +445,10 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
     );
   }
 
-  assertCanUpdatePreliminaryLoadsheet(): void {
-    this.expectStatus(
-      FlightStatus.Created,
-      InvalidStatusToUpdateLoadsheetError,
-    );
-  }
-
-  assertCanReportFixFuel(reportedAt: Date): void {
-    this.expectStatus(FlightStatus.InCruise, InvalidStatusToReportFixFuelError);
-
-    const takeoffTime = this.state.timesheet.actual.takeoffTime;
-
-    if (takeoffTime && reportedAt < takeoffTime) {
-      throw new FixFuelReportedBeforeTakeoffError();
-    }
-  }
-
-  assertCanReportGroundHandling(service: GroundHandlingService): void {
-    const window = GROUND_HANDLING_WINDOWS[service];
-
-    if (!window.statuses.includes(this.state.status)) {
-      throw new window.error();
-    }
-  }
-
-  assertCanReportDiversion(): void {
-    if (!DIVERTIBLE.includes(this.state.status)) {
-      throw new InvalidStatusToReportDiversionError();
-    }
-  }
-
   private expectStatus(status: FlightStatus, error: StatusError): void {
     if (this.state.status !== status) {
       throw new error();
     }
-  }
-
-  private expectBefore(milestone: FlightStatus, error: StatusError): void {
-    if (this.hasReached(milestone)) {
-      throw new error();
-    }
-  }
-
-  private hasReached(milestone: FlightStatus): boolean {
-    return LIFECYCLE.indexOf(this.state.status) >= LIFECYCLE.indexOf(milestone);
   }
 
   private patchTimes(schedule: TimesheetScheduleName, patch: SchedulePatch) {

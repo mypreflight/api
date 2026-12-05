@@ -32,7 +32,7 @@ import {
   NotocSpecialLoad,
   RadioactiveCategory,
 } from './notoc.model';
-import { dryIceKgOf } from './segregation.policy';
+import { dryIceKgOf } from './policy/segregation.policy';
 import { NotifiablePassenger, specialPassengersOf } from './notoc-passengers';
 import { stableUnit } from './stable-random';
 

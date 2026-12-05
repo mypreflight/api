@@ -1,9 +1,9 @@
 import { GroundServiceSource } from '../../../core/domain/events/dto/flight.events';
-import {
-  GsxAutomationDisabledError,
-  GsxSourceRequiresTransponderError,
-} from './error/flight.error';
 import { SessionClient } from '../../auth/model/session-client';
+import {
+  assertCanAutomateWithGsx,
+  assertCanClaimGsxFrom,
+} from './policy/ground-handling.policy';
 
 export { GroundServiceSource };
 
@@ -15,9 +15,7 @@ export function isRequestedByGsx(
     return false;
   }
 
-  if (client !== SessionClient.Transponder) {
-    throw new GsxSourceRequiresTransponderError();
-  }
+  assertCanClaimGsxFrom(client);
 
   return true;
 }
@@ -26,11 +24,9 @@ export function resolveGroundServiceSource(
   requestedByGsx: boolean,
   automationArmed: boolean,
 ): GroundServiceSource {
-  if (requestedByGsx && !automationArmed) {
-    throw new GsxAutomationDisabledError();
-  }
-
   if (requestedByGsx) {
+    assertCanAutomateWithGsx(automationArmed);
+
     return GroundServiceSource.Gsx;
   }
 

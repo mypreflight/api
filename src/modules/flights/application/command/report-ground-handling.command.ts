@@ -10,9 +10,9 @@ import {
   GroundHandlingService,
 } from '../../model/ground-handling';
 import {
-  GroundHandlingReportableByCaptainOnlyError,
-  GsxAutomationDisabledError,
-} from '../../model/error/flight.error';
+  assertCanAutomateWithGsx,
+  assertCanReportGroundHandling,
+} from '../../model/policy/ground-handling.policy';
 
 export class ReportGroundHandlingCommand {
   constructor(
@@ -36,19 +36,17 @@ export class ReportGroundHandlingHandler implements ICommandHandler<ReportGround
     const { flightId, reporterId, service, report } = command;
     const flight = await this.flightsRepository.load(flightId);
 
-    if (flight.captainId !== reporterId) {
-      throw new GroundHandlingReportableByCaptainOnlyError();
-    }
-
-    flight.assertCanReportGroundHandling(service);
+    assertCanReportGroundHandling(
+      flight.status,
+      service,
+      flight.captainId === reporterId,
+    );
 
     const settings = await this.queryBus.execute(
       new GetUserGsxSettingsQuery(reporterId),
     );
 
-    if (!settings.integrationEnabled) {
-      throw new GsxAutomationDisabledError();
-    }
+    assertCanAutomateWithGsx(settings.integrationEnabled);
 
     const now = new Date();
     const stored = await this.groundHandlingRepository.find(flightId, service);

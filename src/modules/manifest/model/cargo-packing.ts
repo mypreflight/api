@@ -36,7 +36,7 @@ import {
   compartmentAccepts,
   conflicts,
   mayJoinCompartment,
-} from './segregation.policy';
+} from './policy/segregation.policy';
 import {
   assessColdChain,
   ColdChainAssessment,

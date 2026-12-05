@@ -4,9 +4,9 @@ import {
   mayCarry,
   offeredCommoditiesFor,
 } from './cargo-aircraft-only.policy';
-import { findCommodityById, COMMODITIES } from '../data/cargo-commodities';
-import { SpecialHandlingCode } from './commodity.model';
-import { SourceTier } from './commodity-selection';
+import { findCommodityById, COMMODITIES } from '../../data/cargo-commodities';
+import { SpecialHandlingCode } from '../commodity.model';
+import { SourceTier } from '../commodity-selection';
 
 const lithium = findCommodityById('lithium-ion-standalone')!;
 const roses = findCommodityById('flowers-roses')!;

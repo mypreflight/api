@@ -1,10 +1,8 @@
 import { CommandHandler, ICommandHandler, QueryBus } from '@nestjs/cqrs';
 import { DomainEventEmitter } from '../../../../../core/domain/events/domain-event-emitter';
 
-import {
-  EmergencyAlreadyResolvedError,
-  EmergencyNotFoundError,
-} from '../../../model/error/emergency.error';
+import { EmergencyNotFoundError } from '../../../model/error/emergency.error';
+import { assertCanChangeEmergency } from '../../../model/policy/emergency.policy';
 import { UpdateEmergencyRequest } from '../../../infra/http/request/emergency.dto';
 import { EmergencyRepository } from '../../../infra/database/repository/emergency.repository';
 import { JwtUser } from '../../../../auth/infra/http/request/jwt-user.dto';
@@ -45,9 +43,7 @@ export class UpdateEmergencyHandler implements ICommandHandler<UpdateEmergencyCo
     if (!existing) {
       throw new EmergencyNotFoundError();
     }
-    if (existing.resolvedAt !== null) {
-      throw new EmergencyAlreadyResolvedError();
-    }
+    assertCanChangeEmergency(existing.resolvedAt);
 
     await this.emergencyRepository.update(emergencyId, payload);
 

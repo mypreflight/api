@@ -14,8 +14,8 @@ import {
   assertFuelBreakdownConsistent,
   assertPassengerBreakdownConsistent,
   assertPayloadAccountsForLoad,
-  withPlannedPassengerMass,
-} from '../../model/loadsheet.policy';
+} from '../../model/policy/loadsheet.policy';
+import { withPlannedPassengerMass } from '../../model/loadsheet';
 import { ReconcileFlightManifestCommand } from '../../../manifest/application/command/reconcile-flight-manifest.command';
 import { ReconcileFlightCargoManifestCommand } from '../../../manifest/application/command/reconcile-flight-cargo-manifest.command';
 import { AirportType } from '../../../airports/model/airport.model';

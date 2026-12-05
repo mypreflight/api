@@ -25,13 +25,13 @@ import { findCommodityById } from '../data/cargo-commodities';
 import { offeredCommodities, OfferedCommodity } from './commodity-selection';
 import { Continent } from '../../airports/model/airport.model';
 import { JourneyContext, transferRoleOf } from './shipment-journey';
-import { conflicts } from './segregation.policy';
+import { conflicts } from './policy/segregation.policy';
 import {
   SpecialHandlingCode,
   TemperatureRegime,
   TemperatureSolution,
 } from './commodity.model';
-import { offeredCommoditiesFor } from './cargo-aircraft-only.policy';
+import { offeredCommoditiesFor } from './policy/cargo-aircraft-only.policy';
 import { BaggageSource } from './baggage';
 import { SourceTier } from './commodity-selection';
 import {

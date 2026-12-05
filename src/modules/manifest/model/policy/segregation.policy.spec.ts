@@ -5,11 +5,11 @@ import {
   mayJoinCompartment,
   SEGREGATION_PAIRS,
 } from './segregation.policy';
-import { SpecialHandlingCode } from './commodity.model';
-import { findCommodityById } from '../data/cargo-commodities';
-import { findHoldLayoutByType } from '../data/cargo-holds';
-import { compartmentsOf, defaultVariantOf } from './hold-layout.model';
-import { COMMODITIES } from '../data/cargo-commodities';
+import { SpecialHandlingCode } from '../commodity.model';
+import { findCommodityById } from '../../data/cargo-commodities';
+import { findHoldLayoutByType } from '../../data/cargo-holds';
+import { compartmentsOf, defaultVariantOf } from '../hold-layout.model';
+import { COMMODITIES } from '../../data/cargo-commodities';
 import { FOODSTUFF_CODES, LIVE_ANIMAL_CODES } from './segregation.policy';
 import { conflictingPairs, conflictingPairsWithin } from './segregation.policy';
 

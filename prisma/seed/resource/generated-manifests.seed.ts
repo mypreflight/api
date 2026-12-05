@@ -11,7 +11,7 @@ import { Continent } from '../../../src/modules/airports/model/airport.model';
 import { currentLoadsheet } from './loadsheet.seed';
 import { AirportType } from '../../../src/modules/airports/model/airport.model';
 import { offeredCommodities } from '../../../src/modules/manifest/model/commodity-selection';
-import { offeredCommoditiesFor } from '../../../src/modules/manifest/model/cargo-aircraft-only.policy';
+import { offeredCommoditiesFor } from '../../../src/modules/manifest/model/policy/cargo-aircraft-only.policy';
 import {
   ambientFromMetar,
   upgradeOfferedSolutions,

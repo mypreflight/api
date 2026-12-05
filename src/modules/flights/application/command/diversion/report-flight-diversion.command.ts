@@ -3,7 +3,7 @@ import { DomainEventEmitter } from '../../../../../core/domain/events/domain-eve
 
 import { DiversionRepository } from '../../../infra/database/repository/diversion.repository';
 import { FlightsRepository } from '../../../infra/database/repository/flights.repository';
-import { ActiveDiversionAlreadyExistsError } from '../../../model/error/diversion.error';
+import { assertCanReportDiversion } from '../../../model/policy/diversion.policy';
 import { ReportDiversionRequest } from '../../../infra/http/request/diversion.dto';
 import { JwtUser } from '../../../../auth/infra/http/request/jwt-user.dto';
 import { DiversionWasReportedEvent } from '../../../../../core/domain/events/dto/flight.events';
@@ -29,11 +29,10 @@ export class ReportFlightDiversionHandler implements ICommandHandler<ReportFligh
     const { flightId, actor, payload } = command;
     const flight = await this.flightsRepository.load(flightId);
 
-    if (await this.diversionRepository.existsActiveDiversion(flightId)) {
-      throw new ActiveDiversionAlreadyExistsError();
-    }
-
-    flight.assertCanReportDiversion();
+    assertCanReportDiversion(
+      flight.status,
+      await this.diversionRepository.existsActiveDiversion(flightId),
+    );
 
     await this.diversionRepository.create(flightId, actor, payload);
 

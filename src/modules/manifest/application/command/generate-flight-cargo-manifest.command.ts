@@ -11,7 +11,7 @@ import {
   HoldWeightCapacityExceededError,
 } from '../../model/error/cargo.error';
 import { offeredCommodities } from '../../model/commodity-selection';
-import { offeredCommoditiesFor } from '../../model/cargo-aircraft-only.policy';
+import { offeredCommoditiesFor } from '../../model/policy/cargo-aircraft-only.policy';
 import {
   ambientFromMetar,
   upgradeOfferedSolutions,

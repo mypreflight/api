@@ -1,5 +1,5 @@
-import { HoldCompartment } from './hold-layout.model';
-import { Commodity, SpecialHandlingCode } from './commodity.model';
+import { HoldCompartment } from '../hold-layout.model';
+import { Commodity, SpecialHandlingCode } from '../commodity.model';
 
 export type SegregationPair = [SpecialHandlingCode, SpecialHandlingCode];
 

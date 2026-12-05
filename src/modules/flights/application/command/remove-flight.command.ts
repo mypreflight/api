@@ -1,5 +1,6 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { FlightsRepository } from '../../infra/database/repository/flights.repository';
+import { assertCanRemoveFlight } from '../../model/policy/flight.policy';
 
 export class RemoveFlightCommand {
   constructor(public readonly flightId: string) {}
@@ -13,7 +14,7 @@ export class RemoveFlightHandler implements ICommandHandler<RemoveFlightCommand>
     const { flightId } = command;
     const flight = await this.flightsRepository.load(flightId);
 
-    flight.assertCanBeRemoved();
+    assertCanRemoveFlight(flight.status);
 
     await this.flightsRepository.remove(flightId);
   }

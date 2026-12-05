@@ -1,0 +1,91 @@
+import { FlightStatus } from '../flight.model';
+import { GroundHandlingService } from '../ground-handling';
+import { SessionClient } from '../../../auth/model/session-client';
+import {
+  assertCanAutomateWithGsx,
+  assertCanClaimGsxFrom,
+  assertCanReportGroundHandling,
+} from './ground-handling.policy';
+import {
+  GroundHandlingReportableByCaptainOnlyError,
+  GsxAutomationDisabledError,
+  GsxSourceRequiresTransponderError,
+  InvalidStatusToReportBoardingProgressError,
+  InvalidStatusToReportDeboardingProgressError,
+} from '../error/flight.error';
+
+const LIFECYCLE = Object.values(FlightStatus);
+
+describe('ground handling policy', () => {
+  it('lets GSX drive a step only while its automation is on', () => {
+    expect(() => assertCanAutomateWithGsx(true)).not.toThrow();
+    expect(() => assertCanAutomateWithGsx(false)).toThrow(
+      GsxAutomationDisabledError,
+    );
+  });
+
+  it('lets only the Transponder name GSX as the source', () => {
+    expect(() =>
+      assertCanClaimGsxFrom(SessionClient.Transponder),
+    ).not.toThrow();
+    expect(() => assertCanClaimGsxFrom(SessionClient.Web)).toThrow(
+      GsxSourceRequiresTransponderError,
+    );
+  });
+
+  it('takes progress from the captain only', () => {
+    expect(() =>
+      assertCanReportGroundHandling(
+        FlightStatus.CheckedIn,
+        GroundHandlingService.Boarding,
+        false,
+      ),
+    ).toThrow(GroundHandlingReportableByCaptainOnlyError);
+  });
+
+  it.each(LIFECYCLE)(
+    'takes boarding progress only from check-in until off-block, here %s',
+    (status) => {
+      const open = [
+        FlightStatus.CheckedIn,
+        FlightStatus.BoardingStarted,
+        FlightStatus.BoardingFinished,
+      ];
+      const check = () =>
+        assertCanReportGroundHandling(
+          status,
+          GroundHandlingService.Boarding,
+          true,
+        );
+
+      if (open.includes(status)) {
+        expect(check).not.toThrow();
+      } else {
+        expect(check).toThrow(InvalidStatusToReportBoardingProgressError);
+      }
+    },
+  );
+
+  it.each(LIFECYCLE)(
+    'takes deboarding progress only from on-block until closing, here %s',
+    (status) => {
+      const open = [
+        FlightStatus.OnBlock,
+        FlightStatus.OffboardingStarted,
+        FlightStatus.OffboardingFinished,
+      ];
+      const check = () =>
+        assertCanReportGroundHandling(
+          status,
+          GroundHandlingService.Deboarding,
+          true,
+        );
+
+      if (open.includes(status)) {
+        expect(check).not.toThrow();
+      } else {
+        expect(check).toThrow(InvalidStatusToReportDeboardingProgressError);
+      }
+    },
+  );
+});

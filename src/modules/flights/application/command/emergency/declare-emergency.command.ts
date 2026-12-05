@@ -2,17 +2,13 @@ import { CommandHandler, ICommandHandler, QueryBus } from '@nestjs/cqrs';
 import { DomainEventEmitter } from '../../../../../core/domain/events/domain-event-emitter';
 
 import { GetFlightQuery } from '../../query/get-flight.query';
-import { FlightStatus } from '../../../model/flight.model';
 import {
   FlightDoesNotExistError,
   LoadsheetMissingError,
 } from '../../../model/error/flight.error';
 import { GetCurrentLoadsheetQuery } from '../../query/get-current-loadsheet.query';
 import { LoadsheetKind } from '../../../model/loadsheet.model';
-import {
-  ActiveEmergencyAlreadyExistsError,
-  InvalidStatusToDeclareEmergencyError,
-} from '../../../model/error/emergency.error';
+import { assertCanDeclareEmergency } from '../../../model/policy/emergency.policy';
 import {
   DeclareEmergencyRequest,
   GetEmergencyResponse,
@@ -29,12 +25,6 @@ import {
   FlightCargoManifest,
 } from '../../../../manifest/model/cargo-manifest.model';
 import { HazardClass } from '../../../../manifest/model/commodity.model';
-
-const allowedStatuses: ReadonlySet<FlightStatus> = new Set([
-  FlightStatus.TaxiingOut,
-  FlightStatus.InCruise,
-  FlightStatus.TaxiingIn,
-]);
 
 export class DeclareEmergencyCommand {
   constructor(
@@ -66,13 +56,10 @@ export class DeclareEmergencyHandler implements ICommandHandler<
       throw new FlightDoesNotExistError();
     }
 
-    if (!allowedStatuses.has(flight.status)) {
-      throw new InvalidStatusToDeclareEmergencyError();
-    }
-
-    if (await this.emergencyRepository.hasUnresolved(flightId)) {
-      throw new ActiveEmergencyAlreadyExistsError();
-    }
+    assertCanDeclareEmergency(
+      flight.status,
+      await this.emergencyRepository.hasUnresolved(flightId),
+    );
 
     const [finalLoadsheet, preliminaryLoadsheet] = await Promise.all([
       this.queryBus.execute(

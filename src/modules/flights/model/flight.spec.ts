@@ -23,7 +23,6 @@ import {
   TakeoffWasReportedEvent,
 } from '../../../core/domain/events/dto/flight.events';
 import { Flight, FlightActor } from './flight';
-import { GroundHandlingService } from './ground-handling';
 import {
   FIXTURE_AIRCRAFT_ID,
   FIXTURE_DEPARTURE_ID,
@@ -38,7 +37,6 @@ import {
   FlightTracking,
 } from './flight.model';
 import {
-  FixFuelReportedBeforeTakeoffError,
   InvalidStatusToChangeScheduleError,
   InvalidStatusToChangeServiceTypeError,
   InvalidStatusToCheckInError,
@@ -51,9 +49,6 @@ import {
   InvalidStatusToPredictOnBlockError,
   InvalidStatusToPredictTakeoffError,
   InvalidStatusToReportArrivedError,
-  InvalidStatusToReportBoardingProgressError,
-  InvalidStatusToReportDeboardingProgressError,
-  InvalidStatusToReportFixFuelError,
   InvalidStatusToReportOffBlockError,
   InvalidStatusToReportOnBlockError,
   InvalidStatusToReportTakenOffError,
@@ -64,14 +59,11 @@ import {
   InvalidStatusToUpdateAtcCallsignError,
   InvalidStatusToUpdateDepartureParkingPositionError,
   InvalidStatusToUpdateDepartureRunwayError,
-  InvalidStatusToUpdateLoadsheetError,
   PreliminaryLoadsheetMissingError,
-  ScheduledFlightCannotBeRemovedError,
   StaleCheckInHasMovedOnError,
 } from './error/flight.error';
 import { UnresolvedEmergencyCannotCloseFlightError } from './error/emergency.error';
 import { FlightHasUnacceptedDelayError } from './error/delay.error';
-import { InvalidStatusToReportDiversionError } from './error/diversion.error';
 
 const ACTOR: FlightActor = { id: 'actor-1', scope: FlightEventScope.User };
 const AT = new Date('2025-01-01T13:00:00.000Z');
@@ -620,102 +612,6 @@ describe('Flight', () => {
         expect(flight.getUncommittedEvents()).toHaveLength(0);
       },
     );
-  });
-
-  describe('guards for records outside the flight', () => {
-    it('allows removing only a created flight', () => {
-      expect(() =>
-        flightIn(FlightStatus.Created).assertCanBeRemoved(),
-      ).not.toThrow();
-      expect(() => flightIn(FlightStatus.Ready).assertCanBeRemoved()).toThrow(
-        ScheduledFlightCannotBeRemovedError,
-      );
-    });
-
-    it('allows editing the preliminary loadsheet only of a created flight', () => {
-      expect(() =>
-        flightIn(FlightStatus.Created).assertCanUpdatePreliminaryLoadsheet(),
-      ).not.toThrow();
-      expect(() =>
-        flightIn(FlightStatus.Ready).assertCanUpdatePreliminaryLoadsheet(),
-      ).toThrow(InvalidStatusToUpdateLoadsheetError);
-    });
-
-    it('accepts fix fuel in cruise only from takeoff onwards', () => {
-      const takeoffTime = new Date('2025-01-01T13:00:00.000Z');
-      const flight = flightIn(FlightStatus.InCruise, {
-        timesheet: {
-          ...flightSnapshot().timesheet,
-          actual: {
-            offBlockTime: null,
-            takeoffTime,
-            arrivalTime: null,
-            onBlockTime: null,
-          },
-        },
-      });
-
-      expect(() => flight.assertCanReportFixFuel(takeoffTime)).not.toThrow();
-      expect(() =>
-        flight.assertCanReportFixFuel(new Date('2025-01-01T12:59:59.000Z')),
-      ).toThrow(FixFuelReportedBeforeTakeoffError);
-      expect(() =>
-        flightIn(FlightStatus.TaxiingIn).assertCanReportFixFuel(AT),
-      ).toThrow(InvalidStatusToReportFixFuelError);
-    });
-
-    it.each(LIFECYCLE)(
-      'takes boarding progress only from check-in until off-block, here %s',
-      (status) => {
-        const open = [
-          FlightStatus.CheckedIn,
-          FlightStatus.BoardingStarted,
-          FlightStatus.BoardingFinished,
-        ];
-        const check = () =>
-          flightIn(status).assertCanReportGroundHandling(
-            GroundHandlingService.Boarding,
-          );
-
-        if (open.includes(status)) {
-          expect(check).not.toThrow();
-        } else {
-          expect(check).toThrow(InvalidStatusToReportBoardingProgressError);
-        }
-      },
-    );
-
-    it.each(LIFECYCLE)(
-      'takes deboarding progress only from on-block until closing, here %s',
-      (status) => {
-        const open = [
-          FlightStatus.OnBlock,
-          FlightStatus.OffboardingStarted,
-          FlightStatus.OffboardingFinished,
-        ];
-        const check = () =>
-          flightIn(status).assertCanReportGroundHandling(
-            GroundHandlingService.Deboarding,
-          );
-
-        if (open.includes(status)) {
-          expect(check).not.toThrow();
-        } else {
-          expect(check).toThrow(InvalidStatusToReportDeboardingProgressError);
-        }
-      },
-    );
-
-    it.each(LIFECYCLE)('decides whether a %s flight can divert', (status) => {
-      const divertible = [FlightStatus.TaxiingOut, FlightStatus.InCruise];
-      const check = () => flightIn(status).assertCanReportDiversion();
-
-      if (divertible.includes(status)) {
-        expect(check).not.toThrow();
-      } else {
-        expect(check).toThrow(InvalidStatusToReportDiversionError);
-      }
-    });
   });
 
   describe('detection gates', () => {

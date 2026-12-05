@@ -18,7 +18,7 @@ import {
   DangerousGoodsProfile,
   SpecialHandlingCode,
 } from '../../../src/modules/manifest/model/commodity.model';
-import { dryIceKgOf } from '../../../src/modules/manifest/model/segregation.policy';
+import { dryIceKgOf } from '../../../src/modules/manifest/model/policy/segregation.policy';
 import { LoadUnitKind } from '../../../src/modules/manifest/model/cargo-packing';
 import { UldType } from '../../../src/modules/manifest/model/uld';
 import { TransferRole } from '../../../src/modules/manifest/model/shipment-journey';

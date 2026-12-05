@@ -1,5 +1,5 @@
-import { Commodity, SpecialHandlingCode } from './commodity.model';
-import { OfferedCommodity } from './commodity-selection';
+import { Commodity, SpecialHandlingCode } from '../commodity.model';
+import { OfferedCommodity } from '../commodity-selection';
 
 export function isCargoAircraft(passengers: number): boolean {
   return passengers === 0;
