@@ -87,6 +87,7 @@ import { ReportOnBlockHandler } from './application/command/report-on-block.comm
 import { FinishOffboardingHandler } from './application/command/finish-offboarding.command';
 import { StartOffboardingHandler } from './application/command/start-offboarding.command';
 import { UpdatePreliminaryLoadsheetHandler } from './application/command/update-preliminary-loadsheet.command';
+import { RecordLoadsheetCabinSplitHandler } from './application/command/record-loadsheet-cabin-split.command';
 import { CloseFlightHandler } from './application/command/close-flight.command';
 import { UpdateScheduledTimesheetHandler } from './application/command/update-scheduled-timesheet.command';
 import { UpdatePredictedTimesheetHandler } from './application/command/update-predicted-timesheet.command';
@@ -243,6 +244,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     StartOffboardingHandler,
     FinishOffboardingHandler,
     UpdatePreliminaryLoadsheetHandler,
+    RecordLoadsheetCabinSplitHandler,
     UpdateScheduledTimesheetHandler,
     UpdatePredictedTimesheetHandler,
     CloseFlightHandler,

@@ -4,7 +4,10 @@ import {
   Loadsheet,
   LoadsheetKind,
 } from '../../../src/modules/flights/model/loadsheet.model';
-import { toFlightLoadsheet } from '../../../src/modules/flights/model/mapper/loadsheet.mapper';
+import {
+  toCabinColumns,
+  toFlightLoadsheet,
+} from '../../../src/modules/flights/model/mapper/loadsheet.mapper';
 import { LoadsheetRow } from '../../../src/modules/flights/model/loadsheet.model';
 
 export const SEEDED_LOADSHEET_ISSUED_AT = new Date('2026-01-01 00:00');
@@ -32,11 +35,7 @@ function toRow(
     reliefPilots: loadsheet.flightCrew.reliefPilots,
     cabinCrew: loadsheet.flightCrew.cabinCrew,
     passengers: loadsheet.passengers,
-    firstPassengers: loadsheet.passengersByCabin?.first ?? null,
-    businessPassengers: loadsheet.passengersByCabin?.business ?? null,
-    premiumEconomyPassengers:
-      loadsheet.passengersByCabin?.premium_economy ?? null,
-    economyPassengers: loadsheet.passengersByCabin?.economy ?? null,
+    ...toCabinColumns(loadsheet.passengersByCabin),
     passengerMass: loadsheet.passengerMass ?? null,
     cargo: loadsheet.cargo,
     payload: loadsheet.payload,

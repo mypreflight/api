@@ -11,13 +11,17 @@ import { GenerateFlightManifestCommand } from '../../command/generate-flight-man
 import { GenerateFlightCargoManifestCommand } from '../../command/generate-flight-cargo-manifest.command';
 import { IssueNotocCommand } from '../../command/issue-notoc.command';
 import { NotocStageName } from '../../../model/notoc.model';
+import { GetSeatingSplitQuery } from '../../query/get-seating-split.query';
+import { RecordLoadsheetCabinSplitCommand } from '../../../../flights/application/command/record-loadsheet-cabin-split.command';
 
 const FLIGHT_ID = '8c3a1d61-9e45-4fc8-8b7a-2d5f6a8c9e3b';
 const AIRCRAFT_ID = '2f0b0b3c-6b5e-4a35-8f5e-9a2ac0f7f2a1';
 const OPERATOR_ID = '1f630d38-ad24-47cc-950b-3783e71bbd10';
 const ACTOR_ID = '629be07f-5e65-429a-9d69-d34b99185f50';
+const LOADSHEET_ID = 'bd8f2d64-a647-42da-be63-c6589915e6c9';
 
 const LOADSHEET = {
+  id: LOADSHEET_ID,
   flightCrew: { pilots: 2, reliefPilots: 0, cabinCrew: 4 },
   passengers: 150,
   passengersByCabin: { business: 20, economy: 130 },
@@ -25,6 +29,10 @@ const LOADSHEET = {
   payload: 17.5,
   zeroFuelWeight: 68.4,
   blockFuel: 21.4,
+};
+
+type PreliminaryLoadsheet = Omit<typeof LOADSHEET, 'passengersByCabin'> & {
+  passengersByCabin: Record<string, number> | null;
 };
 
 const AIRPORTS = [
@@ -56,18 +64,24 @@ describe('GenerateManifestsListener', () => {
   let queryBus: { execute: jest.Mock };
   let commandBus: { execute: jest.Mock };
   let listener: GenerateManifestsListener;
-  let preliminary: typeof LOADSHEET | null;
+  let preliminary: PreliminaryLoadsheet | null;
   let airports: typeof AIRPORTS;
+  let seatingSplit: Record<string, number> | null;
 
   beforeEach(() => {
     preliminary = LOADSHEET;
     airports = AIRPORTS;
+    seatingSplit = { business: 24, economy: 126 };
 
     commandBus = { execute: jest.fn().mockResolvedValue(undefined) };
     queryBus = {
       execute: jest.fn().mockImplementation((query: unknown) => {
         if (query instanceof GetCurrentLoadsheetQuery) {
           return Promise.resolve(preliminary);
+        }
+
+        if (query instanceof GetSeatingSplitQuery) {
+          return Promise.resolve(seatingSplit);
         }
 
         if (query instanceof GetFlightQuery) {
@@ -116,6 +130,51 @@ describe('GenerateManifestsListener', () => {
     expect(command.operatorId).toBe(OPERATOR_ID);
     expect(command.passengers).toBe(150);
     expect(command.passengersByCabin).toEqual({ business: 20, economy: 130 });
+  });
+
+  it('records the split the passengers were seated to when the loadsheet states none', async () => {
+    preliminary = { ...LOADSHEET, passengersByCabin: null };
+
+    await listener.onPreliminaryLoadsheetWasUpdated(loadsheetWasUpdated());
+
+    const command = commandBus.execute.mock
+      .calls[1][0] as RecordLoadsheetCabinSplitCommand;
+
+    expect(queryBus.execute).toHaveBeenCalledWith(
+      new GetSeatingSplitQuery(FLIGHT_ID, 150),
+    );
+    expect(commandBus.execute.mock.calls[0][0]).toBeInstanceOf(
+      GenerateFlightManifestCommand,
+    );
+    expect(command).toBeInstanceOf(RecordLoadsheetCabinSplitCommand);
+    expect(command.loadsheetId).toBe(LOADSHEET_ID);
+    expect(command.passengersByCabin).toEqual({ business: 24, economy: 126 });
+  });
+
+  it('keeps the split the loadsheet states', async () => {
+    await listener.onPreliminaryLoadsheetWasUpdated(loadsheetWasUpdated());
+
+    const queries = queryBus.execute.mock.calls.map(([query]) => query);
+    const commands = commandBus.execute.mock.calls.map(([command]) => command);
+
+    expect(queries).not.toContainEqual(expect.any(GetSeatingSplitQuery));
+    expect(commands).not.toContainEqual(
+      expect.any(RecordLoadsheetCabinSplitCommand),
+    );
+  });
+
+  it('records no split when the flight has no cabin layout', async () => {
+    preliminary = { ...LOADSHEET, passengersByCabin: null };
+    seatingSplit = null;
+
+    await listener.onPreliminaryLoadsheetWasUpdated(loadsheetWasUpdated());
+
+    const commands = commandBus.execute.mock.calls.map(([command]) => command);
+
+    expect(commands).not.toContainEqual(
+      expect.any(RecordLoadsheetCabinSplitCommand),
+    );
+    expect(commands).toHaveLength(3);
   });
 
   it('builds the cargo load between the flight airports', async () => {

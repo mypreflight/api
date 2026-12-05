@@ -532,6 +532,77 @@ Feature: Finish flight boarding
     And the response body list "passengers" should have distinct "designator" values
     And I set database to initial state
 
+  Scenario: The final loadsheet reports the cabin split its passengers were seated to
+    Given I am signed in as "cabin crew"
+    When I send a "POST" request to "/api/v1/flight/92abe9b3-0986-4dc2-9d93-50eadaa73e70/finish-boarding" with body:
+      """json
+      {
+        "flightCrew": {
+          "pilots": 2,
+          "reliefPilots": 0,
+          "cabinCrew": 5
+        },
+        "passengers": 140,
+        "payload": 19.8,
+        "cargo": 4.2,
+        "zeroFuelWeight": 68.4,
+        "blockFuel": 21.4
+      }
+      """
+    Then the response status should be 204
+    When I send a "GET" request to "/api/v1/flight/92abe9b3-0986-4dc2-9d93-50eadaa73e70/loadsheet"
+    Then the response status should be 200
+    And the response body property "0.kind" should contain:
+      """json
+      "preliminary"
+      """
+    And the response body property "0.passengersByCabin" should contain:
+      """json
+      { "business": 24, "economy": 126 }
+      """
+    And the response body property "1.kind" should contain:
+      """json
+      "final"
+      """
+    And the response body property "1.passengersByCabin" should contain:
+      """json
+      { "business": 22, "economy": 118 }
+      """
+    When I send a "GET" request to "/api/v1/flight/92abe9b3-0986-4dc2-9d93-50eadaa73e70/manifest?status=boarded"
+    Then the response status should be 200
+    And the response body property "passengersByCabin" should contain:
+      """json
+      { "business": 22, "economy": 118 }
+      """
+    And I set database to initial state
+
+  Scenario: The final loadsheet keeps the cabin split the crew stated
+    Given I am signed in as "cabin crew"
+    When I send a "POST" request to "/api/v1/flight/92abe9b3-0986-4dc2-9d93-50eadaa73e70/finish-boarding" with body:
+      """json
+      {
+        "flightCrew": {
+          "pilots": 2,
+          "reliefPilots": 0,
+          "cabinCrew": 5
+        },
+        "passengers": 150,
+        "payload": 19.8,
+        "cargo": 4.2,
+        "zeroFuelWeight": 68.4,
+        "blockFuel": 21.4,
+        "passengersByCabin": { "business": 18, "economy": 132 }
+      }
+      """
+    Then the response status should be 204
+    When I send a "GET" request to "/api/v1/flight/92abe9b3-0986-4dc2-9d93-50eadaa73e70/loadsheet?type=final"
+    Then the response status should be 200
+    And the response body property "0.passengersByCabin" should contain:
+      """json
+      { "business": 18, "economy": 132 }
+      """
+    And I set database to initial state
+
   Scenario: A final count above the cabin's capacity does not finish boarding
     Given I am signed in as "cabin crew"
     When I send a "POST" request to "/api/v1/flight/92abe9b3-0986-4dc2-9d93-50eadaa73e70/finish-boarding" with body:
@@ -704,6 +775,12 @@ Feature: Finish flight boarding
         "error": "Not Found",
         "message": "Aircraft flying this flight has no cabin layout assigned, so the flight has no manifest."
       }
+      """
+    When I send a "GET" request to "/api/v1/flight/e847e79d-5ce7-4f54-9270-74f8fa4a57ea/loadsheet?type=final"
+    Then the response status should be 200
+    And the response body property "0.passengersByCabin" should contain:
+      """json
+      null
       """
     And I set database to initial state
 
@@ -1876,7 +1953,12 @@ Feature: Finish flight boarding
             "reliefPilots": 1
           },
           "passengers": 348,
-          "passengersByCabin": null,
+          "passengersByCabin": {
+            "first": 7,
+            "business": 76,
+            "premium_economy": 30,
+            "economy": 235
+          },
           "passengerMass": 80,
           "payload": 35.844,
           "cargo": 8.004,

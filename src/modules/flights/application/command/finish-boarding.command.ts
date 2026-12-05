@@ -25,6 +25,7 @@ import { notocHeaderContextOf } from '../../../manifest/model/mapper/notoc-heade
 import { AcknowledgeNotocCommand } from '../../../manifest/application/command/acknowledge-notoc.command';
 import { NotocStageName } from '../../../manifest/model/notoc.model';
 import { GetCurrentLoadsheetQuery } from '../query/get-current-loadsheet.query';
+import { GetSeatingSplitQuery } from '../../../manifest/application/query/get-seating-split.query';
 
 export class FinishBoardingCommand {
   constructor(
@@ -68,10 +69,12 @@ export class FinishBoardingHandler implements ICommandHandler<FinishBoardingComm
     assertPassengerBreakdownConsistent(planned);
     assertPayloadAccountsForLoad(planned);
 
+    const settled = await this.withSeatingSplit(flightId, planned);
+
     const reconcileManifest = new ReconcileFlightManifestCommand(
       flightId,
-      planned.passengers,
-      planned.passengersByCabin,
+      settled.passengers,
+      settled.passengersByCabin,
     );
     await this.commandBus.execute(reconcileManifest);
 
@@ -125,8 +128,22 @@ export class FinishBoardingHandler implements ICommandHandler<FinishBoardingComm
       await this.commandBus.execute(acknowledgeNotoc);
     }
 
-    await this.loadsheetsRepository.issueFinal(flightId, planned, initiatorId);
+    await this.loadsheetsRepository.issueFinal(flightId, settled, initiatorId);
     await this.flightsRepository.save(flight);
     this.domainEvents.emitRecorded(flight);
+  }
+
+  private async withSeatingSplit(
+    flightId: string,
+    loadsheet: Loadsheet,
+  ): Promise<Loadsheet> {
+    if (loadsheet.passengersByCabin) {
+      return loadsheet;
+    }
+
+    const splitQuery = new GetSeatingSplitQuery(flightId, loadsheet.passengers);
+    const split = await this.queryBus.execute(splitQuery);
+
+    return split ? { ...loadsheet, passengersByCabin: split } : loadsheet;
   }
 }

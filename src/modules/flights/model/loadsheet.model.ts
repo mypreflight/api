@@ -204,7 +204,7 @@ export class Loadsheet {
 
   @ApiPropertyOptional({
     description:
-      'Planned passengers per commercial cabin, keyed as the cabin layout names them; must sum to `passengers`. Omit to let the system spread passengers across the cabins in proportion to their size.',
+      'Planned passengers per commercial cabin, keyed as the cabin layout names them; must sum to `passengers`. Omit to let the system spread passengers across the cabins in proportion to their size; the loadsheet then reports the split the system seated the passengers to, or null where the flight has no cabin layout.',
     example: { business: 20, economy: 130 },
     type: 'object',
     additionalProperties: { type: 'number' },
@@ -322,6 +322,8 @@ export const CABIN_COLUMNS = {
 } as const;
 
 export type CabinName = keyof typeof CABIN_COLUMNS;
+
+export type CabinColumn = (typeof CABIN_COLUMNS)[CabinName];
 
 export const CABINS = Object.keys(CABIN_COLUMNS) as CabinName[];
 

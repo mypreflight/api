@@ -13,7 +13,10 @@ import { loadFlightPlans } from './resource/flight-plans.seed';
 import { loadManifestFlights } from './resource/manifest-flights.seed';
 import { loadCargoFlights } from './resource/cargo-flights.seed';
 import { loadCargoManifests } from './resource/cargo-manifests.seed';
-import { loadFlightManifests } from './resource/flight-manifests.seed';
+import {
+  loadFlightManifests,
+  loadSeatedCabinSplits,
+} from './resource/flight-manifests.seed';
 import { loadGeneratedManifests } from './resource/generated-manifests.seed';
 import { loadUsers } from './resource/users.seed';
 import { loadSessions } from './resource/session.seed';
@@ -65,6 +68,7 @@ export async function loadResources() {
         await loadCargoManifests(tx);
         await loadFlightManifests(tx);
         await loadGeneratedManifests(tx);
+        await loadSeatedCabinSplits(tx);
         await loadPlannedRoutes(tx);
         await loadFlightPlans(tx);
         await loadFlightCrew(tx);

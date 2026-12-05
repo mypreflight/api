@@ -982,6 +982,42 @@ Feature: Update flight preliminary loadsheet
     And every entry of the response body list "passengers" should have a "cabin"
     And I set database to initial state
 
+  Scenario: As operations a loadsheet I write without a cabin split reports the split its passengers were seated to
+    Given I am signed in as "operations"
+    When I send a "PATCH" request to "/api/v1/flight/a5fffa17-7803-4e85-8291-d1dc9276bd46/loadsheet/preliminary" with body:
+      """json
+      {
+        "flightCrew": {
+          "pilots": 2,
+          "cabinCrew": 5,
+          "reliefPilots": 0
+        },
+        "passengers": 140,
+        "payload": 19.8,
+        "cargo": 4.2,
+        "zeroFuelWeight": 88.2,
+        "blockFuel": 21.4
+      }
+      """
+    Then the response status should be 204
+    When I send a "GET" request to "/api/v1/flight/a5fffa17-7803-4e85-8291-d1dc9276bd46/loadsheet?type=preliminary"
+    Then the response status should be 200
+    And the response body property "1.revision" should contain:
+      """json
+      2
+      """
+    And the response body property "1.passengersByCabin" should contain:
+      """json
+      { "business": 22, "economy": 118 }
+      """
+    When I send a "GET" request to "/api/v1/flight/a5fffa17-7803-4e85-8291-d1dc9276bd46/manifest"
+    Then the response status should be 200
+    And the response body property "passengersByCabin" should contain:
+      """json
+      { "business": 22, "economy": 118 }
+      """
+    And I set database to initial state
+
   Scenario: As operations I fill every seat when the loadsheet matches the cabin
     Given I am signed in as "operations"
     When I send a "PATCH" request to "/api/v1/flight/c9c526f4-7b97-4454-b1e4-28b5ea57851f/loadsheet/preliminary" with body:
@@ -1052,6 +1088,42 @@ Feature: Update flight preliminary loadsheet
         "passengersByCabin": { "business": 30, "economy": 120 },
         "passengers": "@any"
       }
+      """
+    And I set database to initial state
+
+  Scenario: As operations the cabin split I state is kept as I stated it
+    Given I am signed in as "operations"
+    When I send a "PATCH" request to "/api/v1/flight/a5fffa17-7803-4e85-8291-d1dc9276bd46/loadsheet/preliminary" with body:
+      """json
+      {
+        "flightCrew": {
+          "pilots": 2,
+          "cabinCrew": 5,
+          "reliefPilots": 0
+        },
+        "passengers": 150,
+        "passengersByCabin": {
+          "business": 12,
+          "economy": 138
+        },
+        "payload": 19.8,
+        "cargo": 4.2,
+        "zeroFuelWeight": 88.2,
+        "blockFuel": 21.4
+      }
+      """
+    Then the response status should be 204
+    When I send a "GET" request to "/api/v1/flight/a5fffa17-7803-4e85-8291-d1dc9276bd46/loadsheet?type=preliminary"
+    Then the response status should be 200
+    And the response body property "1.passengersByCabin" should contain:
+      """json
+      { "business": 12, "economy": 138 }
+      """
+    When I send a "GET" request to "/api/v1/flight/a5fffa17-7803-4e85-8291-d1dc9276bd46/manifest"
+    Then the response status should be 200
+    And the response body property "passengersByCabin" should contain:
+      """json
+      { "business": 12, "economy": 138 }
       """
     And I set database to initial state
 
@@ -1129,6 +1201,12 @@ Feature: Update flight preliminary loadsheet
         "error": "Not Found",
         "message": "Aircraft flying this flight has no cabin layout assigned, so the flight has no manifest."
       }
+      """
+    When I send a "GET" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/loadsheet?type=preliminary"
+    Then the response status should be 200
+    And the response body property "1.passengersByCabin" should contain:
+      """json
+      null
       """
     And I set database to initial state
 
@@ -1788,7 +1866,12 @@ Feature: Update flight preliminary loadsheet
           "reliefPilots": 1
         },
         "passengers": 348,
-        "passengersByCabin": null,
+        "passengersByCabin": {
+          "first": 7,
+          "business": 76,
+          "premium_economy": 30,
+          "economy": 235
+        },
         "passengerMass": 80,
         "payload": 35.844,
         "cargo": 8.004,
@@ -1861,7 +1944,12 @@ Feature: Update flight preliminary loadsheet
           "reliefPilots": 1
         },
         "passengers": 348,
-        "passengersByCabin": null,
+        "passengersByCabin": {
+          "first": 7,
+          "business": 76,
+          "premium_economy": 30,
+          "economy": 235
+        },
         "passengerMass": 80,
         "payload": 35.844,
         "cargo": 8.004,

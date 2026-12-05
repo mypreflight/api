@@ -1,4 +1,4 @@
-import { toFlightLoadsheet } from './loadsheet.mapper';
+import { toCabinColumns, toFlightLoadsheet } from './loadsheet.mapper';
 import { LoadsheetRow } from '../loadsheet.model';
 import { LoadsheetKind } from '../loadsheet.model';
 
@@ -179,5 +179,41 @@ describe('toFlightLoadsheet', () => {
     expect(
       toFlightLoadsheet(row({ passengerMass: decimal(84.5) })).passengerMass,
     ).toBe(84.5);
+  });
+});
+
+describe('toCabinColumns', () => {
+  it('writes each cabin of the split to its column', () => {
+    expect(
+      toCabinColumns({
+        first: 8,
+        business: 42,
+        premium_economy: 24,
+        economy: 218,
+      }),
+    ).toEqual({
+      firstPassengers: 8,
+      businessPassengers: 42,
+      premiumEconomyPassengers: 24,
+      economyPassengers: 218,
+    });
+  });
+
+  it('leaves the column of a cabin the split does not name empty', () => {
+    expect(toCabinColumns({ business: 0, economy: 150 })).toEqual({
+      firstPassengers: null,
+      businessPassengers: 0,
+      premiumEconomyPassengers: null,
+      economyPassengers: 150,
+    });
+  });
+
+  it('leaves every column empty without a split', () => {
+    expect(toCabinColumns(null)).toEqual({
+      firstPassengers: null,
+      businessPassengers: null,
+      premiumEconomyPassengers: null,
+      economyPassengers: null,
+    });
   });
 });

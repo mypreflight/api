@@ -115,7 +115,12 @@ Feature: Read the loadsheets of a flight
           "cabinCrew": 12
         },
         "passengers": 348,
-        "passengersByCabin": null,
+        "passengersByCabin": {
+          "first": 7,
+          "business": 76,
+          "premium_economy": 30,
+          "economy": 235
+        },
         "passengerMass": 80,
         "cargo": 8.004,
         "payload": 35.844,
@@ -165,6 +170,26 @@ Feature: Read the loadsheets of a flight
           "fuel": null
         }
       ]
+      """
+
+  Scenario: As anyone I read the cabin split each loadsheet seated its passengers to
+    When I send a "GET" request to "/api/v1/flight/5f2c6e3d-9b4a-4d18-8e72-1a3c9f5b8d04/loadsheet"
+    Then the response status should be 200
+    And the response body property "0.kind" should contain:
+      """json
+      "preliminary"
+      """
+    And the response body property "0.passengersByCabin" should contain:
+      """json
+      { "first": 7, "business": 49, "premium_economy": 26, "economy": 205 }
+      """
+    And the response body property "1.kind" should contain:
+      """json
+      "final"
+      """
+    And the response body property "1.passengersByCabin" should contain:
+      """json
+      { "first": 7, "business": 48, "premium_economy": 26, "economy": 202 }
       """
 
   Scenario: As anyone a flight planned with no loadsheet reports an empty list
