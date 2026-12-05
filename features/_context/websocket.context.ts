@@ -21,6 +21,7 @@ type ReceivedEvents = {
   historyReceived: boolean;
   events: unknown[];
   groundHandling: unknown[];
+  transponderStatus: unknown[];
   disconnected: boolean;
   connectError: Error | null;
 };
@@ -30,6 +31,7 @@ let received: ReceivedEvents = {
   historyReceived: false,
   events: [],
   groundHandling: [],
+  transponderStatus: [],
   disconnected: false,
   connectError: null,
 };
@@ -48,6 +50,9 @@ function trackSocket(s: Socket): void {
   });
   s.on('flight.ground-handling', (payload: unknown) => {
     received.groundHandling.push(payload);
+  });
+  s.on('flight.transponder-status', (payload: unknown) => {
+    received.transponderStatus.push(payload);
   });
   s.on('disconnect', () => {
     received.disconnected = true;
@@ -173,6 +178,20 @@ Then(
 );
 
 Then(
+  'I should receive {int} transponder status message(s) within {int}ms',
+  async (count: number, timeoutMs: number) => {
+    await waitFor(() => received.transponderStatus.length >= count, timeoutMs);
+  },
+);
+
+Then(
+  'the last received transponder status should be:',
+  function (docString: string) {
+    deepCompare(received.transponderStatus.at(-1), JSON.parse(docString));
+  },
+);
+
+Then(
   'the WebSocket connection should be rejected within {int}ms',
   async (timeoutMs: number) => {
     await waitFor(
@@ -195,6 +214,7 @@ After(() => {
     historyReceived: false,
     events: [],
     groundHandling: [],
+    transponderStatus: [],
     disconnected: false,
     connectError: null,
   };

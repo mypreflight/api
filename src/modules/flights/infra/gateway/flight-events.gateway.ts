@@ -22,10 +22,13 @@ import { FlightSubscriptionDto } from './request/flight-subscription.dto';
 import { GroundHandlingResponse } from '../http/request/ground-handling.dto';
 import { ListGroundHandlingQuery } from '../../application/query/list-ground-handling.query';
 import { SessionClient } from '../../../auth/model/session-client.model';
+import { TransponderStatusResponse } from '../http/request/transponder-status.dto';
+import { GetTransponderStatusQuery } from '../../application/query/get-transponder-status.query';
 
 type FlightMessages = {
   'flight.event': FlightEventResponse;
   'flight.ground-handling': GroundHandlingResponse;
+  'flight.transponder-status': TransponderStatusResponse;
 };
 
 type BufferedMessage = {
@@ -110,10 +113,17 @@ export class FlightEventsGateway implements OnGatewayConnection {
       const groundHandling = await this.queryBus.execute(
         new ListGroundHandlingQuery(body.flightId),
       );
+      const transponderStatus = await this.queryBus.execute(
+        new GetTransponderStatusQuery(body.flightId),
+      );
       socket.emit('flight.events', history);
 
       for (const handling of groundHandling) {
         socket.emit('flight.ground-handling', handling);
+      }
+
+      if (transponderStatus !== null) {
+        socket.emit('flight.transponder-status', transponderStatus);
       }
     } catch (e) {
       socket.data.buffering = false;
@@ -157,6 +167,16 @@ export class FlightEventsGateway implements OnGatewayConnection {
     await this.publish(flightId, {
       name: 'flight.ground-handling',
       payload: handling,
+    });
+  }
+
+  async publishTransponderStatus(
+    flightId: string,
+    status: TransponderStatusResponse,
+  ): Promise<void> {
+    await this.publish(flightId, {
+      name: 'flight.transponder-status',
+      payload: status,
     });
   }
 

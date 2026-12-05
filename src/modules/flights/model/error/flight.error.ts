@@ -291,6 +291,12 @@ export class InvalidStatusToReportDeboardingProgressError extends UnprocessableE
   }
 }
 
+export class TransponderStatusReportableByCaptainOnlyError extends ForbiddenError {
+  constructor() {
+    super("Only the flight's captain can report its Transponder status.");
+  }
+}
+
 export class InvalidStatusToStartBoardingError extends UnprocessableError {
   constructor() {
     super('Cannot start boarding for flight, because flight is checked in.');
