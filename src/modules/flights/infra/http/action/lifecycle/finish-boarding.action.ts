@@ -27,6 +27,7 @@ import { ForbiddenResponse } from '../../../../../../core/http/response/forbidde
 import { Role } from '../../../../../../core/http/auth/decorator/role.decorator';
 import { UuidParam } from '../../../../../../core/validation/uuid.param';
 import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
+import { validateBody } from '../../../../../../core/validation/validation.config';
 import { Loadsheet } from '../../../../model/loadsheet.model';
 import { FinishBoardingCommand } from '../../../../application/command/finish-boarding.command';
 
@@ -47,8 +48,10 @@ export class FinishBoardingAction {
     description: 'Flight unique identifier',
   })
   @ApiBody({
-    description: 'Final loadsheet',
+    description:
+      "Final loadsheet. Leave the body out to accept the flight's current preliminary loadsheet, unchanged, as the final one.",
     type: Loadsheet,
+    required: false,
     examples: {
       withFuel: {
         summary: 'Final loadsheet with a fuel breakdown',
@@ -88,8 +91,12 @@ export class FinishBoardingAction {
   async run(
     @UuidParam('id') id: string,
     @Req() request: AuthorizedRequest,
-    @Body() loadsheet: Loadsheet,
+    @Body() body: Partial<Loadsheet> = {},
   ): Promise<void> {
+    const loadsheet =
+      Object.keys(body).length === 0
+        ? null
+        : await validateBody(Loadsheet, body);
     const command = new FinishBoardingCommand(id, request.user.sub, loadsheet);
     await this.commandBus.execute(command);
   }

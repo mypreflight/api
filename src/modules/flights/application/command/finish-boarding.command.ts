@@ -11,6 +11,7 @@ import { FlightEventScope } from '../../model/event.model';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
 import { Loadsheet, LoadsheetKind } from '../../model/loadsheet.model';
 import {
+  assertFinalLoadsheetAvailable,
   assertFuelBreakdownConsistent,
   assertPassengerBreakdownConsistent,
   assertPayloadAccountsForLoad,
@@ -31,7 +32,7 @@ export class FinishBoardingCommand {
   constructor(
     public readonly flightId: string,
     public readonly initiatorId: string,
-    public readonly finalLoadsheet: Loadsheet,
+    public readonly finalLoadsheet: Loadsheet | null,
   ) {}
 }
 
@@ -60,8 +61,11 @@ export class FinishBoardingHandler implements ICommandHandler<FinishBoardingComm
     );
     const preliminary = await this.queryBus.execute(currentQuery);
 
+    const stated = finalLoadsheet ?? preliminary;
+    assertFinalLoadsheetAvailable(stated);
+
     const planned = withPlannedPassengerMass(
-      finalLoadsheet,
+      stated,
       preliminary?.passengerMass,
     );
 
