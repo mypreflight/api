@@ -1,7 +1,7 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { DomainEventEmitter } from '../../../../../core/domain/events/domain-event-emitter';
 import { DelayReportWasFiledEvent } from '../../../../../core/domain/events/dto/flight.events';
-import { scopeForActor } from '../../../model/event.model';
+import { scopeForActor } from '../../../model/mapper/flight-actor.mapper';
 import { JwtUser } from '../../../../auth/infra/http/request/jwt-user.dto';
 import { DelayRepository } from '../../../infra/database/repository/delay.repository';
 import { ReportDelayRequest } from '../../../infra/http/request/delay.dto';

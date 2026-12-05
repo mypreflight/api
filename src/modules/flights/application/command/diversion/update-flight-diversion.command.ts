@@ -8,7 +8,7 @@ import { FlightsRepository } from '../../../infra/database/repository/flights.re
 import { DiversionNotFoundError } from '../../../model/error/diversion.error';
 import { assertCanUpdateDiversion } from '../../../model/policy/diversion.policy';
 import { DiversionWasUpdatedEvent } from '../../../../../core/domain/events/dto/flight.events';
-import { scopeForActor } from '../../../model/event.model';
+import { scopeForActor } from '../../../model/mapper/flight-actor.mapper';
 
 export class UpdateFlightDiversionCommand {
   constructor(

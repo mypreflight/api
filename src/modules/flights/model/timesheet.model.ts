@@ -91,32 +91,56 @@ export type SchedulePatch = {
 
 export const DEFAULT_FLIGHT_HOURS = 8;
 
-export const scheduledFlightHours = (
-  schedule: Partial<Schedule> | undefined,
-): number => {
-  if (!schedule?.offBlockTime || !schedule.onBlockTime) {
-    return DEFAULT_FLIGHT_HOURS;
-  }
+export const TIMESHEET_COLUMNS = {
+  scheduled: {
+    offBlockTime: 'scheduledOffBlockTime',
+    takeoffTime: 'scheduledTakeoffTime',
+    arrivalTime: 'scheduledArrivalTime',
+    onBlockTime: 'scheduledOnBlockTime',
+  },
+  estimated: {
+    offBlockTime: 'estimatedOffBlockTime',
+    takeoffTime: 'estimatedTakeoffTime',
+    arrivalTime: 'estimatedArrivalTime',
+    onBlockTime: 'estimatedOnBlockTime',
+  },
+  actual: {
+    offBlockTime: 'actualOffBlockTime',
+    takeoffTime: 'actualTakeoffTime',
+    arrivalTime: 'actualArrivalTime',
+    onBlockTime: 'actualOnBlockTime',
+  },
+  predicted: {
+    offBlockTime: 'predictedOffBlockTime',
+    takeoffTime: 'predictedTakeoffTime',
+    arrivalTime: 'predictedArrivalTime',
+    onBlockTime: 'predictedOnBlockTime',
+  },
+} as const satisfies Record<
+  keyof FullTimesheet,
+  Record<keyof Schedule, string>
+>;
 
-  const minutes =
-    (new Date(schedule.onBlockTime).getTime() -
-      new Date(schedule.offBlockTime).getTime()) /
-    60000;
+export type TimesheetScheduleName = keyof typeof TIMESHEET_COLUMNS;
 
-  return minutes > 0
-    ? Math.round((minutes / 60) * 10) / 10
-    : DEFAULT_FLIGHT_HOURS;
-};
+export type TimesheetColumn =
+  (typeof TIMESHEET_COLUMNS)[TimesheetScheduleName][keyof Schedule];
 
-export function minutesBetween(
-  from: Date | null | undefined,
-  to: Date | null | undefined,
-): number | null {
-  if (!from || !to) {
-    return null;
-  }
+export type TimesheetRow = Record<TimesheetColumn, Date | null>;
 
-  const minutes = (new Date(to).getTime() - new Date(from).getTime()) / 60000;
+export type TimesheetPatch = Partial<
+  Record<TimesheetScheduleName, SchedulePatch>
+>;
 
-  return Math.round(minutes);
-}
+export const TIMESHEET_SCHEDULES = Object.keys(
+  TIMESHEET_COLUMNS,
+) as TimesheetScheduleName[];
+
+export const SCHEDULE_TIMES = Object.keys(
+  TIMESHEET_COLUMNS.scheduled,
+) as (keyof Schedule)[];
+
+export const TIMESHEET_COLUMN_NAMES: TimesheetColumn[] =
+  TIMESHEET_SCHEDULES.flatMap((schedule) =>
+    SCHEDULE_TIMES.map((time) => TIMESHEET_COLUMNS[schedule][time]),
+  );

@@ -14,7 +14,7 @@ import {
 import { AdsbClient } from '../../../../core/provider/adsb/client/adsb.client';
 import { FlightEventScope } from '../../model/event.model';
 import { Cron, CronExpression } from '@nestjs/schedule';
-import { trimCallsign } from '../../model/flight.model';
+import { trimCallsign } from '../../model/mapper/callsign.mapper';
 import {
   EVERY_5_MINUTES_SECONDS,
   EVERY_MINUTE_SECONDS,

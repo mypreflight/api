@@ -6,10 +6,13 @@ import {
   FlightDoesNotExistError,
 } from '../../../model/error/flight.error';
 import { ConflictError } from '../../../../../core/errors/domain-error';
-import { FlightActor } from '../../../model/flight';
+import { FlightActor } from '../../../model/flight.model';
 import { FlightEventScope } from '../../../model/event.model';
 import { FlightStatus, FlightTracking } from '../../../model/flight.model';
-import { FIXTURE_FLIGHT_ID, flightIn } from '../../../model/flight.fixture';
+import {
+  FIXTURE_FLIGHT_ID,
+  flightIn,
+} from '../../../model/aggregate/flight.fixture';
 
 const PILOT: FlightActor = { id: 'pilot-1', scope: FlightEventScope.User };
 const DETECTOR: FlightActor = { id: null, scope: FlightEventScope.User };

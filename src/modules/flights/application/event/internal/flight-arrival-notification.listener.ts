@@ -9,11 +9,11 @@ import {
 import { DiscordClient } from '../../../../../core/provider/discord/client/discord.client';
 import { getErrorMessage } from '../../../../../core/utils/error-message';
 import { GetFlightQuery } from '../../query/get-flight.query';
-import { resolveFlightRoute } from '../../../model/flight-route';
+import { resolveFlightRoute } from '../../../model/mapper/flight-route.mapper';
 import {
   calculateBlockTime,
   formatArrivalAnnouncement,
-} from '../../../model/discord-message.formatter';
+} from '../../../model/mapper/discord-message.mapper';
 
 @Injectable()
 export class FlightArrivalNotificationListener {

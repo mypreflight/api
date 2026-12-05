@@ -1,7 +1,10 @@
 import { FlightStatus } from '../flight.model';
 import { Loadsheet } from '../loadsheet.model';
-import { plannedPassengerMass, roundToTons } from '../loadsheet';
-import { assertWithin } from './lifecycle';
+import {
+  plannedPassengerMass,
+  roundToTons,
+} from '../calculation/loadsheet.calculation';
+import { assertWithin } from './lifecycle.policy';
 import {
   InconsistentFuelBlockError,
   InconsistentPassengerBreakdownError,

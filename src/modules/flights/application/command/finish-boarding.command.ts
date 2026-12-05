@@ -15,11 +15,11 @@ import {
   assertPassengerBreakdownConsistent,
   assertPayloadAccountsForLoad,
 } from '../../model/policy/loadsheet.policy';
-import { withPlannedPassengerMass } from '../../model/loadsheet';
+import { withPlannedPassengerMass } from '../../model/calculation/loadsheet.calculation';
 import { ReconcileFlightManifestCommand } from '../../../manifest/application/command/reconcile-flight-manifest.command';
 import { ReconcileFlightCargoManifestCommand } from '../../../manifest/application/command/reconcile-flight-cargo-manifest.command';
 import { AirportType } from '../../../airports/model/airport.model';
-import { scheduledFlightHours } from '../../model/timesheet.model';
+import { scheduledFlightHours } from '../../model/calculation/timesheet.calculation';
 import { IssueNotocCommand } from '../../../manifest/application/command/issue-notoc.command';
 import { notocHeaderContextOf } from '../../../manifest/model/notoc-header';
 import { AcknowledgeNotocCommand } from '../../../manifest/application/command/acknowledge-notoc.command';

@@ -21,7 +21,7 @@ import {
   EmergencyUrgency,
   SquawkCode,
 } from '../../../src/modules/flights/model/emergency.model';
-import { toTimesheetData } from '../../../src/modules/flights/model/timesheet.mapper';
+import { toTimesheetData } from '../../../src/modules/flights/model/mapper/timesheet.mapper';
 /**
  * DLH450 | 3c8ba7a7-1085-423c-8cc3-d51f5ab0cd05
  * Frankfurt Rhein/Main (EDDF) -> New York JFK (KJFK)

@@ -6,7 +6,7 @@ import {
 import { seedLoadsheets } from './loadsheet.seed';
 import { AirportType } from '../../../src/modules/airports/model/airport.model';
 import { Loadsheet } from '../../../src/modules/flights/model/loadsheet.model';
-import { toTimesheetData } from '../../../src/modules/flights/model/timesheet.mapper';
+import { toTimesheetData } from '../../../src/modules/flights/model/mapper/timesheet.mapper';
 
 const CONDOR = '5c649579-22eb-4c07-a96c-b74a77f53871';
 const AIR_FRANCE = '3a1354c5-d9fb-428b-9f87-0e887e491f0d';

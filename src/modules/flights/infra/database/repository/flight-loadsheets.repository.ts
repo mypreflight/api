@@ -9,12 +9,12 @@ import {
   Loadsheet,
   LoadsheetKind,
 } from '../../../model/loadsheet.model';
+import { toFlightLoadsheet } from '../../../model/mapper/loadsheet.mapper';
 import {
   CABIN_COLUMNS,
   CABINS,
   CabinName,
-  toFlightLoadsheet,
-} from '../../../model/loadsheet.mapper';
+} from '../../../model/loadsheet.model';
 import { LoadsheetRevisionConflictError } from '../../../model/error/flight.error';
 
 const FINAL_REVISION = 1;

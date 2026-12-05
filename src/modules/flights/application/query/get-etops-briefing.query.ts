@@ -1,7 +1,7 @@
 import { IQueryHandler, Query, QueryHandler } from '@nestjs/cqrs';
 import { FlightsRepository } from '../../infra/database/repository/flights.repository';
 import { FlightOfpNotFoundError } from '../../model/error/flight.error';
-import { thresholdRingDistanceNm } from '../../model/etops-snapshot.mapper';
+import { thresholdRingDistanceNm } from '../../model/calculation/etops.calculation';
 import { EtopsBriefing } from '../../model/etops-briefing.model';
 
 function roundNauticalMiles(distance: number | null): number | null {

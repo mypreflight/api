@@ -12,12 +12,12 @@ import {
   OffBlockWasReportedEvent,
 } from '../../../../core/domain/events/dto/flight.events';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
-import { Flight } from '../../model/flight';
+import { Flight } from '../../model/aggregate/flight.aggregate';
 import {
   FIXTURE_AIRCRAFT_ID,
   FIXTURE_FLIGHT_ID,
   flightIn,
-} from '../../model/flight.fixture';
+} from '../../model/aggregate/flight.fixture';
 
 describe('ReportOffBlockHandler', () => {
   let flightsRepository: { load: jest.Mock; save: jest.Mock };

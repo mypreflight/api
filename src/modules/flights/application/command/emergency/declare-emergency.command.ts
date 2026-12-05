@@ -17,7 +17,7 @@ import { EmergencyRepository } from '../../../infra/database/repository/emergenc
 import { JwtUser } from '../../../../auth/infra/http/request/jwt-user.dto';
 import { EmergencyWasDeclaredEvent } from '../../../../../core/domain/events/dto/flight.events';
 import { FlightEventScope } from '../../../model/event.model';
-import { resolveDangerousGoodsOnBoard } from '../../../model/emergency-dangerous-goods';
+import { resolveDangerousGoodsOnBoard } from '../../../model/mapper/emergency-dangerous-goods.mapper';
 import { GetFlightCargoLoadQuery } from '../../../../manifest/application/query/get-flight-cargo-load.query';
 import { CargoManifestNotGeneratedError } from '../../../../manifest/model/error/cargo.error';
 import {

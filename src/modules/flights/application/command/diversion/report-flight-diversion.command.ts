@@ -7,7 +7,7 @@ import { assertCanReportDiversion } from '../../../model/policy/diversion.policy
 import { ReportDiversionRequest } from '../../../infra/http/request/diversion.dto';
 import { JwtUser } from '../../../../auth/infra/http/request/jwt-user.dto';
 import { DiversionWasReportedEvent } from '../../../../../core/domain/events/dto/flight.events';
-import { scopeForActor } from '../../../model/event.model';
+import { scopeForActor } from '../../../model/mapper/flight-actor.mapper';
 
 export class ReportFlightDiversionCommand {
   constructor(

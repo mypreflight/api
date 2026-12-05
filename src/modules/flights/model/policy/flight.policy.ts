@@ -1,5 +1,5 @@
 import { FlightStatus } from '../flight.model';
-import { assertWithin } from './lifecycle';
+import { assertWithin } from './lifecycle.policy';
 import {
   FixFuelReportedBeforeTakeoffError,
   InvalidStatusToChangeServiceTypeError,

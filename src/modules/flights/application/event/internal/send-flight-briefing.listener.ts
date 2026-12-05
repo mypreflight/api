@@ -23,12 +23,12 @@ import { GetFlightQuery } from '../../query/get-flight.query';
 import { GetOfpQuery } from '../../query/get-ofp.query';
 import { FlightOfpDetails } from '../../../model/flight.model';
 import { FlightOfpNotFoundError } from '../../../model/error/flight.error';
-import { resolveFlightRoute } from '../../../model/flight-route';
+import { resolveFlightRoute } from '../../../model/mapper/flight-route.mapper';
+import { formatFlightBriefing } from '../../../model/mapper/discord-message.mapper';
 import {
   BriefingSpecialLoad,
   BriefingWeather,
-  formatFlightBriefing,
-} from '../../../model/discord-message.formatter';
+} from '../../../model/discord-message.model';
 import { GetNotifiableLoadSummaryQuery } from '../../../../manifest/application/query/get-notifiable-load-summary.query';
 import { NotifiableLoadSummary } from '../../../../manifest/model/notoc';
 

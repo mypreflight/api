@@ -11,7 +11,7 @@ import {
   assertPassengerBreakdownConsistent,
   assertPayloadAccountsForLoad,
 } from '../../model/policy/loadsheet.policy';
-import { withPlannedPassengerMass } from '../../model/loadsheet';
+import { withPlannedPassengerMass } from '../../model/calculation/loadsheet.calculation';
 import { GetSeatCapacityQuery } from '../../../manifest/application/query/get-seat-capacity.query';
 import { SeatCapacityExceededError } from '../../../manifest/model/error/manifest.error';
 import { assertBreakdownFitsCabins } from '../../../manifest/model/manifest-generation';

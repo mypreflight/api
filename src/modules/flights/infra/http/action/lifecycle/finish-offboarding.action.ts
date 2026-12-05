@@ -29,7 +29,7 @@ import { UuidParam } from '../../../../../../core/validation/uuid.param';
 import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
 import { FinishOffboardingCommand } from '../../../../application/command/finish-offboarding.command';
 import { GroundServiceActionDto } from '../../request/ground-service.dto';
-import { isRequestedByGsx } from '../../../../model/ground-service-source';
+import { isRequestedByGsx } from '../../../../model/mapper/ground-service-source.mapper';
 import { AllowClient } from '../../../../../../core/http/auth/decorator/allow-client.decorator';
 import { SessionClient } from '../../../../../auth/model/session-client';
 

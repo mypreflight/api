@@ -10,7 +10,7 @@ import {
 import { FlightEventScope } from '../../../model/event.model';
 import { GetFlightQuery } from '../../query/get-flight.query';
 import { DelayRepository } from '../../../infra/database/repository/delay.repository';
-import { DELAY_THRESHOLD_SECONDS } from '../../../model/delay.constants';
+import { DELAY_THRESHOLD_SECONDS } from '../../../model/delay.model';
 
 @Injectable()
 export class OffBlockDelayListener {

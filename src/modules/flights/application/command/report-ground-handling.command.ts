@@ -4,11 +4,11 @@ import { GroundHandlingRepository } from '../../infra/database/repository/ground
 import { FlightEventsGateway } from '../../infra/gateway/flight-events.gateway';
 import { toGroundHandlingResponse } from '../../infra/http/request/ground-handling.dto';
 import { GetUserGsxSettingsQuery } from '../../../users/application/query/get-user-gsx-settings.query';
+import { GroundHandling } from '../../model/aggregate/ground-handling.aggregate';
 import {
-  GroundHandling,
   GroundHandlingReport,
   GroundHandlingService,
-} from '../../model/ground-handling';
+} from '../../model/ground-handling.model';
 import {
   assertCanAutomateWithGsx,
   assertCanReportGroundHandling,

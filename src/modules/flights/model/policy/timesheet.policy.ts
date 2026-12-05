@@ -1,6 +1,7 @@
 import { FlightStatus } from '../flight.model';
 import { SchedulePatch } from '../timesheet.model';
-import { assertWithin, StatusError, StatusWindow } from './lifecycle';
+import { assertWithin } from './lifecycle.policy';
+import { StatusError, StatusWindow } from '../flight.model';
 import {
   InvalidStatusToChangeScheduleError,
   InvalidStatusToPredictArrivalError,
