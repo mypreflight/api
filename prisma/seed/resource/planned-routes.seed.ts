@@ -1,6 +1,7 @@
 import { Prisma } from '../../client/client';
 
 const DLH82 = '6d1a7c4b-95e2-4f38-b7a0-c3e8f1d24a56';
+const DLH83 = '7e2b8d5c-a6f3-4049-98b1-d4f9a2e35b67';
 
 export const DLH82_ROUTE =
   'OBOK3W OBOKA Z29 TORNU DCT VELED DCT BREDA DCT GALSO Q63 ICTAM L179 SAWPE DCT OZZIL DCT ARPAK DCT FELCA DCT OFSOX DCT SLANY DCT MALOT DCT 54N020W 5430N03000W 5330N04000W 52N050W DCT TUDEP N526A TOPPS DCT ENE PARCH4';
@@ -2402,6 +2403,40 @@ export const AAL4912_FIXES: SeededRouteFix[] = [
   },
 ];
 
+async function loadEtopsPlan(
+  tx: Prisma.TransactionClient,
+  flightId: string,
+): Promise<void> {
+  for (const point of DLH82_ETOPS_POINTS) {
+    const { diversions, ...data } = point;
+
+    await tx.flightEtopsPoint.create({
+      data: {
+        flightId,
+        ...data,
+        fuelEstimatedOnBoard: navlogFuelAt(
+          data.elapsedSeconds,
+          'fuelPlannedOnBoard',
+        ),
+        fuelMinimumOnBoard: navlogFuelAt(
+          data.elapsedSeconds,
+          'fuelMinimumOnBoard',
+        ),
+        diversionAirports: {
+          create: diversions.map((airportId, ordinal) => ({
+            airportId,
+            ordinal: ordinal + 1,
+          })),
+        },
+      },
+    });
+  }
+
+  await tx.flightEtopsAirport.createMany({
+    data: DLH82_ETOPS_AIRPORTS.map((airport) => ({ flightId, ...airport })),
+  });
+}
+
 export async function loadPlannedRoutes(
   tx: Prisma.TransactionClient,
 ): Promise<void> {
@@ -2424,37 +2459,9 @@ export async function loadPlannedRoutes(
     })),
   });
 
-  for (const point of DLH82_ETOPS_POINTS) {
-    const { diversions, ...data } = point;
-
-    await tx.flightEtopsPoint.create({
-      data: {
-        flightId: DLH82,
-        ...data,
-        fuelEstimatedOnBoard: navlogFuelAt(
-          data.elapsedSeconds,
-          'fuelPlannedOnBoard',
-        ),
-        fuelMinimumOnBoard: navlogFuelAt(
-          data.elapsedSeconds,
-          'fuelMinimumOnBoard',
-        ),
-        diversionAirports: {
-          create: diversions.map((airportId, ordinal) => ({
-            airportId,
-            ordinal: ordinal + 1,
-          })),
-        },
-      },
-    });
+  for (const flightId of [DLH82, DLH83]) {
+    await loadEtopsPlan(tx, flightId);
   }
-
-  await tx.flightEtopsAirport.createMany({
-    data: DLH82_ETOPS_AIRPORTS.map((airport) => ({
-      flightId: DLH82,
-      ...airport,
-    })),
-  });
 
   await tx.flightRouteFix.createMany({
     data: DLH82_FIXES.map(({ windLevels, ...fix }, ordinal) => ({
