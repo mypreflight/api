@@ -3150,12 +3150,12 @@ async function loadAAL4917(tx: Prisma.TransactionClient): Promise<void> {
         flightCrew: {
           pilots: 2,
           reliefPilots: 0,
-          cabinCrew: 5,
+          cabinCrew: 0,
         },
-        passengers: 296,
-        payload: 40.3,
+        passengers: 2,
+        payload: 8.7,
         cargo: 8.5,
-        zeroFuelWeight: 208.9,
+        zeroFuelWeight: 177.3,
         blockFuel: 12.7,
         fuel: {
           block: 12.7,
@@ -3176,12 +3176,12 @@ async function loadAAL4917(tx: Prisma.TransactionClient): Promise<void> {
         flightCrew: {
           pilots: 2,
           reliefPilots: 0,
-          cabinCrew: 5,
+          cabinCrew: 0,
         },
-        passengers: 292,
-        payload: 37.808,
+        passengers: 2,
+        payload: 9.1,
         cargo: 8.9,
-        zeroFuelWeight: 212.408,
+        zeroFuelWeight: 177.7,
         blockFuel: 11.9,
         fuel: {
           block: 11.9,

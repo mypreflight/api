@@ -5,6 +5,7 @@ import { Prisma } from 'prisma/client/client';
 
 const FLIGHT_ID = '7105891a-8008-4b47-b473-c81c97615ad7';
 const ACTOR_ID = 'f0c1a2b3-4d5e-4f60-9a1b-2c3d4e5f6a7b';
+const LOADSHEET_ID = 'ce2a3f26-6f0a-4a0e-9a1b-2f5c0a9f7b31';
 
 function loadsheet(overrides: Partial<Loadsheet> = {}): Loadsheet {
   return {
@@ -27,6 +28,7 @@ function prismaWith(currentRevision: number | null) {
           currentRevision === null ? null : { revision: currentRevision },
         ),
       create: jest.fn().mockResolvedValue({}),
+      updateMany: jest.fn().mockResolvedValue({ count: 1 }),
     },
   };
 }
@@ -118,5 +120,31 @@ describe('FlightLoadsheetsRepository', () => {
     await expect(
       repository.issuePreliminary(FLIGHT_ID, loadsheet(), ACTOR_ID),
     ).rejects.toThrow(failure);
+  });
+
+  it('records a cabin split only on a loadsheet that carries none', async () => {
+    const prisma = prismaWith(null);
+    const repository = new FlightLoadsheetsRepository(prisma as never);
+
+    await repository.recordCabinSplit(LOADSHEET_ID, {
+      business: 24,
+      economy: 126,
+    });
+
+    expect(prisma.flightLoadsheet.updateMany).toHaveBeenCalledWith({
+      where: {
+        id: LOADSHEET_ID,
+        firstPassengers: null,
+        businessPassengers: null,
+        premiumEconomyPassengers: null,
+        economyPassengers: null,
+      },
+      data: {
+        firstPassengers: null,
+        businessPassengers: 24,
+        premiumEconomyPassengers: null,
+        economyPassengers: 126,
+      },
+    });
   });
 });

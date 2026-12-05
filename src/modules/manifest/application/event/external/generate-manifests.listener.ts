@@ -10,11 +10,13 @@ import { GetCurrentLoadsheetQuery } from '../../../../flights/application/query/
 import { LoadsheetKind } from '../../../../flights/model/loadsheet.model';
 import { AirportType } from '../../../../airports/model/airport.model';
 import { scheduledFlightHours } from '../../../../flights/model/calculation/timesheet.calculation';
+import { RecordLoadsheetCabinSplitCommand } from '../../../../flights/application/command/record-loadsheet-cabin-split.command';
 import { GenerateFlightManifestCommand } from '../../command/generate-flight-manifest.command';
 import { GenerateFlightCargoManifestCommand } from '../../command/generate-flight-cargo-manifest.command';
 import { IssueNotocCommand } from '../../command/issue-notoc.command';
 import { notocHeaderContextOf } from '../../../model/mapper/notoc-header.mapper';
 import { NotocStageName } from '../../../model/notoc.model';
+import { GetSeatingSplitQuery } from '../../query/get-seating-split.query';
 
 @Injectable()
 export class GenerateManifestsListener {
@@ -49,6 +51,22 @@ export class GenerateManifestsListener {
       loadsheet.passengersByCabin,
     );
     await this.commandBus.execute(generateManifest);
+
+    if (!loadsheet.passengersByCabin) {
+      const splitQuery = new GetSeatingSplitQuery(
+        flight.id,
+        loadsheet.passengers,
+      );
+      const split = await this.queryBus.execute(splitQuery);
+
+      if (split) {
+        const recordSplit = new RecordLoadsheetCabinSplitCommand(
+          loadsheet.id,
+          split,
+        );
+        await this.commandBus.execute(recordSplit);
+      }
+    }
 
     const departure = flight.airports.find(
       (airport) => airport.type === AirportType.Departure,

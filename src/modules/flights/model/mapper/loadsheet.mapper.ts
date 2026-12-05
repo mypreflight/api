@@ -5,6 +5,7 @@ import {
   PassengerCounts,
   CABINS,
   CABIN_COLUMNS,
+  CabinColumn,
   DecimalValue,
   LoadsheetRow,
 } from '../loadsheet.model';
@@ -78,6 +79,20 @@ function toPassengersByCabin(row: LoadsheetRow): PassengerCounts | null {
   }, {});
 
   return Object.keys(counts).length === 0 ? null : counts;
+}
+
+export function toCabinColumns(
+  passengersByCabin: PassengerCounts | null | undefined,
+): Record<CabinColumn, number | null> {
+  const breakdown = passengersByCabin ?? {};
+
+  return CABINS.reduce(
+    (columns, cabin) => ({
+      ...columns,
+      [CABIN_COLUMNS[cabin]]: breakdown[cabin] ?? null,
+    }),
+    {} as Record<CabinColumn, number | null>,
+  );
 }
 
 export function toFlightLoadsheet(row: LoadsheetRow): FlightLoadsheet {

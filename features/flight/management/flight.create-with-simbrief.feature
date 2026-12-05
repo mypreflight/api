@@ -1625,6 +1625,16 @@ Feature: Create a flight with Simbrief
       """json
       348
       """
+    And the response body property "passengersByCabin" should contain:
+      """json
+      { "first": 7, "business": 76, "premium_economy": 30, "economy": 235 }
+      """
+    When I send a "GET" request to "/api/v1/flight/{{flightId}}/loadsheet"
+    Then the response status should be 200
+    And the response body property "0.passengersByCabin" should contain:
+      """json
+      { "first": 7, "business": 76, "premium_economy": 30, "economy": 235 }
+      """
     When I send a "GET" request to "/api/v1/flight/{{flightId}}/cargo-manifest"
     Then the response status should be 200
     When I send a "GET" request to "/api/v1/flight/{{flightId}}/notoc"

@@ -214,6 +214,7 @@ const FLIGHTS: CargoFlightSpec[] = [
     destinationAirportId: KJFK,
     alternateAirportId: KPHL,
     cargo: 40,
+    passengers: 2,
   },
   {
     id: 'd2601432-e8cb-4018-8cee-f24aaaa29ca5',
@@ -364,7 +365,10 @@ function loadsheetFor(spec: CargoFlightSpec): Loadsheet {
     flightCrew: {
       pilots: 2,
       reliefPilots: 0,
-      cabinCrew: passengers > 0 ? 4 : 0,
+      cabinCrew:
+        spec.serviceType === FlightServiceType.Passenger && passengers > 0
+          ? 4
+          : 0,
     },
     passengers,
     passengersByCabin: spec.passengersByCabin ?? null,

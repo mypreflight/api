@@ -1,6 +1,7 @@
 import { FlightPassengerStatus, Prisma } from '../../client/client';
 import { LoadsheetKind } from '../../../src/modules/flights/model/loadsheet.model';
 import { currentLoadsheet } from './loadsheet.seed';
+import { toCabinColumns } from '../../../src/modules/flights/model/mapper/loadsheet.mapper';
 import {
   allocateSeats,
   assignPnrs,
@@ -101,6 +102,42 @@ export async function loadFlightManifests(
   }
 
   await tx.flightPassenger.createMany({ data: rows });
+}
+
+export async function loadSeatedCabinSplits(
+  tx: Prisma.TransactionClient,
+): Promise<void> {
+  const flights = await tx.flight.findMany({
+    where: { cabinLayout: { not: null } },
+    select: { cabinLayout: true, loadsheets: true },
+  });
+
+  const sizesByLayout = new Map<string, Record<string, number>>();
+
+  for (const flight of flights) {
+    const layoutId = flight.cabinLayout;
+
+    if (!layoutId || !isSeededLayout(layoutId)) {
+      continue;
+    }
+
+    const sizes =
+      sizesByLayout.get(layoutId) ?? cabinSizesOf(seatsOfLayout(layoutId));
+    sizesByLayout.set(layoutId, sizes);
+
+    for (const kind of [LoadsheetKind.Preliminary, LoadsheetKind.Final]) {
+      const loadsheet = currentLoadsheet(flight.loadsheets, kind);
+
+      if (!loadsheet || loadsheet.passengersByCabin) {
+        continue;
+      }
+
+      await tx.flightLoadsheet.update({
+        where: { id: loadsheet.id },
+        data: toCabinColumns(targetPerCabin(sizes, loadsheet.passengers, null)),
+      });
+    }
+  }
 }
 
 type ManifestRow = {

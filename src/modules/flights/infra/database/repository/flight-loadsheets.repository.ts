@@ -8,13 +8,12 @@ import {
   FlightLoadsheet,
   Loadsheet,
   LoadsheetKind,
+  PassengerCounts,
 } from '../../../model/loadsheet.model';
-import { toFlightLoadsheet } from '../../../model/mapper/loadsheet.mapper';
 import {
-  CABIN_COLUMNS,
-  CABINS,
-  CabinName,
-} from '../../../model/loadsheet.model';
+  toCabinColumns,
+  toFlightLoadsheet,
+} from '../../../model/mapper/loadsheet.mapper';
 import { LoadsheetRevisionConflictError } from '../../../model/error/flight.error';
 
 const FINAL_REVISION = 1;
@@ -30,7 +29,7 @@ function toFigures(
     reliefPilots: loadsheet.flightCrew.reliefPilots,
     cabinCrew: loadsheet.flightCrew.cabinCrew,
     passengers: loadsheet.passengers,
-    ...toCabinCounts(loadsheet),
+    ...toCabinColumns(loadsheet.passengersByCabin),
     passengerMass: loadsheet.passengerMass ?? null,
     cargo: loadsheet.cargo,
     payload: loadsheet.payload,
@@ -55,20 +54,6 @@ function toFigures(
     fuelAverageFlow: loadsheet.fuel?.averageFuelFlow ?? null,
     fuelMaxTanks: loadsheet.fuel?.maxTanks ?? null,
   };
-}
-
-function toCabinCounts(
-  loadsheet: Loadsheet,
-): Record<(typeof CABIN_COLUMNS)[CabinName], number | null> {
-  const breakdown = loadsheet.passengersByCabin ?? {};
-
-  return CABINS.reduce(
-    (counts, cabin) => ({
-      ...counts,
-      [CABIN_COLUMNS[cabin]]: breakdown[cabin] ?? null,
-    }),
-    {} as Record<(typeof CABIN_COLUMNS)[CabinName], number | null>,
-  );
 }
 
 function isRevisionTaken(error: unknown): boolean {
@@ -146,6 +131,22 @@ export class FlightLoadsheetsRepository {
       loadsheet,
       issuedById,
     );
+  }
+
+  async recordCabinSplit(
+    id: string,
+    passengersByCabin: PassengerCounts,
+  ): Promise<void> {
+    await this.prisma.flightLoadsheet.updateMany({
+      where: {
+        id,
+        firstPassengers: null,
+        businessPassengers: null,
+        premiumEconomyPassengers: null,
+        economyPassengers: null,
+      },
+      data: toCabinColumns(passengersByCabin),
+    });
   }
 
   private async issue(
