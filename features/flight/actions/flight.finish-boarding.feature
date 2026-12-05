@@ -1932,7 +1932,7 @@ Feature: Finish flight boarding
         "payload": 35.844,
         "cargo": 8.004,
         "zeroFuelWeight": 204.435,
-        "blockFuel": 71.636
+        "blockFuel": 51.655
       }
       """
     Then the response status should be 204
@@ -1963,7 +1963,7 @@ Feature: Finish flight boarding
           "payload": 35.844,
           "cargo": 8.004,
           "zeroFuelWeight": 204.435,
-          "blockFuel": 71.636,
+          "blockFuel": 51.655,
           "fuel": null
         }
       ]

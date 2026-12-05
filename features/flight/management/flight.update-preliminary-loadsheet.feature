@@ -1846,7 +1846,7 @@ Feature: Update flight preliminary loadsheet
         "payload": 35.844,
         "cargo": 8.004,
         "zeroFuelWeight": 204.435,
-        "blockFuel": 71.636
+        "blockFuel": 51.655
       }
       """
     Then the response status should be 204
@@ -1876,7 +1876,7 @@ Feature: Update flight preliminary loadsheet
         "payload": 35.844,
         "cargo": 8.004,
         "zeroFuelWeight": 204.435,
-        "blockFuel": 71.636,
+        "blockFuel": 51.655,
         "fuel": null
       }
       """
@@ -1896,7 +1896,7 @@ Feature: Update flight preliminary loadsheet
         "payload": 35.8,
         "cargo": 8.004,
         "zeroFuelWeight": 204.4,
-        "blockFuel": 71.636
+        "blockFuel": 51.655
       }
       """
     Then the response status should be 422
@@ -1925,7 +1925,7 @@ Feature: Update flight preliminary loadsheet
         "payload": 35.844,
         "cargo": 8.004,
         "zeroFuelWeight": 204.435,
-        "blockFuel": 71.636
+        "blockFuel": 51.655
       }
       """
     Then the response status should be 204
@@ -1954,7 +1954,7 @@ Feature: Update flight preliminary loadsheet
         "payload": 35.844,
         "cargo": 8.004,
         "zeroFuelWeight": 204.435,
-        "blockFuel": 71.636,
+        "blockFuel": 51.655,
         "fuel": null
       }
       """

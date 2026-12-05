@@ -1,4 +1,6 @@
 import { Prisma } from '../../client/client';
+import { HOUR_MS } from '../../../src/core/utils/date';
+import { roundTo } from '../../../src/core/utils/number';
 import {
   FlightLoadsheet,
   Loadsheet,
@@ -11,6 +13,8 @@ import {
 import { LoadsheetRow } from '../../../src/modules/flights/model/loadsheet.model';
 
 export const SEEDED_LOADSHEET_ISSUED_AT = new Date('2026-01-01 00:00');
+
+const FLOW_DECIMALS = 2;
 
 type SeededLoadsheets = {
   preliminary?: Loadsheet | Loadsheet[] | null;
@@ -90,4 +94,45 @@ export function currentLoadsheet(
     .sort((left, right) => right.revision - left.revision);
 
   return ofKind.length === 0 ? null : toFlightLoadsheet(ofKind[0]);
+}
+
+export async function loadAverageFuelFlows(
+  tx: Prisma.TransactionClient,
+): Promise<void> {
+  const loadsheets = await tx.flightLoadsheet.findMany({
+    where: { fuelAverageFlow: null, fuelTrip: { not: null } },
+    select: {
+      id: true,
+      fuelTrip: true,
+      flight: {
+        select: { scheduledTakeoffTime: true, scheduledArrivalTime: true },
+      },
+    },
+  });
+
+  for (const { id, fuelTrip, flight } of loadsheets) {
+    const { scheduledTakeoffTime, scheduledArrivalTime } = flight;
+
+    if (!fuelTrip || !scheduledTakeoffTime || !scheduledArrivalTime) {
+      continue;
+    }
+
+    const airborneHours =
+      (scheduledArrivalTime.getTime() - scheduledTakeoffTime.getTime()) /
+      HOUR_MS;
+
+    if (airborneHours <= 0) {
+      continue;
+    }
+
+    await tx.flightLoadsheet.update({
+      where: { id },
+      data: {
+        fuelAverageFlow: roundTo(
+          Number(fuelTrip) / airborneHours,
+          FLOW_DECIMALS,
+        ),
+      },
+    });
+  }
 }

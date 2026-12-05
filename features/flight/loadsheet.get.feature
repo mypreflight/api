@@ -36,7 +36,8 @@ Feature: Read the loadsheets of a flight
             "atc": 0,
             "wxx": 0,
             "extra": 0,
-            "tankering": 0
+            "tankering": 0,
+            "averageFuelFlow": 10.76
           }
         },
         {
@@ -84,20 +85,21 @@ Feature: Read the loadsheets of a flight
         "cargo": 6.5,
         "payload": 32.9,
         "zeroFuelWeight": 201.491,
-        "blockFuel": 71.636,
+        "blockFuel": 51.655,
         "fuel": {
-          "block": 71.636,
+          "block": 51.655,
           "taxi": 0.8,
-          "trip": 60.7,
-          "alternate": 4.2,
-          "reserve": 2.9,
+          "trip": 42.77,
+          "alternate": 3.546,
+          "reserve": 2.4,
           "contingencyType": "5%",
-          "contingencyAmount": 3,
+          "contingencyAmount": 2.139,
           "mel": 0,
           "atc": 0,
           "wxx": 0,
           "extra": 0,
-          "tankering": 0
+          "tankering": 0,
+          "averageFuelFlow": 5.46
         }
       }
       """
@@ -125,20 +127,21 @@ Feature: Read the loadsheets of a flight
         "cargo": 8.004,
         "payload": 35.844,
         "zeroFuelWeight": 204.435,
-        "blockFuel": 71.636,
+        "blockFuel": 51.655,
         "fuel": {
-          "block": 71.636,
+          "block": 51.655,
           "taxi": 0.8,
-          "trip": 60.7,
-          "alternate": 4.2,
-          "reserve": 2.9,
+          "trip": 42.77,
+          "alternate": 3.546,
+          "reserve": 2.4,
           "contingencyType": "5%",
-          "contingencyAmount": 3,
+          "contingencyAmount": 2.139,
           "mel": 0,
           "atc": 0,
           "wxx": 0,
           "extra": 0,
-          "tankering": 0
+          "tankering": 0,
+          "averageFuelFlow": 5.46
         }
       }
       """
