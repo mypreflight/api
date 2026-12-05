@@ -13,7 +13,7 @@ import { DrawMissingPostcardsResponse } from '../../../../model/postcard/postcar
 import { UnauthorizedResponse } from '../../../../../../core/http/response/unauthorized.response';
 import { ForbiddenResponse } from '../../../../../../core/http/response/forbidden.response';
 import { Role } from '../../../../../../core/http/auth/decorator/role.decorator';
-import { UserRole } from '../../../../../users/model/user-role';
+import { UserRole } from '../../../../../users/model/user-role.model';
 
 @ApiTags('postcard')
 @Controller('api/v1/postcard/draw-missing')

@@ -1,10 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
 import { CabinLayout } from '../../../model/cabin-layout.model';
-import { CollapsedLayout } from '../../../model/deck-collapse';
-import { AssembledVersion, revisionDate } from '../../../model/layout-version';
+import { CollapsedLayout } from '../../../model/cabin-layout.model';
+import { revisionDate } from '../../../model/mapper/layout-version.mapper';
+import { AssembledVersion } from '../../../model/layout-version.model';
 import { CabinSeatMap } from '../../../model/cabin-seat-map.model';
 import { CabinCapacity } from '../../../model/cabin-capacity.model';
+import { toIsoDate } from '../../../../../core/utils/date';
 
 export interface CabinLayoutFilters {
   airlineIata?: string;
@@ -201,14 +203,14 @@ export class CabinLayoutsRepository {
       isDualDeck: version.isDualDeck,
       totalSeats: version.totalSeats,
       seatCounts: version.seatCounts as unknown as Record<string, number>,
-      lastUpdated: version.lastUpdated.toISOString().slice(0, 10),
+      lastUpdated: toIsoDate(version.lastUpdated),
       fetchedAt: version.fetchedAt,
       decks: version.decks.map((deck) => ({
         deck: deck.deck,
         sourceSlug: deck.sourceSlug,
         canvas: { width: deck.canvasWidth, height: deck.canvasHeight },
         seatCount: deck.seatCount,
-        lastUpdated: deck.lastUpdated.toISOString().slice(0, 10),
+        lastUpdated: toIsoDate(deck.lastUpdated),
         assets:
           deck.assets as unknown as CabinSeatMap['decks'][number]['assets'],
         cabins:

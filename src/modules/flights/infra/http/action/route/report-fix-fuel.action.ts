@@ -13,7 +13,7 @@ import {
   ApiUnprocessableEntityResponse,
 } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { UserRole } from '../../../../../users/model/user-role';
+import { UserRole } from '../../../../../users/model/user-role.model';
 import { GenericBadRequestResponse } from '../../../../../../core/http/response/bad-request.response';
 import { GenericNotFoundResponse } from '../../../../../../core/http/response/not-found.response';
 import { UnauthorizedResponse } from '../../../../../../core/http/response/unauthorized.response';

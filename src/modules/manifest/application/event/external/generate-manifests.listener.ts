@@ -9,11 +9,11 @@ import { GetFlightQuery } from '../../../../flights/application/query/get-flight
 import { GetCurrentLoadsheetQuery } from '../../../../flights/application/query/get-current-loadsheet.query';
 import { LoadsheetKind } from '../../../../flights/model/loadsheet.model';
 import { AirportType } from '../../../../airports/model/airport.model';
-import { scheduledFlightHours } from '../../../../flights/model/timesheet.model';
+import { scheduledFlightHours } from '../../../../flights/model/calculation/timesheet.calculation';
 import { GenerateFlightManifestCommand } from '../../command/generate-flight-manifest.command';
 import { GenerateFlightCargoManifestCommand } from '../../command/generate-flight-cargo-manifest.command';
 import { IssueNotocCommand } from '../../command/issue-notoc.command';
-import { notocHeaderContextOf } from '../../../model/notoc-header';
+import { notocHeaderContextOf } from '../../../model/mapper/notoc-header.mapper';
 import { NotocStageName } from '../../../model/notoc.model';
 
 @Injectable()

@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { CabinDeckName } from '../../cabin-layouts/model/layout-version';
+import { CabinDeckName } from '../../cabin-layouts/model/layout-version.model';
 
 export enum PassengerStatus {
   Boarded = 'boarded',

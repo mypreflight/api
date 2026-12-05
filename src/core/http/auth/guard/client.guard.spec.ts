@@ -3,7 +3,7 @@ import { Reflector } from '@nestjs/core';
 import { ClientGuard } from './client.guard';
 import { ALLOWED_CLIENTS_KEY } from '../decorator/allow-client.decorator';
 import { IS_PUBLIC_KEY } from '../decorator/skip-auth.decorator';
-import { SessionClient } from '../../../../modules/auth/model/session-client';
+import { SessionClient } from '../../../../modules/auth/model/session-client.model';
 import { ClientNotAllowedError } from '../../../../modules/auth/model/error/auth.error';
 
 type Metadata = { allowedClients?: SessionClient[]; isPublic?: boolean };

@@ -12,12 +12,12 @@ import {
   Min,
   ValidateNested,
 } from 'class-validator';
+import { GroundHandling } from '../../../model/aggregate/ground-handling.aggregate';
 import {
-  GroundHandling,
   GroundHandlingReport,
   GroundHandlingService,
   GroundHandlingState,
-} from '../../../model/ground-handling';
+} from '../../../model/ground-handling.model';
 import { toIsoStringOrNull } from '../../../../../core/utils/date';
 
 export class GroundHandlingCountDto {

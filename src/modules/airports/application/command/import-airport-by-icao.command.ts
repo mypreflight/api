@@ -8,7 +8,7 @@ import { Continent, Coordinates } from '../../model/airport.model';
 import { CitiesRepository } from '../../infra/database/cities.repository';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
 import { CityWasCreatedEvent } from '../../../../core/domain/events/dto/city.event';
-import { shortAirportName } from '../../model/short-name';
+import { shortAirportName } from '../../model/mapper/short-name.mapper';
 
 export class ImportAirportByIcaoCommand {
   constructor(public readonly icaoCode: string) {}

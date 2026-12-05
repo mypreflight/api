@@ -1,11 +1,10 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { RotationsRepository } from '../../infra/database/repository/rotations.repository';
-import { RotationStatus } from '../../model/rotation.model';
+import { RotationNotFoundError } from '../../model/error/rotation.error';
 import {
-  LegSetFrozenError,
-  RotationNotFoundError,
-} from '../../model/error/rotation.error';
-import { assertLegValid } from '../../model/rotation.rules';
+  assertLegValid,
+  assertCanChangeLegSet,
+} from '../../model/policy/rotation.policy';
 import { AddLegRequest } from '../../infra/http/request/rotation.request';
 
 export class AddLegCommand {
@@ -28,9 +27,7 @@ export class AddLegHandler implements ICommandHandler<AddLegCommand> {
       throw new RotationNotFoundError();
     }
 
-    if (rotation.status !== RotationStatus.Draft) {
-      throw new LegSetFrozenError();
-    }
+    assertCanChangeLegSet(rotation.status);
 
     assertLegValid(data);
 

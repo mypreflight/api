@@ -1,6 +1,6 @@
 import { Query, QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { AirportsRepository } from '../../infra/database/airports.repository';
-import { toCountryRef } from '../../../countries/model/country.model';
+import { toCountryRef } from '../../../countries/model/mapper/country.mapper';
 import { GetAirportResponse } from '../../infra/http/request/airport.dto';
 import { Continent, Coordinates, DataQuality } from '../../model/airport.model';
 import { AirportByIcaoCodeNotFoundError } from '../../model/error/airport.error';

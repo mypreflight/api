@@ -3,7 +3,7 @@ import { Logger } from '@nestjs/common';
 import { AerolopaClient } from '../../../../core/provider/aerolopa/client/aerolopa.client';
 import { CabinLayoutsRepository } from '../../infra/database/repository/cabin-layouts.repository';
 import { CabinLayoutSyncResult } from '../../model/cabin-layout.model';
-import { collapseDeckPairs } from '../../model/deck-collapse';
+import { collapseDeckPairs } from '../../model/calculation/deck-collapse.calculation';
 
 export class SyncCabinLayoutsCommand extends Command<CabinLayoutSyncResult> {}
 

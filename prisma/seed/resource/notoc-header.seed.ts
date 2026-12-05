@@ -1,5 +1,5 @@
 import { Continent } from '../../../src/modules/airports/model/airport.model';
-import { notocHeaderFor } from '../../../src/modules/manifest/model/notoc-header';
+import { notocHeaderFor } from '../../../src/modules/manifest/model/mapper/notoc-header.mapper';
 import { NotocHeader } from '../../../src/modules/manifest/model/notoc.model';
 
 type SeededFlight = {

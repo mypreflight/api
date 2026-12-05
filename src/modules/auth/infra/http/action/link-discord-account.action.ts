@@ -32,7 +32,7 @@ import { DiscordAccountGuard } from '../guard/discord-account.guard';
 import { DiscordAccountRequest } from '../request/verified-sign-in.request';
 import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.response';
 import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
-import { UserRole } from '../../../../users/model/user-role';
+import { UserRole } from '../../../../users/model/user-role.model';
 
 @ApiTags('user')
 @Controller('/api/v1/user/me')

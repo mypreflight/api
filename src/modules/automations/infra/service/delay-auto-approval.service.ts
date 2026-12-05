@@ -7,14 +7,13 @@ import { ListDelayRequestsQuery } from '../../../flights/application/query/delay
 import { GetDelayRequestResponse } from '../../../flights/infra/http/request/delay.dto';
 import { DelayReportStatus } from '../../../flights/model/delay-report.model';
 import { DelayRequestStatus } from '../../../flights/model/delay-request.model';
-import {
-  AUTO_APPROVAL_MAX_AGE_MINUTES,
-  autoApprovalDeadlineMinutes,
-} from '../../model/delay-auto-approval.constants';
+import { AUTO_APPROVAL_MAX_AGE_MINUTES } from '../../model/delay-auto-approval.model';
+import { autoApprovalDeadlineMinutes } from '../../model/calculation/delay-auto-approval.calculation';
 import {
   EVERY_5_MINUTES_SECONDS,
   ScheduledJobs,
 } from '../../../../core/scheduling/scheduled-jobs.service';
+import { elapsedMinutes } from '../../../../core/utils/date';
 
 @Injectable()
 export class DelayAutoApprovalService {
@@ -45,8 +44,10 @@ export class DelayAutoApprovalService {
       await this.queryBus.execute(query);
 
     for (const request of requests) {
-      const ageMinutes =
-        (Date.now() - new Date(request.createdAt).getTime()) / 60_000;
+      const ageMinutes = elapsedMinutes(
+        new Date(request.createdAt),
+        new Date(),
+      );
 
       if (
         ageMinutes < autoApprovalDeadlineMinutes(request.id) ||

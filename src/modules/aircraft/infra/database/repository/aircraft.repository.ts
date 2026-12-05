@@ -11,6 +11,7 @@ import {
 } from '../../http/request/aircraft.request';
 import { AircraftState } from '../../../model/aircraft.model';
 import { AircraftWithRegistrationAlreadyExistsError } from '../../../model/error/aircraft.error';
+import { isUniqueConstraintViolation } from '../../../../../core/provider/prisma/unique-constraint';
 
 const aircraftWithOperatorFields = {
   id: true,
@@ -113,14 +114,6 @@ export type AircraftWithOperator = Prisma.AircraftGetPayload<{
 export type AircraftRow = Prisma.AircraftGetPayload<{
   select: typeof aircraft;
 }>;
-
-function isUniqueConstraintViolation(error: unknown): boolean {
-  return (
-    typeof error === 'object' &&
-    error !== null &&
-    (error as { code?: string }).code === 'P2002'
-  );
-}
 
 @Injectable()
 export class AircraftRepository {

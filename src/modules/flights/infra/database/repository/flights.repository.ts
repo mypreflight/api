@@ -9,7 +9,8 @@ import {
   FlightStatus,
   FlightTracking,
 } from '../../../model/flight.model';
-import { Flight, FlightSnapshot } from '../../../model/flight';
+import { Flight } from '../../../model/aggregate/flight.aggregate';
+import { FlightSnapshot } from '../../../model/flight.model';
 import {
   flightAggregateFields,
   toFlightChanges,
@@ -18,7 +19,7 @@ import {
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
 import { FlightEventType } from '../../../../../core/domain/events/dto/flight.events';
 import { AircraftCabinLayout } from '../../../../aircraft/model/cabin-layout.model';
-import { toAircraftCabinLayout } from '../../../../aircraft/model/cabin-layout-assignment';
+import { toAircraftCabinLayout } from '../../../../aircraft/model/mapper/cabin-layout-assignment.mapper';
 import {
   CreateFlightRequest,
   FlightDto,
@@ -26,11 +27,13 @@ import {
 } from '../../http/request/flight.dto';
 import { FullTimesheet } from '../../../model/timesheet.model';
 import {
-  TIMESHEET_COLUMN_NAMES,
-  TimesheetColumn,
   toTimesheetData,
   withTimesheet,
-} from '../../../model/timesheet.mapper';
+} from '../../../model/mapper/timesheet.mapper';
+import {
+  TIMESHEET_COLUMN_NAMES,
+  TimesheetColumn,
+} from '../../../model/timesheet.model';
 import {
   AdsbFlightTrack,
   AdsbPositionReportApiInput,

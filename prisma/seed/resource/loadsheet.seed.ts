@@ -4,10 +4,8 @@ import {
   Loadsheet,
   LoadsheetKind,
 } from '../../../src/modules/flights/model/loadsheet.model';
-import {
-  LoadsheetRow,
-  toFlightLoadsheet,
-} from '../../../src/modules/flights/model/loadsheet.mapper';
+import { toFlightLoadsheet } from '../../../src/modules/flights/model/mapper/loadsheet.mapper';
+import { LoadsheetRow } from '../../../src/modules/flights/model/loadsheet.model';
 
 export const SEEDED_LOADSHEET_ISSUED_AT = new Date('2026-01-01 00:00');
 

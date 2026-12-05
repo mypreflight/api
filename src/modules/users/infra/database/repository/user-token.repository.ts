@@ -1,15 +1,15 @@
 import { Injectable } from '@nestjs/common';
-import { createHash, randomBytes } from 'node:crypto';
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
 import {
   UserToken,
   UserTokenType,
 } from '../../../../../../prisma/client/client';
+import { randomToken, sha256Hex } from '../../../../../core/utils/crypto';
 
 const TOKEN_BYTES = 32;
 
 export function hashUserToken(rawToken: string): string {
-  return createHash('sha256').update(rawToken).digest('hex');
+  return sha256Hex(rawToken);
 }
 
 export type IssuedToken = { id: string; rawToken: string };
@@ -24,7 +24,7 @@ export class UserTokenRepository {
     ttlMs: number,
     newEmail?: string,
   ): Promise<IssuedToken> {
-    const rawToken = randomBytes(TOKEN_BYTES).toString('base64url');
+    const rawToken = randomToken(TOKEN_BYTES);
 
     const { id } = await this.prisma.$transaction(async (tx) => {
       await tx.userToken.deleteMany({ where: { userId, type } });

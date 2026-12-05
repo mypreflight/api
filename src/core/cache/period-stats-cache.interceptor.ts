@@ -1,5 +1,6 @@
 import { ExecutionContext, Injectable } from '@nestjs/common';
 import { UserAwareCacheInterceptor } from './user-aware-cache.interceptor';
+import { toIsoDate } from '../utils/date';
 
 @Injectable()
 export class PeriodStatsCacheInterceptor extends UserAwareCacheInterceptor {
@@ -7,7 +8,7 @@ export class PeriodStatsCacheInterceptor extends UserAwareCacheInterceptor {
     const baseKey = super.trackBy(context);
     if (!baseKey) return undefined;
 
-    const utcDay = new Date().toISOString().slice(0, 10);
+    const utcDay = toIsoDate(new Date());
     return `${baseKey}:${utcDay}`;
   }
 }

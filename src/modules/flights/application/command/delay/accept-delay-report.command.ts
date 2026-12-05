@@ -4,10 +4,8 @@ import { DelayReportWasAcceptedEvent } from '../../../../../core/domain/events/d
 import { FlightEventScope } from '../../../model/event.model';
 import { DelayRepository } from '../../../infra/database/repository/delay.repository';
 import { DelayReportStatus } from '../../../model/delay-report.model';
-import {
-  DelayReportAlreadyAcceptedError,
-  DelayReportNotFoundError,
-} from '../../../model/error/delay.error';
+import { DelayReportNotFoundError } from '../../../model/error/delay.error';
+import { assertCanChangeDelayReport } from '../../../model/policy/delay.policy';
 
 export class AcceptDelayReportCommand {
   constructor(
@@ -34,9 +32,7 @@ export class AcceptDelayReportHandler implements ICommandHandler<
     if (!report) {
       throw new DelayReportNotFoundError();
     }
-    if (report.status === DelayReportStatus.accepted) {
-      throw new DelayReportAlreadyAcceptedError();
-    }
+    assertCanChangeDelayReport(report.status);
 
     await this.delayRepository.decideReport(
       reportId,

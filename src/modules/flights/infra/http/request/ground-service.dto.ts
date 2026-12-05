@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsIn, ValidateIf } from 'class-validator';
-import { GroundServiceSource } from '../../../model/ground-service-source';
+import { GroundServiceSource } from '../../../model/ground-handling.model';
 
 export class GroundServiceActionDto {
   @ApiProperty({

@@ -1,6 +1,7 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { FlightsRepository } from '../../infra/database/repository/flights.repository';
 import { RouteFixDoesNotExistError } from '../../model/error/flight.error';
+import { assertCanReportFixFuel } from '../../model/policy/flight.policy';
 
 export class ReportFixFuelCommand {
   constructor(
@@ -20,7 +21,7 @@ export class ReportFixFuelHandler implements ICommandHandler<ReportFixFuelComman
 
     const flight = await this.repository.load(flightId);
 
-    flight.assertCanReportFixFuel(reportedAt);
+    assertCanReportFixFuel(flight.status, flight.actualTakeoffTime, reportedAt);
 
     const route = await this.repository.findPlannedRoute(flightId);
     if (!route?.fixes.some((fix) => fix.ordinal === ordinal)) {

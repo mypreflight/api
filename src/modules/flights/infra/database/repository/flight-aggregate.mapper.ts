@@ -8,15 +8,15 @@ import {
   FlightSnapshot,
   FlightTimes,
   FlightTimesheet,
-} from '../../../model/flight';
+} from '../../../model/flight.model';
+import { toTimesheetData } from '../../../model/mapper/timesheet.mapper';
 import {
   TIMESHEET_COLUMNS,
   TIMESHEET_COLUMN_NAMES,
   TimesheetColumn,
   TimesheetRow,
   TimesheetScheduleName,
-  toTimesheetData,
-} from '../../../model/timesheet.mapper';
+} from '../../../model/timesheet.model';
 import { AirportType } from '../../../../airports/model/airport.model';
 
 const timesheetFields = Object.fromEntries(

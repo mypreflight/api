@@ -14,7 +14,7 @@ import { GenericBadRequestResponse } from '../../../../../../core/http/response/
 import { UnauthorizedResponse } from '../../../../../../core/http/response/unauthorized.response';
 import { ForbiddenResponse } from '../../../../../../core/http/response/forbidden.response';
 import { Role } from '../../../../../../core/http/auth/decorator/role.decorator';
-import { UserRole } from '../../../../../users/model/user-role';
+import { UserRole } from '../../../../../users/model/user-role.model';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CreateOperatorCommand } from '../../../../application/command/create-operator.command';
 import { GetOperatorByIdQuery } from '../../../../application/query/get-operator-by-id.query';

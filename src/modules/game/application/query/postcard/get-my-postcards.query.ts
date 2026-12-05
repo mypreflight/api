@@ -2,7 +2,7 @@ import { IQueryHandler, Query, QueryHandler } from '@nestjs/cqrs';
 import { UserPostcardsRepository } from '../../../infra/database/postcard/user-postcards.repository';
 import { PostcardsRepository } from '../../../infra/database/postcard/postcards.repository';
 import { GetMyPostcardsResponse } from '../../../model/postcard/postcard.model';
-import { toCountryRef } from '../../../../countries/model/country.model';
+import { toCountryRef } from '../../../../countries/model/mapper/country.mapper';
 
 export class GetMyPostcardsQuery extends Query<GetMyPostcardsResponse> {
   constructor(public readonly userId: string) {

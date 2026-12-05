@@ -47,3 +47,12 @@ export class AircraftCabinLayout {
   })
   mismatched!: boolean;
 }
+
+export type AssignedLayout = {
+  id: string;
+  airlineIata: string;
+  aircraftIata: string;
+  variant: string | null;
+  retiredAt: Date | null;
+  versions: { revision: number }[];
+};

@@ -1,7 +1,7 @@
 import { DetectArrivalListener } from './detect-arrival.listener';
 import { ReportArrivalCommand } from '../../command/report-arrival.command';
 import { FlightStatus } from '../../../model/flight.model';
-import { flightIn } from '../../../model/flight.fixture';
+import { flightIn } from '../../../model/aggregate/flight.fixture';
 import { AirportType } from '../../../../airports/model/airport.model';
 import {
   FlightEventScope,

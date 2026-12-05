@@ -2,8 +2,8 @@ import { ApiProperty, OmitType, PartialType } from '@nestjs/swagger';
 import { IsEnum, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 import { Transform } from 'class-transformer';
 import { Airport, Continent, DataQuality } from '../../../model/airport.model';
-import { IsCountryCode } from '../../../../countries/model/is-country-code.validator';
-import { normalizeCountryCode } from '../../../../countries/model/country.model';
+import { IsCountryCode } from '../../../../countries/infra/http/request/is-country-code.validator';
+import { normalizeCountryCode } from '../../../../countries/model/mapper/country.mapper';
 
 export class CreateAirportRequest extends OmitType(Airport, [
   'id',

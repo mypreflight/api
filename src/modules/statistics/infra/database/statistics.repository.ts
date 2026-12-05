@@ -6,7 +6,7 @@ import {
   UserStatsDaily,
   UserStatsTotal,
 } from '../../../../../prisma/client/client';
-import { UserStatsProjection } from '../../model/compute-projections';
+import { UserStatsProjection } from '../../model/projections.model';
 
 @Injectable()
 export class StatisticsRepository {

@@ -3,7 +3,7 @@ import { FlightsRepository } from '../../infra/database/repository/flights.repos
 import { FlightEventScope } from '../../model/event.model';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
 import { GetUserGsxSettingsQuery } from '../../../users/application/query/get-user-gsx-settings.query';
-import { resolveGroundServiceSource } from '../../model/ground-service-source';
+import { resolveGroundServiceSource } from '../../model/mapper/ground-service-source.mapper';
 
 export class StartOffboardingCommand {
   constructor(

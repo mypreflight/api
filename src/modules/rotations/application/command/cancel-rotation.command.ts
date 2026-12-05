@@ -1,10 +1,7 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { RotationsRepository } from '../../infra/database/repository/rotations.repository';
-import { RotationStatus } from '../../model/rotation.model';
-import {
-  RotationNotCancelableError,
-  RotationNotFoundError,
-} from '../../model/error/rotation.error';
+import { RotationNotFoundError } from '../../model/error/rotation.error';
+import { assertCanCancelRotation } from '../../model/policy/rotation.policy';
 
 export class CancelRotationCommand {
   constructor(
@@ -24,9 +21,7 @@ export class CancelRotationHandler implements ICommandHandler<CancelRotationComm
       throw new RotationNotFoundError();
     }
 
-    if (rotation.status !== RotationStatus.Ready) {
-      throw new RotationNotCancelableError();
-    }
+    assertCanCancelRotation(rotation.status);
 
     await this.repository.cancel(
       command.rotationId,

@@ -10,7 +10,7 @@ import {
 import { UnauthorizedResponse } from '../../../../../core/http/response/unauthorized.response';
 import { AuthorizedRequest } from '../../../../../core/http/request/authorized.request';
 import { AllowClient } from '../../../../../core/http/auth/decorator/allow-client.decorator';
-import { SessionClient } from '../../../model/session-client';
+import { SessionClient } from '../../../model/session-client.model';
 
 @ApiTags('auth')
 @Controller('/api/v1/auth')

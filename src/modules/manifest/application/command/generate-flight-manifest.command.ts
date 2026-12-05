@@ -16,10 +16,10 @@ import {
   assignSpecialServices,
   cabinSizesOf,
   targetPerCabin,
-} from '../../model/manifest-generation';
-import { passengerNameFactory } from '../../model/passenger-name';
+} from '../../model/calculation/manifest-generation.calculation';
+import { passengerNameFactory } from '../../model/calculation/passenger-name.calculation';
 import { GetPassengerLocaleQuery } from '../query/get-passenger-locale.query';
-import { seatsOf } from '../../model/seat-map.reader';
+import { seatsOf } from '../../model/mapper/seat-map.mapper';
 import { GetAircraftCabinLayoutQuery } from '../../../aircraft/application/query/get-aircraft-cabin-layout.query';
 import { EnsureCabinLayoutVersionCommand } from '../../../cabin-layouts/application/command/ensure-cabin-layout-version.command';
 import { GetCabinSeatMapQuery } from '../../../cabin-layouts/application/query/get-cabin-seat-map.query';

@@ -4,34 +4,42 @@ import {
   GetAircraftHoldQuery,
   AircraftHold,
 } from '../../../aircraft/application/query/get-aircraft-hold.query';
-import { resolveHoldVariant } from '../../model/hold-variant-resolution';
-import { capacityOf, maxWeightByVolume } from '../../model/hold-capacity';
+import { resolveHoldVariant } from '../../model/mapper/hold-variant.mapper';
+import {
+  capacityOf,
+  maxWeightByVolume,
+} from '../../model/calculation/hold-capacity.calculation';
 import {
   HoldVolumeCapacityExceededError,
   HoldWeightCapacityExceededError,
 } from '../../model/error/cargo.error';
-import { offeredCommodities } from '../../model/commodity-selection';
-import { offeredCommoditiesFor } from '../../model/cargo-aircraft-only.policy';
+import { offeredCommodities } from '../../model/calculation/commodity-selection.calculation';
+import { offeredCommoditiesFor } from '../../model/calculation/commodity-selection.calculation';
 import {
   ambientFromMetar,
   upgradeOfferedSolutions,
-} from '../../model/cold-chain';
-import { ColdChainContext } from '../../model/cargo-packing';
+} from '../../model/calculation/cold-chain.calculation';
+import { ColdChainContext } from '../../model/cargo-packing.model';
 import {
-  CompartmentUsage,
   looseSlotsOf,
-  MAX_DANGEROUS_GOODS_PER_FLIGHT,
-  OccupiedPositions,
   planBaggageUnits,
   planCargoLoad,
   slotsOf,
-} from '../../model/cargo-packing';
-import { planBaggage } from '../../model/baggage';
-import { awbPrefixFor } from '../../model/awb';
-import { CargoAirport, JourneyContext } from '../../model/shipment-journey';
-import { tradePartyFactory } from '../../model/trade-party';
-import { toNewCargoUnit } from '../../model/cargo-unit-write';
-import { resolvePassengerLocale } from '../../model/passenger-name';
+} from '../../model/calculation/cargo-packing.calculation';
+import { OccupiedPositions } from '../../model/aggregate/occupied-positions.aggregate';
+import {
+  CompartmentUsage,
+  MAX_DANGEROUS_GOODS_PER_FLIGHT,
+} from '../../model/cargo-packing.model';
+import { planBaggage } from '../../model/calculation/baggage.calculation';
+import { awbPrefixFor } from '../../model/calculation/awb.calculation';
+import {
+  CargoAirport,
+  JourneyContext,
+} from '../../model/shipment-journey.model';
+import { tradePartyFactory } from '../../model/calculation/trade-party.calculation';
+import { toNewCargoUnit } from '../../model/mapper/cargo-unit-write.mapper';
+import { resolvePassengerLocale } from '../../model/calculation/passenger-name.calculation';
 import { Continent } from '../../../airports/model/airport.model';
 import { ListAllAirportsQuery } from '../../../airports/application/query/list-all-airports.query';
 import { GetAirportResponse } from '../../../airports/infra/http/request/airport.dto';

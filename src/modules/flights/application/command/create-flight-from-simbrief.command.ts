@@ -5,7 +5,6 @@ import {
   QueryBus,
 } from '@nestjs/cqrs';
 import {
-  PilotHasFlightInProgressError,
   SimbriefIdNotConnectedError,
   SimbriefPlanWithoutAircraftError,
 } from '../../model/error/flight.error';
@@ -52,21 +51,22 @@ import {
   mapEtopsAirports,
   mapEtopsPoints,
   mapEtopsRings,
-} from '../../model/etops-snapshot.mapper';
-import { harvestWaypoints } from '../../model/waypoint-harvester';
-import { mapPlannedRoute } from '../../model/planned-route.mapper';
+} from '../../model/mapper/etops-snapshot.mapper';
+import { harvestWaypoints } from '../../model/mapper/waypoint.mapper';
+import { mapPlannedRoute } from '../../model/mapper/planned-route.mapper';
 import {
-  OfpMassUnit,
   readOfpMassUnit,
   toKilograms,
   toTons,
-} from '../../model/ofp-units';
-import { resolveOceanicRouting } from '../../model/oceanic-routing';
-import { mapOceanicTracks } from '../../model/oceanic-track.mapper';
+} from '../../model/mapper/ofp.mapper';
+import { OfpMassUnit } from '../../model/ofp.model';
+import { resolveOceanicRouting } from '../../model/mapper/oceanic-routing.mapper';
+import { mapOceanicTracks } from '../../model/mapper/oceanic-track.mapper';
 import { WaypointsRepository } from '../../../waypoints/infra/database/waypoints.repository';
 import { GetSeatCapacityQuery } from '../../../manifest/application/query/get-seat-capacity.query';
 import { CabinCapacity } from '../../../cabin-layouts/model/cabin-capacity.model';
-import { capPassengersAtSeatCapacity } from '../../model/loadsheet.policy';
+import { capPassengersAtSeatCapacity } from '../../model/calculation/loadsheet.calculation';
+import { assertCanImportFlight } from '../../model/policy/flight.policy';
 import { Schedule } from '../../model/timesheet.model';
 import { MarkAsReadyCommand } from './mark-as-ready.command';
 import { CheckInPilotCommand } from './check-in-pilot.command';
@@ -301,9 +301,7 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
   private async assertNoFlightInProgress(pilotId: string): Promise<void> {
     const pilot = await this.queryBus.execute(new GetUserByIdQuery(pilotId));
 
-    if (pilot.currentFlightId !== null) {
-      throw new PilotHasFlightInProgressError();
-    }
+    assertCanImportFlight(pilot.currentFlightId);
   }
 
   private estimatedSchedule(ofp: OperationalFlightPlan): Schedule {

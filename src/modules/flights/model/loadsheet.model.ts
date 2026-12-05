@@ -311,3 +311,55 @@ export class FlightLoadsheet extends Loadsheet {
   })
   issuedAt!: Date;
 }
+
+export type DecimalValue = { toNumber(): number };
+
+export const CABIN_COLUMNS = {
+  first: 'firstPassengers',
+  business: 'businessPassengers',
+  premium_economy: 'premiumEconomyPassengers',
+  economy: 'economyPassengers',
+} as const;
+
+export type CabinName = keyof typeof CABIN_COLUMNS;
+
+export const CABINS = Object.keys(CABIN_COLUMNS) as CabinName[];
+
+export type LoadsheetRow = {
+  id: string;
+  kind: string;
+  revision: number;
+  pilots: number;
+  reliefPilots: number;
+  cabinCrew: number;
+  passengers: number;
+  firstPassengers: number | null;
+  businessPassengers: number | null;
+  premiumEconomyPassengers: number | null;
+  economyPassengers: number | null;
+  passengerMass: DecimalValue | null;
+  cargo: DecimalValue;
+  payload: DecimalValue;
+  zeroFuelWeight: DecimalValue;
+  blockFuel: DecimalValue;
+  fuelBlock: DecimalValue | null;
+  fuelTaxi: DecimalValue | null;
+  fuelTrip: DecimalValue | null;
+  fuelAlternate: DecimalValue | null;
+  fuelReserve: DecimalValue | null;
+  fuelContingencyType: string | null;
+  fuelContingencyAmount: DecimalValue | null;
+  fuelMel: DecimalValue | null;
+  fuelAtc: DecimalValue | null;
+  fuelWxx: DecimalValue | null;
+  fuelExtra: DecimalValue | null;
+  fuelTankering: DecimalValue | null;
+  fuelEtops: DecimalValue | null;
+  fuelMinTakeoff: DecimalValue | null;
+  fuelPlanTakeoff: DecimalValue | null;
+  fuelPlanLanding: DecimalValue | null;
+  fuelAverageFlow: DecimalValue | null;
+  fuelMaxTanks: DecimalValue | null;
+  issuedById: string | null;
+  issuedAt: Date;
+};

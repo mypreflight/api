@@ -1,7 +1,7 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
 import { FlightsRepository } from '../../infra/database/repository/flights.repository';
-import { flightActorFor } from '../../model/event.model';
+import { flightActorFor } from '../../model/mapper/flight-actor.mapper';
 import { JwtUser } from '../../../auth/infra/http/request/jwt-user.dto';
 
 export class UpdateDepartureRunwayCommand {

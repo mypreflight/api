@@ -2,7 +2,7 @@ import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { ALLOWED_CLIENTS_KEY } from '../decorator/allow-client.decorator';
 import { IS_PUBLIC_KEY } from '../decorator/skip-auth.decorator';
-import { SessionClient } from '../../../../modules/auth/model/session-client';
+import { SessionClient } from '../../../../modules/auth/model/session-client.model';
 import { JwtUser } from '../../../../modules/auth/infra/http/request/jwt-user.dto';
 import { ClientNotAllowedError } from '../../../../modules/auth/model/error/auth.error';
 

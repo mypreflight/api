@@ -3,7 +3,7 @@ import { UsersRepository } from '../../../users/infra/database/repository/users.
 import { GetUserDto } from '../../../users/infra/http/request/get-user.dto';
 import { DiscordIdentityClient } from '../../../../core/provider/discord/client/discord-identity.client';
 import { DiscordAccountNotLinkedError } from '../../model/error/discord-auth.error';
-import { UserRole } from '../../../users/model/user-role';
+import { UserRole } from '../../../users/model/user-role.model';
 
 export class VerifyDiscordSignInQuery {
   constructor(

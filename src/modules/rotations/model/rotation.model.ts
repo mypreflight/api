@@ -69,3 +69,10 @@ export class Rotation {
   })
   canceledAt!: Date | null;
 }
+
+export type LegShape = {
+  departureId: string;
+  arrivalId: string;
+  offBlockTime: Date;
+  onBlockTime: Date;
+};

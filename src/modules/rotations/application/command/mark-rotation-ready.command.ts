@@ -1,15 +1,13 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { RotationsRepository } from '../../infra/database/repository/rotations.repository';
 import { RotationStatus } from '../../model/rotation.model';
-import {
-  RotationNotFoundError,
-  RotationNotReadyableError,
-} from '../../model/error/rotation.error';
+import { RotationNotFoundError } from '../../model/error/rotation.error';
 import {
   assertChainContinuous,
   assertLegValid,
-  LegShape,
-} from '../../model/rotation.rules';
+  assertCanMarkRotationReady,
+} from '../../model/policy/rotation.policy';
+import { LegShape } from '../../model/rotation.model';
 
 export class MarkRotationReadyCommand {
   constructor(
@@ -28,17 +26,7 @@ export class MarkRotationReadyHandler implements ICommandHandler<MarkRotationRea
       throw new RotationNotFoundError();
     }
 
-    if (rotation.status !== RotationStatus.Draft) {
-      throw new RotationNotReadyableError(
-        'Only a draft rotation can be marked ready.',
-      );
-    }
-
-    if (rotation.legs.length < 2) {
-      throw new RotationNotReadyableError(
-        'A rotation must have at least two legs to be marked ready.',
-      );
-    }
+    assertCanMarkRotationReady(rotation.status, rotation.legs.length);
 
     const shapes = rotation.legs.map(
       (leg): LegShape => ({

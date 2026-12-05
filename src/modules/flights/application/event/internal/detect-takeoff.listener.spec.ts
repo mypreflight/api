@@ -1,7 +1,7 @@
 import { DetectTakeoffListener } from './detect-takeoff.listener';
 import { ReportTakeoffCommand } from '../../command/report-takeoff.command';
 import { FlightStatus } from '../../../model/flight.model';
-import { flightIn } from '../../../model/flight.fixture';
+import { flightIn } from '../../../model/aggregate/flight.fixture';
 import { AirportType } from '../../../../airports/model/airport.model';
 import {
   FlightEventScope,

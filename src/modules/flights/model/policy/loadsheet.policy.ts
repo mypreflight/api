@@ -1,0 +1,62 @@
+import { FlightStatus } from '../flight.model';
+import { Loadsheet } from '../loadsheet.model';
+import {
+  plannedPassengerMass,
+  roundToTons,
+} from '../calculation/loadsheet.calculation';
+import { assertWithin } from './lifecycle.policy';
+import {
+  InconsistentFuelBlockError,
+  InconsistentPassengerBreakdownError,
+  InvalidStatusToUpdateLoadsheetError,
+  PayloadBelowLoadError,
+} from '../error/flight.error';
+
+export function assertCanUpdatePreliminaryLoadsheet(
+  status: FlightStatus,
+): void {
+  assertWithin(
+    status,
+    { from: FlightStatus.Created, until: FlightStatus.Ready },
+    InvalidStatusToUpdateLoadsheetError,
+  );
+}
+
+export function assertFuelBreakdownConsistent(loadsheet: Loadsheet): void {
+  if (!loadsheet.fuel) {
+    return;
+  }
+
+  if (roundToTons(loadsheet.fuel.block) !== roundToTons(loadsheet.blockFuel)) {
+    throw new InconsistentFuelBlockError();
+  }
+}
+
+export function assertPassengerBreakdownConsistent(loadsheet: Loadsheet): void {
+  const breakdown = loadsheet.passengersByCabin;
+
+  if (!breakdown) {
+    return;
+  }
+
+  const seated = Object.values(breakdown).reduce(
+    (sum, count) => sum + count,
+    0,
+  );
+
+  if (seated !== loadsheet.passengers) {
+    throw new InconsistentPassengerBreakdownError();
+  }
+}
+
+export function assertPayloadAccountsForLoad(loadsheet: Loadsheet): void {
+  const payloadKg = Math.round(loadsheet.payload * 1000);
+  const requiredKg = Math.round(
+    loadsheet.cargo * 1000 +
+      loadsheet.passengers * plannedPassengerMass(loadsheet),
+  );
+
+  if (payloadKg < requiredKg) {
+    throw new PayloadBelowLoadError(payloadKg, requiredKg);
+  }
+}

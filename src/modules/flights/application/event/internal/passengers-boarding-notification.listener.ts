@@ -11,11 +11,11 @@ import { getErrorMessage } from '../../../../../core/utils/error-message';
 import { GetFlightQuery } from '../../query/get-flight.query';
 import { GetCurrentLoadsheetQuery } from '../../query/get-current-loadsheet.query';
 import { LoadsheetKind } from '../../../model/loadsheet.model';
-import { resolveFlightRoute } from '../../../model/flight-route';
+import { resolveFlightRoute } from '../../../model/mapper/flight-route.mapper';
 import {
   calculateBlockTime,
   formatBoardingAnnouncement,
-} from '../../../model/discord-message.formatter';
+} from '../../../model/mapper/discord-message.mapper';
 
 @Injectable()
 export class PassengersBoardingNotificationListener {

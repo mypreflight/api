@@ -19,7 +19,7 @@ import { ForbiddenResponse } from '../../../../../../core/http/response/forbidde
 import { GenericNotFoundResponse } from '../../../../../../core/http/response/not-found.response';
 import { UnauthorizedResponse } from '../../../../../../core/http/response/unauthorized.response';
 import { UuidParam } from '../../../../../../core/validation/uuid.param';
-import { UserRole } from '../../../../../users/model/user-role';
+import { UserRole } from '../../../../../users/model/user-role.model';
 import { PushAirportOsmDataCommand } from '../../../../application/command/osm/push-airport-osm-data.command';
 import {
   PushAirportOsmDataRequest,

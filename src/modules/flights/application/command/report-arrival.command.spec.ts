@@ -9,12 +9,12 @@ import {
   FlightEventScope,
 } from '../../../../core/domain/events/dto/flight.events';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
-import { Flight } from '../../model/flight';
+import { Flight } from '../../model/aggregate/flight.aggregate';
 import {
   FIXTURE_FLIGHT_ID,
   flightIn,
   flightSnapshot,
-} from '../../model/flight.fixture';
+} from '../../model/aggregate/flight.fixture';
 
 const OFF_BLOCK_TIME = new Date('2025-01-01T13:10:00.000Z');
 const TAKEOFF_TIME = new Date('2025-01-01T13:25:00.000Z');

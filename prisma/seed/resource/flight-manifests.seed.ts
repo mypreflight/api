@@ -2,22 +2,24 @@ import { FlightPassengerStatus, Prisma } from '../../client/client';
 import { LoadsheetKind } from '../../../src/modules/flights/model/loadsheet.model';
 import { currentLoadsheet } from './loadsheet.seed';
 import {
-  AllocatableSeat,
   allocateSeats,
   assignPnrs,
   assignSpecialServices,
   cabinSizesOf,
   planReconciliation,
-  SeatedPassenger,
   targetPerCabin,
-} from '../../../src/modules/manifest/model/manifest-generation';
+} from '../../../src/modules/manifest/model/calculation/manifest-generation.calculation';
+import {
+  AllocatableSeat,
+  SeatedPassenger,
+} from '../../../src/modules/manifest/model/manifest-generation.model';
 import {
   PassengerSpecialService,
   PassengerStatus,
 } from '../../../src/modules/manifest/model/manifest.model';
-import { passengerNameFactory } from '../../../src/modules/manifest/model/passenger-name';
-import { resolvePassengerLocale } from '../../../src/modules/manifest/model/passenger-name';
-import { CabinDeckName } from '../../../src/modules/cabin-layouts/model/layout-version';
+import { passengerNameFactory } from '../../../src/modules/manifest/model/calculation/passenger-name.calculation';
+import { resolvePassengerLocale } from '../../../src/modules/manifest/model/calculation/passenger-name.calculation';
+import { CabinDeckName } from '../../../src/modules/cabin-layouts/model/layout-version.model';
 import { Continent } from '../../../src/modules/airports/model/airport.model';
 import { assembledLayout, isSeededLayout } from './cabin-layout-versions.seed';
 

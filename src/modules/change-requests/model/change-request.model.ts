@@ -239,3 +239,18 @@ export type TypedChangeRequest<R extends ChangeRequestResource> = Omit<
 export type AnyChangeRequest = {
   [R in ChangeRequestResource]: TypedChangeRequest<R>;
 }[ChangeRequestResource];
+
+export type FieldOf<T> = keyof T & string;
+
+export type FieldChange<T> = {
+  [K in FieldOf<T>]: { field: K; current: T[K] | null; proposed: T[K] };
+}[FieldOf<T>];
+
+export type ReferenceResolver = (id: string) => Promise<string | null>;
+
+export type FieldReferences<T> = Partial<Record<FieldOf<T>, ReferenceResolver>>;
+
+export type LabelledFieldChange<T> = FieldChange<T> & {
+  currentLabel?: string | null;
+  proposedLabel?: string | null;
+};

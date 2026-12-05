@@ -13,7 +13,7 @@ import { DiscordNotification } from '../../../../users/model/discord-settings.mo
 import { FlightsRepository } from '../../../infra/database/repository/flights.repository';
 import { GetFlightQuery } from '../../query/get-flight.query';
 import { GetDelayRequestQuery } from '../../query/delay/get-delay-request.query';
-import { formatDelayAllocationRequest } from '../../../model/discord-message.formatter';
+import { formatDelayAllocationRequest } from '../../../model/mapper/discord-message.mapper';
 
 @Injectable()
 export class SendDelayAllocationRequestListener {

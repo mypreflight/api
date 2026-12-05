@@ -1,14 +1,12 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { DomainEventEmitter } from '../../../../../core/domain/events/domain-event-emitter';
 import { DelayReportWasRejectedEvent } from '../../../../../core/domain/events/dto/flight.events';
-import { scopeForActor } from '../../../model/event.model';
+import { scopeForActor } from '../../../model/mapper/flight-actor.mapper';
 import { JwtUser } from '../../../../auth/infra/http/request/jwt-user.dto';
 import { DelayRepository } from '../../../infra/database/repository/delay.repository';
 import { DelayReportStatus } from '../../../model/delay-report.model';
-import {
-  DelayReportAlreadyAcceptedError,
-  DelayReportNotFoundError,
-} from '../../../model/error/delay.error';
+import { DelayReportNotFoundError } from '../../../model/error/delay.error';
+import { assertCanChangeDelayReport } from '../../../model/policy/delay.policy';
 
 export class RejectDelayReportCommand {
   constructor(
@@ -36,9 +34,7 @@ export class RejectDelayReportHandler implements ICommandHandler<
     if (!report) {
       throw new DelayReportNotFoundError();
     }
-    if (report.status === DelayReportStatus.accepted) {
-      throw new DelayReportAlreadyAcceptedError();
-    }
+    assertCanChangeDelayReport(report.status);
 
     await this.delayRepository.decideReport(
       reportId,

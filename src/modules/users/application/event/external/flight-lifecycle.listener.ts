@@ -12,7 +12,7 @@ import { UsersRepository } from '../../../infra/database/repository/users.reposi
 import { UserTravelRepository } from '../../../infra/database/repository/user-travel.repository';
 import { haversineDistanceNm } from '../../../../../core/utils/distance';
 import { FlightSource, UserTravelType } from 'prisma/client/enums';
-import { UserRole } from '../../../model/user-role';
+import { UserRole } from '../../../model/user-role.model';
 import { GetFlightCompletionStatsQuery } from '../../../../flights/application/query/get-flight-completion-stats.query';
 import { GetRepositionDataQuery } from '../../../../flights/application/query/reposition/get-reposition-data.query';
 

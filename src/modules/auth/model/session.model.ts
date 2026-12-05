@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { SessionClient } from './session-client';
+import { SessionClient } from './session-client.model';
 
 export type SessionRecord = {
   id: string;

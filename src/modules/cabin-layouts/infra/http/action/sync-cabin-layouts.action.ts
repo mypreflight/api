@@ -9,7 +9,7 @@ import {
 } from '@nestjs/swagger';
 import { CommandBus } from '@nestjs/cqrs';
 import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
-import { UserRole } from '../../../../users/model/user-role';
+import { UserRole } from '../../../../users/model/user-role.model';
 import { UnauthorizedResponse } from '../../../../../core/http/response/unauthorized.response';
 import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.response';
 import { CabinLayoutSyncResult } from '../../../model/cabin-layout.model';

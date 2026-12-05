@@ -9,7 +9,7 @@ import {
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
-import { UserRole } from '../../../../../users/model/user-role';
+import { UserRole } from '../../../../../users/model/user-role.model';
 import { Role } from '../../../../../../core/http/auth/decorator/role.decorator';
 import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
 import { GenericBadRequestResponse } from '../../../../../../core/http/response/bad-request.response';

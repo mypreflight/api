@@ -2,13 +2,13 @@ import { FlightAggregateRow } from './flight-aggregate.mapper';
 import {
   TIMESHEET_COLUMN_NAMES,
   TimesheetRow,
-} from '../../../model/timesheet.mapper';
+} from '../../../model/timesheet.model';
 import {
   FIXTURE_AIRCRAFT_ID,
   FIXTURE_DEPARTURE_ID,
   FIXTURE_DESTINATION_ID,
   FIXTURE_FLIGHT_ID,
-} from '../../../model/flight.fixture';
+} from '../../../model/aggregate/flight.fixture';
 
 const noTimes = (): TimesheetRow =>
   Object.fromEntries(

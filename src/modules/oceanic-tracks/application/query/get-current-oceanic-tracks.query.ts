@@ -6,7 +6,7 @@ import { CACHE_KEYS, CACHE_TTL_MS } from '../../../../core/cache/cache.key';
 import { OceanicTracksClient } from '../../../../core/provider/oceanic-tracks/client/oceanic-tracks.client';
 import { OceanicTracksSet } from '../../../../core/provider/oceanic-tracks/type/oceanic-tracks.types';
 import { CurrentOceanicTracks } from '../../model/oceanic-track.model';
-import { mapCurrentOceanicTracks } from '../../model/current-oceanic-tracks.mapper';
+import { mapCurrentOceanicTracks } from '../../model/mapper/current-oceanic-tracks.mapper';
 
 export class GetCurrentOceanicTracksQuery extends Query<CurrentOceanicTracks> {}
 

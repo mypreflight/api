@@ -4,15 +4,15 @@ import { GroundHandlingRepository } from '../../infra/database/repository/ground
 import { FlightEventsGateway } from '../../infra/gateway/flight-events.gateway';
 import { toGroundHandlingResponse } from '../../infra/http/request/ground-handling.dto';
 import { GetUserGsxSettingsQuery } from '../../../users/application/query/get-user-gsx-settings.query';
+import { GroundHandling } from '../../model/aggregate/ground-handling.aggregate';
 import {
-  GroundHandling,
   GroundHandlingReport,
   GroundHandlingService,
-} from '../../model/ground-handling';
+} from '../../model/ground-handling.model';
 import {
-  GroundHandlingReportableByCaptainOnlyError,
-  GsxAutomationDisabledError,
-} from '../../model/error/flight.error';
+  assertCanAutomateWithGsx,
+  assertCanReportGroundHandling,
+} from '../../model/policy/ground-handling.policy';
 
 export class ReportGroundHandlingCommand {
   constructor(
@@ -36,19 +36,17 @@ export class ReportGroundHandlingHandler implements ICommandHandler<ReportGround
     const { flightId, reporterId, service, report } = command;
     const flight = await this.flightsRepository.load(flightId);
 
-    if (flight.captainId !== reporterId) {
-      throw new GroundHandlingReportableByCaptainOnlyError();
-    }
-
-    flight.assertCanReportGroundHandling(service);
+    assertCanReportGroundHandling(
+      flight.status,
+      service,
+      flight.captainId === reporterId,
+    );
 
     const settings = await this.queryBus.execute(
       new GetUserGsxSettingsQuery(reporterId),
     );
 
-    if (!settings.integrationEnabled) {
-      throw new GsxAutomationDisabledError();
-    }
+    assertCanAutomateWithGsx(settings.integrationEnabled);
 
     const now = new Date();
     const stored = await this.groundHandlingRepository.find(flightId, service);

@@ -12,7 +12,7 @@ import { GetDiscordRecipientQuery } from '../../../../users/application/query/ge
 import { DiscordNotification } from '../../../../users/model/discord-settings.model';
 import { FlightsRepository } from '../../../infra/database/repository/flights.repository';
 import { GetFlightQuery } from '../../query/get-flight.query';
-import { formatDelayApproval } from '../../../model/discord-message.formatter';
+import { formatDelayApproval } from '../../../model/mapper/discord-message.mapper';
 
 @Injectable()
 export class SendDelayApprovalListener {

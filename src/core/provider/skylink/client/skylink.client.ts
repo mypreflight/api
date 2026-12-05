@@ -13,7 +13,7 @@ import { getErrorMessage } from '../../../utils/error-message';
 import {
   isKnownCountryCode,
   normalizeCountryCode,
-} from '../../../../modules/countries/model/country.model';
+} from '../../../../modules/countries/model/mapper/country.mapper';
 
 @Injectable()
 export class SkyLinkClient {

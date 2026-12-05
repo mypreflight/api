@@ -7,8 +7,11 @@ import {
   UpdateFlightHandler,
 } from './update-flight.command';
 import { FlightServiceType, FlightStatus } from '../../model/flight.model';
-import { Flight } from '../../model/flight';
-import { FIXTURE_FLIGHT_ID, flightIn } from '../../model/flight.fixture';
+import { Flight } from '../../model/aggregate/flight.aggregate';
+import {
+  FIXTURE_FLIGHT_ID,
+  flightIn,
+} from '../../model/aggregate/flight.fixture';
 
 describe('UpdateFlightHandler', () => {
   let flightsRepository: { load: jest.Mock; save: jest.Mock };

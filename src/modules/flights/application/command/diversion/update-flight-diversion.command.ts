@@ -6,8 +6,9 @@ import { UpdateDiversionRequest } from '../../../infra/http/request/diversion.dt
 import { JwtUser } from '../../../../auth/infra/http/request/jwt-user.dto';
 import { FlightsRepository } from '../../../infra/database/repository/flights.repository';
 import { DiversionNotFoundError } from '../../../model/error/diversion.error';
+import { assertCanUpdateDiversion } from '../../../model/policy/diversion.policy';
 import { DiversionWasUpdatedEvent } from '../../../../../core/domain/events/dto/flight.events';
-import { scopeForActor } from '../../../model/event.model';
+import { scopeForActor } from '../../../model/mapper/flight-actor.mapper';
 
 export class UpdateFlightDiversionCommand {
   constructor(
@@ -36,7 +37,7 @@ export class UpdateFlightDiversionHandler implements ICommandHandler<UpdateFligh
       throw new DiversionNotFoundError();
     }
 
-    flight.assertCanReportDiversion();
+    assertCanUpdateDiversion(flight.status);
 
     await this.diversionRepository.update(flightId, payload);
 

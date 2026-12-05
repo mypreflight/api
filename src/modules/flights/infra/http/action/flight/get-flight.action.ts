@@ -22,7 +22,7 @@ import { FlightDoesNotExistError } from '../../../../model/error/flight.error';
 import { GetFlightQuery } from '../../../../application/query/get-flight.query';
 import { GetFlightTrackingQuery } from '../../../../application/query/get-flight-tracking.query';
 import { AllowClient } from '../../../../../../core/http/auth/decorator/allow-client.decorator';
-import { SessionClient } from '../../../../../auth/model/session-client';
+import { SessionClient } from '../../../../../auth/model/session-client.model';
 
 @ApiTags('flight')
 @Controller('api/v1/flight')

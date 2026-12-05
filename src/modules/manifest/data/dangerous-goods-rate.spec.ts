@@ -1,7 +1,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { COMMODITIES } from './cargo-commodities';
-import { offeredCommodities } from '../model/commodity-selection';
+import { offeredCommodities } from '../model/calculation/commodity-selection.calculation';
 import { Continent } from '../../airports/model/airport.model';
 
 const MAX_DANGEROUS_GOODS_SHARE = 0.1;

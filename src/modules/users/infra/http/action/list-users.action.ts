@@ -15,7 +15,7 @@ import { UnauthorizedResponse } from '../../../../../core/http/response/unauthor
 import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.response';
 import { Role } from '../../../../../core/http/auth/decorator/role.decorator';
 import { AuthorizedRequest } from '../../../../../core/http/request/authorized.request';
-import { UserRole } from '../../../model/user-role';
+import { UserRole } from '../../../model/user-role.model';
 import { ListUsersForbiddenError } from '../../../model/error/user.error';
 
 @ApiTags('user')

@@ -192,3 +192,5 @@ export type StoredEtopsSnapshot = EtopsSnapshot & {
   isEtops: boolean;
   hasPlan: boolean;
 };
+
+export type AirportIdResolver = (icaoCode: string) => string | undefined;

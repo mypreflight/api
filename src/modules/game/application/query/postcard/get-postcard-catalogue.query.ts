@@ -1,7 +1,7 @@
 import { IQueryHandler, Query, QueryHandler } from '@nestjs/cqrs';
 import { PostcardsRepository } from '../../../infra/database/postcard/postcards.repository';
 import { GetPostcardCatalogueResponse } from '../../../model/postcard/postcard.model';
-import { toCountryRef } from '../../../../countries/model/country.model';
+import { toCountryRef } from '../../../../countries/model/mapper/country.mapper';
 
 export class GetPostcardCatalogueQuery extends Query<GetPostcardCatalogueResponse> {}
 

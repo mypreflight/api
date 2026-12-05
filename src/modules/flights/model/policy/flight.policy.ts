@@ -1,0 +1,96 @@
+import { FlightStatus } from '../flight.model';
+import { assertWithin } from './lifecycle.policy';
+import {
+  FixFuelReportedBeforeTakeoffError,
+  InvalidStatusToChangeServiceTypeError,
+  InvalidStatusToReportFixFuelError,
+  InvalidStatusToUpdateArrivalParkingPositionError,
+  InvalidStatusToUpdateArrivalRunwayError,
+  InvalidStatusToUpdateAtcCallsignError,
+  InvalidStatusToUpdateDepartureParkingPositionError,
+  InvalidStatusToUpdateDepartureRunwayError,
+  PilotHasFlightInProgressError,
+  ScheduledFlightCannotBeRemovedError,
+} from '../error/flight.error';
+
+export function assertCanImportFlight(pilotFlightId: string | null): void {
+  if (pilotFlightId !== null) {
+    throw new PilotHasFlightInProgressError();
+  }
+}
+
+export function assertCanChangeServiceType(status: FlightStatus): void {
+  assertWithin(
+    status,
+    { from: FlightStatus.Created, until: FlightStatus.Ready },
+    InvalidStatusToChangeServiceTypeError,
+  );
+}
+
+export function assertCanRemoveFlight(status: FlightStatus): void {
+  assertWithin(
+    status,
+    { from: FlightStatus.Created, until: FlightStatus.Ready },
+    ScheduledFlightCannotBeRemovedError,
+  );
+}
+
+export function assertCanChangeDepartureParkingPosition(
+  status: FlightStatus,
+): void {
+  assertWithin(
+    status,
+    { from: FlightStatus.Created, until: FlightStatus.BoardingStarted },
+    InvalidStatusToUpdateDepartureParkingPositionError,
+  );
+}
+
+export function assertCanChangeAtcCallsign(status: FlightStatus): void {
+  assertWithin(
+    status,
+    { from: FlightStatus.Created, until: FlightStatus.InCruise },
+    InvalidStatusToUpdateAtcCallsignError,
+  );
+}
+
+export function assertCanChangeDepartureRunway(status: FlightStatus): void {
+  assertWithin(
+    status,
+    { from: FlightStatus.Created, until: FlightStatus.InCruise },
+    InvalidStatusToUpdateDepartureRunwayError,
+  );
+}
+
+export function assertCanChangeArrivalRunway(status: FlightStatus): void {
+  assertWithin(
+    status,
+    { from: FlightStatus.Created, until: FlightStatus.TaxiingIn },
+    InvalidStatusToUpdateArrivalRunwayError,
+  );
+}
+
+export function assertCanChangeArrivalParkingPosition(
+  status: FlightStatus,
+): void {
+  assertWithin(
+    status,
+    { from: FlightStatus.Created, until: FlightStatus.OnBlock },
+    InvalidStatusToUpdateArrivalParkingPositionError,
+  );
+}
+
+export function assertCanReportFixFuel(
+  status: FlightStatus,
+  takeoffTime: Date | null,
+  reportedAt: Date,
+): void {
+  assertWithin(
+    status,
+    { from: FlightStatus.InCruise, until: FlightStatus.TaxiingIn },
+    InvalidStatusToReportFixFuelError,
+  );
+
+  if (takeoffTime && reportedAt < takeoffTime) {
+    throw new FixFuelReportedBeforeTakeoffError();
+  }
+}

@@ -10,10 +10,10 @@ import {
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { UserRole } from '../../../../users/model/user-role';
+import { UserRole } from '../../../../users/model/user-role.model';
 import { UnassignCrewMemberFromFlightCommand } from '../../../application/command/unassign-crew-member-from-flight.command';
 import { GetFlightQuery } from '../../../../flights/application/query/get-flight.query';
-import { assertCrewIsModifiable } from '../../../../flights/model/crew-assignment.policy';
+import { assertCanModifyCrew } from '../../../../flights/model/policy/crew.policy';
 import { UuidParam } from '../../../../../core/validation/uuid.param';
 import { UnauthorizedResponse } from '../../../../../core/http/response/unauthorized.response';
 import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.response';
@@ -44,7 +44,7 @@ export class UnassignFlightCrewAction {
     @UuidParam('crewId') crewId: string,
   ): Promise<void> {
     const flight = await this.queryBus.execute(new GetFlightQuery(flightId));
-    assertCrewIsModifiable(flight.status);
+    assertCanModifyCrew(flight.status);
 
     const command = new UnassignCrewMemberFromFlightCommand(flightId, crewId);
     await this.commandBus.execute(command);

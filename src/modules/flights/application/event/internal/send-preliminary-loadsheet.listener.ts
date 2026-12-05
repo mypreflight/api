@@ -15,7 +15,7 @@ import { FlightsRepository } from '../../../infra/database/repository/flights.re
 import { GetFlightQuery } from '../../query/get-flight.query';
 import { GetCurrentLoadsheetQuery } from '../../query/get-current-loadsheet.query';
 import { LoadsheetKind } from '../../../model/loadsheet.model';
-import { formatLoadsheet } from '../../../model/discord-message.formatter';
+import { formatLoadsheet } from '../../../model/mapper/discord-message.mapper';
 
 @Injectable()
 export class SendPreliminaryLoadsheetListener {

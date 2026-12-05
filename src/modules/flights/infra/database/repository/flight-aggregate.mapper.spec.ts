@@ -9,7 +9,7 @@ import {
   FIXTURE_DEPARTURE_ID,
   FIXTURE_DESTINATION_ID,
   flightSnapshot,
-} from '../../../model/flight.fixture';
+} from '../../../model/aggregate/flight.fixture';
 import { FlightStatus } from '../../../model/flight.model';
 import { AirportType } from '../../../../airports/model/airport.model';
 

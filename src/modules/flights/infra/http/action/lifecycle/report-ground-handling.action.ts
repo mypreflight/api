@@ -21,7 +21,7 @@ import {
   ApiUnprocessableEntityResponse,
 } from '@nestjs/swagger';
 import { CommandBus } from '@nestjs/cqrs';
-import { UserRole } from '../../../../../users/model/user-role';
+import { UserRole } from '../../../../../users/model/user-role.model';
 import { GenericBadRequestResponse } from '../../../../../../core/http/response/bad-request.response';
 import { GenericNotFoundResponse } from '../../../../../../core/http/response/not-found.response';
 import { UnauthorizedResponse } from '../../../../../../core/http/response/unauthorized.response';
@@ -30,7 +30,7 @@ import { Role } from '../../../../../../core/http/auth/decorator/role.decorator'
 import { UuidParam } from '../../../../../../core/validation/uuid.param';
 import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
 import { AllowClient } from '../../../../../../core/http/auth/decorator/allow-client.decorator';
-import { SessionClient } from '../../../../../auth/model/session-client';
+import { SessionClient } from '../../../../../auth/model/session-client.model';
 import { ReportGroundHandlingCommand } from '../../../../application/command/report-ground-handling.command';
 import {
   GroundHandlingResponse,

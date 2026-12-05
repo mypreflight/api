@@ -1,6 +1,6 @@
 import { CommandHandler, ICommandHandler, QueryBus } from '@nestjs/cqrs';
 import { UserTravelType } from '../../../../../prisma/client/enums';
-import { UserRole } from '../../model/user-role';
+import { UserRole } from '../../model/user-role.model';
 import { haversineDistanceNm } from '../../../../core/utils/distance';
 import { UserTravelRepository } from '../../infra/database/repository/user-travel.repository';
 import { UsersRepository } from '../../infra/database/repository/users.repository';

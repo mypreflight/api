@@ -4,7 +4,7 @@ import { ChangeRequestTargets } from '../target/change-request-targets';
 import {
   diffChangeRequest,
   labelFieldChanges,
-} from '../../model/change-request.diff';
+} from '../../model/calculation/change-request-diff.calculation';
 import {
   ChangeRequestResource,
   ChangeRequestWithFields,

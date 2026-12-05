@@ -6,8 +6,8 @@ import {
   OperatorGroup,
   OperatorServiceType,
   OperatorType,
-  serviceTypesCarrying,
 } from '../../../model/operator.model';
+import { serviceTypesCarrying } from '../../../model/mapper/operator.mapper';
 import { Prisma, Operator as PrismaOperator } from 'prisma/client/client';
 import {
   CreateOperatorRequest,

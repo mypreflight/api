@@ -1,9 +1,7 @@
 import { IQueryHandler, Query, QueryBus, QueryHandler } from '@nestjs/cqrs';
 import { UsersRepository } from '../../infra/database/repository/users.repository';
-import {
-  buildDiscordPresence,
-  DiscordPresence,
-} from '../../model/discord-presence.model';
+import { DiscordPresence } from '../../model/discord-presence.model';
+import { buildDiscordPresence } from '../../model/mapper/discord-presence.mapper';
 import { GetFlightQuery } from '../../../flights/application/query/get-flight.query';
 
 export class GetDiscordPresenceQuery extends Query<DiscordPresence | null> {

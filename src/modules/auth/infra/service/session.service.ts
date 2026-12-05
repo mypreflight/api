@@ -9,8 +9,8 @@ import {
   SessionNoLongerValidError,
   TransponderNeedsPilotError,
 } from '../../model/error/auth.error';
-import { SessionClient } from '../../model/session-client';
-import { UserRole } from '../../../users/model/user-role';
+import { SessionClient } from '../../model/session-client.model';
+import { UserRole } from '../../../users/model/user-role.model';
 
 const DAY_IN_SECONDS = 24 * 60 * 60;
 

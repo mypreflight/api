@@ -6,11 +6,13 @@ import {
 import {
   CargoDeck,
   CompartmentLoading,
-  compartmentsOf,
   HoldPositionSide,
   LoadingPosition,
-  positionsOf,
 } from '../model/hold-layout.model';
+import {
+  compartmentsOf,
+  positionsOf,
+} from '../model/mapper/hold-layout.mapper';
 import { ULD_BASE_CODES, ULD_CONTOUR_CODES } from '../model/uld-code.model';
 import { findAirframeByType } from '../../airframes/data/airframes';
 import { AirframeServiceType } from '../../airframes/model/airframe.model';

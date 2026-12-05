@@ -1,7 +1,7 @@
 import { SessionService } from './session.service';
-import { SessionClient } from '../../model/session-client';
+import { SessionClient } from '../../model/session-client.model';
 import { TransponderNeedsPilotError } from '../../model/error/auth.error';
-import { UserRole } from '../../../users/model/user-role';
+import { UserRole } from '../../../users/model/user-role.model';
 import { GetUserDto } from '../../../users/infra/http/request/get-user.dto';
 
 const SESSION_ID = '5b1f8a52-0f43-4b8e-9d0f-6f3c9a2d7e11';

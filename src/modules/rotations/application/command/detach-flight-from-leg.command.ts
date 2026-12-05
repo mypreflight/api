@@ -2,15 +2,13 @@ import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { RotationsRepository } from '../../infra/database/repository/rotations.repository';
 import {
   FlightNotAttachableError,
-  LegLockedError,
   RotationLegNotFoundError,
-  RotationNotActiveError,
   RotationNotFoundError,
 } from '../../model/error/rotation.error';
 import {
-  acceptsFlightChanges,
-  isFlightPreCheckIn,
-} from '../../model/rotation.rules';
+  assertCanChangeLegFlight,
+  assertLegUnlocked,
+} from '../../model/policy/rotation.policy';
 
 export class DetachFlightFromLegCommand {
   constructor(
@@ -32,9 +30,7 @@ export class DetachFlightFromLegHandler implements ICommandHandler<DetachFlightF
       throw new RotationNotFoundError();
     }
 
-    if (!acceptsFlightChanges(rotation.status)) {
-      throw new RotationNotActiveError();
-    }
+    assertCanChangeLegFlight(rotation.status);
 
     const leg = rotation.legs.find((candidate) => candidate.id === legId);
     if (!leg) {
@@ -45,9 +41,7 @@ export class DetachFlightFromLegHandler implements ICommandHandler<DetachFlightF
       throw new FlightNotAttachableError('Leg has no attached flight.');
     }
 
-    if (!isFlightPreCheckIn(leg.flight.status)) {
-      throw new LegLockedError();
-    }
+    assertLegUnlocked(leg.flight.status);
 
     await this.repository.setLegFlight(
       rotationId,

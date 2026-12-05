@@ -3,7 +3,7 @@ import {
   UpdatePreliminaryLoadsheetHandler,
 } from './update-preliminary-loadsheet.command';
 import { FlightStatus } from '../../model/flight.model';
-import { flightIn } from '../../model/flight.fixture';
+import { flightIn } from '../../model/aggregate/flight.fixture';
 import { Loadsheet } from '../../model/loadsheet.model';
 import { PayloadBelowLoadError } from '../../model/error/flight.error';
 

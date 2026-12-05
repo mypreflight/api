@@ -1,10 +1,7 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { RotationsRepository } from '../../infra/database/repository/rotations.repository';
-import { RotationStatus } from '../../model/rotation.model';
-import {
-  RotationNotEditableError,
-  RotationNotFoundError,
-} from '../../model/error/rotation.error';
+import { RotationNotFoundError } from '../../model/error/rotation.error';
+import { assertCanEditRotation } from '../../model/policy/rotation.policy';
 
 export class EditRotationCommand {
   constructor(
@@ -25,9 +22,7 @@ export class EditRotationHandler implements ICommandHandler<EditRotationCommand>
       throw new RotationNotFoundError();
     }
 
-    if (rotation.status !== RotationStatus.Draft) {
-      throw new RotationNotEditableError();
-    }
+    assertCanEditRotation(rotation.status);
 
     await this.repository.update(
       command.rotationId,

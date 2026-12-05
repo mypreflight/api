@@ -6,15 +6,15 @@ import {
   GroundHandlingState as StoredState,
   Prisma,
 } from 'prisma/client/client';
+import { GroundHandling } from '../../../model/aggregate/ground-handling.aggregate';
 import {
-  GroundHandling,
   GroundHandlingService,
   GroundHandlingSnapshot,
   GroundHandlingState,
   HoldProgress,
   PassengerProgress,
   ProgressAnchor,
-} from '../../../model/ground-handling';
+} from '../../../model/ground-handling.model';
 
 type StoredAnchor = { done: number; at: string };
 

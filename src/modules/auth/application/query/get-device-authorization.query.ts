@@ -1,10 +1,10 @@
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
 import { DeviceAuthorizationRepository } from '../../infra/database/repository/device-authorization.repository';
+import { DeviceAuthorizationDetails } from '../../model/device-authorization.model';
 import {
-  DeviceAuthorizationDetails,
   formatUserCode,
   normalizeUserCode,
-} from '../../model/device-authorization.model';
+} from '../../model/mapper/user-code.mapper';
 import { DeviceAuthorizationNotFoundError } from '../../model/error/auth.error';
 
 export class GetDeviceAuthorizationQuery {

@@ -11,7 +11,7 @@ import {
   CACHE_KEYS,
   periodStatsCacheKey,
 } from '../../../../core/cache/cache.key';
-import { utcDayString } from '../../model/period';
+import { toIsoDate } from '../../../../core/utils/date';
 
 export class StampCountryVisitCommand {
   constructor(
@@ -52,7 +52,7 @@ export class StampCountryVisitHandler implements ICommandHandler<StampCountryVis
   private async bustCaches(userId: string): Promise<void> {
     const keys = [
       cacheByUser(CACHE_KEYS.STATS_COUNTRIES, userId),
-      periodStatsCacheKey(userId, utcDayString(new Date())),
+      periodStatsCacheKey(userId, toIsoDate(new Date())),
     ];
 
     await Promise.all(keys.map((key) => this.cacheManager.del(key)));

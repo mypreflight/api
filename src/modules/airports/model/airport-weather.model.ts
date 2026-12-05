@@ -89,3 +89,9 @@ export class GetAirportWeatherResponse {
   })
   departureRunways!: RunwayId[];
 }
+
+export type AtisRunwayReading = {
+  arrival: string[];
+  departure: string[];
+  settled: boolean;
+};

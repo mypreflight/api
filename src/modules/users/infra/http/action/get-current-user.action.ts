@@ -15,7 +15,7 @@ import { AuthorizedRequest } from '../../../../../core/http/request/authorized.r
 import { UserAwareCacheInterceptor } from '../../../../../core/cache/user-aware-cache.interceptor';
 import { CACHE_KEYS, CACHE_TTL_MS } from '../../../../../core/cache/cache.key';
 import { AllowClient } from '../../../../../core/http/auth/decorator/allow-client.decorator';
-import { SessionClient } from '../../../../auth/model/session-client';
+import { SessionClient } from '../../../../auth/model/session-client.model';
 
 @ApiTags('user')
 @Controller('/api/v1/user')

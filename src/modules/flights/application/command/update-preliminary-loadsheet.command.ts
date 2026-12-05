@@ -6,14 +6,15 @@ import { PreliminaryLoadsheetWasUpdatedEvent } from '../../../../core/domain/eve
 import { FlightEventScope } from '../../model/event.model';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
 import {
+  assertCanUpdatePreliminaryLoadsheet,
   assertFuelBreakdownConsistent,
   assertPassengerBreakdownConsistent,
   assertPayloadAccountsForLoad,
-  withPlannedPassengerMass,
-} from '../../model/loadsheet.policy';
+} from '../../model/policy/loadsheet.policy';
+import { withPlannedPassengerMass } from '../../model/calculation/loadsheet.calculation';
 import { GetSeatCapacityQuery } from '../../../manifest/application/query/get-seat-capacity.query';
 import { SeatCapacityExceededError } from '../../../manifest/model/error/manifest.error';
-import { assertBreakdownFitsCabins } from '../../../manifest/model/manifest-generation';
+import { assertBreakdownFitsCabins } from '../../../manifest/model/policy/manifest.policy';
 import { CabinCapacity } from '../../../cabin-layouts/model/cabin-capacity.model';
 import { GetCurrentLoadsheetQuery } from '../query/get-current-loadsheet.query';
 
@@ -38,7 +39,7 @@ export class UpdatePreliminaryLoadsheetHandler implements ICommandHandler<Update
     const { flightId, initiatorId, loadsheet } = command;
     const flight = await this.flightsRepository.load(flightId);
 
-    flight.assertCanUpdatePreliminaryLoadsheet();
+    assertCanUpdatePreliminaryLoadsheet(flight.status);
 
     const currentQuery = new GetCurrentLoadsheetQuery(
       flightId,

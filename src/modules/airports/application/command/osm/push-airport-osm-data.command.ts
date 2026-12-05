@@ -28,7 +28,10 @@ import {
   AirportOsmPullRequiredError,
   UnknownProposedChangesError,
 } from '../../../model/error/osm-upgrade.error';
-import { buildProposal, inApplyOrder } from '../../../model/osm-upgrade.diff';
+import {
+  buildProposal,
+  inApplyOrder,
+} from '../../../model/calculation/osm-upgrade.calculation';
 import {
   AirportOsmPushResult,
   ProposedChange,

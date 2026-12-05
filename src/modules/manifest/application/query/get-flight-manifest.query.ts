@@ -15,8 +15,8 @@ import {
   PassengerSpecialService,
   PassengerStatus,
 } from '../../model/manifest.model';
-import { CabinDeckName } from '../../../cabin-layouts/model/layout-version';
-import { UserRole } from '../../../users/model/user-role';
+import { CabinDeckName } from '../../../cabin-layouts/model/layout-version.model';
+import { UserRole } from '../../../users/model/user-role.model';
 import { GetAircraftCabinLayoutQuery } from '../../../aircraft/application/query/get-aircraft-cabin-layout.query';
 
 export class GetFlightManifestQuery extends Query<FlightManifest> {

@@ -2,7 +2,10 @@ import { IQueryHandler, Query, QueryHandler } from '@nestjs/cqrs';
 import { AirportsRepository } from '../../../infra/database/airports.repository';
 import { OsmAirportDataService } from '../../../infra/service/osm-airport-data.service';
 import { Coordinates } from '../../../model/airport.model';
-import { buildProposal, summarize } from '../../../model/osm-upgrade.diff';
+import {
+  buildProposal,
+  summarize,
+} from '../../../model/calculation/osm-upgrade.calculation';
 import { AirportOsmProposal } from '../../../model/osm-upgrade.model';
 
 export class PullAirportOsmDataQuery extends Query<AirportOsmProposal> {

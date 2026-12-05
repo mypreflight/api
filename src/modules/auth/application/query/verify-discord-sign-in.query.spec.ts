@@ -3,7 +3,7 @@ import {
   VerifyDiscordSignInQuery,
 } from './verify-discord-sign-in.query';
 import { DiscordAccountNotLinkedError } from '../../model/error/discord-auth.error';
-import { UserRole } from '../../../users/model/user-role';
+import { UserRole } from '../../../users/model/user-role.model';
 
 const DISCORD_ID = '100000000000000100';
 

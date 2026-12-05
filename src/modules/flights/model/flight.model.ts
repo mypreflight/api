@@ -1,4 +1,10 @@
 import { ApiProperty } from '@nestjs/swagger';
+import {
+  AirportType,
+  AirportWithType,
+} from '../../airports/model/airport.model';
+import { FlightEventScope } from '../../../core/domain/events/dto/flight.events';
+import { TimesheetScheduleName } from './timesheet.model';
 
 export enum FlightStatus {
   Created = 'created',
@@ -52,6 +58,68 @@ export enum FlightServiceType {
   Passenger = 'passenger',
   Cargo = 'cargo',
 }
+
+export type FlightActor = {
+  id: string | null;
+  scope: FlightEventScope;
+};
+
+export type FlightAirport = {
+  id: string;
+  type: AirportType;
+};
+
+export type FlightTimes = {
+  offBlockTime: Date | null;
+  takeoffTime: Date | null;
+  arrivalTime: Date | null;
+  onBlockTime: Date | null;
+};
+
+export type FlightTimesheet = Record<TimesheetScheduleName, FlightTimes>;
+
+export type FlightCompletion = {
+  actualAirborneMinutes: number | null;
+  actualBlockMinutes: number | null;
+  completedAt: Date | null;
+};
+
+export type FlightSnapshot = {
+  id: string;
+  status: FlightStatus;
+  aircraftId: string;
+  airports: FlightAirport[];
+  captainId: string | null;
+  tracking: FlightTracking;
+  serviceType: FlightServiceType;
+  atcCallsign: string | null;
+  departureParkingPositionId: string | null;
+  departureRunwayId: string | null;
+  arrivalParkingPositionId: string | null;
+  arrivalRunwayId: string | null;
+  isDiversionDeclared: boolean;
+  timesheet: FlightTimesheet;
+  actualFuelBurned: number | null;
+  completion: FlightCompletion;
+};
+
+export type FlightClosure = {
+  actualFuelBurned: number | null;
+  hasUnresolvedEmergency: boolean;
+  isDelayCleared: boolean;
+};
+
+export type FlightRoute = {
+  departure: AirportWithType;
+  destination: AirportWithType;
+};
+
+export type StatusWindow = {
+  from: FlightStatus;
+  until: FlightStatus;
+};
+
+export type StatusError = new () => Error;
 
 export class FlightOfpDetails {
   @ApiProperty({
@@ -165,8 +233,4 @@ export class FlightPathElement {
     required: false,
   })
   altitude?: number;
-}
-
-export function trimCallsign(callsign: string): string {
-  return callsign.replace(/\s+/g, '').toUpperCase();
 }

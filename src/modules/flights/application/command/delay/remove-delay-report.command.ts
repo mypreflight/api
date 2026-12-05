@@ -3,11 +3,8 @@ import { Inject } from '@nestjs/common';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import type { Cache } from 'cache-manager';
 import { DelayRepository } from '../../../infra/database/repository/delay.repository';
-import { DelayReportStatus } from '../../../model/delay-report.model';
-import {
-  DelayReportAlreadyAcceptedError,
-  DelayReportNotFoundError,
-} from '../../../model/error/delay.error';
+import { DelayReportNotFoundError } from '../../../model/error/delay.error';
+import { assertCanChangeDelayReport } from '../../../model/policy/delay.policy';
 import { flightDelayCacheKeys } from '../../../../../core/cache/cache.key';
 
 export class RemoveDelayReportCommand {
@@ -34,9 +31,7 @@ export class RemoveDelayReportHandler implements ICommandHandler<
     if (!report) {
       throw new DelayReportNotFoundError();
     }
-    if (report.status === DelayReportStatus.accepted) {
-      throw new DelayReportAlreadyAcceptedError();
-    }
+    assertCanChangeDelayReport(report.status);
 
     await this.delayRepository.removeReport(reportId);
 

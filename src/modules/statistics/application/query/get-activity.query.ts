@@ -1,7 +1,8 @@
 import { Query, QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { GetActivityResponse } from '../../model/statistics.model';
 import { StatisticsRepository } from '../../infra/database/statistics.repository';
-import { startOfUtcDay, utcDayString } from '../../model/period';
+import { toIsoDate } from '../../../../core/utils/date';
+import { startOfUtcDay } from '../../../../core/utils/date';
 import { InvalidActivityRangeError } from '../../model/error/statistics.error';
 
 export class GetActivityQuery extends Query<GetActivityResponse> {
@@ -37,7 +38,7 @@ export class GetActivityHandler implements IQueryHandler<GetActivityQuery> {
 
     return {
       days: rows.map((row) => ({
-        day: utcDayString(row.day),
+        day: toIsoDate(row.day),
         flights: row.flights,
         airborneMinutes: row.airborneMinutes,
         blockMinutes: row.blockMinutes,

@@ -11,7 +11,7 @@ import { SkipAuth } from '../../../../../core/http/auth/decorator/skip-auth.deco
 import { GenericBadRequestResponse } from '../../../../../core/http/response/bad-request.response';
 import { StartDeviceAuthorizationCommand } from '../../../application/command/start-device-authorization.command';
 import { DeviceAuthorizationStart } from '../../../model/device-authorization.model';
-import { SessionClient } from '../../../model/session-client';
+import { SessionClient } from '../../../model/session-client.model';
 import { StartDeviceAuthorizationRequest } from '../request/device-authorization.dto';
 
 @ApiTags('auth')

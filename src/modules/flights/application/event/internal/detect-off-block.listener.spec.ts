@@ -1,7 +1,7 @@
 import { DetectOffBlockListener } from './detect-off-block.listener';
 import { ReportOffBlockCommand } from '../../command/report-off-block.command';
 import { FlightStatus } from '../../../model/flight.model';
-import { flightIn } from '../../../model/flight.fixture';
+import { flightIn } from '../../../model/aggregate/flight.fixture';
 import {
   FlightEventScope,
   FlightPathWasUpdatedEvent,

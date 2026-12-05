@@ -1,0 +1,4 @@
+export const AUTO_APPROVAL_MIN_MINUTES = 20;
+export const AUTO_APPROVAL_MAX_MINUTES = 40;
+
+export const AUTO_APPROVAL_MAX_AGE_MINUTES = 24 * 60;

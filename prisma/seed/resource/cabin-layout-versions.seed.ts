@@ -3,10 +3,10 @@ import * as path from 'node:path';
 import { Prisma } from '../../client/client';
 import { AerolopaSeatMap } from '../../../src/core/provider/aerolopa/type/aerolopa.types';
 import {
-  AssembledVersion,
   assembleVersion,
   revisionDate,
-} from '../../../src/modules/cabin-layouts/model/layout-version';
+} from '../../../src/modules/cabin-layouts/model/mapper/layout-version.mapper';
+import { AssembledVersion } from '../../../src/modules/cabin-layouts/model/layout-version.model';
 import mock from '../../../docker/mock/functions/aerolopa.json';
 
 const MOCK_DIR = path.join(__dirname, '../../../docker/mock/functions');

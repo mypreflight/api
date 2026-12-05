@@ -1,10 +1,7 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { RotationsRepository } from '../../infra/database/repository/rotations.repository';
-import { RotationStatus } from '../../model/rotation.model';
-import {
-  RotationNotDeletableError,
-  RotationNotFoundError,
-} from '../../model/error/rotation.error';
+import { RotationNotFoundError } from '../../model/error/rotation.error';
+import { assertCanRemoveRotation } from '../../model/policy/rotation.policy';
 
 export class RemoveRotationCommand {
   constructor(public readonly rotationId: string) {}
@@ -20,9 +17,7 @@ export class RemoveRotationHandler implements ICommandHandler<RemoveRotationComm
       throw new RotationNotFoundError();
     }
 
-    if (rotation.status !== RotationStatus.Draft) {
-      throw new RotationNotDeletableError();
-    }
+    assertCanRemoveRotation(rotation.status);
 
     await this.repository.delete(command.rotationId);
   }
