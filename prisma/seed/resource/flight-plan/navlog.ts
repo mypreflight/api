@@ -16,6 +16,9 @@ export type Navlog = {
 };
 
 const EASTBOUND_TIME_FACTOR = 0.88;
+const EASTBOUND_TAKEOFF_FUEL = 47_100;
+const EASTBOUND_TRIP_FUEL = 39_800;
+const EASTBOUND_CONTINGENCY = 2_000;
 const PROCEDURE = /^[A-Z]{3,5}\d[A-Z]?$/;
 
 const REVERSED_STAGE: Record<string, string> = {
@@ -25,29 +28,37 @@ const REVERSED_STAGE: Record<string, string> = {
   CRZ: 'CRZ',
 };
 
+const REVERSED_IDENT: Record<string, string> = {
+  TOC: 'TOD',
+  TOD: 'TOC',
+};
+
 function reverseHeading(heading: number | null): number | null {
   return heading === null ? null : (heading + 180) % 360;
 }
 
-function remaining(total: number | null, value: number | null): number | null {
-  return total === null || value === null ? null : total - value;
+function scaled(value: number | null, factor: number): number | null {
+  return value === null ? null : Math.round(value * factor);
 }
 
 function reverseFixes(fixes: SeededRouteFix[]): SeededRouteFix[] {
   const last = fixes[fixes.length - 1];
   const totalSeconds = last.elapsedSeconds;
-  const totalUsed = last.fuelUsed;
-  const startOnBoard =
-    fixes.find((fix) => fix.fuelPlannedOnBoard !== null)?.fuelPlannedOnBoard ??
-    null;
+  const totalUsed = last.fuelUsed ?? 0;
+  const fuelFactor = totalUsed > 0 ? EASTBOUND_TRIP_FUEL / totalUsed : 1;
 
   return [...fixes].reverse().map((fix, index) => {
     const leg = fixes[fixes.length - index];
-    const used = remaining(totalUsed, fix.fuelUsed);
     const airway = leg?.viaAirway ?? null;
+    const used =
+      index === 0
+        ? null
+        : Math.round((totalUsed - (fix.fuelUsed ?? 0)) * fuelFactor);
+    const onBoard = used === null ? null : EASTBOUND_TAKEOFF_FUEL - used;
 
     return {
       ...fix,
+      ident: REVERSED_IDENT[fix.ident] ?? fix.ident,
       elapsedSeconds: Math.round(
         (totalSeconds - fix.elapsedSeconds) * EASTBOUND_TIME_FACTOR,
       ),
@@ -56,12 +67,15 @@ function reverseFixes(fixes: SeededRouteFix[]): SeededRouteFix[] {
       trackMag: reverseHeading(leg?.trackMag ?? null),
       viaAirway: airway !== null && PROCEDURE.test(airway) ? null : airway,
       stage: REVERSED_STAGE[leg?.stage ?? fix.stage] ?? fix.stage,
-      fuelFlow: leg?.fuelFlow ?? null,
-      fuelLeg: leg?.fuelLeg ?? null,
-      fuelUsed: index === 0 ? null : used,
-      fuelPlannedOnBoard: index === 0 ? null : remaining(startOnBoard, used),
+      fuelFlow: scaled(
+        leg?.fuelFlow ?? null,
+        fuelFactor / EASTBOUND_TIME_FACTOR,
+      ),
+      fuelLeg: scaled(leg?.fuelLeg ?? null, fuelFactor),
+      fuelUsed: used,
+      fuelPlannedOnBoard: onBoard,
       fuelMinimumOnBoard:
-        index === 0 ? null : (fixes[index]?.fuelMinimumOnBoard ?? null),
+        onBoard === null ? null : onBoard - EASTBOUND_CONTINGENCY,
     };
   });
 }

@@ -1,4 +1,6 @@
 import { Prisma } from '../../client/client';
+import { HOUR_MS } from '../../../src/core/utils/date';
+import { roundTo } from '../../../src/core/utils/number';
 import {
   FlightLoadsheet,
   Loadsheet,
@@ -11,6 +13,8 @@ import {
 import { LoadsheetRow } from '../../../src/modules/flights/model/loadsheet.model';
 
 export const SEEDED_LOADSHEET_ISSUED_AT = new Date('2026-01-01 00:00');
+
+const FLOW_DECIMALS = 2;
 
 type SeededLoadsheets = {
   preliminary?: Loadsheet | Loadsheet[] | null;
@@ -90,4 +94,73 @@ export function currentLoadsheet(
     .sort((left, right) => right.revision - left.revision);
 
   return ofKind.length === 0 ? null : toFlightLoadsheet(ofKind[0]);
+}
+
+function airborneHoursOf(
+  enrouteSeconds: number | null,
+  scheduledTakeoffTime: Date | null,
+  scheduledArrivalTime: Date | null,
+): number {
+  if (enrouteSeconds !== null) {
+    return (enrouteSeconds * 1000) / HOUR_MS;
+  }
+
+  if (scheduledTakeoffTime === null || scheduledArrivalTime === null) {
+    return 0;
+  }
+
+  return (
+    (scheduledArrivalTime.getTime() - scheduledTakeoffTime.getTime()) / HOUR_MS
+  );
+}
+
+export async function loadAverageFuelFlows(
+  tx: Prisma.TransactionClient,
+): Promise<void> {
+  const loadsheets = await tx.flightLoadsheet.findMany({
+    where: { fuelAverageFlow: null, fuelTrip: { not: null } },
+    select: {
+      id: true,
+      fuelTrip: true,
+      flight: {
+        select: {
+          scheduledTakeoffTime: true,
+          scheduledArrivalTime: true,
+          routeFixes: {
+            select: { elapsedSeconds: true },
+            orderBy: { ordinal: 'desc' },
+            take: 1,
+          },
+        },
+      },
+    },
+  });
+
+  for (const { id, fuelTrip, flight } of loadsheets) {
+    const { scheduledTakeoffTime, scheduledArrivalTime, routeFixes } = flight;
+
+    if (!fuelTrip) {
+      continue;
+    }
+
+    const airborneHours = airborneHoursOf(
+      routeFixes[0]?.elapsedSeconds ?? null,
+      scheduledTakeoffTime,
+      scheduledArrivalTime,
+    );
+
+    if (airborneHours <= 0) {
+      continue;
+    }
+
+    await tx.flightLoadsheet.update({
+      where: { id },
+      data: {
+        fuelAverageFlow: roundTo(
+          Number(fuelTrip) / airborneHours,
+          FLOW_DECIMALS,
+        ),
+      },
+    });
+  }
 }

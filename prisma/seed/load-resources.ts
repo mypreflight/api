@@ -12,6 +12,7 @@ import { loadPlannedRoutes } from './resource/planned-routes.seed';
 import { loadFlightPlans } from './resource/flight-plans.seed';
 import { loadManifestFlights } from './resource/manifest-flights.seed';
 import { loadCargoFlights } from './resource/cargo-flights.seed';
+import { loadAverageFuelFlows } from './resource/loadsheet.seed';
 import { loadCargoManifests } from './resource/cargo-manifests.seed';
 import {
   loadFlightManifests,
@@ -71,6 +72,7 @@ export async function loadResources() {
         await loadSeatedCabinSplits(tx);
         await loadPlannedRoutes(tx);
         await loadFlightPlans(tx);
+        await loadAverageFuelFlows(tx);
         await loadFlightCrew(tx);
         await loadRotations(tx);
         await loadDelay(tx);

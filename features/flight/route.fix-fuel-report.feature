@@ -17,7 +17,10 @@ Feature: Report actual fuel over a fix of the planned route
       """
     And the response body property "fixes.3.fuelReport" should contain:
       """json
-      null
+      {
+        "actualOnBoard": 8880,
+        "reportedAt": "2026-01-01T13:46:30.000Z"
+      }
       """
     When I send a "GET" request to "/api/v1/flight/2d1c92f6-8ed1-4921-9a70-f71b1ed2e72d/route"
     Then the response status should be 200

@@ -41,7 +41,7 @@ Feature: Get lifetime stats totals
       {
         "total": {
           "blockTime": 1642,
-          "totalFuelBurned": 331600,
+          "totalFuelBurned": 119950,
           "totalFlightTime": 1642,
           "totalGreatCircleDistance": 8310
         }
