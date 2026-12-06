@@ -328,6 +328,172 @@ Feature: Create a flight with Simbrief
       """
     And I set database to initial state
 
+  Scenario: Importing a plan stores its ETOPS point fuel, cruise figures, alternate legs and fuel impacts
+    Given I am signed in as "operations with valid Simbrief ID"
+    When I send a "POST" request to "/api/v1/flight/create-with-simbrief"
+    Then the response status should be 201
+    And I remember the response body property "id" as "flightId"
+    When I send a "GET" request to "/api/v1/flight/{{flightId}}/etops-briefing"
+    Then the response status should be 200
+    And the response body property "etops.points.0.fuel" should contain:
+      """json
+      {
+        "estimatedOnBoard": 37577,
+        "minimumOnBoard": 31841,
+        "critical": 12310,
+        "diversionBurn": 10180,
+        "diversionSeconds": 5040,
+        "diversionAltitude": 10000
+      }
+      """
+    And the response body property "etops.points.1.fuel" should contain:
+      """json
+      {
+        "estimatedOnBoard": 29976,
+        "minimumOnBoard": 24240,
+        "critical": 23180,
+        "diversionBurn": 20240,
+        "diversionSeconds": 9900,
+        "diversionAltitude": 10000
+      }
+      """
+    And the response body property "etops.points.2.fuel" should contain:
+      """json
+      {
+        "estimatedOnBoard": 20096,
+        "minimumOnBoard": 14360,
+        "critical": 11870,
+        "diversionBurn": 9790,
+        "diversionSeconds": 4860,
+        "diversionAltitude": 10000
+      }
+      """
+    And the response body property "fuelPlan" should contain:
+      """json
+      {
+        "costIndex": 30,
+        "initialAltitude": 35000,
+        "stepClimbs": [
+          { "ident": "EDDF", "altitude": 35000 },
+          { "ident": "LAMSO", "altitude": 36000 },
+          { "ident": "DIGBY", "altitude": 37000 },
+          { "ident": "5730N", "altitude": 38000 },
+          { "ident": "5650N", "altitude": 39000 }
+        ],
+        "averageWindComponent": -38,
+        "routeDistanceNm": 3837,
+        "airDistanceNm": 4176,
+        "alternates": [
+          {
+            "airportId": "c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3",
+            "ordinal": 1,
+            "distanceNm": 187,
+            "airDistanceNm": 178,
+            "cruiseAltitude": 30000,
+            "timeSeconds": 2880,
+            "burnKg": 4200,
+            "averageWindComponent": 18
+          },
+          {
+            "airportId": "e764251b-bb25-4e8b-8cc7-11b0397b4554",
+            "ordinal": 2,
+            "distanceNm": 101,
+            "airDistanceNm": 108,
+            "cruiseAltitude": 16000,
+            "timeSeconds": 1860,
+            "burnKg": 2690,
+            "averageWindComponent": -14
+          }
+        ],
+        "impacts": [
+          {
+            "kind": "level_minus_6000",
+            "timeSeconds": 19734,
+            "timeDifferenceSeconds": -66,
+            "tripBurnKg": 59392,
+            "burnDifferenceKg": 1392,
+            "rampFuelKg": 73070,
+            "initialAltitude": 29000,
+            "costIndex": 30
+          },
+          {
+            "kind": "level_minus_4000",
+            "timeSeconds": 19756,
+            "timeDifferenceSeconds": -44,
+            "tripBurnKg": 58812,
+            "burnDifferenceKg": 812,
+            "rampFuelKg": 72472,
+            "initialAltitude": 31000,
+            "costIndex": 30
+          },
+          {
+            "kind": "level_minus_2000",
+            "timeSeconds": 19778,
+            "timeDifferenceSeconds": -22,
+            "tripBurnKg": 58348,
+            "burnDifferenceKg": 348,
+            "rampFuelKg": 71994,
+            "initialAltitude": 33000,
+            "costIndex": 30
+          },
+          {
+            "kind": "cost_index_higher",
+            "timeSeconds": 19642,
+            "timeDifferenceSeconds": -158,
+            "tripBurnKg": 58696,
+            "burnDifferenceKg": 696,
+            "rampFuelKg": 72353,
+            "initialAltitude": 35000,
+            "costIndex": 100
+          },
+          {
+            "kind": "cost_index_lower",
+            "timeSeconds": 20097,
+            "timeDifferenceSeconds": 297,
+            "tripBurnKg": 56840,
+            "burnDifferenceKg": -1160,
+            "rampFuelKg": 70441,
+            "initialAltitude": 35000,
+            "costIndex": 0
+          },
+          {
+            "kind": "zero_fuel_weight_plus_1000",
+            "timeSeconds": 19808,
+            "timeDifferenceSeconds": 8,
+            "tripBurnKg": 58192,
+            "burnDifferenceKg": 192,
+            "rampFuelKg": 71834,
+            "initialAltitude": 35000,
+            "costIndex": 30
+          },
+          {
+            "kind": "zero_fuel_weight_minus_1000",
+            "timeSeconds": 19793,
+            "timeDifferenceSeconds": -7,
+            "tripBurnKg": 57818,
+            "burnDifferenceKg": -182,
+            "rampFuelKg": 71449,
+            "initialAltitude": 35000,
+            "costIndex": 30
+          }
+        ]
+      }
+      """
+    And I set database to initial state
+
+  Scenario: Importing a plan that carries no fuel figures stores no fuel plan
+    Given I am signed in as "operations with Simbrief ID but empty etops"
+    When I send a "POST" request to "/api/v1/flight/create-with-simbrief"
+    Then the response status should be 201
+    And I remember the response body property "id" as "flightId"
+    When I send a "GET" request to "/api/v1/flight/{{flightId}}/etops-briefing"
+    Then the response status should be 200
+    And the response body property "fuelPlan" should contain:
+      """json
+      null
+      """
+    And I set database to initial state
+
   Scenario: As operations user with a SimBrief plan whose ETOPS section is empty I can create a flight
     Given I am signed in as "operations with Simbrief ID but empty etops"
     When I send a "POST" request to "/api/v1/flight/create-with-simbrief"

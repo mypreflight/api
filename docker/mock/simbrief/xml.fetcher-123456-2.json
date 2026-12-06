@@ -11,6 +11,12 @@
     "gc_distance": "3350",
     "total_burn": "156000",
     "cont_rule": "3%",
+    "costindex": "30",
+    "initial_altitude": "35000",
+    "stepclimb_string": "EDDF/0350/LAMSO/0360/DIGBY/0370/5730N/0380/5650N/0390",
+    "avg_wind_comp": "-38",
+    "route_distance": "3837",
+    "air_distance": "4176",
     "route": "TOBAK1C TOBAK UZ29 SPI UL607 LAMSO UN57 DIGBY UN546 LAPEX NATA JANJO DCT HOIST DCT YYT DCT KANNI DCT BOSOX DCT CCC ROBER1",
     "route_ifps": "TOBAK1C TOBAK UZ29 SPI UL607 LAMSO UN57 DIGBY UN546 LAPEX NATA JANJO DCT HOIST DCT YYT DCT KANNI DCT BOSOX DCT CCC ROBER1"
   },
@@ -109,6 +115,14 @@
   "alternate": [
     {
       "icao_code": "KBOS",
+      "cruise_altitude": "30000",
+      "distance": "187",
+      "gc_distance": "162",
+      "air_distance": "178",
+      "track_true": "55",
+      "avg_wind_comp": "P018",
+      "ete": "2880",
+      "burn": "4200",
       "notam": [
         {
           "source_id": "I",
@@ -132,7 +146,15 @@
       ]
     },
     {
-      "icao_code": "KPHL"
+      "icao_code": "KPHL",
+      "cruise_altitude": "16000",
+      "distance": "101",
+      "gc_distance": "82",
+      "air_distance": "108",
+      "track_true": "229",
+      "avg_wind_comp": "M014",
+      "ete": "1860",
+      "burn": "2690"
     }
   ],
   "enroute_altn": {
@@ -174,6 +196,12 @@
       "pos_lat_apt": "63.985000",
       "pos_long_apt": "-22.605600",
       "elapsed_time": "9735",
+      "min_fob": "31841",
+      "est_fob": "37577",
+      "div_time": "5040",
+      "div_burn": "10180",
+      "critical_fuel": "12310",
+      "div_altitude": "10000",
       "etops_condition": "DC"
     },
     "exit": {
@@ -189,6 +217,12 @@
       "pos_lat_apt": "47.618610",
       "pos_long_apt": "-52.751945",
       "elapsed_time": "15372",
+      "min_fob": "14360",
+      "est_fob": "20096",
+      "div_time": "4860",
+      "div_burn": "9790",
+      "critical_fuel": "11870",
+      "div_altitude": "10000",
       "etops_condition": "DC"
     },
     "suitable_airport": [
@@ -238,6 +272,12 @@
       "pos_lat": "55.500000",
       "pos_long": "-40.000000",
       "elapsed_time": "12186",
+      "min_fob": "24240",
+      "est_fob": "29976",
+      "div_time": "9900",
+      "div_burn": "20240",
+      "critical_fuel": "23180",
+      "div_altitude": "10000",
       "etops_condition": "DC",
       "div_airport": [
         {
@@ -252,7 +292,9 @@
       "fix_type": "ETP",
       "pos_lat": "55.500000",
       "pos_long": "-40.000000",
-      "elapsed_time": "12186"
+      "elapsed_time": "12186",
+      "est_fob": "29976",
+      "critical_fuel": "23180"
     }
   },
   "fuel": {
@@ -300,6 +342,88 @@
         "time": "0"
       }
     ]
+  },
+  "impacts": {
+    "minus_6000ft": {
+      "time_enroute": "19734",
+      "time_difference": "-66",
+      "enroute_burn": "59392",
+      "burn_difference": "1392",
+      "ramp_fuel": "73070",
+      "initial_fl": "290",
+      "initial_tas": "486",
+      "initial_mach": "0.82",
+      "cost_index": "30"
+    },
+    "minus_4000ft": {
+      "time_enroute": "19756",
+      "time_difference": "-44",
+      "enroute_burn": "58812",
+      "burn_difference": "812",
+      "ramp_fuel": "72472",
+      "initial_fl": "310",
+      "initial_tas": "481",
+      "initial_mach": "0.82",
+      "cost_index": "30"
+    },
+    "minus_2000ft": {
+      "time_enroute": "19778",
+      "time_difference": "-22",
+      "enroute_burn": "58348",
+      "burn_difference": "348",
+      "ramp_fuel": "71994",
+      "initial_fl": "330",
+      "initial_tas": "477",
+      "initial_mach": "0.82",
+      "cost_index": "30"
+    },
+    "plus_2000ft": {},
+    "plus_4000ft": {},
+    "plus_6000ft": {},
+    "higher_ci": {
+      "time_enroute": "19642",
+      "time_difference": "-158",
+      "enroute_burn": "58696",
+      "burn_difference": "696",
+      "ramp_fuel": "72353",
+      "initial_fl": "350",
+      "initial_tas": "478",
+      "initial_mach": "0.83",
+      "cost_index": "100"
+    },
+    "lower_ci": {
+      "time_enroute": "20097",
+      "time_difference": "297",
+      "enroute_burn": "56840",
+      "burn_difference": "-1160",
+      "ramp_fuel": "70441",
+      "initial_fl": "350",
+      "initial_tas": "466",
+      "initial_mach": "0.80",
+      "cost_index": "0"
+    },
+    "zfw_plus_1000": {
+      "time_enroute": "19808",
+      "time_difference": "8",
+      "enroute_burn": "58192",
+      "burn_difference": "192",
+      "ramp_fuel": "71834",
+      "initial_fl": "350",
+      "initial_tas": "472",
+      "initial_mach": "0.82",
+      "cost_index": "30"
+    },
+    "zfw_minus_1000": {
+      "time_enroute": "19793",
+      "time_difference": "-7",
+      "enroute_burn": "57818",
+      "burn_difference": "-182",
+      "ramp_fuel": "71449",
+      "initial_fl": "350",
+      "initial_tas": "472",
+      "initial_mach": "0.82",
+      "cost_index": "30"
+    }
   },
   "aircraft": {
     "reg": "D-AIMC",

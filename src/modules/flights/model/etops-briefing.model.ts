@@ -1,4 +1,5 @@
 import { EtopsAirportSnapshot, EtopsPointSnapshot } from './etops.model';
+import { FuelPlan } from './fuel-plan.model';
 import { FlightOceanicCrossing } from './oceanic.model';
 import { PlannedRoute } from './planned-route.model';
 
@@ -15,4 +16,5 @@ export type EtopsBriefing = {
   etops: EtopsPlan | null;
   route: PlannedRoute;
   oceanicCrossing: FlightOceanicCrossing;
+  fuelPlan: FuelPlan | null;
 };

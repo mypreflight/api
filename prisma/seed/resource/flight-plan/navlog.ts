@@ -5,12 +5,14 @@ import {
   DLH82_ROUTE,
   SeededRouteFix,
 } from '../planned-routes.seed';
+import { DLH82_FUEL_PLAN, SeededFuelPlan } from './fuel-plan';
 
 export type Navlog = {
   route: string;
   atcRoute: string;
   cruiseLevel: number;
   fixes: SeededRouteFix[];
+  fuelPlan: SeededFuelPlan | null;
 };
 
 const EASTBOUND_TIME_FACTOR = 0.88;
@@ -93,6 +95,7 @@ export const BOSTON_PHILADELPHIA: Navlog = {
   atcRoute: 'N0451F330 PUT DCT HFD DCT CMK DCT SAX DCT ARD',
   cruiseLevel: 33000,
   fixes: AAL4912_FIXES,
+  fuelPlan: null,
 };
 
 export const FRANKFURT_NEW_YORK: Navlog = {
@@ -100,6 +103,7 @@ export const FRANKFURT_NEW_YORK: Navlog = {
   atcRoute: DLH82_ATC_ROUTE,
   cruiseLevel: 36000,
   fixes: DLH82_FIXES,
+  fuelPlan: DLH82_FUEL_PLAN,
 };
 
 const EASTBOUND_ROUTE = reverseRoute(DLH82_ROUTE);
@@ -109,4 +113,5 @@ export const NEW_YORK_FRANKFURT: Navlog = {
   atcRoute: `N0482F370 ${EASTBOUND_ROUTE}`,
   cruiseLevel: 37000,
   fixes: reverseFixes(DLH82_FIXES),
+  fuelPlan: null,
 };

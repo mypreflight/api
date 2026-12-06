@@ -72,6 +72,7 @@ model Airport {
   etopsPointsAsAdequate     FlightEtopsPoint[]            @relation("EtopsPointAdequateAirport")
   etopsDiversions           FlightEtopsDiversionAirport[] @relation("EtopsDiversionAirport")
   etopsSuitableForFlights   FlightEtopsAirport[]          @relation("EtopsSuitableAirport")
+  alternateLegs             FlightAlternateLeg[]          @relation("AlternateLegAirport")
   weather                   AirportWeather[]
   notams                    AirportNotam[]
   diversion                 Diversion[]
@@ -329,6 +330,7 @@ model Flight {
   routeFixes               FlightRouteFix[]
   oceanicTracks            FlightOceanicTrack[]
   etopsAirports            FlightEtopsAirport[]
+  fuelPlan                 FlightFuelPlan?
   flightEvent              FlightEvent[]
   diversion                Diversion[]
   emergency                EmergencyDeclaration[]
@@ -488,16 +490,22 @@ enum WaypointKind {
 }
 
 model FlightEtopsPoint {
-  id                String         @id @default(uuid()) @db.Uuid
-  flightId          String         @db.Uuid
-  kind              EtopsPointKind
-  ordinal           Int            @default(1)
-  isCritical        Boolean        @default(false)
-  adequateAirportId String?        @db.Uuid
-  posLat            Decimal        @db.Decimal(9, 6)
-  posLong           Decimal        @db.Decimal(9, 6)
-  elapsedSeconds    Int
-  condition         String?
+  id                   String         @id @default(uuid()) @db.Uuid
+  flightId             String         @db.Uuid
+  kind                 EtopsPointKind
+  ordinal              Int            @default(1)
+  isCritical           Boolean        @default(false)
+  adequateAirportId    String?        @db.Uuid
+  posLat               Decimal        @db.Decimal(9, 6)
+  posLong              Decimal        @db.Decimal(9, 6)
+  elapsedSeconds       Int
+  condition            String?
+  fuelEstimatedOnBoard Int?
+  fuelMinimumOnBoard   Int?
+  fuelCritical         Int?
+  fuelDiversionBurn    Int?
+  diversionSeconds     Int?
+  diversionAltitude    Int?
 
   flight            Flight                        @relation(fields: [flightId], references: [id], onDelete: Cascade)
   adequateAirport   Airport?                      @relation("EtopsPointAdequateAirport", fields: [adequateAirportId], references: [id], onDelete: SetNull)
@@ -611,6 +619,72 @@ enum EtopsPointKind {
   exit
   equal_time
   critical
+}
+
+model FlightFuelPlan {
+  flightId             String @id @db.Uuid
+  costIndex            Int?
+  initialAltitude      Int?
+  stepClimbs           Json   @default("[]")
+  averageWindComponent Int?
+  routeDistanceNm      Int?
+  airDistanceNm        Int?
+
+  flight     Flight               @relation(fields: [flightId], references: [id], onDelete: Cascade)
+  alternates FlightAlternateLeg[]
+  impacts    FlightFuelImpact[]
+
+  @@map("flight_fuel_plan")
+}
+
+model FlightAlternateLeg {
+  id                   String @id @default(uuid()) @db.Uuid
+  flightId             String @db.Uuid
+  airportId            String @db.Uuid
+  ordinal              Int
+  distanceNm           Int?
+  airDistanceNm        Int?
+  cruiseAltitude       Int?
+  timeSeconds          Int?
+  burnKg               Int?
+  averageWindComponent Int?
+
+  fuelPlan FlightFuelPlan @relation(fields: [flightId], references: [flightId], onDelete: Cascade)
+  airport  Airport        @relation("AlternateLegAirport", fields: [airportId], references: [id], onDelete: Cascade)
+
+  @@unique([flightId, ordinal])
+  @@map("flight_alternate_leg")
+}
+
+enum FuelImpactKind {
+  level_minus_6000
+  level_minus_4000
+  level_minus_2000
+  level_plus_2000
+  level_plus_4000
+  level_plus_6000
+  cost_index_higher
+  cost_index_lower
+  zero_fuel_weight_plus_1000
+  zero_fuel_weight_minus_1000
+}
+
+model FlightFuelImpact {
+  id                    String         @id @default(uuid()) @db.Uuid
+  flightId              String         @db.Uuid
+  kind                  FuelImpactKind
+  timeSeconds           Int?
+  timeDifferenceSeconds Int?
+  tripBurnKg            Int?
+  burnDifferenceKg      Int?
+  rampFuelKg            Int?
+  initialAltitude       Int?
+  costIndex             Int?
+
+  fuelPlan FlightFuelPlan @relation(fields: [flightId], references: [flightId], onDelete: Cascade)
+
+  @@unique([flightId, kind])
+  @@map("flight_fuel_impact")
 }
 
 enum LoadsheetKind {

@@ -18,6 +18,15 @@ export type EtopsDiversionAirportSnapshot = {
   ordinal: number;
 };
 
+export type EtopsPointFuel = {
+  estimatedOnBoard: number | null;
+  minimumOnBoard: number | null;
+  critical: number | null;
+  diversionBurn: number | null;
+  diversionSeconds: number | null;
+  diversionAltitude: number | null;
+};
+
 export type EtopsPointSnapshot = {
   kind: EtopsPointKind;
   ordinal: number;
@@ -27,6 +36,7 @@ export type EtopsPointSnapshot = {
   elapsedSeconds: number;
   condition: string | null;
   diversionAirports: EtopsDiversionAirportSnapshot[];
+  fuel: EtopsPointFuel;
 };
 
 export type EtopsAirportSnapshot = {
@@ -65,6 +75,57 @@ export class EtopsDiversionAirportResponse {
     example: 1,
   })
   ordinal!: number;
+}
+
+export class EtopsPointFuelResponse {
+  @ApiPropertyOptional({
+    description: 'Fuel the plan expects on board at the point, in kilograms',
+    example: 26161,
+    nullable: true,
+    type: Number,
+  })
+  estimatedOnBoard!: number | null;
+
+  @ApiPropertyOptional({
+    description: 'Fuel the plan requires on board at the point, in kilograms',
+    example: 24022,
+    nullable: true,
+    type: Number,
+  })
+  minimumOnBoard!: number | null;
+
+  @ApiPropertyOptional({
+    description:
+      'Fuel the critical diversion from the point requires, in kilograms',
+    example: 21100,
+    nullable: true,
+    type: Number,
+  })
+  critical!: number | null;
+
+  @ApiPropertyOptional({
+    description: 'Fuel the diversion from the point burns, in kilograms',
+    example: 18360,
+    nullable: true,
+    type: Number,
+  })
+  diversionBurn!: number | null;
+
+  @ApiPropertyOptional({
+    description: 'Time of the diversion from the point, in seconds',
+    example: 9180,
+    nullable: true,
+    type: Number,
+  })
+  diversionSeconds!: number | null;
+
+  @ApiPropertyOptional({
+    description: 'Altitude the diversion is flown at, in feet',
+    example: 10000,
+    nullable: true,
+    type: Number,
+  })
+  diversionAltitude!: number | null;
 }
 
 export class EtopsPointResponse {
@@ -124,6 +185,13 @@ export class EtopsPointResponse {
     type: [EtopsDiversionAirportResponse],
   })
   diversionAirports!: EtopsDiversionAirportResponse[];
+
+  @ApiProperty({
+    description:
+      'Fuel figures the plan publishes for the point. A figure the plan does not publish is null.',
+    type: EtopsPointFuelResponse,
+  })
+  fuel!: EtopsPointFuelResponse;
 }
 
 export class EtopsAirportResponse {

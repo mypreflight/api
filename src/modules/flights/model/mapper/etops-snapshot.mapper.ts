@@ -9,12 +9,14 @@ import {
 } from '../../../../core/provider/simbrief/type/simbrief.types';
 import {
   EtopsAirportSnapshot,
+  EtopsPointFuel,
   EtopsPointKind,
   EtopsPointSnapshot,
   EtopsRings,
   AirportIdResolver,
 } from '../etops.model';
-import { toOfpArray } from './ofp.mapper';
+import { OfpMassUnit } from '../ofp.model';
+import { readOfpInteger, readOfpMass, toOfpArray } from './ofp.mapper';
 
 const POSITION_TOLERANCE_DEGREES = 0.001;
 
@@ -61,10 +63,25 @@ function mapDiversionAirports(
   return mapped;
 }
 
+function mapPointFuel(
+  point: EtopsThresholdPoint | EtopsEqualTimePoint | EtopsCriticalPoint,
+  unit: OfpMassUnit,
+): EtopsPointFuel {
+  return {
+    estimatedOnBoard: readOfpMass(point.est_fob, unit),
+    minimumOnBoard: readOfpMass(point.min_fob, unit),
+    critical: readOfpMass(point.critical_fuel, unit),
+    diversionBurn: readOfpMass(point.div_burn, unit),
+    diversionSeconds: readOfpInteger(point.div_time),
+    diversionAltitude: readOfpInteger(point.div_altitude),
+  };
+}
+
 function mapThresholdPoint(
   point: EtopsThresholdPoint | undefined,
   kind: EtopsPointKind,
   resolveAirportId: AirportIdResolver,
+  unit: OfpMassUnit,
 ): EtopsPointSnapshot | null {
   if (!point) {
     return null;
@@ -90,6 +107,7 @@ function mapThresholdPoint(
       point.div_airport,
       resolveAirportId,
     ),
+    fuel: mapPointFuel(point, unit),
   };
 }
 
@@ -97,6 +115,7 @@ function mapEqualTimePoint(
   point: EtopsEqualTimePoint,
   ordinal: number,
   resolveAirportId: AirportIdResolver,
+  unit: OfpMassUnit,
 ): EtopsPointSnapshot | null {
   const latitude = readNumber(point.pos_lat);
   const longitude = readNumber(point.pos_long);
@@ -118,12 +137,14 @@ function mapEqualTimePoint(
       point.div_airport,
       resolveAirportId,
     ),
+    fuel: mapPointFuel(point, unit),
   };
 }
 
 function applyCriticalPoint(
   points: EtopsPointSnapshot[],
   criticalPoint: EtopsCriticalPoint | undefined,
+  unit: OfpMassUnit,
 ): EtopsPointSnapshot[] {
   const latitude = readNumber(criticalPoint?.pos_lat);
   const longitude = readNumber(criticalPoint?.pos_long);
@@ -145,7 +166,7 @@ function applyCriticalPoint(
 
   const elapsedSeconds = readNumber(criticalPoint?.elapsed_time);
 
-  if (elapsedSeconds === null) {
+  if (criticalPoint === undefined || elapsedSeconds === null) {
     return points;
   }
 
@@ -160,6 +181,7 @@ function applyCriticalPoint(
       elapsedSeconds,
       condition: null,
       diversionAirports: [],
+      fuel: mapPointFuel(criticalPoint, unit),
     },
   ];
 }
@@ -167,6 +189,7 @@ function applyCriticalPoint(
 export function mapEtopsPoints(
   etops: Etops | undefined,
   resolveAirportId: AirportIdResolver,
+  unit: OfpMassUnit,
 ): EtopsPointSnapshot[] {
   if (!etops) {
     return [];
@@ -177,11 +200,13 @@ export function mapEtopsPoints(
     etops.entry,
     EtopsPointKind.Entry,
     resolveAirportId,
+    unit,
   );
   const exit = mapThresholdPoint(
     etops.exit,
     EtopsPointKind.Exit,
     resolveAirportId,
+    unit,
   );
 
   if (entry) {
@@ -189,7 +214,7 @@ export function mapEtopsPoints(
   }
 
   toOfpArray(etops.equal_time_point).forEach((point, index) => {
-    const mapped = mapEqualTimePoint(point, index + 1, resolveAirportId);
+    const mapped = mapEqualTimePoint(point, index + 1, resolveAirportId, unit);
 
     if (mapped) {
       points.push(mapped);
@@ -200,7 +225,7 @@ export function mapEtopsPoints(
     points.push(exit);
   }
 
-  return applyCriticalPoint(points, etops.critical_point);
+  return applyCriticalPoint(points, etops.critical_point, unit);
 }
 
 export function mapEtopsAirports(

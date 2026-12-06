@@ -17,6 +17,12 @@ type General = {
   gc_distance: string;
   total_burn: string;
   cont_rule: string;
+  costindex?: string | EmptyElement;
+  initial_altitude?: string | EmptyElement;
+  stepclimb_string?: string | EmptyElement;
+  avg_wind_comp?: string | EmptyElement;
+  route_distance?: string | EmptyElement;
+  air_distance?: string | EmptyElement;
   route?: string | EmptyElement;
 };
 
@@ -51,6 +57,15 @@ type Airport = {
   notam?: SimbriefNotam[] | SimbriefNotam;
 };
 
+export type AlternateAirport = Airport & {
+  cruise_altitude?: string | EmptyElement;
+  distance?: string | EmptyElement;
+  air_distance?: string | EmptyElement;
+  avg_wind_comp?: string | EmptyElement;
+  ete?: string | EmptyElement;
+  burn?: string | EmptyElement;
+};
+
 export type EtopsSuitableAirport = Airport & {
   pos_lat?: string;
   pos_long?: string;
@@ -75,13 +90,13 @@ export type EtopsDiversionAirport = {
 
 type EtopsPointFuel = {
   elapsed_time?: string;
-  min_fob?: string;
-  est_fob?: string;
+  min_fob?: string | EmptyElement;
+  est_fob?: string | EmptyElement;
   etops_condition?: string;
-  div_time?: string;
-  div_burn?: string;
-  critical_fuel?: string;
-  div_altitude?: string;
+  div_time?: string | EmptyElement;
+  div_burn?: string | EmptyElement;
+  critical_fuel?: string | EmptyElement;
+  div_altitude?: string | EmptyElement;
 };
 
 export type EtopsThresholdPoint = EtopsPointFuel & {
@@ -102,13 +117,10 @@ export type EtopsEqualTimePoint = EtopsPointFuel & {
   div_airport?: EtopsDiversionAirport[] | EtopsDiversionAirport;
 };
 
-export type EtopsCriticalPoint = {
+export type EtopsCriticalPoint = EtopsPointFuel & {
   fix_type?: string;
   pos_lat?: string;
   pos_long?: string;
-  elapsed_time?: string;
-  est_fob?: string;
-  critical_fuel?: string;
 };
 
 export type Etops = {
@@ -237,6 +249,31 @@ export type Fuel = {
   max_tanks: string;
 };
 
+export type FuelImpact = {
+  time_enroute?: string | EmptyElement;
+  time_difference?: string | EmptyElement;
+  enroute_burn?: string | EmptyElement;
+  burn_difference?: string | EmptyElement;
+  ramp_fuel?: string | EmptyElement;
+  initial_fl?: string | EmptyElement;
+  initial_tas?: string | EmptyElement;
+  initial_mach?: string | EmptyElement;
+  cost_index?: string | EmptyElement;
+};
+
+export type Impacts = {
+  minus_6000ft?: FuelImpact | EmptyElement;
+  minus_4000ft?: FuelImpact | EmptyElement;
+  minus_2000ft?: FuelImpact | EmptyElement;
+  plus_2000ft?: FuelImpact | EmptyElement;
+  plus_4000ft?: FuelImpact | EmptyElement;
+  plus_6000ft?: FuelImpact | EmptyElement;
+  higher_ci?: FuelImpact | EmptyElement;
+  lower_ci?: FuelImpact | EmptyElement;
+  zfw_plus_1000?: FuelImpact | EmptyElement;
+  zfw_minus_1000?: FuelImpact | EmptyElement;
+};
+
 export type FuelExtraBucket = {
   label: string;
   fuel: string;
@@ -281,7 +318,7 @@ export type OperationalFlightPlan = {
   general: General;
   origin: Airport;
   destination: Airport;
-  alternate: Airport[];
+  alternate?: AlternateAirport[] | AlternateAirport | EmptyElement;
   takeoff_altn?: Airport | Airport[];
   enroute_altn?: Airport;
   enroute_station?: Airport[];
@@ -293,6 +330,7 @@ export type OperationalFlightPlan = {
   map_data?: string | EmptyElement;
   fuel: Fuel;
   fuel_extra: FuelExtra;
+  impacts?: Impacts | EmptyElement;
   aircraft: Aircraft;
   times: Times;
   weights: Weights;

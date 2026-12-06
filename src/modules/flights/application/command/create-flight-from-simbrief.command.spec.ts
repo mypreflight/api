@@ -33,6 +33,7 @@ function buildHandler(): CreateFlightFromSimbriefHandler {
     undefined as never,
     undefined as never,
     undefined as never,
+    undefined as never,
   );
 }
 
@@ -232,6 +233,43 @@ describe('CreateFlightFromSimbriefHandler ETOPS airport roles', () => {
   });
 });
 
+describe('CreateFlightFromSimbriefHandler destination alternates', () => {
+  let handler: CreateFlightFromSimbriefHandler;
+
+  function collect(
+    alternate: OperationalFlightPlan['alternate'],
+  ): AlternateAirportCandidate[] {
+    return (
+      handler as unknown as {
+        collectAlternateCandidates: (
+          ofp: OperationalFlightPlan,
+        ) => AlternateAirportCandidate[];
+      }
+    ).collectAlternateCandidates({ alternate } as OperationalFlightPlan);
+  }
+
+  beforeEach(() => {
+    handler = buildHandler();
+  });
+
+  it('imports every alternate the plan lists, in its order', () => {
+    expect(collect([{ icao_code: 'KBOS' }, { icao_code: 'KPHL' }])).toEqual([
+      { icaoCode: 'KBOS', type: AirportType.DestinationAlternate },
+      { icaoCode: 'KPHL', type: AirportType.DestinationAlternate },
+    ]);
+  });
+
+  it('imports a single alternate the plan writes outside of an array', () => {
+    expect(collect({ icao_code: 'KBOS' })).toEqual([
+      { icaoCode: 'KBOS', type: AirportType.DestinationAlternate },
+    ]);
+  });
+
+  it('collects nothing from an alternate the plan writes as an empty element', () => {
+    expect(collect({})).toEqual([]);
+  });
+});
+
 function ofpWithWeights(
   payload: string,
   cargo: string,
@@ -362,6 +400,7 @@ describe('CreateFlightFromSimbriefHandler pilot import', () => {
       queryBus as never,
       undefined as never,
       { getOperationalFlightPlan } as never,
+      undefined as never,
       undefined as never,
       undefined as never,
       undefined as never,

@@ -970,6 +970,14 @@ export class FlightsRepository {
           airportId: airport.airportId,
           ordinal: airport.ordinal,
         })),
+        fuel: {
+          estimatedOnBoard: point.fuelEstimatedOnBoard,
+          minimumOnBoard: point.fuelMinimumOnBoard,
+          critical: point.fuelCritical,
+          diversionBurn: point.fuelDiversionBurn,
+          diversionSeconds: point.diversionSeconds,
+          diversionAltitude: point.diversionAltitude,
+        },
       })),
       airports: flight.etopsAirports.map((airport) => ({
         airportId: airport.airportId,
@@ -1013,6 +1021,12 @@ export class FlightsRepository {
             posLong: point.position.longitude,
             elapsedSeconds: point.elapsedSeconds,
             condition: point.condition,
+            fuelEstimatedOnBoard: point.fuel.estimatedOnBoard,
+            fuelMinimumOnBoard: point.fuel.minimumOnBoard,
+            fuelCritical: point.fuel.critical,
+            fuelDiversionBurn: point.fuel.diversionBurn,
+            diversionSeconds: point.fuel.diversionSeconds,
+            diversionAltitude: point.fuel.diversionAltitude,
             diversionAirports: {
               create: point.diversionAirports.map((airport) => ({
                 airportId: airport.airportId,

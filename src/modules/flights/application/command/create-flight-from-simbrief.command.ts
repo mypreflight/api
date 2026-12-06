@@ -53,10 +53,14 @@ import {
   mapEtopsRings,
 } from '../../model/mapper/etops-snapshot.mapper';
 import { harvestWaypoints } from '../../model/mapper/waypoint.mapper';
+import { mapFuelPlan } from '../../model/mapper/fuel-plan.mapper';
+import { FlightFuelPlanRepository } from '../../infra/database/repository/flight-fuel-plan.repository';
+import { AirportIdResolver } from '../../model/etops.model';
 import { mapPlannedRoute } from '../../model/mapper/planned-route.mapper';
 import {
   readOfpMassUnit,
   toKilograms,
+  toOfpArray,
   toTons,
 } from '../../model/mapper/ofp.mapper';
 import { OfpMassUnit } from '../../model/ofp.model';
@@ -103,6 +107,7 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
     private readonly loadsheetsRepository: FlightLoadsheetsRepository,
     private readonly domainEvents: DomainEventEmitter,
     private readonly waypointsRepository: WaypointsRepository,
+    private readonly fuelPlanRepository: FlightFuelPlanRepository,
   ) {}
 
   async execute(command: CreateFlightFromSimbriefCommand): Promise<void> {
@@ -245,8 +250,14 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
       ofp,
     );
 
-    await this.storeEtopsSnapshot(flightId, ofp, alternateAirports);
+    const resolveAirportId = this.airportIdResolver(alternateAirports);
+
+    await this.storeEtopsSnapshot(flightId, ofp, resolveAirportId);
     await this.storeOceanicSnapshot(flightId, ofp);
+    await this.fuelPlanRepository.replace(
+      flightId,
+      mapFuelPlan(ofp, resolveAirportId),
+    );
     await this.flightsRepository.replacePlannedRoute(flightId, {
       route: this.readOfpText(ofp.general.route) || null,
       atcRoute: this.readOfpText(ofp.atc?.route) || null,
@@ -528,8 +539,8 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
   ): AlternateAirportCandidate[] {
     const candidates: AlternateAirportCandidate[] = [];
 
-    for (const airport of ofp.alternate ?? []) {
-      if (airport?.icao_code) {
+    for (const airport of toOfpArray(ofp.alternate)) {
+      if (airport.icao_code) {
         candidates.push({
           icaoCode: airport.icao_code,
           type: AirportType.DestinationAlternate,
@@ -601,26 +612,31 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
     });
   }
 
+  private airportIdResolver(
+    alternateAirports: ResolvedAlternateAirport[],
+  ): AirportIdResolver {
+    const airportIdByIcaoCode = new Map(
+      alternateAirports.map((airport) => [airport.icaoCode, airport.airportId]),
+    );
+
+    return (icaoCode: string): string | undefined =>
+      airportIdByIcaoCode.get(icaoCode);
+  }
+
   private async storeEtopsSnapshot(
     flightId: string,
     ofp: OperationalFlightPlan,
-    alternateAirports: ResolvedAlternateAirport[],
+    resolveAirportId: AirportIdResolver,
   ): Promise<void> {
     if (!ofp.etops) {
       return;
     }
 
-    const airportIdByIcaoCode = new Map(
-      alternateAirports.map((airport) => [airport.icaoCode, airport.airportId]),
-    );
-    const resolveAirportId = (icaoCode: string): string | undefined =>
-      airportIdByIcaoCode.get(icaoCode);
-
     const mapData = await this.resolveRouteMapData(ofp);
 
     await this.flightsRepository.replaceEtopsSnapshot(flightId, {
       rings: mapEtopsRings(ofp.etops, mapData),
-      points: mapEtopsPoints(ofp.etops, resolveAirportId),
+      points: mapEtopsPoints(ofp.etops, resolveAirportId, readOfpMassUnit(ofp)),
       airports: mapEtopsAirports(ofp.etops, resolveAirportId),
     });
   }

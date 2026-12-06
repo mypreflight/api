@@ -6,6 +6,7 @@ import { DiscordModule } from '../../core/provider/discord/discord.module';
 import { SimbriefModule } from '../../core/provider/simbrief/simbrief.module';
 import { FlightsRepository } from './infra/database/repository/flights.repository';
 import { FlightLoadsheetsRepository } from './infra/database/repository/flight-loadsheets.repository';
+import { FlightFuelPlanRepository } from './infra/database/repository/flight-fuel-plan.repository';
 import { EventsRepository } from './infra/database/repository/events.repository';
 import { GroundHandlingRepository } from './infra/database/repository/ground-handling.repository';
 import { TransponderStatusRepository } from './infra/cache/transponder-status.repository';
@@ -214,6 +215,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     SendDelayApprovalListener,
     FlightsRepository,
     FlightLoadsheetsRepository,
+    FlightFuelPlanRepository,
     EventsRepository,
     GroundHandlingRepository,
     TransponderStatusRepository,

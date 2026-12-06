@@ -3,6 +3,7 @@ import { FlightsRepository } from '../../infra/database/repository/flights.repos
 import { FlightOfpNotFoundError } from '../../model/error/flight.error';
 import { thresholdRingDistanceNm } from '../../model/calculation/etops.calculation';
 import { EtopsBriefing } from '../../model/etops-briefing.model';
+import { FlightFuelPlanRepository } from '../../infra/database/repository/flight-fuel-plan.repository';
 
 function roundNauticalMiles(distance: number | null): number | null {
   return distance === null ? null : Math.round(distance * 100) / 100;
@@ -16,7 +17,10 @@ export class GetEtopsBriefingQuery extends Query<EtopsBriefing> {
 
 @QueryHandler(GetEtopsBriefingQuery)
 export class GetEtopsBriefingHandler implements IQueryHandler<GetEtopsBriefingQuery> {
-  constructor(private readonly repository: FlightsRepository) {}
+  constructor(
+    private readonly repository: FlightsRepository,
+    private readonly fuelPlanRepository: FlightFuelPlanRepository,
+  ) {}
 
   async execute(query: GetEtopsBriefingQuery): Promise<EtopsBriefing> {
     const { flightId } = query;
@@ -26,9 +30,10 @@ export class GetEtopsBriefingHandler implements IQueryHandler<GetEtopsBriefingQu
       throw new FlightOfpNotFoundError();
     }
 
-    const [route, oceanicCrossing] = await Promise.all([
+    const [route, oceanicCrossing, fuelPlan] = await Promise.all([
       this.repository.findPlannedRoute(flightId),
       this.repository.findOceanicCrossing(flightId),
+      this.fuelPlanRepository.findById(flightId),
     ]);
 
     if (route === null || oceanicCrossing === null) {
@@ -50,6 +55,7 @@ export class GetEtopsBriefingHandler implements IQueryHandler<GetEtopsBriefingQu
         : null,
       route,
       oceanicCrossing,
+      fuelPlan,
     };
   }
 }

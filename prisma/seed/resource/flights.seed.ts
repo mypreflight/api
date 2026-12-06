@@ -5378,10 +5378,15 @@ async function loadDLH83(tx: Prisma.TransactionClient): Promise<void> {
     simbriefRequestId: 162595445,
     simbriefSequenceId: '816599746ea7',
     route: 'EDDF DCT KOBRA DCT NAPOL DCT PELLA DCT BAKUR DCT KJFK',
+    etopsRuleMinutes: 180,
+    etopsRuleDistanceNm: 1311,
+    etopsThresholdMinutes: 60,
   };
 
   await createFrankfurtToJfkFlight(tx, data);
 }
+
+const BOSTON_AIRPORT_ID = 'c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3';
 
 async function createFrankfurtToJfkFlight(
   tx: Prisma.TransactionClient,
@@ -5410,6 +5415,14 @@ async function createFrankfurtToJfkFlight(
       airport: { connect: { id: arrivalAirport.id } },
       flight: { connect: { id: flight.id } },
       airportType: AirportType.Destination,
+    },
+  });
+
+  await tx.airportsOnFlights.create({
+    data: {
+      airport: { connect: { id: BOSTON_AIRPORT_ID } },
+      flight: { connect: { id: flight.id } },
+      airportType: AirportType.DestinationAlternate,
     },
   });
 }

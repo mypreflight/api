@@ -19,6 +19,32 @@ export function toKilograms(value: number, unit: OfpMassUnit): number {
     : Math.round(value);
 }
 
+export function readOfpNumber(value: unknown): number | null {
+  if (typeof value === 'number') {
+    return Number.isFinite(value) ? value : null;
+  }
+
+  if (typeof value !== 'string' || value.trim().length === 0) {
+    return null;
+  }
+
+  const parsed = Number(value);
+
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+export function readOfpInteger(value: unknown): number | null {
+  const number = readOfpNumber(value);
+
+  return number === null ? null : Math.round(number);
+}
+
+export function readOfpMass(value: unknown, unit: OfpMassUnit): number | null {
+  const mass = readOfpNumber(value);
+
+  return mass === null ? null : toKilograms(mass, unit);
+}
+
 export function toTons(value: number, unit: OfpMassUnit): number {
   return toKilograms(value, unit) / 1000;
 }
