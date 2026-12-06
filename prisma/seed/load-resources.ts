@@ -66,13 +66,13 @@ export async function loadResources() {
         await loadFlights(tx);
         await loadManifestFlights(tx);
         await loadCargoFlights(tx);
-        await loadAverageFuelFlows(tx);
         await loadCargoManifests(tx);
         await loadFlightManifests(tx);
         await loadGeneratedManifests(tx);
         await loadSeatedCabinSplits(tx);
         await loadPlannedRoutes(tx);
         await loadFlightPlans(tx);
+        await loadAverageFuelFlows(tx);
         await loadFlightCrew(tx);
         await loadRotations(tx);
         await loadDelay(tx);

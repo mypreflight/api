@@ -99,7 +99,7 @@ Feature: Read the loadsheets of a flight
           "wxx": 0,
           "extra": 0,
           "tankering": 0,
-          "averageFuelFlow": 5.46
+          "averageFuelFlow": 5.19
         }
       }
       """
@@ -141,7 +141,7 @@ Feature: Read the loadsheets of a flight
           "wxx": 0,
           "extra": 0,
           "tankering": 0,
-          "averageFuelFlow": 5.46
+          "averageFuelFlow": 5.19
         }
       }
       """

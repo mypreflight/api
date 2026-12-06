@@ -13,6 +13,7 @@ import {
 import {
   notamSectionOf,
   OfpAirportInput,
+  OfpFuelPlan,
   OfpInput,
   ofpDocumentUrl,
   ofpTexts,
@@ -337,6 +338,33 @@ function airportsOf(
     .sort((a, b) => a.icaoCode.localeCompare(b.icaoCode));
 }
 
+function kilograms(tonnes: Prisma.Decimal): number {
+  return Math.round(Number(tonnes) * 1000);
+}
+
+function fuelPlanOf(
+  loadsheet: FlightWithOfpContext['loadsheets'][number] | undefined,
+): OfpFuelPlan | null {
+  if (
+    loadsheet === undefined ||
+    loadsheet.fuelTaxi === null ||
+    loadsheet.fuelContingencyType === null ||
+    loadsheet.fuelContingencyAmount === null ||
+    loadsheet.fuelAlternate === null ||
+    loadsheet.fuelReserve === null
+  ) {
+    return null;
+  }
+
+  return {
+    taxi: kilograms(loadsheet.fuelTaxi),
+    contingency: kilograms(loadsheet.fuelContingencyAmount),
+    contingencyRule: loadsheet.fuelContingencyType,
+    alternate: kilograms(loadsheet.fuelAlternate),
+    reserve: kilograms(loadsheet.fuelReserve),
+  };
+}
+
 function ofpInput(flight: FlightWithOfpContext, navlog: Navlog): OfpInput {
   const [departure] = airportsOf(flight, AirportType.Departure);
   const [destination] = airportsOf(flight, AirportType.Destination);
@@ -385,9 +413,9 @@ function ofpInput(flight: FlightWithOfpContext, navlog: Navlog): OfpInput {
         ? null
         : {
             passengers: loadsheet.passengers,
-            cargo: Math.round(Number(loadsheet.cargo) * 1000),
+            cargo: kilograms(loadsheet.cargo),
           },
-    fuel: null,
+    fuel: fuelPlanOf(loadsheet),
   };
 }
 
