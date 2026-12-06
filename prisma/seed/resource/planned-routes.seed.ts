@@ -2362,6 +2362,26 @@ export const AAL4912_FIXES: SeededRouteFix[] = [
   },
 ];
 
+const AAL4912_FUEL_REPORTS = new Map<
+  string,
+  { fuelActualOnBoard: number; fuelReportedAt: Date }
+>([
+  [
+    'PUT',
+    {
+      fuelActualOnBoard: 10_150,
+      fuelReportedAt: new Date('2026-01-01 13:37:30'),
+    },
+  ],
+  [
+    'HFD',
+    {
+      fuelActualOnBoard: 8_880,
+      fuelReportedAt: new Date('2026-01-01 13:46:30'),
+    },
+  ],
+]);
+
 export async function loadPlannedRoutes(
   tx: Prisma.TransactionClient,
 ): Promise<void> {
@@ -2422,6 +2442,7 @@ export async function loadPlannedRoutes(
       flightId: AAL4912,
       ordinal,
       ...fix,
+      ...AAL4912_FUEL_REPORTS.get(fix.ident),
       windLevels: windLevels as unknown as Prisma.InputJsonValue,
     })),
   });

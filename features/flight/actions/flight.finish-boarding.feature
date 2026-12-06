@@ -638,16 +638,17 @@ Feature: Finish flight boarding
           "fuel": {
             "block": 12.7,
             "taxi": 0.3,
-            "trip": 10.4,
-            "alternate": 0.9,
+            "trip": 5.34,
+            "alternate": 1.3,
             "reserve": 0.6,
             "contingencyType": "5%",
-            "contingencyAmount": 0.5,
+            "contingencyAmount": 0.267,
             "mel": 0,
             "atc": 0,
             "wxx": 0,
             "extra": 0,
-            "tankering": 0
+            "tankering": 4.893,
+            "averageFuelFlow": 5.52
           }
         }
       ]
@@ -2022,7 +2023,7 @@ Feature: Finish flight boarding
         "payload": 35.844,
         "cargo": 8.004,
         "zeroFuelWeight": 204.435,
-        "blockFuel": 71.636
+        "blockFuel": 51.655
       }
       """
     Then the response status should be 204
@@ -2053,7 +2054,7 @@ Feature: Finish flight boarding
           "payload": 35.844,
           "cargo": 8.004,
           "zeroFuelWeight": 204.435,
-          "blockFuel": 71.636,
+          "blockFuel": 51.655,
           "fuel": null
         }
       ]

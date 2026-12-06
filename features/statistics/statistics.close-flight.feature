@@ -23,7 +23,7 @@ Feature: Closing a flight keeps statistics consistent
           "blockMinutes": 1642,
           "flights": 9,
           "cycles": 9,
-          "fuelBurned": 331600
+          "fuelBurned": 119950
         },
         "records": {
           "longestFlightDistanceNm": 3350,
