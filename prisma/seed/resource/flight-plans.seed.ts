@@ -417,6 +417,9 @@ async function fileNavlog(
           scheduledOffBlock: flight.scheduledOffBlockTime ?? flight.createdAt,
         }),
       runwayAnalysis: texts.runwayAnalysis,
+      totalFuelBurned:
+        navlog.fixes[navlog.fixes.length - 1].fuelUsed ??
+        flight.totalFuelBurned,
     },
   });
 

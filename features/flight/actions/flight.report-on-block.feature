@@ -1333,7 +1333,7 @@ Feature: Report on-block
       {
         "total": {
           "blockTime": "@any",
-          "totalFuelBurned": 334400,
+          "totalFuelBurned": 125290,
           "totalFlightTime": "@any",
           "totalGreatCircleDistance": 8540
         }
