@@ -1,17 +1,23 @@
-import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
+import { Command, CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { v4 } from 'uuid';
 import { AirportsRepository } from '../../infra/database/airports.repository';
 import { SkyLinkClient } from '../../../../core/provider/skylink/client/skylink.client';
 import { SkylinkAirportResponse } from '../../../../core/provider/skylink/type/skylink.types';
 import { CreateAirportRequest } from '../../infra/http/request/airport.dto';
-import { Continent, Coordinates } from '../../model/airport.model';
+import {
+  Continent,
+  Coordinates,
+  ImportedAirport,
+} from '../../model/airport.model';
 import { CitiesRepository } from '../../infra/database/cities.repository';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
 import { CityWasCreatedEvent } from '../../../../core/domain/events/dto/city.event';
 import { shortAirportName } from '../../model/mapper/short-name.mapper';
 
-export class ImportAirportByIcaoCommand {
-  constructor(public readonly icaoCode: string) {}
+export class ImportAirportByIcaoCommand extends Command<ImportedAirport> {
+  constructor(public readonly icaoCode: string) {
+    super();
+  }
 }
 
 // SkyLink returns an IANA timezone but no continent, so it is inferred from the
@@ -77,7 +83,7 @@ function resolveContinent(timezone: string): Continent {
 @CommandHandler(ImportAirportByIcaoCommand)
 export class ImportAirportByIcaoHandler implements ICommandHandler<
   ImportAirportByIcaoCommand,
-  string
+  ImportedAirport
 > {
   constructor(
     private readonly repository: AirportsRepository,
@@ -86,12 +92,12 @@ export class ImportAirportByIcaoHandler implements ICommandHandler<
     private readonly eventEmitter: DomainEventEmitter,
   ) {}
 
-  async execute(command: ImportAirportByIcaoCommand): Promise<string> {
+  async execute(command: ImportAirportByIcaoCommand): Promise<ImportedAirport> {
     const { icaoCode } = command;
 
     const existing = await this.repository.findOneBy({ icaoCode });
     if (existing) {
-      return existing.id;
+      return { airportId: existing.id, created: false };
     }
 
     const airport = await this.skyLink.getAirportByIcaoCode(icaoCode);
@@ -109,7 +115,7 @@ export class ImportAirportByIcaoHandler implements ICommandHandler<
       this.eventEmitter.emit(event);
     }
 
-    return created.id;
+    return { airportId: created.id, created: true };
   }
 
   private toRequest(airport: SkylinkAirportResponse): CreateAirportRequest {

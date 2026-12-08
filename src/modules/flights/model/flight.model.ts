@@ -69,6 +69,11 @@ export type FlightAirport = {
   type: AirportType;
 };
 
+export type PlannedRunways = {
+  departureRunwayId: string | null;
+  arrivalRunwayId: string | null;
+};
+
 export type FlightTimes = {
   offBlockTime: Date | null;
   takeoffTime: Date | null;

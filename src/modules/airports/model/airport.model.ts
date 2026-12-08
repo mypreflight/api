@@ -169,3 +169,8 @@ export class AirportWithType extends Airport {
   })
   type!: AirportType;
 }
+
+export type ImportedAirport = {
+  airportId: string;
+  created: boolean;
+};

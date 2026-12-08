@@ -13,6 +13,7 @@ import { TransponderStatusRepository } from './infra/cache/transponder-status.re
 import { DiversionRepository } from './infra/database/repository/diversion.repository';
 import { EmergencyRepository } from './infra/database/repository/emergency.repository';
 import { SendFlightBriefingListener } from './application/event/internal/send-flight-briefing.listener';
+import { EnrichCreatedAirportsListener } from './application/event/internal/enrich-created-airports.listener';
 import { PassengersBoardingNotificationListener } from './application/event/internal/passengers-boarding-notification.listener';
 import { FlightArrivalNotificationListener } from './application/event/internal/flight-arrival-notification.listener';
 import { SendPreliminaryLoadsheetListener } from './application/event/internal/send-preliminary-loadsheet.listener';
@@ -109,6 +110,7 @@ import { UpdateDepartureParkingPositionHandler } from './application/command/upd
 import { UpdateDepartureRunwayHandler } from './application/command/update-departure-runway.command';
 import { UpdateArrivalParkingPositionHandler } from './application/command/update-arrival-parking-position.command';
 import { UpdateArrivalRunwayHandler } from './application/command/update-arrival-runway.command';
+import { AssignPlannedRunwaysHandler } from './application/command/assign-planned-runways.command';
 import { ReportFixFuelHandler } from './application/command/report-fix-fuel.command';
 import { ListEventsHandler } from './application/query/events/list-events.query';
 import { ListGroundHandlingHandler } from './application/query/list-ground-handling.query';
@@ -207,6 +209,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
   providers: [
     PositionService,
     SendFlightBriefingListener,
+    EnrichCreatedAirportsListener,
     PassengersBoardingNotificationListener,
     FlightArrivalNotificationListener,
     SendPreliminaryLoadsheetListener,
@@ -267,6 +270,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     UpdateDepartureRunwayHandler,
     UpdateArrivalParkingPositionHandler,
     UpdateArrivalRunwayHandler,
+    AssignPlannedRunwaysHandler,
     ReportFixFuelHandler,
     ListEventsHandler,
     ListGroundHandlingHandler,

@@ -1,11 +1,13 @@
 import { FlightStatus } from '../flight.model';
 import {
+  assertCanAssignPlannedRunways,
   assertCanImportFlight,
   assertCanRemoveFlight,
   assertCanReportFixFuel,
 } from './flight.policy';
 import {
   FixFuelReportedBeforeTakeoffError,
+  InvalidStatusToAssignPlannedRunwaysError,
   InvalidStatusToReportFixFuelError,
   PilotHasFlightInProgressError,
   ScheduledFlightCannotBeRemovedError,
@@ -30,6 +32,25 @@ describe('flight policy', () => {
         expect(check).not.toThrow();
       } else {
         expect(check).toThrow(ScheduledFlightCannotBeRemovedError);
+      }
+    },
+  );
+
+  it.each(LIFECYCLE)(
+    'assigns the planned runways only until boarding finishes, here %s',
+    (status) => {
+      const check = () => assertCanAssignPlannedRunways(status);
+      const open = [
+        FlightStatus.Created,
+        FlightStatus.Ready,
+        FlightStatus.CheckedIn,
+        FlightStatus.BoardingStarted,
+      ];
+
+      if (open.includes(status)) {
+        expect(check).not.toThrow();
+      } else {
+        expect(check).toThrow(InvalidStatusToAssignPlannedRunwaysError);
       }
     },
   );

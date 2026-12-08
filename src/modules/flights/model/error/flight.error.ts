@@ -51,6 +51,12 @@ export class InvalidStatusToUpdateDepartureRunwayError extends UnprocessableErro
   }
 }
 
+export class InvalidStatusToAssignPlannedRunwaysError extends UnprocessableError {
+  constructor() {
+    super('Cannot assign the planned runways after boarding has finished.');
+  }
+}
+
 export class InvalidStatusToUpdateAtcCallsignError extends UnprocessableError {
   constructor() {
     super('Cannot update ATC callsign after takeoff.');

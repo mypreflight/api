@@ -33,6 +33,7 @@ import {
   FlightClosure,
   FlightSnapshot,
   FlightTimes,
+  PlannedRunways,
 } from '../flight.model';
 import { SchedulePatch } from '../timesheet.model';
 import { minutesBetween } from '../calculation/timesheet.calculation';
@@ -56,6 +57,7 @@ import { UnresolvedEmergencyCannotCloseFlightError } from '../error/emergency.er
 import { FlightHasUnacceptedDelayError } from '../error/delay.error';
 import { StatusError } from '../flight.model';
 import {
+  assertCanAssignPlannedRunways,
   assertCanChangeArrivalParkingPosition,
   assertCanChangeArrivalRunway,
   assertCanChangeAtcCallsign,
@@ -353,6 +355,22 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
 
     this.state.arrivalRunwayId = runwayId;
     this.apply(new ArrivalRunwayWasChangedEvent(this.eventFor(actor)));
+  }
+
+  assignPlannedRunways(runways: PlannedRunways): void {
+    assertCanAssignPlannedRunways(this.state.status);
+
+    const system: FlightActor = { id: null, scope: FlightEventScope.System };
+
+    if (runways.departureRunwayId && this.state.departureRunwayId === null) {
+      this.state.departureRunwayId = runways.departureRunwayId;
+      this.apply(new DepartureRunwayWasChangedEvent(this.eventFor(system)));
+    }
+
+    if (runways.arrivalRunwayId && this.state.arrivalRunwayId === null) {
+      this.state.arrivalRunwayId = runways.arrivalRunwayId;
+      this.apply(new ArrivalRunwayWasChangedEvent(this.eventFor(system)));
+    }
   }
 
   changeDepartureParkingPosition(
