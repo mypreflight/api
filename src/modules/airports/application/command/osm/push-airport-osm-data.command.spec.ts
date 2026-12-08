@@ -137,6 +137,16 @@ describe('PushAirportOsmDataHandler', () => {
     });
   });
 
+  it('leaves the grade alone when nobody reviewed the changes it lands', async () => {
+    const result = await handler.execute(
+      new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:27'], false),
+    );
+
+    expect(result.totals.updated).toBe(1);
+    expect(runwaysRepository.update).toHaveBeenCalledTimes(1);
+    expect(airportsRepository.update).not.toHaveBeenCalled();
+  });
+
   it('leaves the grade alone when every change is skipped', async () => {
     const result = await handler.execute(
       new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:09']),

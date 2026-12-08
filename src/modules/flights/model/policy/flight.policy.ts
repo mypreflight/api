@@ -2,6 +2,7 @@ import { FlightStatus } from '../flight.model';
 import { assertWithin } from './lifecycle.policy';
 import {
   FixFuelReportedBeforeTakeoffError,
+  InvalidStatusToAssignPlannedRunwaysError,
   InvalidStatusToChangeServiceTypeError,
   InvalidStatusToReportFixFuelError,
   InvalidStatusToUpdateArrivalParkingPositionError,
@@ -42,6 +43,14 @@ export function assertCanChangeDepartureParkingPosition(
     status,
     { from: FlightStatus.Created, until: FlightStatus.BoardingStarted },
     InvalidStatusToUpdateDepartureParkingPositionError,
+  );
+}
+
+export function assertCanAssignPlannedRunways(status: FlightStatus): void {
+  assertWithin(
+    status,
+    { from: FlightStatus.Created, until: FlightStatus.BoardingFinished },
+    InvalidStatusToAssignPlannedRunwaysError,
   );
 }
 

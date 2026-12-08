@@ -38,6 +38,7 @@ import {
   FlightTracking,
 } from '../flight.model';
 import {
+  InvalidStatusToAssignPlannedRunwaysError,
   InvalidStatusToChangeScheduleError,
   InvalidStatusToChangeServiceTypeError,
   InvalidStatusToCheckInError,
@@ -556,6 +557,69 @@ describe('Flight', () => {
       });
     },
   );
+
+  describe('assignPlannedRunways', () => {
+    const cutoff = LIFECYCLE.indexOf(FlightStatus.BoardingFinished);
+    const runways = {
+      departureRunwayId: 'runway-1',
+      arrivalRunwayId: 'runway-2',
+    };
+
+    it.each(LIFECYCLE.slice(0, cutoff))(
+      'fills both runways of a %s flight as the system',
+      (status) => {
+        const flight = flightIn(status);
+
+        flight.assignPlannedRunways(runways);
+
+        expect(flight.snapshot()).toMatchObject(runways);
+        const events = flight.getUncommittedEvents();
+        expect(events).toHaveLength(2);
+        expect(events[0]).toBeInstanceOf(DepartureRunwayWasChangedEvent);
+        expect(events[1]).toBeInstanceOf(ArrivalRunwayWasChangedEvent);
+        expect(events[0].payload).toEqual({
+          flightId: FIXTURE_FLIGHT_ID,
+          scope: FlightEventScope.System,
+          actorId: null,
+        });
+      },
+    );
+
+    it.each(LIFECYCLE.slice(cutoff))('refuses a %s flight', (status) => {
+      const flight = flightIn(status);
+
+      expect(() => flight.assignPlannedRunways(runways)).toThrow(
+        InvalidStatusToAssignPlannedRunwaysError,
+      );
+      expect(flight.snapshot().departureRunwayId).toBeNull();
+      expect(flight.snapshot().arrivalRunwayId).toBeNull();
+      expect(flight.getUncommittedEvents()).toHaveLength(0);
+    });
+
+    it('keeps a runway someone already chose', () => {
+      const flight = flightIn(FlightStatus.CheckedIn, {
+        departureRunwayId: 'runway-chosen',
+      });
+
+      flight.assignPlannedRunways(runways);
+
+      expect(flight.snapshot().departureRunwayId).toBe('runway-chosen');
+      expect(flight.snapshot().arrivalRunwayId).toBe('runway-2');
+      expect(onlyEvent(flight)).toBeInstanceOf(ArrivalRunwayWasChangedEvent);
+    });
+
+    it('leaves a runway the plan could not resolve empty', () => {
+      const flight = flightIn(FlightStatus.Created);
+
+      flight.assignPlannedRunways({
+        departureRunwayId: 'runway-1',
+        arrivalRunwayId: null,
+      });
+
+      expect(flight.snapshot().arrivalRunwayId).toBeNull();
+      expect(onlyEvent(flight)).toBeInstanceOf(DepartureRunwayWasChangedEvent);
+    });
+  });
 
   describe('changeServiceType', () => {
     it('changes a created flight', () => {

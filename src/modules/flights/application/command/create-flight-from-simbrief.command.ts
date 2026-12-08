@@ -11,6 +11,8 @@ import {
 import { FlightsRepository } from '../../infra/database/repository/flights.repository';
 import {
   FlightWasCreatedEvent,
+  PlanAirportsWereCreatedEvent,
+  PlannedRunwayDesignator,
   PreliminaryLoadsheetWasUpdatedEvent,
 } from '../../../../core/domain/events/dto/flight.events';
 import { FlightEventScope } from '../../model/event.model';
@@ -26,7 +28,10 @@ import {
   AlternateAirportRequest,
   CreateFlightRequest,
 } from '../../infra/http/request/flight.dto';
-import { AirportType } from '../../../airports/model/airport.model';
+import {
+  AirportType,
+  ImportedAirport,
+} from '../../../airports/model/airport.model';
 import {
   AirportNotamData,
   AirportNotams,
@@ -80,9 +85,7 @@ export type AlternateAirportCandidate = {
   type: AirportType;
 };
 
-type ResolvedAlternateAirport = AlternateAirportCandidate & {
-  airportId: string;
-};
+type ResolvedAlternateAirport = AlternateAirportCandidate & ImportedAirport;
 
 type NotamSection = {
   icao_code?: string;
@@ -160,7 +163,7 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
     const alternateCandidates = this.collectAlternateCandidates(ofp);
 
     const [
-      [departureAirportId, destinationAirportId, aircraftId],
+      [departureAirport, destinationAirport, aircraftId],
       alternateAirports,
     ] = await Promise.all([
       Promise.all([
@@ -170,6 +173,8 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
       ]),
       this.resolveAlternateAirports(alternateCandidates),
     ]);
+    const departureAirportId = departureAirport.airportId;
+    const destinationAirportId = destinationAirport.airportId;
 
     const unit = readOfpMassUnit(ofp);
     const plannedLoadsheet: Loadsheet = {
@@ -307,6 +312,63 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
         ),
       );
     }
+
+    const createdAirportsEvent = this.createdAirportsEvent(
+      flightId,
+      scope,
+      initiatorId,
+      ofp,
+      [departureAirport, destinationAirport, ...alternateAirports],
+    );
+
+    if (createdAirportsEvent !== null) {
+      this.domainEvents.emit(createdAirportsEvent);
+    }
+  }
+
+  private createdAirportsEvent(
+    flightId: string,
+    scope: FlightEventScope,
+    actorId: string,
+    ofp: OperationalFlightPlan,
+    airports: [ImportedAirport, ImportedAirport, ...ImportedAirport[]],
+  ): PlanAirportsWereCreatedEvent | null {
+    const airportIds = [
+      ...new Set(
+        airports
+          .filter((airport) => airport.created)
+          .map((airport) => airport.airportId),
+      ),
+    ];
+
+    if (airportIds.length === 0) {
+      return null;
+    }
+
+    const [departure, destination] = airports;
+
+    return new PlanAirportsWereCreatedEvent({
+      flightId,
+      scope,
+      actorId,
+      airportIds,
+      departureRunway: this.plannedRunwayAt(departure, ofp.origin.plan_rwy),
+      arrivalRunway: this.plannedRunwayAt(
+        destination,
+        ofp.destination.plan_rwy,
+      ),
+    });
+  }
+
+  private plannedRunwayAt(
+    airport: ImportedAirport,
+    designator?: string,
+  ): PlannedRunwayDesignator | null {
+    if (!airport.created || !designator) {
+      return null;
+    }
+
+    return { airportId: airport.airportId, designator };
   }
 
   private async assertNoFlightInProgress(pilotId: string): Promise<void> {
@@ -674,9 +736,9 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
     return Promise.all(
       candidates.map(async (candidate) => {
         const command = new ImportAirportByIcaoCommand(candidate.icaoCode);
-        const airportId = await this.commandBus.execute(command);
+        const imported = await this.commandBus.execute(command);
 
-        return { ...candidate, airportId };
+        return { ...candidate, ...imported };
       }),
     );
   }

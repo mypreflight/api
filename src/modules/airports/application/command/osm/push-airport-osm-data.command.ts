@@ -60,6 +60,7 @@ export class PushAirportOsmDataCommand {
   constructor(
     public readonly airportId: string,
     public readonly keys: string[],
+    public readonly reviewed: boolean = true,
   ) {}
 }
 
@@ -115,7 +116,7 @@ export class PushAirportOsmDataHandler implements ICommandHandler<
   async execute(
     command: PushAirportOsmDataCommand,
   ): Promise<AirportOsmPushResult> {
-    const { airportId, keys } = command;
+    const { airportId, keys, reviewed } = command;
 
     const airport = await this.airportsRepository.findById(airportId);
 
@@ -149,7 +150,7 @@ export class PushAirportOsmDataHandler implements ICommandHandler<
 
     const totals = this.tally(applied);
 
-    if (totals.added + totals.updated + totals.removed > 0) {
+    if (reviewed && totals.added + totals.updated + totals.removed > 0) {
       await this.airportsRepository.update(airportId, {
         dataQuality: DataQuality.Flagship,
       });

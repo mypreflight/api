@@ -3,7 +3,14 @@ import {
   CreateFlightFromSimbriefCommand,
   CreateFlightFromSimbriefHandler,
 } from './create-flight-from-simbrief.command';
-import { AirportType } from '../../../airports/model/airport.model';
+import {
+  AirportType,
+  ImportedAirport,
+} from '../../../airports/model/airport.model';
+import {
+  FlightEventScope,
+  PlanAirportsWereCreatedEvent,
+} from '../../../../core/domain/events/dto/flight.events';
 import { FlightServiceType } from '../../model/flight.model';
 import {
   Crew,
@@ -421,5 +428,108 @@ describe('CreateFlightFromSimbriefHandler pilot import', () => {
       ),
     ).rejects.toBeInstanceOf(PilotHasFlightInProgressError);
     expect(getOperationalFlightPlan).not.toHaveBeenCalled();
+  });
+});
+
+describe('CreateFlightFromSimbriefHandler created airports', () => {
+  const DEPARTURE_ID = '64525bd8-d43e-4caa-9d1d-364ba55892b5';
+  const DESTINATION_ID = 'cf1d31f6-af6e-43c3-8844-9a0c9ff13948';
+  const ALTERNATE_ID = '23319780-1c4f-4913-9eaf-da7d7317feaf';
+
+  const ofp = {
+    origin: { icao_code: 'EDDW', plan_rwy: '09' },
+    destination: { icao_code: 'EGLL', plan_rwy: '27L' },
+  } as OperationalFlightPlan;
+
+  let handler: CreateFlightFromSimbriefHandler;
+
+  function announce(
+    airports: ImportedAirport[],
+  ): PlanAirportsWereCreatedEvent | null {
+    return (
+      handler as unknown as {
+        createdAirportsEvent: (
+          flightId: string,
+          scope: FlightEventScope,
+          actorId: string,
+          ofp: OperationalFlightPlan,
+          airports: ImportedAirport[],
+        ) => PlanAirportsWereCreatedEvent | null;
+      }
+    ).createdAirportsEvent(
+      'flight-id',
+      FlightEventScope.User,
+      'pilot-id',
+      ofp,
+      airports,
+    );
+  }
+
+  beforeEach(() => {
+    handler = buildHandler();
+  });
+
+  it('announces nothing when every airport of the plan was already held', () => {
+    expect(
+      announce([
+        { airportId: DEPARTURE_ID, created: false },
+        { airportId: DESTINATION_ID, created: false },
+        { airportId: ALTERNATE_ID, created: false },
+      ]),
+    ).toBeNull();
+  });
+
+  it('names the created airports and the plan runways at a created departure and destination', () => {
+    expect(
+      announce([
+        { airportId: DEPARTURE_ID, created: true },
+        { airportId: DESTINATION_ID, created: true },
+        { airportId: ALTERNATE_ID, created: true },
+      ])?.payload,
+    ).toEqual({
+      flightId: 'flight-id',
+      scope: FlightEventScope.User,
+      actorId: 'pilot-id',
+      airportIds: [DEPARTURE_ID, DESTINATION_ID, ALTERNATE_ID],
+      departureRunway: { airportId: DEPARTURE_ID, designator: '09' },
+      arrivalRunway: { airportId: DESTINATION_ID, designator: '27L' },
+    });
+  });
+
+  it('leaves the runway of an airport already held to the import', () => {
+    expect(
+      announce([
+        { airportId: DEPARTURE_ID, created: false },
+        { airportId: DESTINATION_ID, created: true },
+      ])?.payload,
+    ).toMatchObject({
+      airportIds: [DESTINATION_ID],
+      departureRunway: null,
+      arrivalRunway: { airportId: DESTINATION_ID, designator: '27L' },
+    });
+  });
+
+  it('enriches a created alternate without touching the runways', () => {
+    expect(
+      announce([
+        { airportId: DEPARTURE_ID, created: false },
+        { airportId: DESTINATION_ID, created: false },
+        { airportId: ALTERNATE_ID, created: true },
+      ])?.payload,
+    ).toMatchObject({
+      airportIds: [ALTERNATE_ID],
+      departureRunway: null,
+      arrivalRunway: null,
+    });
+  });
+
+  it('names an airport the plan uses twice once', () => {
+    expect(
+      announce([
+        { airportId: DEPARTURE_ID, created: true },
+        { airportId: DESTINATION_ID, created: false },
+        { airportId: DEPARTURE_ID, created: true },
+      ])?.payload.airportIds,
+    ).toEqual([DEPARTURE_ID]);
   });
 });

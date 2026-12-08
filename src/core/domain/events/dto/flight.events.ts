@@ -15,6 +15,7 @@ export enum GroundServiceSource {
 
 export enum FlightEventType {
   FlightWasCreated = 'flight.created',
+  PlanAirportsWereCreated = 'flight.plan-airports-created',
   PreliminaryLoadsheetWasUpdated = 'flight.preliminary-loadsheet-updated',
   ScheduledTimesheetWasUpdated = 'flight.scheduled-timesheet-updated',
   PredictedTimesheetWasUpdated = 'flight.predicted-timesheet-updated',
@@ -93,6 +94,17 @@ export type GroundServiceEventPayload = FlightEventPayload & {
   payload: { source: GroundServiceSource };
 };
 
+export type PlannedRunwayDesignator = {
+  airportId: string;
+  designator: string;
+};
+
+export type PlanAirportsCreatedEventPayload = FlightEventPayload & {
+  airportIds: string[];
+  departureRunway: PlannedRunwayDesignator | null;
+  arrivalRunway: PlannedRunwayDesignator | null;
+};
+
 export abstract class FlightLifecycleEvent<
   P extends FlightEventPayload = FlightEventPayload,
 > extends DomainEvent {
@@ -109,6 +121,10 @@ export abstract class FlightLifecycleEvent<
 
 export class FlightWasCreatedEvent extends FlightLifecycleEvent<AircraftFlightEventPayload> {
   static readonly name = FlightEventType.FlightWasCreated;
+}
+
+export class PlanAirportsWereCreatedEvent extends FlightLifecycleEvent<PlanAirportsCreatedEventPayload> {
+  static readonly name = FlightEventType.PlanAirportsWereCreated;
 }
 
 export class PreliminaryLoadsheetWasUpdatedEvent extends FlightLifecycleEvent {
