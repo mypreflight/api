@@ -5,6 +5,7 @@ import {
   assertCanAutomateWithGsx,
   assertCanClaimGsxFrom,
   assertCanReportGroundHandling,
+  assertCanReportTurnaroundService,
 } from './ground-handling.policy';
 import {
   GroundHandlingReportableByCaptainOnlyError,
@@ -12,6 +13,7 @@ import {
   GsxSourceRequiresTransponderError,
   InvalidStatusToReportBoardingProgressError,
   InvalidStatusToReportDeboardingProgressError,
+  InvalidStatusToReportTurnaroundServiceError,
 } from '../error/flight.error';
 
 const LIFECYCLE = Object.values(FlightStatus);
@@ -85,6 +87,31 @@ describe('ground handling policy', () => {
         expect(check).not.toThrow();
       } else {
         expect(check).toThrow(InvalidStatusToReportDeboardingProgressError);
+      }
+    },
+  );
+
+  it('takes turnaround services from the captain only', () => {
+    expect(() =>
+      assertCanReportTurnaroundService(FlightStatus.CheckedIn, false),
+    ).toThrow(GroundHandlingReportableByCaptainOnlyError);
+  });
+
+  it.each(LIFECYCLE)(
+    'takes turnaround services only from check-in until closing, here %s',
+    (status) => {
+      const closed = [
+        FlightStatus.Created,
+        FlightStatus.Ready,
+        FlightStatus.Closed,
+        FlightStatus.Cancelled,
+      ];
+      const check = () => assertCanReportTurnaroundService(status, true);
+
+      if (closed.includes(status)) {
+        expect(check).toThrow(InvalidStatusToReportTurnaroundServiceError);
+      } else {
+        expect(check).not.toThrow();
       }
     },
   );

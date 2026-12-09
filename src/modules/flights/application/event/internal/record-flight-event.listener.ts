@@ -25,6 +25,7 @@ export class RecordFlightEventListener {
   @OnEvent(FlightEventType.OnBlockWasReported)
   @OnEvent(FlightEventType.OffboardingWasStarted)
   @OnEvent(FlightEventType.OffboardingWasFinished)
+  @OnEvent(FlightEventType.TurnaroundServiceWasChanged)
   @OnEvent(FlightEventType.FlightWasClosed)
   @OnEvent(FlightEventType.FlightWasCancelled)
   @OnEvent(FlightEventType.ReplacementFlightWasScheduled)

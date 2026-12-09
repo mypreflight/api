@@ -1,7 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
 import { FlightWithIdDoesNotExistError } from '../../../model/error/flight.error';
-import { FlightLifecycleEvent } from '../../../../../core/domain/events/dto/flight.events';
+import {
+  FlightEventType,
+  FlightLifecycleEvent,
+  TurnaroundService,
+  TurnaroundServiceEventPayload,
+  TurnaroundServiceState,
+} from '../../../../../core/domain/events/dto/flight.events';
 import { FlightEventScope, Prisma } from 'prisma/client/client';
 
 const flightEventWithActor = {
@@ -39,6 +45,27 @@ export class EventsRepository {
       },
       orderBy: { createdAt: 'asc' },
     });
+  }
+
+  async findLatestTurnaroundServiceState(
+    flightId: string,
+    service: TurnaroundService,
+  ): Promise<TurnaroundServiceState | null> {
+    const latest = await this.prisma.flightEvent.findFirst({
+      select: { payload: true },
+      where: {
+        flightId,
+        type: FlightEventType.TurnaroundServiceWasChanged,
+        payload: { path: ['service'], equals: service },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    if (latest === null) {
+      return null;
+    }
+
+    return (latest.payload as TurnaroundServiceEventPayload['payload']).state;
   }
 
   async create(event: FlightLifecycleEvent): Promise<FlightEventWithActor> {
