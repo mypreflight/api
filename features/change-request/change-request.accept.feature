@@ -469,6 +469,7 @@ Feature: Accept a change request
         "noiseSensitivityStartTime": null,
         "noiseSensitivityEndTime": null,
         "fuelingOptions": "hydrant",
+        "maxWingspan": null,
         "coordinates": {
           "latitude": 50.047131,
           "longitude": 8.574266

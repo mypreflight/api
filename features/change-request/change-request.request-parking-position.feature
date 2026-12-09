@@ -1,11 +1,12 @@
 Feature: Propose a change to a parking position
 
-  Scenario: As a cabin crew I can propose ground power and coordinates for a parking position
+  Scenario: As a cabin crew I can propose ground power, the largest wingspan and coordinates for a parking position
     Given I am signed in as "cabin crew"
     When I send a "POST" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a/parking-position/ad5a6ebd-dad8-4400-8bb4-b7cee3b00fa9/request-data-change" with body:
       """json
       {
         "gpu": "both",
+        "maxWingspan": 65,
         "coordinates": {
           "latitude": 50.04716,
           "longitude": 8.57431
@@ -30,6 +31,7 @@ Feature: Propose a change to a parking position
         },
         "changes": {
           "gpu": "both",
+          "maxWingspan": 65,
           "coordinates": {
             "latitude": 50.04716,
             "longitude": 8.57431
@@ -49,6 +51,11 @@ Feature: Propose a change to a parking position
             "field": "gpu",
             "current": "bridge",
             "proposed": "both"
+          },
+          {
+            "field": "maxWingspan",
+            "current": null,
+            "proposed": 65
           },
           {
             "field": "coordinates",
@@ -88,6 +95,7 @@ Feature: Propose a change to a parking position
         "noiseSensitivityStartTime": null,
         "noiseSensitivityEndTime": null,
         "fuelingOptions": "hydrant",
+        "maxWingspan": null,
         "coordinates": {
           "latitude": 50.047131,
           "longitude": 8.574266

@@ -26,6 +26,7 @@ const selectParkingPosition = {
   noiseSensitivityStartTime: true,
   noiseSensitivityEndTime: true,
   fuelingOptions: true,
+  maxWingspan: true,
   coordinates: true,
 } as const satisfies Prisma.ParkingPositionSelect;
 
