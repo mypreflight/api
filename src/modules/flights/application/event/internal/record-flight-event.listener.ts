@@ -26,6 +26,8 @@ export class RecordFlightEventListener {
   @OnEvent(FlightEventType.OffboardingWasStarted)
   @OnEvent(FlightEventType.OffboardingWasFinished)
   @OnEvent(FlightEventType.FlightWasClosed)
+  @OnEvent(FlightEventType.FlightWasCancelled)
+  @OnEvent(FlightEventType.ReplacementFlightWasScheduled)
   @OnEvent(FlightEventType.FlightTrackWasSaved)
   @OnEvent(FlightEventType.LivePositionReceived)
   @OnEvent(FlightEventType.PreliminaryLoadsheetWasUpdated)

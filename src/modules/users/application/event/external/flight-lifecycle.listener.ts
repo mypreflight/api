@@ -6,7 +6,7 @@ import {
   PilotCheckedInEvent,
   OnBlockWasReportedEvent,
   FlightWasClosedEvent,
-  StaleCheckInWasRemovedEvent,
+  FlightWasCancelledEvent,
 } from '../../../../../core/domain/events/dto/flight.events';
 import { UsersRepository } from '../../../infra/database/repository/users.repository';
 import { UserTravelRepository } from '../../../infra/database/repository/user-travel.repository';
@@ -35,10 +35,8 @@ export class FlightLifecycleListener {
     await this.recordCheckInTravel(userId, event.payload.flightId);
   }
 
-  @OnEvent(FlightEventType.StaleCheckInWasRemoved)
-  async onStaleCheckInWasRemoved(
-    event: StaleCheckInWasRemovedEvent,
-  ): Promise<void> {
+  @OnEvent(FlightEventType.FlightWasCancelled)
+  async onFlightWasCancelled(event: FlightWasCancelledEvent): Promise<void> {
     const { flightId } = event.payload;
 
     await this.usersRepository.clearCurrentFlight(flightId);
@@ -47,28 +45,31 @@ export class FlightLifecycleListener {
 
   @OnEvent(FlightEventType.OnBlockWasReported)
   async onOnBlockWasReported(event: OnBlockWasReportedEvent): Promise<void> {
-    const completionStatsQuery = new GetFlightCompletionStatsQuery(
-      event.payload.flightId,
-    );
-    const flight = await this.queryBus.execute(completionStatsQuery);
-    const captainId = flight.captainId as string;
-
-    await this.usersRepository.setLastAirport(
-      captainId,
-      event.payload.landingAirportId,
-    );
-
-    await this.travelRepository.finishPerformingFlight(
-      captainId,
-      event.payload.flightId,
-    );
+    await this.arriveAt(event.payload.flightId, event.payload.landingAirportId);
   }
 
   @OnEvent(FlightEventType.FlightWasClosed)
   async onFlightWasClosed(event: FlightWasClosedEvent): Promise<void> {
-    const userId = event.payload.actorId as string;
+    const { flightId, closedBeforeOnBlock } = event.payload;
 
-    await this.usersRepository.setCurrentFlight(userId, null);
+    await this.usersRepository.clearCurrentFlight(flightId);
+
+    if (closedBeforeOnBlock) {
+      await this.arriveAt(flightId, closedBeforeOnBlock.landingAirportId);
+    }
+  }
+
+  private async arriveAt(
+    flightId: string,
+    landingAirportId: string,
+  ): Promise<void> {
+    const completionStatsQuery = new GetFlightCompletionStatsQuery(flightId);
+    const flight = await this.queryBus.execute(completionStatsQuery);
+    const captainId = flight.captainId as string;
+
+    await this.usersRepository.setLastAirport(captainId, landingAirportId);
+
+    await this.travelRepository.finishPerformingFlight(captainId, flightId);
   }
 
   private async recordCheckInTravel(

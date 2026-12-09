@@ -180,6 +180,7 @@ Feature: Get flight
         "hasFlightPath": false,
         "hasNotoc": false,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "source": "simbrief",
         "tracking": "private",
@@ -368,6 +369,7 @@ Feature: Get flight
         "hasFlightPath": true,
         "hasNotoc": true,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "source": "simbrief",
         "tracking": "public",
@@ -569,6 +571,7 @@ Feature: Get flight
         "hasFlightPath": true,
         "hasNotoc": true,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "pilot": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",

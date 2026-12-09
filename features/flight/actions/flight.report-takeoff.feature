@@ -185,6 +185,7 @@ Feature: Report takeoff
         "hasFlightPath": false,
         "hasNotoc": true,
         "isOffBlockDelayed": true,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "source": "simbrief",
         "tracking": "public",

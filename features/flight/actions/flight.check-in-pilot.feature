@@ -203,6 +203,7 @@ Feature: Check in pilot for flight
         "hasFlightPath": false,
         "hasNotoc": true,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "source": "simbrief",
         "tracking": "public",

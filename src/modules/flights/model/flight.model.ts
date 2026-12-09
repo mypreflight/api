@@ -19,12 +19,14 @@ export enum FlightStatus {
   OffboardingStarted = 'offboarding_started',
   OffboardingFinished = 'offboarding_finished',
   Closed = 'closed',
+  Cancelled = 'cancelled',
 }
 
 export enum FlightPhase {
   Upcoming = 'upcoming',
   Ongoing = 'ongoing',
   Finished = 'finished',
+  Closed = 'closed',
   Emergency = 'emergency',
 }
 
@@ -95,6 +97,7 @@ export type FlightSnapshot = {
   aircraftId: string;
   airports: FlightAirport[];
   captainId: string | null;
+  isPlannedByOperations: boolean;
   tracking: FlightTracking;
   serviceType: FlightServiceType;
   atcCallsign: string | null;

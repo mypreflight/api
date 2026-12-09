@@ -187,6 +187,7 @@ Feature: Update flight ATC callsign
         "hasFlightPath": false,
         "hasNotoc": false,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "source": "simbrief",
         "tracking": "private",
@@ -408,6 +409,7 @@ Feature: Update flight ATC callsign
         "hasFlightPath": false,
         "hasNotoc": false,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "source": "simbrief",
         "tracking": "private",
@@ -601,6 +603,7 @@ Feature: Update flight ATC callsign
         "isFlightDiverted": false,
         "hasFlightPath": false,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "pilot": null,
         "hasNotoc": true

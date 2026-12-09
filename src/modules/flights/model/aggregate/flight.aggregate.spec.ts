@@ -9,6 +9,7 @@ import {
   DepartureRunwayWasChangedEvent,
   FlightEventScope,
   FlightLifecycleEvent,
+  FlightWasCancelledEvent,
   FlightWasClosedEvent,
   FlightWasReleasedEvent,
   GroundServiceSource,
@@ -19,7 +20,6 @@ import {
   PilotCheckedInEvent,
   PredictedTimesheetWasUpdatedEvent,
   ScheduledTimesheetWasUpdatedEvent,
-  StaleCheckInWasRemovedEvent,
   TakeoffWasReportedEvent,
 } from '../../../../core/domain/events/dto/flight.events';
 import { Flight } from './flight.aggregate';
@@ -62,8 +62,9 @@ import {
   InvalidStatusToUpdateDepartureParkingPositionError,
   InvalidStatusToUpdateDepartureRunwayError,
   PreliminaryLoadsheetMissingError,
-  StaleCheckInHasMovedOnError,
 } from '../error/flight.error';
+import { InvalidStatusToCancelFlightError } from '../error/cancellation.error';
+import { AbandonedFlightHasMovedOnError } from '../error/abandoned-flight.error';
 import { UnresolvedEmergencyCannotCloseFlightError } from '../error/emergency.error';
 import { FlightHasUnacceptedDelayError } from '../error/delay.error';
 
@@ -648,31 +649,148 @@ describe('Flight', () => {
     });
   });
 
-  describe('removing a stale check-in', () => {
-    it('records the removal with the captain, aircraft and airports to clean up', () => {
-      const flight = flightIn(FlightStatus.CheckedIn, { captainId: 'pilot-1' });
+  describe('cancel', () => {
+    const CANCELLABLE = [
+      FlightStatus.CheckedIn,
+      FlightStatus.BoardingStarted,
+      FlightStatus.BoardingFinished,
+      FlightStatus.TaxiingOut,
+      FlightStatus.InCruise,
+    ];
 
-      flight.removeStaleCheckIn();
+    it.each(CANCELLABLE)(
+      'cancels a %s flight and records what the listeners undo',
+      (status) => {
+        const flight = flightIn(status, { captainId: 'pilot-1' });
 
-      const event = onlyEvent(flight);
-      expect(event).toBeInstanceOf(StaleCheckInWasRemovedEvent);
-      expect(event.payload).toEqual({
-        flightId: flight.snapshot().id,
-        scope: FlightEventScope.Operations,
+        flight.cancel(ACTOR, null);
+
+        expect(flight.status).toBe(FlightStatus.Cancelled);
+        const event = onlyEvent(flight);
+        expect(event).toBeInstanceOf(FlightWasCancelledEvent);
+        expect(event.payload).toEqual({
+          flightId: FIXTURE_FLIGHT_ID,
+          scope: FlightEventScope.User,
+          actorId: ACTOR.id,
+          aircraftId: FIXTURE_AIRCRAFT_ID,
+          captainId: 'pilot-1',
+          airportIds: [FIXTURE_DEPARTURE_ID, FIXTURE_DESTINATION_ID],
+          statusAtCancellation: status,
+          replacementFlightId: null,
+          payload: { automaticallyCancelled: false },
+        });
+      },
+    );
+
+    it('names the flight put back on the schedule, and marks a cancellation by the platform', () => {
+      const flight = flightIn(FlightStatus.CheckedIn);
+
+      flight.cancel({ id: null, scope: FlightEventScope.Operations }, 'next-1');
+
+      expect(onlyEvent(flight).payload).toMatchObject({
         actorId: null,
-        aircraftId: flight.snapshot().aircraftId,
-        captainId: 'pilot-1',
-        airportIds: flight.snapshot().airports.map((airport) => airport.id),
+        replacementFlightId: 'next-1',
+        payload: { automaticallyCancelled: true },
       });
     });
 
-    it.each(LIFECYCLE.filter((status) => status !== FlightStatus.CheckedIn))(
-      'leaves a flight in %s alone',
+    it.each(LIFECYCLE.filter((status) => !CANCELLABLE.includes(status)))(
+      'refuses a %s flight and records nothing',
       (status) => {
         const flight = flightIn(status);
 
-        expect(() => flight.removeStaleCheckIn()).toThrow(
-          StaleCheckInHasMovedOnError,
+        expect(() => flight.cancel(ACTOR, null)).toThrow(
+          InvalidStatusToCancelFlightError,
+        );
+        expect(flight.status).toBe(status);
+        expect(flight.getUncommittedEvents()).toHaveLength(0);
+      },
+    );
+  });
+
+  describe('closeBeforeOnBlock', () => {
+    it('closes a flight left taxiing in, landing it at its destination', () => {
+      const flight = flightIn(FlightStatus.TaxiingIn, {
+        actualFuelBurned: null,
+      });
+
+      flight.closeBeforeOnBlock('diversion-airport');
+
+      expect(flight.status).toBe(FlightStatus.Closed);
+      const snapshot = flight.snapshot();
+      expect(snapshot.timesheet.actual.onBlockTime).toBeNull();
+      expect(snapshot.actualFuelBurned).toBeNull();
+      const event = onlyEvent(flight);
+      expect(event).toBeInstanceOf(FlightWasClosedEvent);
+      expect(event.payload).toEqual({
+        flightId: FIXTURE_FLIGHT_ID,
+        scope: FlightEventScope.Operations,
+        actorId: null,
+        aircraftId: FIXTURE_AIRCRAFT_ID,
+        closedBeforeOnBlock: {
+          landingAirportId: FIXTURE_DESTINATION_ID,
+          airportIds: [FIXTURE_DEPARTURE_ID, FIXTURE_DESTINATION_ID],
+        },
+      });
+    });
+
+    it('lands a diverted flight at its diversion airport', () => {
+      const flight = flightIn(FlightStatus.TaxiingIn, {
+        isDiversionDeclared: true,
+      });
+
+      flight.closeBeforeOnBlock('diversion-airport');
+
+      const event = onlyEvent(flight) as FlightWasClosedEvent;
+      expect(event.payload.closedBeforeOnBlock?.landingAirportId).toBe(
+        'diversion-airport',
+      );
+    });
+
+    it.each(LIFECYCLE.filter((status) => status !== FlightStatus.TaxiingIn))(
+      'leaves a %s flight alone',
+      (status) => {
+        const flight = flightIn(status);
+
+        expect(() => flight.closeBeforeOnBlock(null)).toThrow(
+          AbandonedFlightHasMovedOnError,
+        );
+        expect(flight.getUncommittedEvents()).toHaveLength(0);
+      },
+    );
+  });
+
+  describe('closeAutomatically', () => {
+    const LANDED = [
+      FlightStatus.OnBlock,
+      FlightStatus.OffboardingStarted,
+      FlightStatus.OffboardingFinished,
+    ];
+
+    it.each(LANDED)('closes a %s flight on the platform’s behalf', (status) => {
+      const flight = flightIn(status, { actualFuelBurned: null });
+
+      flight.closeAutomatically();
+
+      expect(flight.status).toBe(FlightStatus.Closed);
+      expect(flight.snapshot().actualFuelBurned).toBeNull();
+      const event = onlyEvent(flight);
+      expect(event).toBeInstanceOf(FlightWasClosedEvent);
+      expect(event.payload).toEqual({
+        flightId: FIXTURE_FLIGHT_ID,
+        scope: FlightEventScope.Operations,
+        actorId: null,
+        aircraftId: FIXTURE_AIRCRAFT_ID,
+      });
+    });
+
+    it.each(LIFECYCLE.filter((status) => !LANDED.includes(status)))(
+      'leaves a %s flight alone',
+      (status) => {
+        const flight = flightIn(status);
+
+        expect(() => flight.closeAutomatically()).toThrow(
+          AbandonedFlightHasMovedOnError,
         );
         expect(flight.getUncommittedEvents()).toHaveLength(0);
       },

@@ -152,6 +152,7 @@ Feature: Mark flight as ready
         "hasFlightPath": false,
         "hasNotoc": true,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "source": "simbrief",
         "tracking": "public",

@@ -188,6 +188,7 @@ Feature: Update flight arrival parking position
         "hasFlightPath": false,
         "hasNotoc": true,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": false,
         "actualFuelBurned": null,
         "source": "simbrief",
         "tracking": "private",

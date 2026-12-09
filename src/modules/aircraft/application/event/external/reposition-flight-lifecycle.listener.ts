@@ -5,7 +5,8 @@ import {
   FlightEventType,
   PilotCheckedInEvent,
   OnBlockWasReportedEvent,
-  StaleCheckInWasRemovedEvent,
+  FlightWasCancelledEvent,
+  FlightWasClosedEvent,
 } from '../../../../../core/domain/events/dto/flight.events';
 import { AircraftRepository } from '../../../infra/database/repository/aircraft.repository';
 import { RepositionRepository } from '../../../infra/database/repository/reposition.repository';
@@ -31,10 +32,8 @@ export class RepositionFlightLifecycleListener {
     );
   }
 
-  @OnEvent(FlightEventType.StaleCheckInWasRemoved)
-  async onStaleCheckInWasRemoved(
-    event: StaleCheckInWasRemovedEvent,
-  ): Promise<void> {
+  @OnEvent(FlightEventType.FlightWasCancelled)
+  async onFlightWasCancelled(event: FlightWasCancelledEvent): Promise<void> {
     await this.repositionRepository.removePendingPerformingFlight(
       event.payload.aircraftId,
       event.payload.flightId,
@@ -43,6 +42,18 @@ export class RepositionFlightLifecycleListener {
 
   @OnEvent(FlightEventType.OnBlockWasReported)
   async onOnBlockWasReported(event: OnBlockWasReportedEvent): Promise<void> {
+    await this.repositionRepository.finishPerformingFlight(
+      event.payload.aircraftId,
+      event.payload.flightId,
+    );
+  }
+
+  @OnEvent(FlightEventType.FlightWasClosed)
+  async onFlightWasClosed(event: FlightWasClosedEvent): Promise<void> {
+    if (!event.payload.closedBeforeOnBlock) {
+      return;
+    }
+
     await this.repositionRepository.finishPerformingFlight(
       event.payload.aircraftId,
       event.payload.flightId,

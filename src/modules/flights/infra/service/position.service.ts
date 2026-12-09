@@ -8,9 +8,12 @@ import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-
 import {
   FlightEventType,
   FlightPathWasUpdatedEvent,
+  FlightWasCancelledEvent,
   LivePositionReceivedEvent,
   OnBlockWasReportedEvent,
 } from '../../../../core/domain/events/dto/flight.events';
+import { FlightStatus } from '../../model/flight.model';
+import { statusesWithin } from '../../model/policy/lifecycle.policy';
 import { AdsbClient } from '../../../../core/provider/adsb/client/adsb.client';
 import { FlightEventScope } from '../../model/event.model';
 import { Cron, CronExpression } from '@nestjs/schedule';
@@ -20,6 +23,11 @@ import {
   EVERY_MINUTE_SECONDS,
   ScheduledJobs,
 } from '../../../../core/scheduling/scheduled-jobs.service';
+
+const AWAY_FROM_STAND = statusesWithin({
+  from: FlightStatus.TaxiingOut,
+  until: FlightStatus.OnBlock,
+});
 
 @Injectable()
 export class PositionService {
@@ -82,8 +90,24 @@ export class PositionService {
   async storeFlightPathOnFlightEnd(
     event: OnBlockWasReportedEvent,
   ): Promise<void> {
-    const flightId = event.payload.flightId;
+    await this.backUpFlightPath(event.payload.flightId, 'on-block');
+  }
 
+  @OnEvent(FlightEventType.FlightWasCancelled)
+  async storeFlightPathOnCancellation(
+    event: FlightWasCancelledEvent,
+  ): Promise<void> {
+    const { flightId, statusAtCancellation } = event.payload;
+
+    if (AWAY_FROM_STAND.includes(statusAtCancellation as FlightStatus)) {
+      await this.backUpFlightPath(flightId, 'cancellation');
+    }
+  }
+
+  private async backUpFlightPath(
+    flightId: string,
+    moment: string,
+  ): Promise<void> {
     try {
       const flight = await this.flightsRepository.findById(flightId);
       const callsign = trimCallsign(flight.callsign);
@@ -93,7 +117,7 @@ export class PositionService {
       this.emitFlightPathWasUpdated(flightId);
     } catch (error) {
       this.logger.warn(
-        `Could not back up flight path on on-block for flight ${flightId}: ${error}`,
+        `Could not back up flight path on ${moment} for flight ${flightId}: ${error}`,
       );
     }
   }

@@ -65,7 +65,7 @@ function allowedRotationStatuses(assert: (status: RotationStatus) => void) {
 describe('rotation policy', () => {
   it('knows every rotation and flight status', () => {
     expect(ROTATION_STATUSES).toHaveLength(5);
-    expect(FLIGHT_STATUSES).toHaveLength(12);
+    expect(FLIGHT_STATUSES).toHaveLength(13);
   });
 
   it.each([

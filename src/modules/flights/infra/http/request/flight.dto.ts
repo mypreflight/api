@@ -239,6 +239,13 @@ export class FlightDto {
 
   @ApiProperty({
     description:
+      'Flag if operations planned this flight, rather than the pilot importing it. Only a flight operations planned can be put back on the schedule when it is cancelled.',
+    example: true,
+  })
+  isPlannedByOperations!: boolean;
+
+  @ApiProperty({
+    description:
       'Flag if a notification to captain has been issued for this flight and can be retrieved from the flight notoc endpoint',
     example: false,
   })
@@ -281,6 +288,7 @@ export class CreateFlightRequest extends OmitType(FlightDto, [
   'isEmergencyDeclared',
   'hasFlightPath',
   'isOffBlockDelayed',
+  'isPlannedByOperations',
   'hasNotoc',
   'createdAt',
   'departureParkingPositionId',

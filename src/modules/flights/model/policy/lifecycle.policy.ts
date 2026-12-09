@@ -23,6 +23,10 @@ function isWithin(status: FlightStatus, window: StatusWindow): boolean {
   return hasReached(status, window.from) && !hasReached(status, window.until);
 }
 
+export function statusesWithin(window: StatusWindow): FlightStatus[] {
+  return LIFECYCLE.filter((status) => isWithin(status, window));
+}
+
 export function assertWithin(
   status: FlightStatus,
   window: StatusWindow,

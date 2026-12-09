@@ -18,6 +18,7 @@ import {
   TimesheetScheduleName,
 } from '../../../model/timesheet.model';
 import { AirportType } from '../../../../airports/model/airport.model';
+import { isOperationsUser } from './flight-planner.mapper';
 
 const timesheetFields = Object.fromEntries(
   TIMESHEET_COLUMN_NAMES.map((column) => [column, true]),
@@ -28,6 +29,7 @@ export const flightAggregateFields = {
   status: true,
   aircraftId: true,
   captainId: true,
+  createdBy: { select: { role: true } },
   tracking: true,
   serviceType: true,
   atcCallsign: true,
@@ -83,6 +85,7 @@ export function toFlightSnapshot(row: FlightAggregateRow): FlightSnapshot {
       type: airport.airportType as AirportType,
     })),
     captainId: row.captainId,
+    isPlannedByOperations: isOperationsUser(row.createdBy),
     tracking: row.tracking as FlightTracking,
     serviceType: row.serviceType as FlightServiceType,
     atcCallsign: row.atcCallsign,

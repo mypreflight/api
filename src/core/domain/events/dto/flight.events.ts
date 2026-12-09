@@ -26,7 +26,6 @@ export enum FlightEventType {
   AtcCallsignWasChanged = 'flight.atc-callsign-changed',
   FlightWasReleased = 'flight.released',
   PilotCheckedIn = 'flight.pilot-checked-in',
-  StaleCheckInWasRemoved = 'flight.stale-check-in-removed',
   BoardingWasStarted = 'flight.boarding-started',
   BoardingWasFinished = 'flight.boarding-finished',
   OffBlockWasReported = 'flight.off-block-reported',
@@ -36,6 +35,8 @@ export enum FlightEventType {
   OffboardingWasStarted = 'flight.offboarding-started',
   OffboardingWasFinished = 'flight.offboarding-finished',
   FlightWasClosed = 'flight.closed',
+  FlightWasCancelled = 'flight.cancelled',
+  ReplacementFlightWasScheduled = 'flight.replacement-scheduled',
   FlightTrackWasSaved = 'flight.track-saved',
   LivePositionReceived = 'flight.live-position-received',
   FlightPathWasUpdated = 'flight.path-updated',
@@ -69,13 +70,27 @@ export type OnBlockReportedEventPayload = AircraftLandedEventPayload & {
   airportIds: string[];
 };
 
+export type FlightClosedEventPayload = AircraftFlightEventPayload & {
+  closedBeforeOnBlock?: {
+    landingAirportId: string;
+    airportIds: string[];
+  };
+};
+
 export type PilotCheckedInEventPayload = AircraftFlightEventPayload & {
   airportIds: string[];
 };
 
-export type StaleCheckInRemovedEventPayload = AircraftFlightEventPayload & {
+export type FlightCancelledEventPayload = AircraftFlightEventPayload & {
   captainId: string | null;
   airportIds: string[];
+  statusAtCancellation: string;
+  replacementFlightId: string | null;
+  payload: { automaticallyCancelled: boolean };
+};
+
+export type ReplacementScheduledEventPayload = AircraftFlightEventPayload & {
+  payload: { cancelledFlightId: string };
 };
 
 export type TakeoffReportedEventPayload = FlightEventPayload & {
@@ -167,10 +182,6 @@ export class PilotCheckedInEvent extends FlightLifecycleEvent<PilotCheckedInEven
   static readonly name = FlightEventType.PilotCheckedIn;
 }
 
-export class StaleCheckInWasRemovedEvent extends FlightLifecycleEvent<StaleCheckInRemovedEventPayload> {
-  static readonly name = FlightEventType.StaleCheckInWasRemoved;
-}
-
 export class BoardingWasStartedEvent extends FlightLifecycleEvent<GroundServiceEventPayload> {
   static readonly name = FlightEventType.BoardingWasStarted;
 }
@@ -203,8 +214,16 @@ export class OffboardingWasFinishedEvent extends FlightLifecycleEvent<GroundServ
   static readonly name = FlightEventType.OffboardingWasFinished;
 }
 
-export class FlightWasClosedEvent extends FlightLifecycleEvent<AircraftFlightEventPayload> {
+export class FlightWasClosedEvent extends FlightLifecycleEvent<FlightClosedEventPayload> {
   static readonly name = FlightEventType.FlightWasClosed;
+}
+
+export class FlightWasCancelledEvent extends FlightLifecycleEvent<FlightCancelledEventPayload> {
+  static readonly name = FlightEventType.FlightWasCancelled;
+}
+
+export class ReplacementFlightWasScheduledEvent extends FlightLifecycleEvent<ReplacementScheduledEventPayload> {
+  static readonly name = FlightEventType.ReplacementFlightWasScheduled;
 }
 
 export class FlightTrackWasSavedEvent extends FlightLifecycleEvent {

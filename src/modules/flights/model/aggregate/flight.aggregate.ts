@@ -11,6 +11,7 @@ import {
   FlightEventPayload,
   FlightEventScope,
   FlightLifecycleEvent,
+  FlightWasCancelledEvent,
   FlightWasClosedEvent,
   FlightWasReleasedEvent,
   GroundServiceSource,
@@ -21,7 +22,6 @@ import {
   PilotCheckedInEvent,
   PredictedTimesheetWasUpdatedEvent,
   ScheduledTimesheetWasUpdatedEvent,
-  StaleCheckInWasRemovedEvent,
   TakeoffWasReportedEvent,
 } from '../../../../core/domain/events/dto/flight.events';
 import { AirportType } from '../../../airports/model/airport.model';
@@ -51,7 +51,6 @@ import {
   InvalidStatusToStartBoardingError,
   InvalidStatusToStartOffboardingError,
   PreliminaryLoadsheetMissingError,
-  StaleCheckInHasMovedOnError,
 } from '../error/flight.error';
 import { UnresolvedEmergencyCannotCloseFlightError } from '../error/emergency.error';
 import { FlightHasUnacceptedDelayError } from '../error/delay.error';
@@ -69,6 +68,11 @@ import {
   assertCanPredict,
   assertCanReschedule,
 } from '../policy/timesheet.policy';
+import { assertCanCancelFlight } from '../policy/cancellation.policy';
+import {
+  assertCanCloseAutomatically,
+  assertStillNotOnBlock,
+} from '../policy/abandoned-flight.policy';
 
 export class Flight extends AggregateRoot<FlightLifecycleEvent> {
   private constructor(private readonly state: FlightSnapshot) {
@@ -97,6 +101,10 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
 
   get captainId(): string | null {
     return this.state.captainId;
+  }
+
+  get isPlannedByOperations(): boolean {
+    return this.state.isPlannedByOperations;
   }
 
   get actualTakeoffTime(): Date | null {
@@ -259,10 +267,7 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
       new OnBlockWasReportedEvent({
         ...this.eventFor(actor),
         aircraftId: this.state.aircraftId,
-        landingAirportId:
-          this.state.isDiversionDeclared && diversionAirportId !== null
-            ? diversionAirportId
-            : this.airportOfType(AirportType.Destination),
+        landingAirportId: this.landingAirportId(diversionAirportId),
         airportIds: this.airportIds(),
       }),
     );
@@ -317,6 +322,34 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
     this.apply(
       new FlightWasClosedEvent({
         ...this.eventFor(actor),
+        aircraftId: this.state.aircraftId,
+      }),
+    );
+  }
+
+  closeBeforeOnBlock(diversionAirportId: string | null): void {
+    assertStillNotOnBlock(this.state.status);
+
+    this.state.status = FlightStatus.Closed;
+    this.apply(
+      new FlightWasClosedEvent({
+        ...this.eventFor({ id: null, scope: FlightEventScope.Operations }),
+        aircraftId: this.state.aircraftId,
+        closedBeforeOnBlock: {
+          landingAirportId: this.landingAirportId(diversionAirportId),
+          airportIds: this.airportIds(),
+        },
+      }),
+    );
+  }
+
+  closeAutomatically(): void {
+    assertCanCloseAutomatically(this.state.status);
+
+    this.state.status = FlightStatus.Closed;
+    this.apply(
+      new FlightWasClosedEvent({
+        ...this.eventFor({ id: null, scope: FlightEventScope.Operations }),
         aircraftId: this.state.aircraftId,
       }),
     );
@@ -405,15 +438,20 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
     this.state.tracking = tracking;
   }
 
-  removeStaleCheckIn(): void {
-    this.expectStatus(FlightStatus.CheckedIn, StaleCheckInHasMovedOnError);
+  cancel(actor: FlightActor, replacementFlightId: string | null): void {
+    assertCanCancelFlight(this.state.status);
 
+    const statusAtCancellation = this.state.status;
+    this.state.status = FlightStatus.Cancelled;
     this.apply(
-      new StaleCheckInWasRemovedEvent({
-        ...this.eventFor({ id: null, scope: FlightEventScope.Operations }),
+      new FlightWasCancelledEvent({
+        ...this.eventFor(actor),
         aircraftId: this.state.aircraftId,
         captainId: this.state.captainId,
         airportIds: this.airportIds(),
+        statusAtCancellation,
+        replacementFlightId,
+        payload: { automaticallyCancelled: actor.id === null },
       }),
     );
   }
@@ -438,6 +476,12 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
 
   private airportIds(): string[] {
     return this.state.airports.map((airport) => airport.id);
+  }
+
+  private landingAirportId(diversionAirportId: string | null): string {
+    return this.state.isDiversionDeclared && diversionAirportId !== null
+      ? diversionAirportId
+      : this.airportOfType(AirportType.Destination);
   }
 
   private airportOfType(type: AirportType): string {

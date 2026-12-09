@@ -30,7 +30,8 @@ export class ListFlightsAction {
   @ApiOperation({ summary: 'Retrieve all flights' })
   @ApiQuery({
     name: 'phase',
-    description: 'Filter by flight phase',
+    description:
+      'Filter by flight phase. `finished` lists closed and cancelled flights; `closed` only the closed ones.',
     type: 'string',
     enum: FlightPhase,
     required: false,

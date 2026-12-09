@@ -148,6 +148,7 @@ Feature: Update flight
         "hasFlightPath": false,
         "hasNotoc": true,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "pilot": null
       }
@@ -309,6 +310,7 @@ Feature: Update flight
         "hasFlightPath": false,
         "hasNotoc": true,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "pilot": null
       }
