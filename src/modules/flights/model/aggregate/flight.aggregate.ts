@@ -63,6 +63,8 @@ import {
   assertCanChangeDepartureParkingPosition,
   assertCanChangeDepartureRunway,
   assertCanChangeServiceType,
+  mayFillArrivalParkingPositionFromGsx,
+  mayFillDepartureParkingPositionFromGsx,
 } from '../policy/flight.policy';
 import {
   assertCanPredict,
@@ -428,6 +430,32 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
     this.apply(new ArrivalParkingPositionWasChangedEvent(this.eventFor(actor)));
   }
 
+  awaitsParkingPositionFromGsx(airportId: string): boolean {
+    return this.standAwaitingGsxAt(airportId) !== null;
+  }
+
+  fillParkingPositionFromGsx(
+    actor: FlightActor,
+    airportId: string,
+    parkingPositionId: string,
+  ): void {
+    const stand = this.standAwaitingGsxAt(airportId);
+    const event = {
+      ...this.eventFor(actor),
+      payload: { source: GroundServiceSource.Gsx },
+    };
+
+    if (stand === AirportType.Departure) {
+      this.state.departureParkingPositionId = parkingPositionId;
+      this.apply(new DepartureParkingPositionWasChangedEvent(event));
+    }
+
+    if (stand === AirportType.Destination) {
+      this.state.arrivalParkingPositionId = parkingPositionId;
+      this.apply(new ArrivalParkingPositionWasChangedEvent(event));
+    }
+  }
+
   changeServiceType(serviceType: FlightServiceType): void {
     assertCanChangeServiceType(this.state.status);
 
@@ -472,6 +500,30 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
         times[time] = value;
       }
     }
+  }
+
+  private standAwaitingGsxAt(
+    airportId: string,
+  ): AirportType.Departure | AirportType.Destination | null {
+    const { status, isDiversionDeclared } = this.state;
+
+    if (
+      this.state.departureParkingPositionId === null &&
+      airportId === this.airportOfType(AirportType.Departure) &&
+      mayFillDepartureParkingPositionFromGsx(status)
+    ) {
+      return AirportType.Departure;
+    }
+
+    if (
+      this.state.arrivalParkingPositionId === null &&
+      airportId === this.airportOfType(AirportType.Destination) &&
+      mayFillArrivalParkingPositionFromGsx(status, isDiversionDeclared)
+    ) {
+      return AirportType.Destination;
+    }
+
+    return null;
   }
 
   private airportIds(): string[] {

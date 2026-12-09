@@ -24,6 +24,7 @@ import {
 } from '../../../../core/domain/events/dto/flight.events';
 import { Flight } from './flight.aggregate';
 import { FlightActor } from '../flight.model';
+import { AirportType } from '../../../airports/model/airport.model';
 import {
   FIXTURE_AIRCRAFT_ID,
   FIXTURE_DEPARTURE_ID,
@@ -619,6 +620,143 @@ describe('Flight', () => {
 
       expect(flight.snapshot().arrivalRunwayId).toBeNull();
       expect(onlyEvent(flight)).toBeInstanceOf(DepartureRunwayWasChangedEvent);
+    });
+  });
+
+  describe('fillParkingPositionFromGsx', () => {
+    const departureOpen = [
+      FlightStatus.Created,
+      FlightStatus.Ready,
+      FlightStatus.CheckedIn,
+    ];
+    const arrivalOpen = [
+      FlightStatus.OnBlock,
+      FlightStatus.OffboardingStarted,
+      FlightStatus.OffboardingFinished,
+    ];
+
+    it.each(departureOpen)(
+      'fills the empty departure stand of a %s flight from GSX',
+      (status) => {
+        const flight = flightIn(status);
+
+        expect(flight.awaitsParkingPositionFromGsx(FIXTURE_DEPARTURE_ID)).toBe(
+          true,
+        );
+        flight.fillParkingPositionFromGsx(
+          ACTOR,
+          FIXTURE_DEPARTURE_ID,
+          'stand-1',
+        );
+
+        expect(flight.snapshot().departureParkingPositionId).toBe('stand-1');
+        const event = onlyEvent(flight);
+        expect(event).toBeInstanceOf(DepartureParkingPositionWasChangedEvent);
+        expect(event.payload).toEqual({
+          flightId: FIXTURE_FLIGHT_ID,
+          scope: FlightEventScope.User,
+          actorId: 'actor-1',
+          payload: { source: GroundServiceSource.Gsx },
+        });
+      },
+    );
+
+    it.each(arrivalOpen)(
+      'fills the empty arrival stand of a %s flight from GSX',
+      (status) => {
+        const flight = flightIn(status);
+
+        expect(
+          flight.awaitsParkingPositionFromGsx(FIXTURE_DESTINATION_ID),
+        ).toBe(true);
+        flight.fillParkingPositionFromGsx(
+          ACTOR,
+          FIXTURE_DESTINATION_ID,
+          'stand-2',
+        );
+
+        expect(flight.snapshot().arrivalParkingPositionId).toBe('stand-2');
+        const event = onlyEvent(flight);
+        expect(event).toBeInstanceOf(ArrivalParkingPositionWasChangedEvent);
+        expect(event.payload).toEqual({
+          flightId: FIXTURE_FLIGHT_ID,
+          scope: FlightEventScope.User,
+          actorId: 'actor-1',
+          payload: { source: GroundServiceSource.Gsx },
+        });
+      },
+    );
+
+    it.each(LIFECYCLE)(
+      'fills a stand of a %s flight only within its window',
+      (status) => {
+        const flight = flightIn(status);
+
+        expect(flight.awaitsParkingPositionFromGsx(FIXTURE_DEPARTURE_ID)).toBe(
+          departureOpen.includes(status),
+        );
+        expect(
+          flight.awaitsParkingPositionFromGsx(FIXTURE_DESTINATION_ID),
+        ).toBe(arrivalOpen.includes(status));
+      },
+    );
+
+    it('never replaces a stand someone already set', () => {
+      const flight = flightIn(FlightStatus.CheckedIn, {
+        departureParkingPositionId: 'stand-chosen',
+      });
+
+      expect(flight.awaitsParkingPositionFromGsx(FIXTURE_DEPARTURE_ID)).toBe(
+        false,
+      );
+      flight.fillParkingPositionFromGsx(ACTOR, FIXTURE_DEPARTURE_ID, 'stand-1');
+
+      expect(flight.snapshot().departureParkingPositionId).toBe('stand-chosen');
+      expect(flight.getUncommittedEvents()).toHaveLength(0);
+    });
+
+    it('never fills the arrival stand of a diverted flight', () => {
+      const flight = flightIn(FlightStatus.OnBlock, {
+        isDiversionDeclared: true,
+      });
+
+      expect(flight.awaitsParkingPositionFromGsx(FIXTURE_DESTINATION_ID)).toBe(
+        false,
+      );
+      flight.fillParkingPositionFromGsx(
+        ACTOR,
+        FIXTURE_DESTINATION_ID,
+        'stand-2',
+      );
+
+      expect(flight.snapshot().arrivalParkingPositionId).toBeNull();
+      expect(flight.getUncommittedEvents()).toHaveLength(0);
+    });
+
+    it("fills nothing at an airport that is not the flight's", () => {
+      const flight = flightIn(FlightStatus.CheckedIn);
+
+      expect(flight.awaitsParkingPositionFromGsx('airport-elsewhere')).toBe(
+        false,
+      );
+      flight.fillParkingPositionFromGsx(ACTOR, 'airport-elsewhere', 'stand-1');
+
+      expect(flight.snapshot().departureParkingPositionId).toBeNull();
+      expect(flight.getUncommittedEvents()).toHaveLength(0);
+    });
+
+    it('fills the departure stand of a flight back to its own airport before it leaves', () => {
+      const flight = flightIn(FlightStatus.CheckedIn, {
+        airports: [
+          { id: FIXTURE_DEPARTURE_ID, type: AirportType.Departure },
+          { id: FIXTURE_DEPARTURE_ID, type: AirportType.Destination },
+        ],
+      });
+
+      flight.fillParkingPositionFromGsx(ACTOR, FIXTURE_DEPARTURE_ID, 'stand-1');
+
+      expect(flight.snapshot().departureParkingPositionId).toBe('stand-1');
+      expect(flight.snapshot().arrivalParkingPositionId).toBeNull();
     });
   });
 

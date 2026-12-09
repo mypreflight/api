@@ -1,5 +1,5 @@
 import { FlightStatus } from '../flight.model';
-import { assertWithin } from './lifecycle.policy';
+import { assertWithin, statusesWithin } from './lifecycle.policy';
 import {
   FixFuelReportedBeforeTakeoffError,
   InvalidStatusToAssignPlannedRunwaysError,
@@ -44,6 +44,15 @@ export function assertCanChangeDepartureParkingPosition(
     { from: FlightStatus.Created, until: FlightStatus.BoardingStarted },
     InvalidStatusToUpdateDepartureParkingPositionError,
   );
+}
+
+export function mayFillDepartureParkingPositionFromGsx(
+  status: FlightStatus,
+): boolean {
+  return statusesWithin({
+    from: FlightStatus.Created,
+    until: FlightStatus.BoardingStarted,
+  }).includes(status);
 }
 
 export function assertCanAssignPlannedRunways(status: FlightStatus): void {
@@ -102,4 +111,17 @@ export function assertCanReportFixFuel(
   if (takeoffTime && reportedAt < takeoffTime) {
     throw new FixFuelReportedBeforeTakeoffError();
   }
+}
+
+export function mayFillArrivalParkingPositionFromGsx(
+  status: FlightStatus,
+  isDiversionDeclared: boolean,
+): boolean {
+  return (
+    !isDiversionDeclared &&
+    statusesWithin({
+      from: FlightStatus.OnBlock,
+      until: FlightStatus.Closed,
+    }).includes(status)
+  );
 }

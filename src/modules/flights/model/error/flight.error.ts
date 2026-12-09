@@ -291,6 +291,14 @@ export class InvalidStatusToReportDeboardingProgressError extends UnprocessableE
   }
 }
 
+export class InvalidStatusToReportParkedStandError extends UnprocessableError {
+  constructor() {
+    super(
+      'Cannot report the stand GSX parked the flight at, because flight is not between check-in and closing.',
+    );
+  }
+}
+
 export class InvalidStatusToReportTurnaroundServiceError extends UnprocessableError {
   constructor() {
     super(

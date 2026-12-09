@@ -32,6 +32,8 @@ const KPHL = 'e764251b-bb25-4e8b-8cc7-11b0397b4554';
 const EPWA = '616cbdd7-ccfc-4687-8cf6-1e7236435046';
 const BIKF = '523b2d2f-9b60-405a-bd5a-90eed1b58e9a';
 
+const EDDF_A11 = 'ae098e8f-b088-41a6-a566-880c7dd5e931';
+
 const NEW_AIRCRAFT = [
   {
     id: LX_VCA,
@@ -83,6 +85,7 @@ type CargoFlightSpec = {
   cargo: number;
   passengers?: number;
   passengersByCabin?: Record<string, number>;
+  departureParkingPositionId?: string;
 };
 
 const FLIGHTS: CargoFlightSpec[] = [
@@ -215,6 +218,7 @@ const FLIGHTS: CargoFlightSpec[] = [
     alternateAirportId: KPHL,
     cargo: 40,
     passengers: 2,
+    departureParkingPositionId: EDDF_A11,
   },
   {
     id: 'd2601432-e8cb-4018-8cee-f24aaaa29ca5',
@@ -330,6 +334,7 @@ export async function loadCargoFlights(
         operatorId: spec.operatorId,
         aircraftId: spec.aircraftId,
         captainId: spec.captainId,
+        departureParkingPositionId: spec.departureParkingPositionId ?? null,
         createdById: OPERATIONS,
         tracking: FlightTracking.Private,
         isEtops: false,
