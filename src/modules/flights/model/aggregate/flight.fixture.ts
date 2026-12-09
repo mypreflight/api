@@ -31,6 +31,7 @@ export function flightSnapshot(
       { id: FIXTURE_DESTINATION_ID, type: AirportType.Destination },
     ],
     captainId: null,
+    isPlannedByOperations: true,
     tracking: FlightTracking.Private,
     serviceType: FlightServiceType.Passenger,
     atcCallsign: null,

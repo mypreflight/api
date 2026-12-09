@@ -5,7 +5,8 @@ import {
   FlightEventType,
   OnBlockWasReportedEvent,
   PilotCheckedInEvent,
-  StaleCheckInWasRemovedEvent,
+  FlightWasCancelledEvent,
+  FlightWasClosedEvent,
 } from '../../../../../core/domain/events/dto/flight.events';
 import { StartMonitoringAirportsWeatherCommand } from '../../command/weather/start-monitoring-airports-weather.command';
 import { StopMonitoringAirportsWeatherCommand } from '../../command/weather/stop-monitoring-airports-weather.command';
@@ -36,10 +37,8 @@ export class WeatherFlightLifecycleListener {
     }
   }
 
-  @OnEvent(FlightEventType.StaleCheckInWasRemoved)
-  async onStaleCheckInWasRemoved(
-    event: StaleCheckInWasRemovedEvent,
-  ): Promise<void> {
+  @OnEvent(FlightEventType.FlightWasCancelled)
+  async onFlightWasCancelled(event: FlightWasCancelledEvent): Promise<void> {
     const command = new StopMonitoringAirportsWeatherCommand(
       event.payload.airportIds,
     );
@@ -50,6 +49,20 @@ export class WeatherFlightLifecycleListener {
   async onOnBlockWasReported(event: OnBlockWasReportedEvent): Promise<void> {
     const command = new StopMonitoringAirportsWeatherCommand(
       event.payload.airportIds,
+    );
+    await this.commandBus.execute(command);
+  }
+
+  @OnEvent(FlightEventType.FlightWasClosed)
+  async onFlightWasClosed(event: FlightWasClosedEvent): Promise<void> {
+    const { closedBeforeOnBlock } = event.payload;
+
+    if (!closedBeforeOnBlock) {
+      return;
+    }
+
+    const command = new StopMonitoringAirportsWeatherCommand(
+      closedBeforeOnBlock.airportIds,
     );
     await this.commandBus.execute(command);
   }

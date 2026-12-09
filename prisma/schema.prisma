@@ -353,6 +353,8 @@ model Flight {
   notocs                   FlightNotoc[]
   loadsheets               FlightLoadsheet[]
   groundHandling           FlightGroundHandling[]
+  cancellation             FlightCancellation?    @relation("FlightCancellation")
+  replacedCancellation     FlightCancellation?    @relation("FlightCancellationReplacement")
   pinnedCabinVersion       CabinLayoutVersion?    @relation(fields: [cabinLayout, cabinLayoutRevision], references: [layoutId, revision])
 
   @@index([captainId, completedAt])
@@ -411,6 +413,44 @@ model EmergencyDeclaration {
 
   @@index([flightId])
   @@map("flight_emergency")
+}
+
+model FlightCancellation {
+  id                   String                   @id @default(uuid()) @db.Uuid
+  flightId             String                   @unique @db.Uuid
+  reason               FlightCancellationReason
+  note                 String?
+  statusAtCancellation String
+  cancelledBy          FlightCanceller
+  cancellerId          String?                  @db.Uuid
+  cancelledAt          DateTime                 @default(now())
+  replacementFlightId  String?                  @unique @db.Uuid
+
+  flight            Flight  @relation("FlightCancellation", fields: [flightId], references: [id], onDelete: Cascade)
+  canceller         User?   @relation(fields: [cancellerId], references: [id])
+  replacementFlight Flight? @relation("FlightCancellationReplacement", fields: [replacementFlightId], references: [id], onDelete: SetNull)
+
+  @@map("flight_cancellation")
+}
+
+enum FlightCanceller {
+  pilot
+  operations
+  system
+}
+
+enum FlightCancellationReason {
+  simulator_crashed
+  wrong_plan_imported
+  plan_needs_changes
+  change_of_plans
+  weather
+  aircraft_problem
+  mypreflight_problem
+  trying_out
+  other
+  not_boarded_within_24_hours
+  left_unfinished
 }
 
 model DelayRequest {
@@ -799,6 +839,7 @@ model User {
   loadsheetsIssued      FlightLoadsheet[]      @relation("LoadsheetIssuer")
   delayReportsReported  DelayReport[]          @relation("DelayReportReporter")
   delayReportsDecided   DelayReport[]          @relation("DelayReportDecider")
+  flightCancellations   FlightCancellation[]
   changeRequestsMade    ChangeRequest[]        @relation("ChangeRequestRequester")
   changeRequestsDecided ChangeRequest[]        @relation("ChangeRequestDecider")
   travels               UserTravel[]

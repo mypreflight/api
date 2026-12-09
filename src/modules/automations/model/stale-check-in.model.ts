@@ -1,1 +1,0 @@
-export const STALE_CHECK_IN_AFTER_HOURS = 24;

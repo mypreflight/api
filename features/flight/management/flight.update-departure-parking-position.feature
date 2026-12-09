@@ -188,6 +188,7 @@ Feature: Update flight departure parking position
         "hasFlightPath": false,
         "hasNotoc": false,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "source": "simbrief",
         "tracking": "private",

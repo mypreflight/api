@@ -7,7 +7,8 @@ import {
   OffBlockWasReportedEvent,
   OnBlockWasReportedEvent,
   FlightWasClosedEvent,
-  StaleCheckInWasRemovedEvent,
+  FlightWasCancelledEvent,
+  ReplacementFlightWasScheduledEvent,
 } from '../../../../../core/domain/events/dto/flight.events';
 import { QueryBus } from '@nestjs/cqrs';
 import { AircraftRepository } from '../../../infra/database/repository/aircraft.repository';
@@ -22,7 +23,10 @@ export class FlightLifecycleListener {
   ) {}
 
   @OnEvent(FlightEventType.FlightWasCreated)
-  async onFlightWasCreated(event: FlightWasCreatedEvent): Promise<void> {
+  @OnEvent(FlightEventType.ReplacementFlightWasScheduled)
+  async onFlightWasCreated(
+    event: FlightWasCreatedEvent | ReplacementFlightWasScheduledEvent,
+  ): Promise<void> {
     await this.aircraftRepository.updateState(
       event.payload.aircraftId,
       AircraftState.Planned,
@@ -37,10 +41,8 @@ export class FlightLifecycleListener {
     );
   }
 
-  @OnEvent(FlightEventType.StaleCheckInWasRemoved)
-  async onStaleCheckInWasRemoved(
-    event: StaleCheckInWasRemovedEvent,
-  ): Promise<void> {
+  @OnEvent(FlightEventType.FlightWasCancelled)
+  async onFlightWasCancelled(event: FlightWasCancelledEvent): Promise<void> {
     await this.aircraftRepository.updateState(
       event.payload.aircraftId,
       AircraftState.Idle,
@@ -57,31 +59,44 @@ export class FlightLifecycleListener {
 
   @OnEvent(FlightEventType.OnBlockWasReported)
   async onOnBlockWasReported(event: OnBlockWasReportedEvent): Promise<void> {
-    await this.aircraftRepository.updateState(
-      event.payload.aircraftId,
-      AircraftState.Idle,
-    );
+    const { aircraftId, flightId, landingAirportId } = event.payload;
 
+    await this.aircraftRepository.updateState(aircraftId, AircraftState.Idle);
+    await this.parkAtArrival(aircraftId, flightId, landingAirportId);
+  }
+
+  @OnEvent(FlightEventType.FlightWasClosed)
+  async onFlightWasClosed(event: FlightWasClosedEvent): Promise<void> {
+    const { aircraftId, flightId, closedBeforeOnBlock } = event.payload;
+
+    await this.aircraftRepository.updateState(aircraftId, AircraftState.Idle);
+
+    if (closedBeforeOnBlock) {
+      await this.parkAtArrival(
+        aircraftId,
+        flightId,
+        closedBeforeOnBlock.landingAirportId,
+      );
+    }
+  }
+
+  private async parkAtArrival(
+    aircraftId: string,
+    flightId: string,
+    landingAirportId: string,
+  ): Promise<void> {
     const arrivalParkingPositionQuery = new GetArrivalParkingPositionQuery(
-      event.payload.flightId,
+      flightId,
     );
     const arrivalParkingPositionId = await this.queryBus.execute(
       arrivalParkingPositionQuery,
     );
 
     await this.aircraftRepository.updateLastLocation(
-      event.payload.aircraftId,
-      event.payload.landingAirportId,
+      aircraftId,
+      landingAirportId,
       arrivalParkingPositionId,
       new Date(),
-    );
-  }
-
-  @OnEvent(FlightEventType.FlightWasClosed)
-  async onFlightWasClosed(event: FlightWasClosedEvent): Promise<void> {
-    await this.aircraftRepository.updateState(
-      event.payload.aircraftId,
-      AircraftState.Idle,
     );
   }
 }

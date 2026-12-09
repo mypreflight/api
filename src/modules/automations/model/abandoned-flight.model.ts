@@ -1,0 +1,1 @@
+export const ABANDONED_AFTER_HOURS = 24;

@@ -197,7 +197,7 @@ export class RotationsRepository {
     rotationId: string,
     legId: string,
     flightId: string | null,
-    actorId: string,
+    actorId: string | null,
   ): Promise<void> {
     await this.prisma.$transaction([
       this.prisma.rotationLeg.update({

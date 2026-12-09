@@ -3,7 +3,7 @@ import { OnEvent } from '@nestjs/event-emitter';
 import {
   FlightEventType,
   PilotCheckedInEvent,
-  StaleCheckInWasRemovedEvent,
+  FlightWasCancelledEvent,
 } from '../../../../../core/domain/events/dto/flight.events';
 import { UserAircraftRepository } from '../../../infra/database/repository/user-aircraft.repository';
 
@@ -28,10 +28,8 @@ export class UserAircraftListener {
     });
   }
 
-  @OnEvent(FlightEventType.StaleCheckInWasRemoved)
-  async onStaleCheckInWasRemoved(
-    event: StaleCheckInWasRemovedEvent,
-  ): Promise<void> {
+  @OnEvent(FlightEventType.FlightWasCancelled)
+  async onFlightWasCancelled(event: FlightWasCancelledEvent): Promise<void> {
     await this.userAircraftRepository.removeForFlight(event.payload.flightId);
   }
 }

@@ -186,6 +186,7 @@ Feature: Report off-block
         "hasFlightPath": true,
         "hasNotoc": true,
         "isOffBlockDelayed": true,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "source": "simbrief",
         "tracking": "public",

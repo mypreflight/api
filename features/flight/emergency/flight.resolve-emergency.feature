@@ -141,6 +141,7 @@ Feature: Resolve a flight emergency
         "hasFlightPath": true,
         "hasNotoc": true,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "createdAt": "2026-01-01T06:00:00.000Z",
         "pilot": {
@@ -303,6 +304,7 @@ Feature: Resolve a flight emergency
         "hasFlightPath": true,
         "hasNotoc": true,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "createdAt": "2026-01-01T06:00:00.000Z",
         "pilot": {

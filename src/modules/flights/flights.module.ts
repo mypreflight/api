@@ -75,8 +75,15 @@ import { GetFlightHandler } from './application/query/get-flight.query';
 import { ListAllFlightsHandler } from './application/query/list-all-flights.query';
 import { GetAircraftFlightHistoryHandler } from './application/query/get-aircraft-flight-history.query';
 import { RemoveFlightHandler } from './application/command/remove-flight.command';
-import { RemoveStaleCheckInHandler } from './application/command/remove-stale-check-in.command';
-import { ListStaleCheckInsHandler } from './application/query/list-stale-check-ins.query';
+import { ListAbandonedFlightsHandler } from './application/query/list-abandoned-flights.query';
+import { CloseAbandonedFlightHandler } from './application/command/close-abandoned-flight.command';
+import { CloseFlightNotOnBlockHandler } from './application/command/close-flight-not-on-block.command';
+import { CancelFlightHandler } from './application/command/cancellation/cancel-flight.command';
+import { CancelAbandonedFlightHandler } from './application/command/cancellation/cancel-abandoned-flight.command';
+import { GetFlightCancellationHandler } from './application/query/cancellation/get-flight-cancellation.query';
+import { CancellationRepository } from './infra/database/repository/cancellation.repository';
+import { CancelFlightAction } from './infra/http/action/cancellation/cancel-flight.action';
+import { GetFlightCancellationAction } from './infra/http/action/cancellation/get-flight-cancellation.action';
 import { CheckInPilotForFlightHandler } from './application/command/check-in-pilot.command';
 import { StartBoardingHandler } from './application/command/start-boarding.command';
 import { ReportGroundHandlingHandler } from './application/command/report-ground-handling.command';
@@ -187,6 +194,8 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     StartOffboardingAction,
     FinishOffboardingAction,
     CloseFlightAction,
+    CancelFlightAction,
+    GetFlightCancellationAction,
     ReportDiversionAction,
     GetDiversionAction,
     UpdateDiversionAction,
@@ -217,6 +226,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     SendDelayAllocationRequestListener,
     SendDelayApprovalListener,
     FlightsRepository,
+    CancellationRepository,
     FlightLoadsheetsRepository,
     FlightFuelPlanRepository,
     EventsRepository,
@@ -235,8 +245,12 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     ListAllFlightsHandler,
     GetAircraftFlightHistoryHandler,
     RemoveFlightHandler,
-    RemoveStaleCheckInHandler,
-    ListStaleCheckInsHandler,
+    ListAbandonedFlightsHandler,
+    CloseAbandonedFlightHandler,
+    CloseFlightNotOnBlockHandler,
+    CancelFlightHandler,
+    CancelAbandonedFlightHandler,
+    GetFlightCancellationHandler,
     CheckInPilotForFlightHandler,
     StartBoardingHandler,
     ReportGroundHandlingHandler,

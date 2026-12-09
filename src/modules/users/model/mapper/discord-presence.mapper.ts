@@ -26,6 +26,7 @@ const STATUS_LABEL: Record<FlightStatus, string> = {
   [FlightStatus.OffboardingStarted]: 'Offboarding',
   [FlightStatus.OffboardingFinished]: 'Offboarding complete',
   [FlightStatus.Closed]: 'Flight closed',
+  [FlightStatus.Cancelled]: 'Flight cancelled',
 };
 
 const AWAITING_TAKEOFF: ReadonlySet<FlightStatus> = new Set([

@@ -2,6 +2,7 @@ import { FlightLifecycleListener } from './flight-lifecycle.listener';
 import { RotationStatus } from '../../../model/rotation.model';
 import {
   FlightEventScope,
+  FlightWasCancelledEvent,
   FlightWasClosedEvent,
   PilotCheckedInEvent,
 } from '../../../../../core/domain/events/dto/flight.events';
@@ -27,9 +28,26 @@ function closedEvent(flightId: string): FlightWasClosedEvent {
   });
 }
 
+function cancelledEvent(
+  flightId: string,
+  replacementFlightId: string | null = null,
+): FlightWasCancelledEvent {
+  return new FlightWasCancelledEvent({
+    flightId,
+    scope: FlightEventScope.User,
+    actorId: 'pilot',
+    aircraftId: 'ac',
+    captainId: 'pilot',
+    airportIds: [],
+    statusAtCancellation: 'in_cruise',
+    replacementFlightId,
+    payload: { automaticallyCancelled: false },
+  });
+}
+
 function rotation(
   status: RotationStatus,
-  legs: Array<{ id: string; flightId: string }>,
+  legs: Array<{ id: string; flightId: string; flightStatus?: string }>,
 ) {
   return {
     id: ROTATION_ID,
@@ -45,7 +63,11 @@ function rotation(
       offBlockTime: new Date('2025-01-01T10:00:00.000Z'),
       onBlockTime: new Date('2025-01-01T11:00:00.000Z'),
       blockTime: 60,
-      flight: { id: leg.flightId, flightNumber: 'X1', status: 'created' },
+      flight: {
+        id: leg.flightId,
+        flightNumber: 'X1',
+        status: leg.flightStatus ?? 'created',
+      },
     })),
   };
 }
@@ -55,6 +77,7 @@ describe('FlightLifecycleListener (rotations)', () => {
     findLegByFlightId: jest.Mock;
     findById: jest.Mock;
     updateStatus: jest.Mock;
+    setLegFlight: jest.Mock;
   };
   let listener: FlightLifecycleListener;
 
@@ -63,6 +86,7 @@ describe('FlightLifecycleListener (rotations)', () => {
       findLegByFlightId: jest.fn(),
       findById: jest.fn(),
       updateStatus: jest.fn(),
+      setLegFlight: jest.fn(),
     };
     listener = new FlightLifecycleListener(repository as never);
   });
@@ -186,6 +210,105 @@ describe('FlightLifecycleListener (rotations)', () => {
 
       await listener.onFlightWasClosed(closedEvent('f2'));
 
+      expect(repository.updateStatus).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('on flight cancelled', () => {
+    beforeEach(() => {
+      repository.findLegByFlightId.mockResolvedValue({
+        id: 'leg2',
+        rotationId: ROTATION_ID,
+      });
+    });
+
+    it('finishes the rotation when the last leg is dropped', async () => {
+      repository.findById.mockResolvedValue(
+        rotation(RotationStatus.InProgress, [
+          { id: 'leg1', flightId: 'f1', flightStatus: 'closed' },
+          { id: 'leg2', flightId: 'f2', flightStatus: 'cancelled' },
+        ]),
+      );
+
+      await listener.onFlightWasCancelled(cancelledEvent('f2'));
+
+      expect(repository.setLegFlight).not.toHaveBeenCalled();
+      expect(repository.updateStatus).toHaveBeenCalledWith(
+        ROTATION_ID,
+        RotationStatus.Finished,
+        'pilot',
+      );
+    });
+
+    it('moves on to the next leg when an earlier leg is dropped', async () => {
+      repository.findLegByFlightId.mockResolvedValue({
+        id: 'leg1',
+        rotationId: ROTATION_ID,
+      });
+      repository.findById.mockResolvedValue(
+        rotation(RotationStatus.InProgress, [
+          { id: 'leg1', flightId: 'f1', flightStatus: 'cancelled' },
+          { id: 'leg2', flightId: 'f2' },
+        ]),
+      );
+
+      await listener.onFlightWasCancelled(cancelledEvent('f1'));
+
+      expect(repository.updateStatus).not.toHaveBeenCalled();
+    });
+
+    it('puts the new flight on the leg and makes an untouched rotation ready again', async () => {
+      repository.findLegByFlightId.mockResolvedValue({
+        id: 'leg1',
+        rotationId: ROTATION_ID,
+      });
+      repository.findById.mockResolvedValue(
+        rotation(RotationStatus.InProgress, [
+          { id: 'leg1', flightId: 'f3', flightStatus: 'ready' },
+          { id: 'leg2', flightId: 'f2' },
+        ]),
+      );
+
+      await listener.onFlightWasCancelled(cancelledEvent('f1', 'f3'));
+
+      expect(repository.setLegFlight).toHaveBeenCalledWith(
+        ROTATION_ID,
+        'leg1',
+        'f3',
+        'pilot',
+      );
+      expect(repository.updateStatus).toHaveBeenCalledWith(
+        ROTATION_ID,
+        RotationStatus.Ready,
+        'pilot',
+      );
+    });
+
+    it('keeps a rotation running when a leg flown again follows one already done', async () => {
+      repository.findById.mockResolvedValue(
+        rotation(RotationStatus.InProgress, [
+          { id: 'leg1', flightId: 'f1', flightStatus: 'closed' },
+          { id: 'leg2', flightId: 'f3', flightStatus: 'ready' },
+        ]),
+      );
+
+      await listener.onFlightWasCancelled(cancelledEvent('f2', 'f3'));
+
+      expect(repository.setLegFlight).toHaveBeenCalledWith(
+        ROTATION_ID,
+        'leg2',
+        'f3',
+        'pilot',
+      );
+      expect(repository.updateStatus).not.toHaveBeenCalled();
+    });
+
+    it('does nothing when the flight is not on a leg', async () => {
+      repository.findLegByFlightId.mockResolvedValue(null);
+
+      await listener.onFlightWasCancelled(cancelledEvent('f9', 'f10'));
+
+      expect(repository.setLegFlight).not.toHaveBeenCalled();
       expect(repository.updateStatus).not.toHaveBeenCalled();
     });
   });

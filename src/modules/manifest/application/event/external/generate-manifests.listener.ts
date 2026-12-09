@@ -4,6 +4,7 @@ import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import {
   FlightEventType,
   PreliminaryLoadsheetWasUpdatedEvent,
+  ReplacementFlightWasScheduledEvent,
 } from '../../../../../core/domain/events/dto/flight.events';
 import { GetFlightQuery } from '../../../../flights/application/query/get-flight.query';
 import { GetCurrentLoadsheetQuery } from '../../../../flights/application/query/get-current-loadsheet.query';
@@ -28,8 +29,13 @@ export class GenerateManifestsListener {
   @OnEvent(FlightEventType.PreliminaryLoadsheetWasUpdated, {
     suppressErrors: false,
   })
+  @OnEvent(FlightEventType.ReplacementFlightWasScheduled, {
+    suppressErrors: false,
+  })
   async onPreliminaryLoadsheetWasUpdated(
-    event: PreliminaryLoadsheetWasUpdatedEvent,
+    event:
+      | PreliminaryLoadsheetWasUpdatedEvent
+      | ReplacementFlightWasScheduledEvent,
   ): Promise<void> {
     const flightQuery = new GetFlightQuery(event.payload.flightId);
     const flight = await this.queryBus.execute(flightQuery);

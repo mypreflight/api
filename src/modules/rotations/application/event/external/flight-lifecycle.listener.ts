@@ -4,7 +4,7 @@ import {
   FlightEventType,
   PilotCheckedInEvent,
   FlightWasClosedEvent,
-  StaleCheckInWasRemovedEvent,
+  FlightWasCancelledEvent,
 } from '../../../../../core/domain/events/dto/flight.events';
 import { RotationsRepository } from '../../../infra/database/repository/rotations.repository';
 import { RotationStatus } from '../../../model/rotation.model';
@@ -33,13 +33,22 @@ export class FlightLifecycleListener {
     );
   }
 
-  @OnEvent(FlightEventType.StaleCheckInWasRemoved)
-  async onStaleCheckInWasRemoved(
-    event: StaleCheckInWasRemovedEvent,
-  ): Promise<void> {
-    const leg = await this.repository.findLegByFlightId(event.payload.flightId);
+  @OnEvent(FlightEventType.FlightWasCancelled)
+  async onFlightWasCancelled(event: FlightWasCancelledEvent): Promise<void> {
+    const { flightId, replacementFlightId, actorId } = event.payload;
+
+    const leg = await this.repository.findLegByFlightId(flightId);
     if (!leg) {
       return;
+    }
+
+    if (replacementFlightId) {
+      await this.repository.setLegFlight(
+        leg.rotationId,
+        leg.id,
+        replacementFlightId,
+        actorId,
+      );
     }
 
     const rotation = await this.repository.findById(leg.rotationId);
@@ -47,14 +56,30 @@ export class FlightLifecycleListener {
       return;
     }
 
-    const anyLegFlown = rotation.legs.some(
-      (candidate) => candidate.flight?.status === FlightStatus.Closed,
-    );
-    if (anyLegFlown) {
+    if (replacementFlightId) {
+      const anyLegDone = rotation.legs.some(
+        (candidate) =>
+          candidate.flight?.status === FlightStatus.Closed ||
+          candidate.flight?.status === FlightStatus.Cancelled,
+      );
+      if (!anyLegDone) {
+        await this.repository.updateStatus(
+          rotation.id,
+          RotationStatus.Ready,
+          actorId,
+        );
+      }
       return;
     }
 
-    await this.repository.updateStatus(rotation.id, RotationStatus.Ready, null);
+    const lastLeg = rotation.legs[rotation.legs.length - 1];
+    if (lastLeg?.id === leg.id) {
+      await this.repository.updateStatus(
+        rotation.id,
+        RotationStatus.Finished,
+        actorId,
+      );
+    }
   }
 
   @OnEvent(FlightEventType.FlightWasClosed)

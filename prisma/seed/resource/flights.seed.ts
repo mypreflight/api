@@ -941,6 +941,179 @@ async function loadAAL4908(tx: Prisma.TransactionClient): Promise<void> {
 }
 
 /**
+ * AAL4920 | dfe10590-be76-41a5-9869-dda730faa331
+ * Boston Logan Intl (KBOS) -> Philadelphia Intl (KPHL)
+ * status: Cancelled after check-in
+ */
+async function loadAAL4920(tx: Prisma.TransactionClient): Promise<void> {
+  const data = {
+    id: 'dfe10590-be76-41a5-9869-dda730faa331',
+    departureParkingPositionId: null,
+    departureRunwayId: null,
+    arrivalParkingPositionId: null,
+    arrivalRunwayId: null,
+    flightNumber: 'AA4920',
+    callsign: 'AAL4920',
+    atcCallsign: null,
+    isEtops: false,
+    captainId: 'fcf6f4bc-290d-43a9-843c-409cd47e143d',
+    status: FlightStatus.Cancelled,
+    tracking: FlightTracking.Private,
+    aircraftId: 'e7c6c5e3-84ff-4c5b-a40c-79f178c5b379',
+    operatorId: '1f630d38-ad24-47cc-950b-3783e71bbd10',
+    ...toTimesheetData({
+      scheduled: {
+        offBlockTime: new Date('2026-01-01 09:00'),
+        takeoffTime: new Date('2026-01-01 09:15'),
+        arrivalTime: new Date('2026-01-01 10:13'),
+        onBlockTime: new Date('2026-01-01 10:31'),
+      },
+      estimated: {
+        offBlockTime: new Date('2026-01-01 09:00'),
+        takeoffTime: new Date('2026-01-01 09:15'),
+        arrivalTime: new Date('2026-01-01 10:03'),
+        onBlockTime: new Date('2026-01-01 10:21'),
+      },
+    }),
+    loadsheets: seedLoadsheets({
+      preliminary: {
+        flightCrew: {
+          pilots: 2,
+          reliefPilots: 0,
+          cabinCrew: 4,
+        },
+        passengers: 296,
+        payload: 40.3,
+        cargo: 8.5,
+        zeroFuelWeight: 208.9,
+        blockFuel: 12.7,
+        fuel: {
+          block: 12.7,
+          taxi: 0.3,
+          trip: 5.34,
+          alternate: 1.3,
+          reserve: 0.6,
+          contingencyType: '5%',
+          contingencyAmount: 0.267,
+          mel: 0,
+          atc: 0,
+          wxx: 0,
+          extra: 0,
+          tankering: 4.893,
+        },
+      },
+      final: null,
+    }),
+    createdAt: new Date('2025-12-31 23:00'),
+    greatCircleDistance: 230,
+    totalFuelBurned: 2800,
+  };
+
+  const departureAirport = await tx.airport.findFirstOrThrow({
+    where: { id: 'c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3' },
+  });
+
+  const arrivalAirport = await tx.airport.findFirstOrThrow({
+    where: { id: 'e764251b-bb25-4e8b-8cc7-11b0397b4554' },
+  });
+
+  const alternateAirport = await tx.airport.findFirstOrThrow({
+    where: { id: '3c721cc6-c653-4fad-be43-dc9d6a149383' },
+  });
+
+  const flight = await tx.flight.create({ data: data });
+
+  await tx.airportsOnFlights.create({
+    data: {
+      airport: { connect: { id: departureAirport.id } },
+      flight: { connect: { id: flight.id } },
+      airportType: AirportType.Departure,
+    },
+  });
+
+  await tx.airportsOnFlights.create({
+    data: {
+      airport: { connect: { id: arrivalAirport.id } },
+      flight: { connect: { id: flight.id } },
+      airportType: AirportType.Destination,
+    },
+  });
+
+  await tx.airportsOnFlights.create({
+    data: {
+      airport: { connect: { id: alternateAirport.id } },
+      flight: { connect: { id: flight.id } },
+      airportType: AirportType.DestinationAlternate,
+    },
+  });
+
+  await tx.flightEvent.createMany({
+    data: [
+      {
+        id: 'ac142cad-e07c-4a1f-a891-460780521320',
+
+        actorId: '721ab705-8608-4386-86b4-2f391a3655a7',
+        flightId: flight.id,
+        type: FlightEventType.FlightWasCreated,
+        scope: FlightEventScope.operations,
+        createdAt: new Date('2025-12-31 23:00'),
+      },
+      {
+        id: 'e98f3c43-bc51-4a76-8386-039b5dc78448',
+
+        actorId: '721ab705-8608-4386-86b4-2f391a3655a7',
+        flightId: flight.id,
+        type: FlightEventType.PreliminaryLoadsheetWasUpdated,
+        scope: FlightEventScope.operations,
+        createdAt: new Date('2025-12-31 23:05'),
+      },
+      {
+        id: '95863018-d11a-45f5-8e1b-1cca2864115c',
+
+        actorId: '721ab705-8608-4386-86b4-2f391a3655a7',
+        flightId: flight.id,
+        type: FlightEventType.FlightWasReleased,
+        scope: FlightEventScope.operations,
+        createdAt: new Date('2025-12-31 23:10'),
+      },
+      {
+        id: 'e18880fd-74ad-4f18-a052-bbec287d4afa',
+
+        actorId: 'fcf6f4bc-290d-43a9-843c-409cd47e143d',
+        flightId: flight.id,
+        type: FlightEventType.PilotCheckedIn,
+        scope: FlightEventScope.user,
+        createdAt: new Date('2026-01-01 08:00'),
+      },
+      {
+        id: '477bae46-12ff-4a48-9e1e-8c3b17c81b8e',
+
+        actorId: 'fcf6f4bc-290d-43a9-843c-409cd47e143d',
+        flightId: flight.id,
+        type: FlightEventType.FlightWasCancelled,
+        scope: FlightEventScope.user,
+        payload: { automaticallyCancelled: false },
+        createdAt: new Date('2026-01-01 08:20'),
+      },
+    ],
+  });
+
+  await tx.flightCancellation.create({
+    data: {
+      id: '429f746f-ab80-4b5a-9c3a-8511b872af75',
+      flightId: flight.id,
+      reason: 'change_of_plans',
+      note: 'Swapped to the evening bank.',
+      statusAtCancellation: FlightStatus.CheckedIn,
+      cancelledBy: 'pilot',
+
+      cancellerId: 'fcf6f4bc-290d-43a9-843c-409cd47e143d',
+      cancelledAt: new Date('2026-01-01 08:20'),
+    },
+  });
+}
+
+/**
  * AAL4909 | 05986dd3-ff01-4112-ad35-ecd85db05c77
  * Boston Logan Intl (KBOS) -> Philadelphia Intl (KPHL)
  * status: Boarding started
@@ -6100,6 +6273,7 @@ export async function loadFlights(tx: Prisma.TransactionClient): Promise<void> {
   await loadAAL4917(tx);
   await loadAAL4918(tx);
   await loadAAL4919(tx);
+  await loadAAL4920(tx);
   await loadDLH40(tx);
   await loadDLH41(tx);
   await loadDLH42(tx);

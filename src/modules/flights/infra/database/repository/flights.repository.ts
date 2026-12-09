@@ -10,6 +10,17 @@ import {
   FlightTracking,
 } from '../../../model/flight.model';
 import { Flight } from '../../../model/aggregate/flight.aggregate';
+import { NewFlightCancellation } from '../../../model/flight-cancellation.model';
+import { copyFlightAsReplacement } from './flight-replacement.copy';
+import { isOperationsUser } from './flight-planner.mapper';
+import { statusesWithin } from '../../../model/policy/lifecycle.policy';
+import {
+  NOT_BOARDED,
+  NOT_ON_BLOCK,
+  UNCLOSED,
+  UNFINISHED,
+} from '../../../model/policy/abandoned-flight.policy';
+import { AbandonedFlights } from '../../../model/abandoned-flight.model';
 import { FlightSnapshot } from '../../../model/flight.model';
 import {
   flightAggregateFields,
@@ -101,6 +112,7 @@ export const flightWithAircraftAndAirportsFields = {
   isPathAvailable: true,
   actualFuelBurned: true,
   delayRequest: { select: { id: true } },
+  createdBy: { select: { role: true } },
   operator: {
     select: {
       id: true,
@@ -285,11 +297,16 @@ export type DerivedFlightStatus = {
   isEmergencyDeclared: boolean;
   hasFlightPath: boolean;
   isOffBlockDelayed: boolean;
+  isPlannedByOperations: boolean;
 };
 
 export type FlightResponse = Omit<
   FlightWithAircraftAndAirports,
-  'isDiversionDeclared' | 'isPathAvailable' | 'delayRequest' | TimesheetColumn
+  | 'isDiversionDeclared'
+  | 'isPathAvailable'
+  | 'delayRequest'
+  | 'createdBy'
+  | TimesheetColumn
 > & { timesheet: FullTimesheet } & DerivedFlightStatus;
 
 type TimesheetSort = Exclude<FlightListSort, FlightListSort.CreatedAt>;
@@ -320,6 +337,7 @@ function toFlightResponse({
   isDiversionDeclared,
   isPathAvailable,
   delayRequest,
+  createdBy,
   ...rest
 }: FlightWithRawAircraft): FlightResponse {
   return {
@@ -328,6 +346,7 @@ function toFlightResponse({
     isFlightDiverted: isDiversionDeclared,
     hasFlightPath: isPathAvailable,
     isOffBlockDelayed: delayRequest !== null,
+    isPlannedByOperations: isOperationsUser(createdBy),
   };
 }
 
@@ -395,6 +414,76 @@ export class FlightsRepository {
     if (count === 0) {
       throw new FlightChangedConcurrentlyError();
     }
+
+    this.loaded.set(flight, current);
+  }
+
+  async saveAutomaticClose(flight: Flight): Promise<void> {
+    const loaded = this.loaded.get(flight);
+
+    if (!loaded) {
+      throw new Error(`Flight ${flight.id} was not loaded by this repository.`);
+    }
+
+    const current = flight.snapshot();
+    const changes = toFlightChanges(loaded, current);
+
+    await this.prisma.$transaction(async (tx) => {
+      const { count } = await tx.flight.updateMany({
+        where: { id: flight.id, status: loaded.status },
+        data: { ...changes, isEmergencyDeclared: false },
+      });
+
+      if (count === 0) {
+        throw new FlightChangedConcurrentlyError();
+      }
+
+      await tx.emergencyDeclaration.updateMany({
+        where: { flightId: flight.id, resolvedAt: null },
+        data: { resolvedAt: new Date(), resolvedBy: null },
+      });
+    });
+
+    this.loaded.set(flight, current);
+  }
+
+  async cancel(
+    flight: Flight,
+    cancellation: NewFlightCancellation,
+  ): Promise<void> {
+    const loaded = this.loaded.get(flight);
+
+    if (!loaded) {
+      throw new Error(`Flight ${flight.id} was not loaded by this repository.`);
+    }
+
+    const current = flight.snapshot();
+    const changes = toFlightChanges(loaded, current);
+    const { replacementFlightId, cancellerId } = cancellation;
+
+    await this.prisma.$transaction(async (tx) => {
+      const { count } = await tx.flight.updateMany({
+        where: { id: flight.id, status: loaded.status },
+        data: { ...changes, isEmergencyDeclared: false },
+      });
+
+      if (count === 0) {
+        throw new FlightChangedConcurrentlyError();
+      }
+
+      if (replacementFlightId) {
+        await copyFlightAsReplacement(tx, flight.id, replacementFlightId);
+      }
+
+      await tx.flightCancellation.create({
+        data: { flightId: flight.id, ...cancellation },
+      });
+      await tx.delayRequest.deleteMany({ where: { flightId: flight.id } });
+      await tx.emergencyDeclaration.updateMany({
+        where: { flightId: flight.id, resolvedAt: null },
+        data: { resolvedAt: new Date(), resolvedBy: cancellerId },
+      });
+    });
 
     this.loaded.set(flight, current);
   }
@@ -596,6 +685,8 @@ export class FlightsRepository {
         ],
       };
     } else if (filters?.phase === FlightPhase.Finished) {
+      where.status = { in: [FlightStatus.Closed, FlightStatus.Cancelled] };
+    } else if (filters?.phase === FlightPhase.Closed) {
       where.status = FlightStatus.Closed;
     } else if (filters?.phase === FlightPhase.Emergency) {
       where.emergency = { some: { resolvedAt: null } };
@@ -651,21 +742,50 @@ export class FlightsRepository {
     };
   }
 
-  async findStaleCheckIns(checkedInBefore: Date): Promise<string[]> {
-    const flights = await this.prisma.flight.findMany({
-      where: {
-        status: FlightStatus.CheckedIn,
-        flightEvent: {
-          some: {
-            type: FlightEventType.PilotCheckedIn,
-            createdAt: { lte: checkedInBefore },
-          },
+  async findAbandoned(before: Date): Promise<AbandonedFlights> {
+    const checkedInBefore: Prisma.FlightWhereInput = {
+      flightEvent: {
+        some: {
+          type: FlightEventType.PilotCheckedIn,
+          createdAt: { lte: before },
         },
       },
-      select: { id: true },
-    });
+    };
+    const idsOf = async (where: Prisma.FlightWhereInput) =>
+      (await this.prisma.flight.findMany({ where, select: { id: true } })).map(
+        ({ id }) => id,
+      );
 
-    return flights.map(({ id }) => id);
+    const [notBoarded, unfinished, notOnBlock, unclosed] = await Promise.all([
+      idsOf({
+        status: { in: statusesWithin(NOT_BOARDED) },
+        ...checkedInBefore,
+      }),
+      idsOf({
+        status: { in: statusesWithin(UNFINISHED) },
+        ...checkedInBefore,
+        OR: [
+          { scheduledOnBlockTime: null },
+          { scheduledOnBlockTime: { lte: before } },
+        ],
+      }),
+      idsOf({
+        status: { in: statusesWithin(NOT_ON_BLOCK) },
+        flightEvent: {
+          none: { actorId: { not: null }, createdAt: { gt: before } },
+        },
+      }),
+      idsOf({
+        status: { in: statusesWithin(UNCLOSED) },
+        actualOnBlockTime: { lte: before },
+        OR: [
+          { scheduledOnBlockTime: null },
+          { scheduledOnBlockTime: { lte: before } },
+        ],
+      }),
+    ]);
+
+    return { notBoarded, unfinished, notOnBlock, unclosed };
   }
 
   async remove(id: string): Promise<void> {

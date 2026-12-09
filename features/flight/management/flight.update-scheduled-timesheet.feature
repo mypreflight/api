@@ -168,6 +168,7 @@ Feature: Update flight scheduled timesheet
         "hasFlightPath": false,
         "hasNotoc": true,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "source": "simbrief",
         "tracking": "public",

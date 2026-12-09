@@ -49,6 +49,7 @@ export class FlightCacheListener {
   @OnEvent(FlightEventType.DelayReportWasFiled)
   @OnEvent(FlightEventType.DelayReportWasAccepted)
   @OnEvent(FlightEventType.DelayReportWasRejected)
+  @OnEvent(FlightEventType.FlightWasCancelled)
   async invalidateDelay(event: FlightLifecycleEvent): Promise<void> {
     await this.deleteKeys([
       ...flightDelayCacheKeys(event.payload.flightId),

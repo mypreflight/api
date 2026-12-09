@@ -23,6 +23,7 @@ export function flightAggregateRow(
     status: 'created',
     aircraftId: FIXTURE_AIRCRAFT_ID,
     captainId: null,
+    createdBy: { role: 'Operations' },
     tracking: 'private',
     serviceType: 'passenger',
     atcCallsign: null,

@@ -1491,6 +1491,7 @@ Feature: Report on-block
         "hasFlightPath": true,
         "hasNotoc": true,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": true,
         "actualFuelBurned": null,
         "source": "simbrief",
         "tracking": "public",

@@ -187,6 +187,7 @@ Feature: Update flight arrival runway
         "hasFlightPath": false,
         "hasNotoc": true,
         "isOffBlockDelayed": false,
+        "isPlannedByOperations": false,
         "actualFuelBurned": null,
         "source": "simbrief",
         "tracking": "private",
