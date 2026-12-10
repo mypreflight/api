@@ -28,6 +28,7 @@ describe('TransponderStatusRepository', () => {
       flightId: FLIGHT_ID,
       simulator: SimulatorConnection.Connected,
       gsx: GsxConnection.Searching,
+      localFeedPort: 47744,
       receivedAt: new Date(),
     };
 
@@ -48,6 +49,7 @@ describe('TransponderStatusRepository', () => {
       flightId: FLIGHT_ID,
       simulator: SimulatorConnection.Connected,
       gsx: GsxConnection.Searching,
+      localFeedPort: 47744,
       receivedAt: new Date(),
     });
     jest.advanceTimersByTime(30_000);
@@ -55,6 +57,7 @@ describe('TransponderStatusRepository', () => {
       flightId: FLIGHT_ID,
       simulator: SimulatorConnection.Disconnected,
       gsx: GsxConnection.Connected,
+      localFeedPort: null,
       receivedAt: new Date(),
     });
     jest.advanceTimersByTime(30_000);
@@ -63,6 +66,7 @@ describe('TransponderStatusRepository', () => {
       flightId: FLIGHT_ID,
       simulator: SimulatorConnection.Disconnected,
       gsx: GsxConnection.Connected,
+      localFeedPort: null,
       receivedAt: new Date('2026-12-05T12:00:30.000Z'),
     });
   });

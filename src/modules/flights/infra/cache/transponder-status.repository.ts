@@ -14,6 +14,7 @@ import {
 type StoredStatus = {
   simulator: SimulatorConnection;
   gsx: GsxConnection;
+  localFeedPort?: number | null;
   receivedAt: number;
 };
 
@@ -34,6 +35,7 @@ export class TransponderStatusRepository {
       flightId,
       simulator: stored.simulator,
       gsx: stored.gsx,
+      localFeedPort: stored.localFeedPort ?? null,
       receivedAt: new Date(stored.receivedAt),
     };
   }
@@ -44,6 +46,7 @@ export class TransponderStatusRepository {
       {
         simulator: status.simulator,
         gsx: status.gsx,
+        localFeedPort: status.localFeedPort,
         receivedAt: status.receivedAt.getTime(),
       },
       CACHE_TTL_MS.TRANSPONDER_STATUS,

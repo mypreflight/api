@@ -16,6 +16,7 @@ export class ReportTransponderStatusCommand {
     public readonly reporterId: string,
     public readonly simulator: SimulatorConnection,
     public readonly gsx: GsxConnection,
+    public readonly localFeedPort: number | null,
   ) {}
 }
 
@@ -28,7 +29,7 @@ export class ReportTransponderStatusHandler implements ICommandHandler<ReportTra
   ) {}
 
   async execute(command: ReportTransponderStatusCommand): Promise<void> {
-    const { flightId, reporterId, simulator, gsx } = command;
+    const { flightId, reporterId, simulator, gsx, localFeedPort } = command;
     const flight = await this.flightsRepository.load(flightId);
 
     assertCanReportTransponderStatus(flight.captainId === reporterId);
@@ -38,6 +39,7 @@ export class ReportTransponderStatusHandler implements ICommandHandler<ReportTra
       flightId,
       simulator,
       gsx,
+      localFeedPort,
       receivedAt: now,
     };
 
