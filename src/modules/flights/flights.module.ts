@@ -36,6 +36,7 @@ import { UpdateFlightAction } from './infra/http/action/flight/update-flight.act
 import { UpdateAtcCallsignAction } from './infra/http/action/flight/update-atc-callsign.action';
 import { UpdateDepartureParkingPositionAction } from './infra/http/action/parking-position/update-departure-parking-position.action';
 import { UpdateArrivalParkingPositionAction } from './infra/http/action/parking-position/update-arrival-parking-position.action';
+import { ReportParkedStandAction } from './infra/http/action/parking-position/report-parked-stand.action';
 import { UpdateDepartureRunwayAction } from './infra/http/action/runway/update-departure-runway.action';
 import { UpdateArrivalRunwayAction } from './infra/http/action/runway/update-arrival-runway.action';
 import { ReportFixFuelAction } from './infra/http/action/route/report-fix-fuel.action';
@@ -118,6 +119,7 @@ import { UpdateAtcCallsignHandler } from './application/command/update-atc-calls
 import { UpdateDepartureParkingPositionHandler } from './application/command/update-departure-parking-position.command';
 import { UpdateDepartureRunwayHandler } from './application/command/update-departure-runway.command';
 import { UpdateArrivalParkingPositionHandler } from './application/command/update-arrival-parking-position.command';
+import { ReportParkedStandHandler } from './application/command/report-parked-stand.command';
 import { UpdateArrivalRunwayHandler } from './application/command/update-arrival-runway.command';
 import { AssignPlannedRunwaysHandler } from './application/command/assign-planned-runways.command';
 import { ReportFixFuelHandler } from './application/command/report-fix-fuel.command';
@@ -181,6 +183,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     ReportTransponderStatusAction,
     UpdateDepartureParkingPositionAction,
     UpdateArrivalParkingPositionAction,
+    ReportParkedStandAction,
     UpdateDepartureRunwayAction,
     UpdateArrivalRunwayAction,
     ReportFixFuelAction,
@@ -287,6 +290,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     UpdateDepartureParkingPositionHandler,
     UpdateDepartureRunwayHandler,
     UpdateArrivalParkingPositionHandler,
+    ReportParkedStandHandler,
     UpdateArrivalRunwayHandler,
     AssignPlannedRunwaysHandler,
     ReportFixFuelHandler,

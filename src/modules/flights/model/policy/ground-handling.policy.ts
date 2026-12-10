@@ -9,6 +9,7 @@ import {
   GsxSourceRequiresTransponderError,
   InvalidStatusToReportBoardingProgressError,
   InvalidStatusToReportDeboardingProgressError,
+  InvalidStatusToReportParkedStandError,
   InvalidStatusToReportTurnaroundServiceError,
 } from '../error/flight.error';
 
@@ -24,6 +25,11 @@ const REPORTABLE: Record<
     window: { from: FlightStatus.OnBlock, until: FlightStatus.Closed },
     error: InvalidStatusToReportDeboardingProgressError,
   },
+};
+
+const PARKED_STAND_WINDOW: StatusWindow = {
+  from: FlightStatus.CheckedIn,
+  until: FlightStatus.Closed,
 };
 
 const TURNAROUND_SERVICE_WINDOW: StatusWindow = {
@@ -53,6 +59,21 @@ export function assertCanReportGroundHandling(
   }
 
   assertWithin(status, REPORTABLE[service].window, REPORTABLE[service].error);
+}
+
+export function assertCanReportParkedStand(
+  status: FlightStatus,
+  isCaptain: boolean,
+): void {
+  if (!isCaptain) {
+    throw new GroundHandlingReportableByCaptainOnlyError();
+  }
+
+  assertWithin(
+    status,
+    PARKED_STAND_WINDOW,
+    InvalidStatusToReportParkedStandError,
+  );
 }
 
 export function assertCanReportTurnaroundService(

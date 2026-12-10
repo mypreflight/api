@@ -5,6 +5,7 @@ import {
   assertCanAutomateWithGsx,
   assertCanClaimGsxFrom,
   assertCanReportGroundHandling,
+  assertCanReportParkedStand,
   assertCanReportTurnaroundService,
 } from './ground-handling.policy';
 import {
@@ -13,6 +14,7 @@ import {
   GsxSourceRequiresTransponderError,
   InvalidStatusToReportBoardingProgressError,
   InvalidStatusToReportDeboardingProgressError,
+  InvalidStatusToReportParkedStandError,
   InvalidStatusToReportTurnaroundServiceError,
 } from '../error/flight.error';
 
@@ -87,6 +89,34 @@ describe('ground handling policy', () => {
         expect(check).not.toThrow();
       } else {
         expect(check).toThrow(InvalidStatusToReportDeboardingProgressError);
+      }
+    },
+  );
+
+  it('takes the parked stand from the captain only', () => {
+    expect(() =>
+      assertCanReportParkedStand(FlightStatus.CheckedIn, true),
+    ).not.toThrow();
+    expect(() =>
+      assertCanReportParkedStand(FlightStatus.CheckedIn, false),
+    ).toThrow(GroundHandlingReportableByCaptainOnlyError);
+  });
+
+  it.each(LIFECYCLE)(
+    'takes the parked stand only from check-in until closing, here %s',
+    (status) => {
+      const closed = [
+        FlightStatus.Created,
+        FlightStatus.Ready,
+        FlightStatus.Closed,
+        FlightStatus.Cancelled,
+      ];
+      const check = () => assertCanReportParkedStand(status, true);
+
+      if (closed.includes(status)) {
+        expect(check).toThrow(InvalidStatusToReportParkedStandError);
+      } else {
+        expect(check).not.toThrow();
       }
     },
   );

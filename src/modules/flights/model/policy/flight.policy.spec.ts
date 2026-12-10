@@ -4,6 +4,8 @@ import {
   assertCanImportFlight,
   assertCanRemoveFlight,
   assertCanReportFixFuel,
+  mayFillArrivalParkingPositionFromGsx,
+  mayFillDepartureParkingPositionFromGsx,
 } from './flight.policy';
 import {
   FixFuelReportedBeforeTakeoffError,
@@ -52,6 +54,37 @@ describe('flight policy', () => {
       } else {
         expect(check).toThrow(InvalidStatusToAssignPlannedRunwaysError);
       }
+    },
+  );
+
+  it.each(LIFECYCLE)(
+    'lets GSX fill the departure stand only until boarding starts, here %s',
+    (status) => {
+      const open = [
+        FlightStatus.Created,
+        FlightStatus.Ready,
+        FlightStatus.CheckedIn,
+      ];
+
+      expect(mayFillDepartureParkingPositionFromGsx(status)).toBe(
+        open.includes(status),
+      );
+    },
+  );
+
+  it.each(LIFECYCLE)(
+    'lets GSX fill the arrival stand only from on-block until closing, here %s',
+    (status) => {
+      const open = [
+        FlightStatus.OnBlock,
+        FlightStatus.OffboardingStarted,
+        FlightStatus.OffboardingFinished,
+      ];
+
+      expect(mayFillArrivalParkingPositionFromGsx(status, false)).toBe(
+        open.includes(status),
+      );
+      expect(mayFillArrivalParkingPositionFromGsx(status, true)).toBe(false);
     },
   );
 
