@@ -18,6 +18,7 @@ export const PARKING_POSITION_FIELDS = [
   'noiseSensitivityStartTime',
   'noiseSensitivityEndTime',
   'fuelingOptions',
+  'maxWingspan',
   'coordinates',
 ] as const satisfies readonly (keyof ParkingPosition)[];
 

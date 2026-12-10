@@ -223,6 +223,7 @@ model ParkingPosition {
   noiseSensitivityStartTime String? @db.VarChar(5)
   noiseSensitivityEndTime   String? @db.VarChar(5)
   fuelingOptions            String  @db.VarChar(32)
+  maxWingspan               Int?
   coordinates               Json?
 
   gates            Gate[]

@@ -53,10 +53,71 @@ Feature: Update parking position
         "noiseSensitivityStartTime": "23:00",
         "noiseSensitivityEndTime": "04:30",
         "fuelingOptions": "hydrant",
+        "maxWingspan": null,
         "coordinates": "@coordinates"
       }
       """
     And I set database to initial state
+
+  Scenario: As operations I can set the largest wingspan a parking position takes
+    Given I am signed in as "operations"
+    When I send a "PATCH" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a/parking-position/ad5a6ebd-dad8-4400-8bb4-b7cee3b00fa9" with body:
+      """json
+      { "maxWingspan": 52 }
+      """
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      {
+        "id": "ad5a6ebd-dad8-4400-8bb4-b7cee3b00fa9",
+        "airportId": "f35c094a-bec5-4803-be32-bd80a14b441a",
+        "terminalId": "d7fd7a84-1589-4a4f-9072-a9773f66e2b5",
+        "name": "B 42",
+        "bridge": "yes",
+        "stairs": "no",
+        "deicing": "possible",
+        "deicingDescription": null,
+        "gpu": "bridge",
+        "pca": "bridge",
+        "type": "straight-in",
+        "spotType": "passenger",
+        "assistance": "vdgs",
+        "location": "gate",
+        "noiseSensitivity": "no",
+        "noiseSensitivityText": null,
+        "noiseSensitivityStartTime": null,
+        "noiseSensitivityEndTime": null,
+        "fuelingOptions": "hydrant",
+        "maxWingspan": 52,
+        "coordinates": "@coordinates"
+      }
+      """
+    And I set database to initial state
+
+  Scenario Outline: As operations I cannot set a wingspan that is not whole metres from 1 to 100
+    Given I am signed in as "operations"
+    When I send a "PATCH" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a/parking-position/ad5a6ebd-dad8-4400-8bb4-b7cee3b00fa9" with body:
+      """json
+      { "maxWingspan": <value> }
+      """
+    Then the response status should be 400
+    And the response body should contain:
+      """json
+      {
+        "message": "Request validation failed.",
+        "error": "Bad Request",
+        "statusCode": 400,
+        "violations": {
+          "maxWingspan": ["<violation>"]
+        }
+      }
+      """
+
+    Examples:
+      | value | violation                                |
+      | 0     | maxWingspan must not be less than 1      |
+      | 101   | maxWingspan must not be greater than 100 |
+      | 64.5  | maxWingspan must be an integer number    |
 
   Scenario: As operations I can reassign parking position to another terminal
     Given I am signed in as "operations"
@@ -87,6 +148,7 @@ Feature: Update parking position
         "noiseSensitivityStartTime": null,
         "noiseSensitivityEndTime": null,
         "fuelingOptions": "hydrant",
+        "maxWingspan": null,
         "coordinates": "@coordinates"
       }
       """

@@ -26,6 +26,7 @@ Feature: Get parking position
         "noiseSensitivityStartTime": null,
         "noiseSensitivityEndTime": null,
         "fuelingOptions": "hydrant",
+        "maxWingspan": null,
         "coordinates": "@coordinates"
       }
       """
@@ -56,6 +57,7 @@ Feature: Get parking position
         "noiseSensitivityStartTime": null,
         "noiseSensitivityEndTime": null,
         "fuelingOptions": "hydrant",
+        "maxWingspan": null,
         "coordinates": "@coordinates"
       }
       """
@@ -86,6 +88,7 @@ Feature: Get parking position
         "noiseSensitivityStartTime": null,
         "noiseSensitivityEndTime": null,
         "fuelingOptions": "hydrant",
+        "maxWingspan": null,
         "coordinates": "@coordinates"
       }
       """
@@ -154,6 +157,7 @@ Feature: Get parking position
         "noiseSensitivityStartTime": null,
         "noiseSensitivityEndTime": null,
         "fuelingOptions": "hydrant",
+        "maxWingspan": null,
         "coordinates": "@coordinates"
       }
       """

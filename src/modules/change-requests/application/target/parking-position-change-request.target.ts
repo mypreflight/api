@@ -80,6 +80,7 @@ export class ParkingPositionChangeRequestTarget implements ChangeRequestTarget<P
         parkingPosition.noiseSensitivityStartTime ?? null,
       noiseSensitivityEndTime: parkingPosition.noiseSensitivityEndTime ?? null,
       fuelingOptions: parkingPosition.fuelingOptions,
+      maxWingspan: parkingPosition.maxWingspan ?? null,
       coordinates: parkingPosition.coordinates ?? null,
     };
   }

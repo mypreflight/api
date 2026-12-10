@@ -147,6 +147,75 @@ describe('PushAirportOsmDataHandler', () => {
     expect(airportsRepository.update).not.toHaveBeenCalled();
   });
 
+  it('writes only what OpenStreetMap changed on a stand, so its curated max wingspan stays', async () => {
+    const standId = '1f806379-1929-4970-9539-73d4d4fae6c3';
+    const moved = { longitude: 8.787, latitude: 53.048 };
+    const parkingPositionsRepository = {
+      update: jest.fn().mockResolvedValue(undefined),
+    };
+    osmAirportData.retained.mockResolvedValue({
+      data: {
+        ...OSM_DATA,
+        parkingPositions: [
+          {
+            name: '06',
+            terminal: 'HT',
+            bridge: 'no',
+            stairs: 'unknown',
+            deicing: 'no',
+            gpu: 'unknown',
+            pca: 'unknown',
+            type: 'straight-in',
+            spotType: 'passenger',
+            assistance: 'none',
+            location: 'remote',
+            noiseSensitivity: 'no',
+            fuelingOptions: 'unknown',
+            coordinates: moved,
+          },
+        ],
+      },
+      pulledAt: '2026-08-30T10:00:00.000Z',
+    });
+    osmAirportData.snapshot.mockResolvedValue({
+      current: {
+        ...CURRENT,
+        terminals: [],
+        parkingPositions: [
+          {
+            name: '06',
+            terminal: 'HT',
+            location: 'gate',
+            coordinates: LOCATION,
+          },
+        ],
+      },
+      terminalIdByShortName: new Map([
+        ['HT', '25efac38-9878-4d05-8c76-946c92fd665c'],
+      ]),
+      parkingPositionIdByName: new Map([['06', standId]]),
+      runwayIdByDesignator: new Map(),
+      gateIdByName: new Map(),
+    });
+    handler = new PushAirportOsmDataHandler(
+      airportsRepository as never,
+      {} as never,
+      parkingPositionsRepository as never,
+      {} as never,
+      runwaysRepository as never,
+      osmAirportData as never,
+    );
+
+    const result = await handler.execute(
+      new PushAirportOsmDataCommand(AIRPORT_ID, ['parkingPosition:06']),
+    );
+
+    expect(result.totals.updated).toBe(1);
+    expect(parkingPositionsRepository.update).toHaveBeenCalledWith(standId, {
+      coordinates: moved,
+    });
+  });
+
   it('leaves the grade alone when every change is skipped', async () => {
     const result = await handler.execute(
       new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:09']),

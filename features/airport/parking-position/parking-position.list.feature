@@ -27,6 +27,7 @@ Feature: List parking positions at an airport
           "noiseSensitivityStartTime": null,
           "noiseSensitivityEndTime": null,
           "fuelingOptions": "truck",
+          "maxWingspan": null,
           "coordinates": "@coordinates"
         },
         {
@@ -49,6 +50,7 @@ Feature: List parking positions at an airport
           "noiseSensitivityStartTime": "21:00",
           "noiseSensitivityEndTime": "05:00",
           "fuelingOptions": "truck",
+          "maxWingspan": null,
           "coordinates": "@coordinates"
         },
         {
@@ -71,6 +73,7 @@ Feature: List parking positions at an airport
           "noiseSensitivityStartTime": null,
           "noiseSensitivityEndTime": null,
           "fuelingOptions": "hydrant",
+          "maxWingspan": null,
           "coordinates": "@coordinates"
         },
         {
@@ -93,6 +96,7 @@ Feature: List parking positions at an airport
           "noiseSensitivityStartTime": null,
           "noiseSensitivityEndTime": null,
           "fuelingOptions": "hydrant",
+          "maxWingspan": null,
           "coordinates": "@coordinates"
         }
       ]
@@ -125,6 +129,7 @@ Feature: List parking positions at an airport
           "noiseSensitivityStartTime": null,
           "noiseSensitivityEndTime": null,
           "fuelingOptions": "truck",
+          "maxWingspan": null,
           "coordinates": "@coordinates"
         },
         {
@@ -147,6 +152,7 @@ Feature: List parking positions at an airport
           "noiseSensitivityStartTime": "21:00",
           "noiseSensitivityEndTime": "05:00",
           "fuelingOptions": "truck",
+          "maxWingspan": null,
           "coordinates": "@coordinates"
         },
         {
@@ -169,6 +175,7 @@ Feature: List parking positions at an airport
           "noiseSensitivityStartTime": null,
           "noiseSensitivityEndTime": null,
           "fuelingOptions": "hydrant",
+          "maxWingspan": null,
           "coordinates": "@coordinates"
         },
         {
@@ -191,6 +198,7 @@ Feature: List parking positions at an airport
           "noiseSensitivityStartTime": null,
           "noiseSensitivityEndTime": null,
           "fuelingOptions": "hydrant",
+          "maxWingspan": null,
           "coordinates": "@coordinates"
         }
       ]
@@ -223,6 +231,7 @@ Feature: List parking positions at an airport
           "noiseSensitivityStartTime": null,
           "noiseSensitivityEndTime": null,
           "fuelingOptions": "truck",
+          "maxWingspan": null,
           "coordinates": "@coordinates"
         },
         {
@@ -245,6 +254,7 @@ Feature: List parking positions at an airport
           "noiseSensitivityStartTime": "21:00",
           "noiseSensitivityEndTime": "05:00",
           "fuelingOptions": "truck",
+          "maxWingspan": null,
           "coordinates": "@coordinates"
         },
         {
@@ -267,6 +277,7 @@ Feature: List parking positions at an airport
           "noiseSensitivityStartTime": null,
           "noiseSensitivityEndTime": null,
           "fuelingOptions": "hydrant",
+          "maxWingspan": null,
           "coordinates": "@coordinates"
         },
         {
@@ -289,6 +300,7 @@ Feature: List parking positions at an airport
           "noiseSensitivityStartTime": null,
           "noiseSensitivityEndTime": null,
           "fuelingOptions": "hydrant",
+          "maxWingspan": null,
           "coordinates": "@coordinates"
         }
       ]
@@ -333,6 +345,7 @@ Feature: List parking positions at an airport
           "noiseSensitivityStartTime": null,
           "noiseSensitivityEndTime": null,
           "fuelingOptions": "truck",
+          "maxWingspan": null,
           "coordinates": "@coordinates"
         },
         {
@@ -355,6 +368,7 @@ Feature: List parking positions at an airport
           "noiseSensitivityStartTime": "21:00",
           "noiseSensitivityEndTime": "05:00",
           "fuelingOptions": "truck",
+          "maxWingspan": null,
           "coordinates": "@coordinates"
         },
         {
@@ -377,6 +391,7 @@ Feature: List parking positions at an airport
           "noiseSensitivityStartTime": null,
           "noiseSensitivityEndTime": null,
           "fuelingOptions": "hydrant",
+          "maxWingspan": null,
           "coordinates": "@coordinates"
         },
         {
@@ -399,6 +414,7 @@ Feature: List parking positions at an airport
           "noiseSensitivityStartTime": null,
           "noiseSensitivityEndTime": null,
           "fuelingOptions": "hydrant",
+          "maxWingspan": null,
           "coordinates": "@coordinates"
         }
       ]

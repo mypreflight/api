@@ -1,12 +1,15 @@
 import { ApiProperty } from '@nestjs/swagger';
 import {
   IsEnum,
+  IsInt,
   IsMilitaryTime,
   IsNotEmpty,
   IsOptional,
   IsString,
   IsUUID,
+  Max,
   MaxLength,
+  Min,
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
@@ -247,6 +250,23 @@ export class ParkingPosition {
   })
   @IsEnum(FuelingOptions)
   fuelingOptions!: FuelingOptions;
+
+  @ApiProperty({
+    description:
+      'Largest wingspan of an aircraft the parking position takes, in whole metres',
+    example: 65,
+    required: false,
+    nullable: true,
+    default: null,
+    type: Number,
+    minimum: 1,
+    maximum: 100,
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(100)
+  maxWingspan?: number | null;
 
   @ApiProperty({
     description: 'Parking position coordinates',
