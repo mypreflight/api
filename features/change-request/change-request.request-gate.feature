@@ -36,6 +36,7 @@ Feature: Propose a change to a gate
           }
         },
         "status": "pending",
+        "source": "crew",
         "requestedBy": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe"
@@ -113,6 +114,7 @@ Feature: Propose a change to a gate
           "parkingPositionId": null
         },
         "status": "pending",
+        "source": "crew",
         "requestedBy": {
           "id": "725f5df2-0c78-4fe8-89a2-52566c89cf7f",
           "name": "Alan Doe"

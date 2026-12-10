@@ -31,6 +31,19 @@ Feature: Withdraw a change request I proposed
       }
       """
 
+  Scenario: As a cabin crew I cannot withdraw a change request GSX proposed
+    Given I am signed in as "cabin crew"
+    When I send a "DELETE" request to "/api/v1/user-data-change-request/b6f3506f-f99c-4060-ac25-690d9c330e3e"
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "statusCode": 403,
+        "error": "Forbidden",
+        "message": "Only the requester may withdraw this change request."
+      }
+      """
+
   Scenario: As a cabin crew I cannot withdraw my change request once it is accepted
     Given I am signed in as "cabin crew"
     When I send a "DELETE" request to "/api/v1/user-data-change-request/61c109eb-1d4c-41b5-b25c-a2be96984793"

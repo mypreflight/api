@@ -25,7 +25,7 @@ export class WithdrawChangeRequestHandler implements ICommandHandler<WithdrawCha
     if (!request) {
       throw new ChangeRequestNotFoundError();
     }
-    if (request.requestedBy.id !== userId) {
+    if (request.requestedBy?.id !== userId) {
       throw new NotChangeRequestOwnerError();
     }
 

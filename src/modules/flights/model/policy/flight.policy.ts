@@ -1,4 +1,5 @@
 import { FlightStatus } from '../flight.model';
+import { AirportType } from '../../../airports/model/airport.model';
 import { assertWithin, statusesWithin } from './lifecycle.policy';
 import {
   FixFuelReportedBeforeTakeoffError,
@@ -95,6 +96,31 @@ export function assertCanChangeArrivalParkingPosition(
     { from: FlightStatus.Created, until: FlightStatus.OnBlock },
     InvalidStatusToUpdateArrivalParkingPositionError,
   );
+}
+
+export function mayProposeParkingPositionFromGsx(
+  status: FlightStatus,
+  airportType: AirportType,
+  isDiversionDeclared: boolean,
+): boolean {
+  if (airportType === AirportType.Departure) {
+    return statusesWithin({
+      from: FlightStatus.CheckedIn,
+      until: FlightStatus.TaxiingOut,
+    }).includes(status);
+  }
+
+  if (airportType === AirportType.Destination) {
+    return (
+      !isDiversionDeclared &&
+      statusesWithin({
+        from: FlightStatus.OnBlock,
+        until: FlightStatus.Closed,
+      }).includes(status)
+    );
+  }
+
+  return false;
 }
 
 export function assertCanReportFixFuel(

@@ -12,6 +12,7 @@ import { RequestGateChangeAction } from './infra/http/action/gate/request-gate-c
 import { RequestTerminalChangeAction } from './infra/http/action/terminal/request-terminal-change.action';
 import { RequestRunwayChangeAction } from './infra/http/action/runway/request-runway-change.action';
 import { SubmitChangeRequestHandler } from './application/command/submit-change-request.command';
+import { ProposeChangeFromGsxHandler } from './application/command/propose-change-from-gsx.command';
 import { AcceptChangeRequestHandler } from './application/command/accept-change-request.command';
 import { RejectChangeRequestHandler } from './application/command/reject-change-request.command';
 import { WithdrawChangeRequestHandler } from './application/command/withdraw-change-request.command';
@@ -50,6 +51,7 @@ import { WithdrawChangeRequestAction } from './infra/http/action/mine/withdraw-c
     RunwayChangeRequestTarget,
     ChangeRequestTargets,
     SubmitChangeRequestHandler,
+    ProposeChangeFromGsxHandler,
     AcceptChangeRequestHandler,
     RejectChangeRequestHandler,
     WithdrawChangeRequestHandler,

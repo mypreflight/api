@@ -8,3 +8,10 @@ export function assertCanDecideChangeRequest(
     throw new ChangeRequestNotPendingError();
   }
 }
+
+export function gsxMayPropose(
+  field: string,
+  earlierGsxChanges: readonly object[],
+): boolean {
+  return earlierGsxChanges.every((changes) => !(field in changes));
+}

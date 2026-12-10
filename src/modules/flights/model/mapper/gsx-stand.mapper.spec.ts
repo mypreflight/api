@@ -1,4 +1,7 @@
-import { standNamesFromGsxParking } from './gsx-stand.mapper';
+import {
+  standAttributesFromGsx,
+  standNamesFromGsxParking,
+} from './gsx-stand.mapper';
 
 describe('standNamesFromGsxParking', () => {
   it.each([
@@ -14,5 +17,37 @@ describe('standNamesFromGsxParking', () => {
     ['', []],
   ])('reads %p as %p', (parking, names) => {
     expect(standNamesFromGsxParking(parking)).toEqual(names);
+  });
+});
+
+describe('standAttributesFromGsx', () => {
+  it('reads the wingspan, jet bridge and hydrant GSX lists', () => {
+    expect(
+      standAttributesFromGsx([
+        'Gate Heavy',
+        'SafeDockTS24',
+        'jetway',
+        'underground fuel',
+        'no stairs',
+        'no bus',
+        'max wingspan 82m',
+      ]),
+    ).toEqual({ maxWingspan: 82, bridge: 'yes', fuelingOptions: 'hydrant' });
+  });
+
+  it.each([
+    ['max wingspan 36.9m', { maxWingspan: 36 }],
+    ['Max Wingspan 24 m', { maxWingspan: 24 }],
+    ['max wingspan 0m', {}],
+    ['max wingspan 120m', {}],
+    ['max wingspan', {}],
+  ])('reads %p as %p', (property, attributes) => {
+    expect(standAttributesFromGsx([property])).toEqual(attributes);
+  });
+
+  it('takes what GSX does not list as silence', () => {
+    expect(
+      standAttributesFromGsx(['no jetway', 'no stairs', 'fuel truck']),
+    ).toEqual({});
   });
 });

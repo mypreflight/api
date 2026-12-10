@@ -1,6 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import {
   ChangeRequestResource,
+  ChangeRequestSource,
   ChangeRequestStatus,
 } from 'prisma/client/client';
 import { AirportValues } from './airport-change.model';
@@ -9,7 +10,7 @@ import { GateValues } from './gate-change.model';
 import { TerminalValues } from './terminal-change.model';
 import { RunwayValues } from './runway-change.model';
 
-export { ChangeRequestResource, ChangeRequestStatus };
+export { ChangeRequestResource, ChangeRequestSource, ChangeRequestStatus };
 
 type EveryResource<T extends Record<ChangeRequestResource, object>> = T;
 
@@ -181,10 +182,20 @@ export class ChangeRequest {
   status!: ChangeRequestStatus;
 
   @ApiProperty({
-    description: 'Cabin crew member who proposed the change.',
-    type: ChangeRequestParticipant,
+    description:
+      '`crew` when a cabin crew member proposed the change; `gsx` when GSX reported it for the stand an aircraft parked at, with nobody as its requester.',
+    example: ChangeRequestSource.crew,
+    enum: ChangeRequestSource,
   })
-  requestedBy!: ChangeRequestParticipant;
+  source!: ChangeRequestSource;
+
+  @ApiProperty({
+    description:
+      'Cabin crew member who proposed the change. `null` when GSX proposed it.',
+    type: ChangeRequestParticipant,
+    nullable: true,
+  })
+  requestedBy!: ChangeRequestParticipant | null;
 
   @ApiProperty({
     description:

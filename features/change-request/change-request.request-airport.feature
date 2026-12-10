@@ -36,6 +36,7 @@ Feature: Propose a change to an airport
           }
         },
         "status": "pending",
+        "source": "crew",
         "requestedBy": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe"
@@ -121,6 +122,7 @@ Feature: Propose a change to an airport
           "cityId": "6ef8953e-7c45-417a-b850-7e3c53de54cd"
         },
         "status": "pending",
+        "source": "crew",
         "requestedBy": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe"
@@ -170,6 +172,7 @@ Feature: Propose a change to an airport
           "continent": "asia"
         },
         "status": "pending",
+        "source": "crew",
         "requestedBy": {
           "id": "725f5df2-0c78-4fe8-89a2-52566c89cf7f",
           "name": "Alan Doe"
@@ -284,6 +287,7 @@ Feature: Propose a change to an airport
           "shape": null
         },
         "status": "pending",
+        "source": "crew",
         "requestedBy": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe"

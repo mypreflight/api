@@ -6,7 +6,9 @@ import {
   assertCanReportFixFuel,
   mayFillArrivalParkingPositionFromGsx,
   mayFillDepartureParkingPositionFromGsx,
+  mayProposeParkingPositionFromGsx,
 } from './flight.policy';
+import { AirportType } from '../../../airports/model/airport.model';
 import {
   FixFuelReportedBeforeTakeoffError,
   InvalidStatusToAssignPlannedRunwaysError,
@@ -85,6 +87,43 @@ describe('flight policy', () => {
         open.includes(status),
       );
       expect(mayFillArrivalParkingPositionFromGsx(status, true)).toBe(false);
+    },
+  );
+
+  it.each(LIFECYCLE)(
+    'lets GSX propose stand data only while the aircraft stands parked, here %s',
+    (status) => {
+      const atDeparture = [
+        FlightStatus.CheckedIn,
+        FlightStatus.BoardingStarted,
+        FlightStatus.BoardingFinished,
+      ];
+      const atDestination = [
+        FlightStatus.OnBlock,
+        FlightStatus.OffboardingStarted,
+        FlightStatus.OffboardingFinished,
+      ];
+
+      expect(
+        mayProposeParkingPositionFromGsx(status, AirportType.Departure, false),
+      ).toBe(atDeparture.includes(status));
+      expect(
+        mayProposeParkingPositionFromGsx(
+          status,
+          AirportType.Destination,
+          false,
+        ),
+      ).toBe(atDestination.includes(status));
+      expect(
+        mayProposeParkingPositionFromGsx(status, AirportType.Destination, true),
+      ).toBe(false);
+      expect(
+        mayProposeParkingPositionFromGsx(
+          status,
+          AirportType.DestinationAlternate,
+          false,
+        ),
+      ).toBe(false);
     },
   );
 

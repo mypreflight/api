@@ -745,6 +745,26 @@ describe('Flight', () => {
       expect(flight.getUncommittedEvents()).toHaveLength(0);
     });
 
+    it('stands parked at the departure airport until off-block and at the destination from on-block', () => {
+      expect(
+        flightIn(FlightStatus.BoardingFinished).isParkedAt(
+          FIXTURE_DEPARTURE_ID,
+        ),
+      ).toBe(true);
+      expect(
+        flightIn(FlightStatus.TaxiingOut).isParkedAt(FIXTURE_DEPARTURE_ID),
+      ).toBe(false);
+      expect(
+        flightIn(FlightStatus.TaxiingIn).isParkedAt(FIXTURE_DESTINATION_ID),
+      ).toBe(false);
+      expect(
+        flightIn(FlightStatus.OnBlock).isParkedAt(FIXTURE_DESTINATION_ID),
+      ).toBe(true);
+      expect(
+        flightIn(FlightStatus.OnBlock).isParkedAt(FIXTURE_DEPARTURE_ID),
+      ).toBe(false);
+    });
+
     it('fills the departure stand of a flight back to its own airport before it leaves', () => {
       const flight = flightIn(FlightStatus.CheckedIn, {
         airports: [

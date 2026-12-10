@@ -1,5 +1,6 @@
 import {
   ChangeRequestResource,
+  ChangeRequestSource,
   ChangeRequestStatus,
   Prisma,
 } from '../../client/client';
@@ -212,6 +213,16 @@ export async function loadChangeRequests(
         status: ChangeRequestStatus.pending,
         requestedById: USER_IDS.alan,
         createdAt: new Date('2026-09-14T08:00:00.000Z'),
+      },
+      {
+        id: 'b6f3506f-f99c-4060-ac25-690d9c330e3e',
+        resource: ChangeRequestResource.parkingPosition,
+        targetId: PARKING_POSITION_IDS.frankfurt445,
+        payload: { maxWingspan: 36 },
+        status: ChangeRequestStatus.pending,
+        source: ChangeRequestSource.gsx,
+        requestedById: null,
+        createdAt: new Date('2026-09-15T08:00:00.000Z'),
       },
     ],
   });

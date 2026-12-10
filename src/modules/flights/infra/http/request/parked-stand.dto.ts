@@ -1,5 +1,16 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, Length, Matches } from 'class-validator';
+import {
+  ArrayMaxSize,
+  IsArray,
+  IsOptional,
+  IsString,
+  Length,
+  Matches,
+  ValidateNested,
+} from 'class-validator';
+import { Type } from 'class-transformer';
+import { Coordinates } from '../../../../airports/model/airport.model';
+import { ParkedStandReport } from '../../../model/gsx-stand.model';
 
 export class ReportParkedStandDto {
   @ApiProperty({
@@ -18,4 +29,48 @@ export class ReportParkedStandDto {
   @IsString()
   @Length(1, 128)
   parking!: string;
+
+  @ApiProperty({
+    description:
+      'What GSX says about the stand, as it lists it. `max wingspan 82m`, `jetway` and `underground fuel` are read; everything else is ignored.',
+    example: [
+      'Gate Heavy',
+      'SafeDockTS24',
+      'jetway',
+      'underground fuel',
+      'no stairs',
+      'no bus',
+      'max wingspan 82m',
+    ],
+    required: false,
+    type: [String],
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(32)
+  @IsString({ each: true })
+  @Length(1, 64, { each: true })
+  gateProperties?: string[];
+
+  @ApiProperty({
+    description:
+      'Where the simulator has the aircraft when GSX names the stand',
+    type: Coordinates,
+    required: false,
+  })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => Coordinates)
+  position?: Coordinates;
+}
+
+export function toParkedStandReport(
+  body: ReportParkedStandDto,
+): ParkedStandReport {
+  return {
+    airportIcaoCode: body.airport,
+    parking: body.parking,
+    gateProperties: body.gateProperties ?? [],
+    position: body.position ?? null,
+  };
 }
