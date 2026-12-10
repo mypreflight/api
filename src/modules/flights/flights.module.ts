@@ -43,6 +43,7 @@ import { MarkFlightAsReadyAction } from './infra/http/action/lifecycle/mark-flig
 import { CheckInPilotAction } from './infra/http/action/lifecycle/check-in-pilot.action';
 import { StartBoardingAction } from './infra/http/action/lifecycle/start-boarding.action';
 import { ReportGroundHandlingAction } from './infra/http/action/lifecycle/report-ground-handling.action';
+import { ReportTurnaroundServiceAction } from './infra/http/action/lifecycle/report-turnaround-service.action';
 import { FinishBoardingAction } from './infra/http/action/lifecycle/finish-boarding.action';
 import { ReportOffBlockAction } from './infra/http/action/lifecycle/report-off-block.action';
 import { ReportTakeoffAction } from './infra/http/action/lifecycle/report-takeoff.action';
@@ -87,6 +88,7 @@ import { GetFlightCancellationAction } from './infra/http/action/cancellation/ge
 import { CheckInPilotForFlightHandler } from './application/command/check-in-pilot.command';
 import { StartBoardingHandler } from './application/command/start-boarding.command';
 import { ReportGroundHandlingHandler } from './application/command/report-ground-handling.command';
+import { ReportTurnaroundServiceHandler } from './application/command/report-turnaround-service.command';
 import { ReportTransponderStatusHandler } from './application/command/report-transponder-status.command';
 import { FinishBoardingHandler } from './application/command/finish-boarding.command';
 import { ReportOffBlockHandler } from './application/command/report-off-block.command';
@@ -186,6 +188,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     CheckInPilotAction,
     StartBoardingAction,
     ReportGroundHandlingAction,
+    ReportTurnaroundServiceAction,
     FinishBoardingAction,
     ReportOffBlockAction,
     ReportTakeoffAction,
@@ -254,6 +257,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     CheckInPilotForFlightHandler,
     StartBoardingHandler,
     ReportGroundHandlingHandler,
+    ReportTurnaroundServiceHandler,
     ReportTransponderStatusHandler,
     FinishBoardingHandler,
     ReportOffBlockHandler,

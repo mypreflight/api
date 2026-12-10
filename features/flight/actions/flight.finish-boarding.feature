@@ -272,6 +272,126 @@ Feature: Finish flight boarding
           "createdAt": "2026-01-01T12:00:00.000Z"
         },
         {
+          "id": "ff008362-7f9c-43ae-af90-fd461074cd93",
+          "scope": "user",
+          "type": "flight.turnaround-service-changed",
+          "payload": {
+            "service": "jetway",
+            "state": "requested",
+            "operator": null
+          },
+          "actor": {
+            "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
+            "name": "Rick Doe"
+          },
+          "createdAt": "2026-01-01T12:10:00.000Z"
+        },
+        {
+          "id": "07fa001b-8188-4b61-8e3b-97432fba45e9",
+          "scope": "user",
+          "type": "flight.turnaround-service-changed",
+          "payload": {
+            "service": "jetway",
+            "state": "completed",
+            "operator": null
+          },
+          "actor": {
+            "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
+            "name": "Rick Doe"
+          },
+          "createdAt": "2026-01-01T12:12:00.000Z"
+        },
+        {
+          "id": "1c6c85b7-f13f-477d-b224-f0385abf324b",
+          "scope": "user",
+          "type": "flight.turnaround-service-changed",
+          "payload": {
+            "service": "refueling",
+            "state": "requested",
+            "operator": "World Fuel Services"
+          },
+          "actor": {
+            "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
+            "name": "Rick Doe"
+          },
+          "createdAt": "2026-01-01T12:15:00.000Z"
+        },
+        {
+          "id": "3761f4c3-db19-4f59-bc46-a7cd9a56633b",
+          "scope": "user",
+          "type": "flight.turnaround-service-changed",
+          "payload": {
+            "service": "catering",
+            "state": "requested",
+            "operator": "Gate Gourmet"
+          },
+          "actor": {
+            "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
+            "name": "Rick Doe"
+          },
+          "createdAt": "2026-01-01T12:16:00.000Z"
+        },
+        {
+          "id": "ec377e96-07a6-4866-a2b6-3b591095168d",
+          "scope": "user",
+          "type": "flight.turnaround-service-changed",
+          "payload": {
+            "service": "refueling",
+            "state": "performing",
+            "operator": "World Fuel Services"
+          },
+          "actor": {
+            "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
+            "name": "Rick Doe"
+          },
+          "createdAt": "2026-01-01T12:18:00.000Z"
+        },
+        {
+          "id": "27c1af76-a8ca-4ee7-9479-929f911a3974",
+          "scope": "user",
+          "type": "flight.turnaround-service-changed",
+          "payload": {
+            "service": "catering",
+            "state": "performing",
+            "operator": "Gate Gourmet"
+          },
+          "actor": {
+            "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
+            "name": "Rick Doe"
+          },
+          "createdAt": "2026-01-01T12:20:00.000Z"
+        },
+        {
+          "id": "448d98f8-8674-40fa-9c04-c886c4f90475",
+          "scope": "user",
+          "type": "flight.turnaround-service-changed",
+          "payload": {
+            "service": "catering",
+            "state": "completed",
+            "operator": "Gate Gourmet"
+          },
+          "actor": {
+            "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
+            "name": "Rick Doe"
+          },
+          "createdAt": "2026-01-01T12:34:00.000Z"
+        },
+        {
+          "id": "c8e37582-afb0-4432-bb53-5c41d979c7b2",
+          "scope": "user",
+          "type": "flight.turnaround-service-changed",
+          "payload": {
+            "service": "refueling",
+            "state": "completed",
+            "operator": "World Fuel Services"
+          },
+          "actor": {
+            "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
+            "name": "Rick Doe"
+          },
+          "createdAt": "2026-01-01T12:36:00.000Z"
+        },
+        {
           "id": "9762e7f2-5cb6-48a1-bee2-077c6ed4452c",
           "scope": "user",
           "type": "flight.boarding-started",

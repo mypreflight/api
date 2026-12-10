@@ -7,7 +7,11 @@ import {
 import { FlightEventScope, Prisma } from '../../client/client';
 import { AirportType } from '../../../src/modules/airports/model/airport.model';
 import { seedLoadsheets } from './loadsheet.seed';
-import { FlightEventType } from '../../../src/core/domain/events/dto/flight.events';
+import {
+  FlightEventType,
+  TurnaroundService,
+  TurnaroundServiceState,
+} from '../../../src/core/domain/events/dto/flight.events';
 import {
   DiversionReason,
   DiversionReporterRole,
@@ -1278,6 +1282,118 @@ async function loadAAL4909(tx: Prisma.TransactionClient): Promise<void> {
         type: FlightEventType.PilotCheckedIn,
         scope: FlightEventScope.user,
         createdAt: new Date('2026-01-01 12:00'),
+      },
+      {
+        id: 'ff008362-7f9c-43ae-af90-fd461074cd93',
+        // Rick Doe, Cabin Crew
+        actorId: 'fcf6f4bc-290d-43a9-843c-409cd47e143d',
+        flightId: flight.id,
+        type: FlightEventType.TurnaroundServiceWasChanged,
+        scope: FlightEventScope.user,
+        payload: {
+          service: TurnaroundService.Jetway,
+          state: TurnaroundServiceState.Requested,
+          operator: null,
+        },
+        createdAt: new Date('2026-01-01 12:10'),
+      },
+      {
+        id: '07fa001b-8188-4b61-8e3b-97432fba45e9',
+        // Rick Doe, Cabin Crew
+        actorId: 'fcf6f4bc-290d-43a9-843c-409cd47e143d',
+        flightId: flight.id,
+        type: FlightEventType.TurnaroundServiceWasChanged,
+        scope: FlightEventScope.user,
+        payload: {
+          service: TurnaroundService.Jetway,
+          state: TurnaroundServiceState.Completed,
+          operator: null,
+        },
+        createdAt: new Date('2026-01-01 12:12'),
+      },
+      {
+        id: '1c6c85b7-f13f-477d-b224-f0385abf324b',
+        // Rick Doe, Cabin Crew
+        actorId: 'fcf6f4bc-290d-43a9-843c-409cd47e143d',
+        flightId: flight.id,
+        type: FlightEventType.TurnaroundServiceWasChanged,
+        scope: FlightEventScope.user,
+        payload: {
+          service: TurnaroundService.Refueling,
+          state: TurnaroundServiceState.Requested,
+          operator: 'World Fuel Services',
+        },
+        createdAt: new Date('2026-01-01 12:15'),
+      },
+      {
+        id: '3761f4c3-db19-4f59-bc46-a7cd9a56633b',
+        // Rick Doe, Cabin Crew
+        actorId: 'fcf6f4bc-290d-43a9-843c-409cd47e143d',
+        flightId: flight.id,
+        type: FlightEventType.TurnaroundServiceWasChanged,
+        scope: FlightEventScope.user,
+        payload: {
+          service: TurnaroundService.Catering,
+          state: TurnaroundServiceState.Requested,
+          operator: 'Gate Gourmet',
+        },
+        createdAt: new Date('2026-01-01 12:16'),
+      },
+      {
+        id: 'ec377e96-07a6-4866-a2b6-3b591095168d',
+        // Rick Doe, Cabin Crew
+        actorId: 'fcf6f4bc-290d-43a9-843c-409cd47e143d',
+        flightId: flight.id,
+        type: FlightEventType.TurnaroundServiceWasChanged,
+        scope: FlightEventScope.user,
+        payload: {
+          service: TurnaroundService.Refueling,
+          state: TurnaroundServiceState.Performing,
+          operator: 'World Fuel Services',
+        },
+        createdAt: new Date('2026-01-01 12:18'),
+      },
+      {
+        id: '27c1af76-a8ca-4ee7-9479-929f911a3974',
+        // Rick Doe, Cabin Crew
+        actorId: 'fcf6f4bc-290d-43a9-843c-409cd47e143d',
+        flightId: flight.id,
+        type: FlightEventType.TurnaroundServiceWasChanged,
+        scope: FlightEventScope.user,
+        payload: {
+          service: TurnaroundService.Catering,
+          state: TurnaroundServiceState.Performing,
+          operator: 'Gate Gourmet',
+        },
+        createdAt: new Date('2026-01-01 12:20'),
+      },
+      {
+        id: '448d98f8-8674-40fa-9c04-c886c4f90475',
+        // Rick Doe, Cabin Crew
+        actorId: 'fcf6f4bc-290d-43a9-843c-409cd47e143d',
+        flightId: flight.id,
+        type: FlightEventType.TurnaroundServiceWasChanged,
+        scope: FlightEventScope.user,
+        payload: {
+          service: TurnaroundService.Catering,
+          state: TurnaroundServiceState.Completed,
+          operator: 'Gate Gourmet',
+        },
+        createdAt: new Date('2026-01-01 12:34'),
+      },
+      {
+        id: 'c8e37582-afb0-4432-bb53-5c41d979c7b2',
+        // Rick Doe, Cabin Crew
+        actorId: 'fcf6f4bc-290d-43a9-843c-409cd47e143d',
+        flightId: flight.id,
+        type: FlightEventType.TurnaroundServiceWasChanged,
+        scope: FlightEventScope.user,
+        payload: {
+          service: TurnaroundService.Refueling,
+          state: TurnaroundServiceState.Completed,
+          operator: 'World Fuel Services',
+        },
+        createdAt: new Date('2026-01-01 12:36'),
       },
       {
         id: '9762e7f2-5cb6-48a1-bee2-077c6ed4452c',

@@ -9,6 +9,7 @@ import {
   GsxSourceRequiresTransponderError,
   InvalidStatusToReportBoardingProgressError,
   InvalidStatusToReportDeboardingProgressError,
+  InvalidStatusToReportTurnaroundServiceError,
 } from '../error/flight.error';
 
 const REPORTABLE: Record<
@@ -23,6 +24,11 @@ const REPORTABLE: Record<
     window: { from: FlightStatus.OnBlock, until: FlightStatus.Closed },
     error: InvalidStatusToReportDeboardingProgressError,
   },
+};
+
+const TURNAROUND_SERVICE_WINDOW: StatusWindow = {
+  from: FlightStatus.CheckedIn,
+  until: FlightStatus.Closed,
 };
 
 export function assertCanAutomateWithGsx(armed: boolean): void {
@@ -47,4 +53,19 @@ export function assertCanReportGroundHandling(
   }
 
   assertWithin(status, REPORTABLE[service].window, REPORTABLE[service].error);
+}
+
+export function assertCanReportTurnaroundService(
+  status: FlightStatus,
+  isCaptain: boolean,
+): void {
+  if (!isCaptain) {
+    throw new GroundHandlingReportableByCaptainOnlyError();
+  }
+
+  assertWithin(
+    status,
+    TURNAROUND_SERVICE_WINDOW,
+    InvalidStatusToReportTurnaroundServiceError,
+  );
 }

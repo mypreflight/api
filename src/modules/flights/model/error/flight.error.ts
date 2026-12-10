@@ -291,6 +291,14 @@ export class InvalidStatusToReportDeboardingProgressError extends UnprocessableE
   }
 }
 
+export class InvalidStatusToReportTurnaroundServiceError extends UnprocessableError {
+  constructor() {
+    super(
+      'Cannot report a turnaround service for flight, because flight is not between check-in and closing.',
+    );
+  }
+}
+
 export class TransponderStatusReportableByCaptainOnlyError extends ForbiddenError {
   constructor() {
     super("Only the flight's captain can report its Transponder status.");

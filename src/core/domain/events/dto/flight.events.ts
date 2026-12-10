@@ -13,6 +13,26 @@ export enum GroundServiceSource {
   Gsx = 'gsx',
 }
 
+export enum TurnaroundService {
+  Refueling = 'refueling',
+  Catering = 'catering',
+  Jetway = 'jetway',
+  Stairs = 'stairs',
+  Gpu = 'gpu',
+  Deicing = 'deicing',
+  Water = 'water',
+  Lavatory = 'lavatory',
+  Cleaning = 'cleaning',
+  Pushback = 'pushback',
+}
+
+export enum TurnaroundServiceState {
+  Requested = 'requested',
+  Performing = 'performing',
+  Completed = 'completed',
+  Bypassed = 'bypassed',
+}
+
 export enum FlightEventType {
   FlightWasCreated = 'flight.created',
   PlanAirportsWereCreated = 'flight.plan-airports-created',
@@ -34,6 +54,7 @@ export enum FlightEventType {
   OnBlockWasReported = 'flight.on-block-reported',
   OffboardingWasStarted = 'flight.offboarding-started',
   OffboardingWasFinished = 'flight.offboarding-finished',
+  TurnaroundServiceWasChanged = 'flight.turnaround-service-changed',
   FlightWasClosed = 'flight.closed',
   FlightWasCancelled = 'flight.cancelled',
   ReplacementFlightWasScheduled = 'flight.replacement-scheduled',
@@ -107,6 +128,14 @@ export type ArrivalReportedEventPayload = FlightEventPayload & {
 
 export type GroundServiceEventPayload = FlightEventPayload & {
   payload: { source: GroundServiceSource };
+};
+
+export type TurnaroundServiceEventPayload = FlightEventPayload & {
+  payload: {
+    service: TurnaroundService;
+    state: TurnaroundServiceState;
+    operator: string | null;
+  };
 };
 
 export type PlannedRunwayDesignator = {
@@ -212,6 +241,10 @@ export class OffboardingWasStartedEvent extends FlightLifecycleEvent<GroundServi
 
 export class OffboardingWasFinishedEvent extends FlightLifecycleEvent<GroundServiceEventPayload> {
   static readonly name = FlightEventType.OffboardingWasFinished;
+}
+
+export class TurnaroundServiceWasChangedEvent extends FlightLifecycleEvent<TurnaroundServiceEventPayload> {
+  static readonly name = FlightEventType.TurnaroundServiceWasChanged;
 }
 
 export class FlightWasClosedEvent extends FlightLifecycleEvent<FlightClosedEventPayload> {
