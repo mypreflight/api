@@ -24,6 +24,7 @@ Feature: List the change requests I proposed
             "lightingType": "ALS"
           },
           "status": "pending",
+          "source": "crew",
           "requestedBy": {
             "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
             "name": "Rick Doe"
@@ -50,6 +51,7 @@ Feature: List the change requests I proposed
             "operatorCodes": ["BAW", "AFR", "KLM"]
           },
           "status": "rejected",
+          "source": "crew",
           "requestedBy": {
             "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
             "name": "Rick Doe"
@@ -79,6 +81,7 @@ Feature: List the change requests I proposed
             "parkingPositionId": "77646d11-415c-4090-bc2b-e85cd1814b64"
           },
           "status": "pending",
+          "source": "crew",
           "requestedBy": {
             "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
             "name": "Rick Doe"
@@ -105,6 +108,7 @@ Feature: List the change requests I proposed
             "location": "remote"
           },
           "status": "rejected",
+          "source": "crew",
           "requestedBy": {
             "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
             "name": "Rick Doe"
@@ -138,6 +142,7 @@ Feature: List the change requests I proposed
             }
           },
           "status": "pending",
+          "source": "crew",
           "requestedBy": {
             "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
             "name": "Rick Doe"
@@ -181,6 +186,7 @@ Feature: List the change requests I proposed
             ]
           },
           "status": "pending",
+          "source": "crew",
           "requestedBy": {
             "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
             "name": "Rick Doe"
@@ -211,6 +217,7 @@ Feature: List the change requests I proposed
             }
           },
           "status": "pending",
+          "source": "crew",
           "requestedBy": {
             "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
             "name": "Rick Doe"
@@ -237,6 +244,7 @@ Feature: List the change requests I proposed
             "name": "Gander International"
           },
           "status": "withdrawn",
+          "source": "crew",
           "requestedBy": {
             "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
             "name": "Rick Doe"
@@ -263,6 +271,7 @@ Feature: List the change requests I proposed
             "timezone": "Europe/Berlin"
           },
           "status": "accepted",
+          "source": "crew",
           "requestedBy": {
             "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
             "name": "Rick Doe"
@@ -302,6 +311,7 @@ Feature: List the change requests I proposed
             "lightingType": "ALS"
           },
           "status": "pending",
+          "source": "crew",
           "requestedBy": {
             "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
             "name": "Rick Doe"
@@ -328,6 +338,7 @@ Feature: List the change requests I proposed
             "parkingPositionId": "77646d11-415c-4090-bc2b-e85cd1814b64"
           },
           "status": "pending",
+          "source": "crew",
           "requestedBy": {
             "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
             "name": "Rick Doe"
@@ -358,6 +369,7 @@ Feature: List the change requests I proposed
             }
           },
           "status": "pending",
+          "source": "crew",
           "requestedBy": {
             "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
             "name": "Rick Doe"
@@ -401,6 +413,7 @@ Feature: List the change requests I proposed
             ]
           },
           "status": "pending",
+          "source": "crew",
           "requestedBy": {
             "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
             "name": "Rick Doe"
@@ -431,6 +444,7 @@ Feature: List the change requests I proposed
             }
           },
           "status": "pending",
+          "source": "crew",
           "requestedBy": {
             "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
             "name": "Rick Doe"
@@ -467,6 +481,7 @@ Feature: List the change requests I proposed
             "continent": "europe"
           },
           "status": "rejected",
+          "source": "crew",
           "requestedBy": {
             "id": "725f5df2-0c78-4fe8-89a2-52566c89cf7f",
             "name": "Alan Doe"

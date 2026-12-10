@@ -49,7 +49,7 @@ export class AcceptChangeRequestHandler implements ICommandHandler<AcceptChangeR
       resource: request.resource,
       targetId: request.targetId,
       status: ChangeRequestStatus.accepted,
-      requestedById: request.requestedBy.id,
+      requestedById: request.requestedBy?.id ?? null,
       decidedById,
     });
     this.domainEvents.emit(event);

@@ -65,6 +65,7 @@ import {
   assertCanChangeServiceType,
   mayFillArrivalParkingPositionFromGsx,
   mayFillDepartureParkingPositionFromGsx,
+  mayProposeParkingPositionFromGsx,
 } from '../policy/flight.policy';
 import {
   assertCanPredict,
@@ -428,6 +429,20 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
 
     this.state.arrivalParkingPositionId = parkingPositionId;
     this.apply(new ArrivalParkingPositionWasChangedEvent(this.eventFor(actor)));
+  }
+
+  isParkedAt(airportId: string): boolean {
+    const { status, isDiversionDeclared } = this.state;
+
+    return this.state.airports.some(
+      (airport) =>
+        airport.id === airportId &&
+        mayProposeParkingPositionFromGsx(
+          status,
+          airport.type,
+          isDiversionDeclared,
+        ),
+    );
   }
 
   awaitsParkingPositionFromGsx(airportId: string): boolean {

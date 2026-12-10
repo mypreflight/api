@@ -24,6 +24,7 @@ Feature: Accept a change request
           "cityId": "5a2e8c17-9b64-4d3f-8e71-2c6a9f4b1d83"
         },
         "status": "accepted",
+        "source": "crew",
         "requestedBy": {
           "id": "725f5df2-0c78-4fe8-89a2-52566c89cf7f",
           "name": "Alan Doe"
@@ -120,6 +121,7 @@ Feature: Accept a change request
           ]
         },
         "status": "accepted",
+        "source": "crew",
         "requestedBy": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe"
@@ -254,6 +256,7 @@ Feature: Accept a change request
           }
         },
         "status": "accepted",
+        "source": "crew",
         "requestedBy": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe"
@@ -345,6 +348,7 @@ Feature: Accept a change request
           "name": "Lotnisko Chopina"
         },
         "status": "accepted",
+        "source": "crew",
         "requestedBy": {
           "id": "725f5df2-0c78-4fe8-89a2-52566c89cf7f",
           "name": "Alan Doe"
@@ -418,6 +422,7 @@ Feature: Accept a change request
           "terminalId": "26106c8a-aaee-4b84-bb6c-b5af3389e22f"
         },
         "status": "accepted",
+        "source": "crew",
         "requestedBy": {
           "id": "725f5df2-0c78-4fe8-89a2-52566c89cf7f",
           "name": "Alan Doe"
@@ -478,6 +483,80 @@ Feature: Accept a change request
       """
     And I set database to initial state
 
+  Scenario: As an operations I can accept a change request GSX proposed, applying its wingspan
+    Given I am signed in as "operations"
+    When I send a "POST" request to "/api/v1/user-data-change-request/b6f3506f-f99c-4060-ac25-690d9c330e3e/accept"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      {
+        "id": "b6f3506f-f99c-4060-ac25-690d9c330e3e",
+        "resource": "parkingPosition",
+        "targetId": "77646d11-415c-4090-bc2b-e85cd1814b64",
+        "target": {
+          "label": "445",
+          "airport": {
+            "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+            "icaoCode": "EDDF",
+            "iataCode": "FRA",
+            "name": "Frankfurt Rhein/Main"
+          }
+        },
+        "changes": {
+          "maxWingspan": 36
+        },
+        "status": "accepted",
+        "source": "gsx",
+        "requestedBy": null,
+        "decidedBy": {
+          "id": "721ab705-8608-4386-86b4-2f391a3655a7",
+          "name": "Alice Doe"
+        },
+        "rejectionReason": null,
+        "decidedAt": "@date('within 1 minute from now')",
+        "createdAt": "2026-09-15T08:00:00.000Z",
+        "fields": [
+          {
+            "field": "maxWingspan",
+            "current": 36,
+            "proposed": 36
+          }
+        ]
+      }
+      """
+    When I send a "GET" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a/parking-position/77646d11-415c-4090-bc2b-e85cd1814b64"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      {
+        "id": "77646d11-415c-4090-bc2b-e85cd1814b64",
+        "airportId": "f35c094a-bec5-4803-be32-bd80a14b441a",
+        "terminalId": "d7fd7a84-1589-4a4f-9072-a9773f66e2b5",
+        "name": "445",
+        "bridge": "no",
+        "stairs": "with-bus-transport",
+        "deicing": "no",
+        "deicingDescription": null,
+        "gpu": "standalone",
+        "pca": "no",
+        "type": "angled",
+        "spotType": "passenger",
+        "assistance": "marshaller",
+        "location": "remote",
+        "noiseSensitivity": "no",
+        "noiseSensitivityText": null,
+        "noiseSensitivityStartTime": null,
+        "noiseSensitivityEndTime": null,
+        "fuelingOptions": "truck",
+        "maxWingspan": 36,
+        "coordinates": {
+          "latitude": 50.047,
+          "longitude": 8.5735
+        }
+      }
+      """
+    And I set database to initial state
+
   Scenario: As an operations I can accept a gate change request, applying its parking position
     Given I am signed in as "operations"
     When I send a "POST" request to "/api/v1/user-data-change-request/a39dfa76-d9ed-4b1c-8767-767f5a27c634/accept"
@@ -501,6 +580,7 @@ Feature: Accept a change request
           "parkingPositionId": "77646d11-415c-4090-bc2b-e85cd1814b64"
         },
         "status": "accepted",
+        "source": "crew",
         "requestedBy": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe"
@@ -577,6 +657,7 @@ Feature: Accept a change request
           "parkingPositionId": "77646d11-415c-4090-bc2b-e85cd1814b64"
         },
         "status": "pending",
+        "source": "crew",
         "requestedBy": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe"
@@ -650,6 +731,7 @@ Feature: Accept a change request
           "terminalId": "26106c8a-aaee-4b84-bb6c-b5af3389e22f"
         },
         "status": "pending",
+        "source": "crew",
         "requestedBy": {
           "id": "725f5df2-0c78-4fe8-89a2-52566c89cf7f",
           "name": "Alan Doe"
@@ -711,6 +793,7 @@ Feature: Accept a change request
           "averageTaxiTime": 11
         },
         "status": "accepted",
+        "source": "crew",
         "requestedBy": {
           "id": "725f5df2-0c78-4fe8-89a2-52566c89cf7f",
           "name": "Alan Doe"
@@ -792,6 +875,7 @@ Feature: Accept a change request
           "lightingType": "ALS"
         },
         "status": "accepted",
+        "source": "crew",
         "requestedBy": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe"

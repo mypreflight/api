@@ -9,6 +9,7 @@ import {
 import {
   ChangeRequestChanges,
   ChangeRequestResource,
+  ChangeRequestSource,
 } from '../../model/change-request.model';
 import {
   EmptyChangeRequestError,
@@ -67,6 +68,7 @@ export class SubmitChangeRequestHandler implements ICommandHandler<
       resource,
       targetId,
       changes,
+      source: ChangeRequestSource.crew,
       requestedById,
     });
   }

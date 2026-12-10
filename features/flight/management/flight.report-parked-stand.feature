@@ -488,6 +488,406 @@ Feature: Report the stand GSX has the aircraft parked at
       """
     And I set database to initial state
 
+  Scenario: As a cabin crew on the Transponder GSX proposes what it says about the stand the aircraft is parked at
+    Given I am signed in as "cabin crew"
+    When I send a "PATCH" request to "/api/v1/user/me/gsx-settings" with body:
+      """json
+      {
+        "integrationEnabled": true
+      }
+      """
+    Then the response status should be 200
+    Given I am signed in to the Transponder as "cabin crew"
+    When I send a "PUT" request to "/api/v1/flight/b3899775-278e-4496-add1-21385a13d93e/parked-stand" with body:
+      """json
+      {
+        "airport": "KBOS",
+        "parking": "Terminal C|Gate C11",
+        "gateProperties": [
+          "Gate Heavy",
+          "SafeDockTS24",
+          "jetway",
+          "underground fuel",
+          "no stairs",
+          "no bus",
+          "max wingspan 65m"
+        ],
+        "position": {
+          "latitude": 42.369,
+          "longitude": -71.0161
+        }
+      }
+      """
+    Then the response status should be 204
+    Given I am signed in as "operations"
+    When I send a "GET" request to "/api/v1/user-data-change-request?resource=parkingPosition&status=pending"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      [
+        {
+          "id": "5893d122-729a-4074-a336-db81dfe9122a",
+          "resource": "parkingPosition",
+          "targetId": "ae098e8f-b088-41a6-a566-880c7dd5e931",
+          "target": {
+            "label": "A11",
+            "airport": {
+              "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+              "icaoCode": "EDDF",
+              "iataCode": "FRA",
+              "name": "Frankfurt Rhein/Main"
+            }
+          },
+          "changes": {
+            "gpu": "both",
+            "coordinates": {
+              "latitude": 50.04891,
+              "longitude": 8.57031
+            }
+          },
+          "status": "pending",
+          "source": "crew",
+          "requestedBy": {
+            "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
+            "name": "Rick Doe"
+          },
+          "decidedBy": null,
+          "rejectionReason": null,
+          "decidedAt": null,
+          "createdAt": "2026-09-04T08:00:00.000Z"
+        },
+        {
+          "id": "b0c0a3c7-c369-45ca-8306-8a434cfeac9c",
+          "resource": "parkingPosition",
+          "targetId": "ad5a6ebd-dad8-4400-8bb4-b7cee3b00fa9",
+          "target": {
+            "label": "B 42",
+            "airport": {
+              "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+              "icaoCode": "EDDF",
+              "iataCode": "FRA",
+              "name": "Frankfurt Rhein/Main"
+            }
+          },
+          "changes": {
+            "name": "B42",
+            "terminalId": "26106c8a-aaee-4b84-bb6c-b5af3389e22f"
+          },
+          "status": "pending",
+          "source": "crew",
+          "requestedBy": {
+            "id": "725f5df2-0c78-4fe8-89a2-52566c89cf7f",
+            "name": "Alan Doe"
+          },
+          "decidedBy": null,
+          "rejectionReason": null,
+          "decidedAt": null,
+          "createdAt": "2026-09-05T08:00:00.000Z"
+        },
+        {
+          "id": "b6f3506f-f99c-4060-ac25-690d9c330e3e",
+          "resource": "parkingPosition",
+          "targetId": "77646d11-415c-4090-bc2b-e85cd1814b64",
+          "target": {
+            "label": "445",
+            "airport": {
+              "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+              "icaoCode": "EDDF",
+              "iataCode": "FRA",
+              "name": "Frankfurt Rhein/Main"
+            }
+          },
+          "changes": {
+            "maxWingspan": 36
+          },
+          "status": "pending",
+          "source": "gsx",
+          "requestedBy": null,
+          "decidedBy": null,
+          "rejectionReason": null,
+          "decidedAt": null,
+          "createdAt": "2026-09-15T08:00:00.000Z"
+        },
+        {
+          "id": "@uuid",
+          "resource": "parkingPosition",
+          "targetId": "2bd3c522-5a43-48b6-a718-14d651bcc0b3",
+          "target": {
+            "label": "C11",
+            "airport": {
+              "id": "c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3",
+              "icaoCode": "KBOS",
+              "iataCode": "BOS",
+              "name": "Boston Logan Intl"
+            }
+          },
+          "changes": {
+            "maxWingspan": 65,
+            "coordinates": {
+              "latitude": 42.369,
+              "longitude": -71.0161
+            }
+          },
+          "status": "pending",
+          "source": "gsx",
+          "requestedBy": null,
+          "decidedBy": null,
+          "rejectionReason": null,
+          "decidedAt": null,
+          "createdAt": "@date('within 1 minute from now')"
+        }
+      ]
+      """
+    And I set database to initial state
+
+  Scenario: As a cabin crew on the Transponder GSX proposes for the stand it names, but never a field it proposed before
+    Given I am signed in as "cabin crew"
+    When I send a "PATCH" request to "/api/v1/user/me/gsx-settings" with body:
+      """json
+      {
+        "integrationEnabled": true
+      }
+      """
+    Then the response status should be 200
+    Given I am signed in to the Transponder as "cabin crew"
+    When I send a "PUT" request to "/api/v1/flight/6a1e9b4f-7c23-4da6-8f58-0b3d4e6a7c19/parked-stand" with body:
+      """json
+      {
+        "airport": "EDDF",
+        "parking": "Remote|Stand 445",
+        "gateProperties": ["max wingspan 36m", "underground fuel"]
+      }
+      """
+    Then the response status should be 204
+    Given I am signed in as "operations"
+    When I send a "GET" request to "/api/v1/user-data-change-request?resource=parkingPosition&status=pending"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      [
+        {
+          "id": "5893d122-729a-4074-a336-db81dfe9122a",
+          "resource": "parkingPosition",
+          "targetId": "ae098e8f-b088-41a6-a566-880c7dd5e931",
+          "target": {
+            "label": "A11",
+            "airport": {
+              "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+              "icaoCode": "EDDF",
+              "iataCode": "FRA",
+              "name": "Frankfurt Rhein/Main"
+            }
+          },
+          "changes": {
+            "gpu": "both",
+            "coordinates": {
+              "latitude": 50.04891,
+              "longitude": 8.57031
+            }
+          },
+          "status": "pending",
+          "source": "crew",
+          "requestedBy": {
+            "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
+            "name": "Rick Doe"
+          },
+          "decidedBy": null,
+          "rejectionReason": null,
+          "decidedAt": null,
+          "createdAt": "2026-09-04T08:00:00.000Z"
+        },
+        {
+          "id": "b0c0a3c7-c369-45ca-8306-8a434cfeac9c",
+          "resource": "parkingPosition",
+          "targetId": "ad5a6ebd-dad8-4400-8bb4-b7cee3b00fa9",
+          "target": {
+            "label": "B 42",
+            "airport": {
+              "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+              "icaoCode": "EDDF",
+              "iataCode": "FRA",
+              "name": "Frankfurt Rhein/Main"
+            }
+          },
+          "changes": {
+            "name": "B42",
+            "terminalId": "26106c8a-aaee-4b84-bb6c-b5af3389e22f"
+          },
+          "status": "pending",
+          "source": "crew",
+          "requestedBy": {
+            "id": "725f5df2-0c78-4fe8-89a2-52566c89cf7f",
+            "name": "Alan Doe"
+          },
+          "decidedBy": null,
+          "rejectionReason": null,
+          "decidedAt": null,
+          "createdAt": "2026-09-05T08:00:00.000Z"
+        },
+        {
+          "id": "b6f3506f-f99c-4060-ac25-690d9c330e3e",
+          "resource": "parkingPosition",
+          "targetId": "77646d11-415c-4090-bc2b-e85cd1814b64",
+          "target": {
+            "label": "445",
+            "airport": {
+              "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+              "icaoCode": "EDDF",
+              "iataCode": "FRA",
+              "name": "Frankfurt Rhein/Main"
+            }
+          },
+          "changes": {
+            "maxWingspan": 36
+          },
+          "status": "pending",
+          "source": "gsx",
+          "requestedBy": null,
+          "decidedBy": null,
+          "rejectionReason": null,
+          "decidedAt": null,
+          "createdAt": "2026-09-15T08:00:00.000Z"
+        },
+        {
+          "id": "@uuid",
+          "resource": "parkingPosition",
+          "targetId": "77646d11-415c-4090-bc2b-e85cd1814b64",
+          "target": {
+            "label": "445",
+            "airport": {
+              "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+              "icaoCode": "EDDF",
+              "iataCode": "FRA",
+              "name": "Frankfurt Rhein/Main"
+            }
+          },
+          "changes": {
+            "fuelingOptions": "hydrant"
+          },
+          "status": "pending",
+          "source": "gsx",
+          "requestedBy": null,
+          "decidedBy": null,
+          "rejectionReason": null,
+          "decidedAt": null,
+          "createdAt": "@date('within 1 minute from now')"
+        }
+      ]
+      """
+    And I set database to initial state
+
+  Scenario: As a cabin crew on the Transponder GSX proposes nothing while the aircraft is taxiing in
+    Given I am signed in as "cabin crew"
+    When I send a "PATCH" request to "/api/v1/user/me/gsx-settings" with body:
+      """json
+      {
+        "integrationEnabled": true
+      }
+      """
+    Then the response status should be 200
+    Given I am signed in to the Transponder as "cabin crew"
+    When I send a "PUT" request to "/api/v1/flight/04be266c-df78-4bec-9f50-281cc02ce7f2/parked-stand" with body:
+      """json
+      {
+        "airport": "KPHL",
+        "parking": "Concourse F|Gate F30",
+        "gateProperties": ["jetway", "max wingspan 65m"]
+      }
+      """
+    Then the response status should be 204
+    Given I am signed in as "operations"
+    When I send a "GET" request to "/api/v1/user-data-change-request?resource=parkingPosition&status=pending"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      [
+        {
+          "id": "5893d122-729a-4074-a336-db81dfe9122a",
+          "resource": "parkingPosition",
+          "targetId": "ae098e8f-b088-41a6-a566-880c7dd5e931",
+          "target": {
+            "label": "A11",
+            "airport": {
+              "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+              "icaoCode": "EDDF",
+              "iataCode": "FRA",
+              "name": "Frankfurt Rhein/Main"
+            }
+          },
+          "changes": {
+            "gpu": "both",
+            "coordinates": {
+              "latitude": 50.04891,
+              "longitude": 8.57031
+            }
+          },
+          "status": "pending",
+          "source": "crew",
+          "requestedBy": {
+            "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
+            "name": "Rick Doe"
+          },
+          "decidedBy": null,
+          "rejectionReason": null,
+          "decidedAt": null,
+          "createdAt": "2026-09-04T08:00:00.000Z"
+        },
+        {
+          "id": "b0c0a3c7-c369-45ca-8306-8a434cfeac9c",
+          "resource": "parkingPosition",
+          "targetId": "ad5a6ebd-dad8-4400-8bb4-b7cee3b00fa9",
+          "target": {
+            "label": "B 42",
+            "airport": {
+              "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+              "icaoCode": "EDDF",
+              "iataCode": "FRA",
+              "name": "Frankfurt Rhein/Main"
+            }
+          },
+          "changes": {
+            "name": "B42",
+            "terminalId": "26106c8a-aaee-4b84-bb6c-b5af3389e22f"
+          },
+          "status": "pending",
+          "source": "crew",
+          "requestedBy": {
+            "id": "725f5df2-0c78-4fe8-89a2-52566c89cf7f",
+            "name": "Alan Doe"
+          },
+          "decidedBy": null,
+          "rejectionReason": null,
+          "decidedAt": null,
+          "createdAt": "2026-09-05T08:00:00.000Z"
+        },
+        {
+          "id": "b6f3506f-f99c-4060-ac25-690d9c330e3e",
+          "resource": "parkingPosition",
+          "targetId": "77646d11-415c-4090-bc2b-e85cd1814b64",
+          "target": {
+            "label": "445",
+            "airport": {
+              "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+              "icaoCode": "EDDF",
+              "iataCode": "FRA",
+              "name": "Frankfurt Rhein/Main"
+            }
+          },
+          "changes": {
+            "maxWingspan": 36
+          },
+          "status": "pending",
+          "source": "gsx",
+          "requestedBy": null,
+          "decidedBy": null,
+          "rejectionReason": null,
+          "decidedAt": null,
+          "createdAt": "2026-09-15T08:00:00.000Z"
+        }
+      ]
+      """
+    And I set database to initial state
+
   Scenario: As a cabin crew on the Transponder GSX never replaces a stand already set
     Given I am signed in as "cabin crew"
     When I send a "PATCH" request to "/api/v1/user/me/gsx-settings" with body:
@@ -845,9 +1245,12 @@ Feature: Report the stand GSX has the aircraft parked at
     Then the response status should be 400
 
     Examples:
-      | body                                        |
-      | { "parking": "Gate C11" }                   |
-      | { "airport": "KBOS" }                       |
-      | { "airport": "KBO", "parking": "Gate C11" } |
-      | { "airport": "KBOS", "parking": "" }        |
-      | { "airport": "KBOS", "parking": 11 }        |
+      | body                                                                                         |
+      | { "parking": "Gate C11" }                                                                    |
+      | { "airport": "KBOS" }                                                                        |
+      | { "airport": "KBO", "parking": "Gate C11" }                                                  |
+      | { "airport": "KBOS", "parking": "" }                                                         |
+      | { "airport": "KBOS", "parking": 11 }                                                         |
+      | { "airport": "KBOS", "parking": "Gate C11", "gateProperties": "jetway" }                     |
+      | { "airport": "KBOS", "parking": "Gate C11", "gateProperties": [""] }                         |
+      | { "airport": "KBOS", "parking": "Gate C11", "position": { "latitude": 91, "longitude": 0 } } |

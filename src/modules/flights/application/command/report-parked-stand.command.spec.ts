@@ -5,6 +5,10 @@ import {
 import { GetFlightQuery } from '../query/get-flight.query';
 import { GetUserGsxSettingsQuery } from '../../../users/application/query/get-user-gsx-settings.query';
 import { ListParkingPositionsByAirportQuery } from '../../../airports/application/query/parking-position/list-parking-positions-by-airport.query';
+import { ProposeChangeFromGsxCommand } from '../../../change-requests/application/command/propose-change-from-gsx.command';
+import { ChangeRequestResource } from '../../../change-requests/model/change-request.model';
+import { YesOrNoString } from '../../../../core/types/monada';
+import { FuelingOptions } from '../../../airports/model/parking-position.model';
 import { FlightStatus } from '../../model/flight.model';
 import {
   FIXTURE_DEPARTURE_ID,
@@ -30,13 +34,15 @@ const AIRPORTS = [
   { id: FIXTURE_DEPARTURE_ID, icaoCode: 'KBOS' },
   { id: FIXTURE_DESTINATION_ID, icaoCode: 'KPHL' },
 ];
+const C11_POSITION = { latitude: 42.36318, longitude: -71.01802 };
 const STANDS = [
-  { id: STAND_C11_ID, name: 'C11' },
-  { id: STAND_C8_ID, name: 'C8' },
+  { id: STAND_C11_ID, name: 'C11', coordinates: C11_POSITION },
+  { id: STAND_C8_ID, name: 'C8', coordinates: null },
 ];
 
 describe('ReportParkedStandHandler', () => {
   let queryBus: { execute: jest.Mock };
+  let commandBus: { execute: jest.Mock };
   let flightsRepository: { load: jest.Mock; save: jest.Mock };
   let domainEvents: { emitRecordedAsync: jest.Mock };
   let integrationEnabled: boolean;
@@ -49,9 +55,19 @@ describe('ReportParkedStandHandler', () => {
     );
   }
 
-  function report(airport: string, parking: string): Promise<void> {
+  function report(
+    airport: string,
+    parking: string,
+    gateProperties: string[] = [],
+    position: { latitude: number; longitude: number } | null = null,
+  ): Promise<void> {
     return handler.execute(
-      new ReportParkedStandCommand(FLIGHT_ID, CAPTAIN_ID, airport, parking),
+      new ReportParkedStandCommand(FLIGHT_ID, CAPTAIN_ID, {
+        airportIcaoCode: airport,
+        parking,
+        gateProperties,
+        position,
+      }),
     );
   }
 
@@ -75,6 +91,7 @@ describe('ReportParkedStandHandler', () => {
         return Promise.reject(new Error('unexpected query'));
       }),
     };
+    commandBus = { execute: jest.fn().mockResolvedValue(null) };
     flightsRepository = {
       load: jest.fn(),
       save: jest.fn().mockResolvedValue(undefined),
@@ -87,6 +104,7 @@ describe('ReportParkedStandHandler', () => {
     };
     handler = new ReportParkedStandHandler(
       queryBus as never,
+      commandBus as never,
       flightsRepository as never,
       domainEvents as never,
     );
@@ -132,9 +150,6 @@ describe('ReportParkedStandHandler', () => {
 
     await report('KBOS', 'Terminal C|Gate C11');
 
-    expect(queryBus.execute).not.toHaveBeenCalledWith(
-      expect.any(ListParkingPositionsByAirportQuery),
-    );
     expect(flightsRepository.save).not.toHaveBeenCalled();
   });
 
@@ -155,6 +170,92 @@ describe('ReportParkedStandHandler', () => {
     const saved: Flight = flightsRepository.save.mock.calls[0][0];
     expect(saved.snapshot().departureParkingPositionId).toBe(STAND_C8_ID);
     expect(recorded).toEqual([]);
+  });
+
+  it('proposes what GSX says about the stand while the aircraft is parked at it', async () => {
+    await report(
+      'KBOS',
+      'Terminal C|Gate C8',
+      ['Gate Heavy', 'jetway', 'underground fuel', 'max wingspan 82m'],
+      { latitude: 42.3631234, longitude: -71.0179876 },
+    );
+
+    expect(commandBus.execute).toHaveBeenCalledWith(
+      new ProposeChangeFromGsxCommand(
+        ChangeRequestResource.parkingPosition,
+        STAND_C8_ID,
+        {
+          maxWingspan: 82,
+          bridge: YesOrNoString.Yes,
+          fuelingOptions: FuelingOptions.Hydrant,
+          coordinates: { latitude: 42.363123, longitude: -71.017988 },
+        },
+      ),
+    );
+  });
+
+  it('proposes no position when the aircraft parked close to the stand', async () => {
+    await report('KBOS', 'Gate C11', ['max wingspan 65m'], {
+      latitude: C11_POSITION.latitude + 0.0002,
+      longitude: C11_POSITION.longitude,
+    });
+
+    expect(commandBus.execute).toHaveBeenCalledWith(
+      new ProposeChangeFromGsxCommand(
+        ChangeRequestResource.parkingPosition,
+        STAND_C11_ID,
+        { maxWingspan: 65 },
+      ),
+    );
+  });
+
+  it('proposes for the stand GSX names even when the flight already has one', async () => {
+    flightsRepository.load.mockImplementation(() =>
+      Promise.resolve(
+        flightIn(FlightStatus.BoardingStarted, {
+          captainId: CAPTAIN_ID,
+          departureParkingPositionId: STAND_C11_ID,
+        }),
+      ),
+    );
+
+    await report('KBOS', 'Gate C8', ['jetway']);
+
+    expect(flightsRepository.save).not.toHaveBeenCalled();
+    expect(commandBus.execute).toHaveBeenCalledWith(
+      new ProposeChangeFromGsxCommand(
+        ChangeRequestResource.parkingPosition,
+        STAND_C8_ID,
+        { bridge: YesOrNoString.Yes },
+      ),
+    );
+  });
+
+  it('proposes nothing while the aircraft is taxiing in', async () => {
+    flightLoaded(FlightStatus.TaxiingIn);
+
+    await report('KPHL', 'Gate C8', ['jetway']);
+
+    expect(queryBus.execute).not.toHaveBeenCalledWith(
+      expect.any(ListParkingPositionsByAirportQuery),
+    );
+    expect(commandBus.execute).not.toHaveBeenCalled();
+  });
+
+  it('proposes nothing when GSX says nothing it reads', async () => {
+    await report('KBOS', 'Gate C11', ['no stairs', 'no bus']);
+
+    expect(commandBus.execute).not.toHaveBeenCalled();
+  });
+
+  it('keeps the stand it filled when the proposal fails', async () => {
+    commandBus.execute.mockRejectedValue(new Error('change requests are down'));
+
+    await expect(
+      report('KBOS', 'Gate C11', ['max wingspan 65m']),
+    ).resolves.toBeUndefined();
+    const saved: Flight = flightsRepository.save.mock.calls[0][0];
+    expect(saved.snapshot().departureParkingPositionId).toBe(STAND_C11_ID);
   });
 
   it('refuses a pilot who is not the captain', async () => {

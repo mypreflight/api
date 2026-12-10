@@ -13,7 +13,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import { YesOrNoString } from 'src/core/types/monada';
+import { YesOrNoString } from '../../../core/types/monada';
 import { TerminalId } from './terminal.model';
 import { Coordinates } from './airport.model';
 

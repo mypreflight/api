@@ -32,6 +32,7 @@ Feature: Reject a change request
           }
         },
         "status": "rejected",
+        "source": "crew",
         "requestedBy": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe"
@@ -137,6 +138,7 @@ Feature: Reject a change request
           ]
         },
         "status": "rejected",
+        "source": "crew",
         "requestedBy": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe"
@@ -170,6 +172,54 @@ Feature: Reject a change request
                 "longitude": 2.3355
               }
             ]
+          }
+        ]
+      }
+      """
+    And I set database to initial state
+
+  Scenario: As an operations I can reject a change request GSX proposed
+    Given I am signed in as "operations"
+    When I send a "POST" request to "/api/v1/user-data-change-request/b6f3506f-f99c-4060-ac25-690d9c330e3e/reject" with body:
+      """json
+      {
+        "rejectionReason": "The scenery's stand is larger than the real one."
+      }
+      """
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      {
+        "id": "b6f3506f-f99c-4060-ac25-690d9c330e3e",
+        "resource": "parkingPosition",
+        "targetId": "77646d11-415c-4090-bc2b-e85cd1814b64",
+        "target": {
+          "label": "445",
+          "airport": {
+            "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+            "icaoCode": "EDDF",
+            "iataCode": "FRA",
+            "name": "Frankfurt Rhein/Main"
+          }
+        },
+        "changes": {
+          "maxWingspan": 36
+        },
+        "status": "rejected",
+        "source": "gsx",
+        "requestedBy": null,
+        "decidedBy": {
+          "id": "721ab705-8608-4386-86b4-2f391a3655a7",
+          "name": "Alice Doe"
+        },
+        "rejectionReason": "The scenery's stand is larger than the real one.",
+        "decidedAt": "@date('within 1 minute from now')",
+        "createdAt": "2026-09-15T08:00:00.000Z",
+        "fields": [
+          {
+            "field": "maxWingspan",
+            "current": null,
+            "proposed": 36
           }
         ]
       }

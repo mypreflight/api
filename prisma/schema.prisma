@@ -494,14 +494,15 @@ model ChangeRequest {
   targetId        String                @db.Uuid
   payload         Json
   status          ChangeRequestStatus   @default(pending)
-  requestedById   String                @db.Uuid
+  source          ChangeRequestSource   @default(crew)
+  requestedById   String?               @db.Uuid
   decidedById     String?               @db.Uuid
   rejectionReason String?
   appliedSnapshot Json?
   decidedAt       DateTime?
   createdAt       DateTime              @default(now())
 
-  requestedBy User  @relation("ChangeRequestRequester", fields: [requestedById], references: [id], onDelete: Cascade)
+  requestedBy User? @relation("ChangeRequestRequester", fields: [requestedById], references: [id], onDelete: Cascade)
   decidedBy   User? @relation("ChangeRequestDecider", fields: [decidedById], references: [id], onDelete: SetNull)
 
   @@index([status, resource])
@@ -1189,6 +1190,13 @@ enum ChangeRequestStatus {
   withdrawn
 
   @@map("change_request_status")
+}
+
+enum ChangeRequestSource {
+  crew
+  gsx
+
+  @@map("change_request_source")
 }
 
 enum Continent {

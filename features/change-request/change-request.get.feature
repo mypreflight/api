@@ -27,6 +27,7 @@ Feature: Retrieve one change request
           }
         },
         "status": "pending",
+        "source": "crew",
         "requestedBy": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe"
@@ -79,6 +80,7 @@ Feature: Retrieve one change request
           "continent": "europe"
         },
         "status": "rejected",
+        "source": "crew",
         "requestedBy": {
           "id": "725f5df2-0c78-4fe8-89a2-52566c89cf7f",
           "name": "Alan Doe"
@@ -134,6 +136,7 @@ Feature: Retrieve one change request
           }
         },
         "status": "pending",
+        "source": "crew",
         "requestedBy": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe"
@@ -188,6 +191,7 @@ Feature: Retrieve one change request
           "terminalId": "26106c8a-aaee-4b84-bb6c-b5af3389e22f"
         },
         "status": "pending",
+        "source": "crew",
         "requestedBy": {
           "id": "725f5df2-0c78-4fe8-89a2-52566c89cf7f",
           "name": "Alan Doe"
@@ -208,6 +212,45 @@ Feature: Retrieve one change request
             "currentLabel": "T1",
             "proposed": "26106c8a-aaee-4b84-bb6c-b5af3389e22f",
             "proposedLabel": "T2"
+          }
+        ]
+      }
+      """
+
+  Scenario: As an operations I can see a change request GSX proposed, which has no requester
+    Given I am signed in as "operations"
+    When I send a "GET" request to "/api/v1/user-data-change-request/b6f3506f-f99c-4060-ac25-690d9c330e3e"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      {
+        "id": "b6f3506f-f99c-4060-ac25-690d9c330e3e",
+        "resource": "parkingPosition",
+        "targetId": "77646d11-415c-4090-bc2b-e85cd1814b64",
+        "target": {
+          "label": "445",
+          "airport": {
+            "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+            "icaoCode": "EDDF",
+            "iataCode": "FRA",
+            "name": "Frankfurt Rhein/Main"
+          }
+        },
+        "changes": {
+          "maxWingspan": 36
+        },
+        "status": "pending",
+        "source": "gsx",
+        "requestedBy": null,
+        "decidedBy": null,
+        "rejectionReason": null,
+        "decidedAt": null,
+        "createdAt": "2026-09-15T08:00:00.000Z",
+        "fields": [
+          {
+            "field": "maxWingspan",
+            "current": null,
+            "proposed": 36
           }
         ]
       }
@@ -236,6 +279,7 @@ Feature: Retrieve one change request
           "parkingPositionId": "77646d11-415c-4090-bc2b-e85cd1814b64"
         },
         "status": "pending",
+        "source": "crew",
         "requestedBy": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe"
@@ -279,6 +323,7 @@ Feature: Retrieve one change request
           "lightingType": "ALS"
         },
         "status": "pending",
+        "source": "crew",
         "requestedBy": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe"
@@ -314,6 +359,7 @@ Feature: Retrieve one change request
           "lightingType": "ALS"
         },
         "status": "pending",
+        "source": "crew",
         "requestedBy": {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe"

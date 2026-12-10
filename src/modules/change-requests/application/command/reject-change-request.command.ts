@@ -45,7 +45,7 @@ export class RejectChangeRequestHandler implements ICommandHandler<RejectChangeR
       resource: request.resource,
       targetId: request.targetId,
       status: ChangeRequestStatus.rejected,
-      requestedById: request.requestedBy.id,
+      requestedById: request.requestedBy?.id ?? null,
       decidedById,
     });
     this.domainEvents.emit(event);

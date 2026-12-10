@@ -1,4 +1,7 @@
-import { matchGsxStand } from './gsx-stand.calculation';
+import {
+  matchGsxStand,
+  standCoordinatesFromGsx,
+} from './gsx-stand.calculation';
 
 const stand = (name: string) => ({ id: name, name });
 
@@ -50,5 +53,34 @@ describe('matchGsxStand', () => {
 
   it('gives nothing for an empty name', () => {
     expect(matchGsxStand('Terminal 1|', [stand('1')])).toBeNull();
+  });
+});
+
+describe('standCoordinatesFromGsx', () => {
+  const stand = { latitude: 51.4706, longitude: -0.4877 };
+
+  it('proposes nothing without the aircraft position', () => {
+    expect(standCoordinatesFromGsx(stand, null)).toBeNull();
+  });
+
+  it('proposes the aircraft position for a stand without coordinates', () => {
+    expect(
+      standCoordinatesFromGsx(null, {
+        latitude: 51.47061234,
+        longitude: -0.48771234,
+      }),
+    ).toEqual({ latitude: 51.470612, longitude: -0.487712 });
+  });
+
+  it('keeps coordinates within 100 m of where the aircraft parked', () => {
+    expect(
+      standCoordinatesFromGsx(stand, { latitude: 51.4714, longitude: -0.4877 }),
+    ).toBeNull();
+  });
+
+  it('proposes the aircraft position when the stand is more than 100 m off', () => {
+    expect(
+      standCoordinatesFromGsx(stand, { latitude: 51.4716, longitude: -0.4877 }),
+    ).toEqual({ latitude: 51.4716, longitude: -0.4877 });
   });
 });

@@ -9,7 +9,7 @@ type ChangeRequestWasDecidedPayload = {
   resource: string;
   targetId: string;
   status: 'accepted' | 'rejected';
-  requestedById: string;
+  requestedById: string | null;
   decidedById: string;
 };
 

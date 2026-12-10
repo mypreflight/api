@@ -5,6 +5,7 @@ import {
   AnyChangeRequest,
   ChangeRequestChanges,
   ChangeRequestResource,
+  ChangeRequestSource,
   ChangeRequestStatus,
 } from '../../model/change-request.model';
 
@@ -21,6 +22,7 @@ const selectChangeRequest = {
   targetId: true,
   payload: true,
   status: true,
+  source: true,
   rejectionReason: true,
   decidedAt: true,
   createdAt: true,
@@ -39,6 +41,7 @@ const toChangeRequest = (row: RawChangeRequest): AnyChangeRequest =>
     targetId: row.targetId,
     changes: row.payload,
     status: row.status,
+    source: row.source,
     requestedBy: row.requestedBy,
     decidedBy: row.decidedBy,
     rejectionReason: row.rejectionReason,
@@ -72,13 +75,15 @@ export class ChangeRequestsRepository {
     resource: R;
     targetId: string;
     changes: ChangeRequestChanges<R>;
-    requestedById: string;
+    source: ChangeRequestSource;
+    requestedById: string | null;
   }): Promise<string> {
     const { id } = await this.prisma.changeRequest.create({
       data: {
         resource: data.resource,
         targetId: data.targetId,
         payload: data.changes as Prisma.InputJsonObject,
+        source: data.source,
         requestedById: data.requestedById,
       },
       select: { id: true },
@@ -104,6 +109,20 @@ export class ChangeRequestsRepository {
     });
 
     return rows.map(toChangeRequest);
+  }
+
+  async listChangesBySource<R extends ChangeRequestResource>(
+    source: ChangeRequestSource,
+    resource: R,
+    targetId: string,
+  ): Promise<ChangeRequestChanges<R>[]> {
+    const rows = await this.prisma.changeRequest.findMany({
+      where: { source, resource, targetId },
+      select: { payload: true },
+      orderBy: { createdAt: 'asc' },
+    });
+
+    return rows.map((row) => row.payload as ChangeRequestChanges<R>);
   }
 
   async listByRequester(
