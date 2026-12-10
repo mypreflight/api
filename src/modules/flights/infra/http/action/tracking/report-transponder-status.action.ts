@@ -72,6 +72,7 @@ export class ReportTransponderStatusAction {
         request.user.sub,
         body.simulator,
         body.gsx,
+        body.localFeedPort ?? null,
       ),
     );
   }

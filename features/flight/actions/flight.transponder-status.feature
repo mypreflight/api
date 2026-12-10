@@ -20,6 +20,7 @@ Feature: Report the Transponder's status to the flight page
         "flightId": "b3899775-278e-4496-add1-21385a13d93e",
         "simulator": "connected",
         "gsx": "searching",
+        "localFeedPort": null,
         "ageSeconds": 0
       }
       """
@@ -27,7 +28,8 @@ Feature: Report the Transponder's status to the flight page
       """json
       {
         "simulator": "connected",
-        "gsx": "connected"
+        "gsx": "connected",
+        "localFeedPort": 47744
       }
       """
     Then the response status should be 204
@@ -38,6 +40,7 @@ Feature: Report the Transponder's status to the flight page
         "flightId": "b3899775-278e-4496-add1-21385a13d93e",
         "simulator": "connected",
         "gsx": "connected",
+        "localFeedPort": 47744,
         "ageSeconds": 0
       }
       """
@@ -62,6 +65,7 @@ Feature: Report the Transponder's status to the flight page
         "flightId": "b3899775-278e-4496-add1-21385a13d93e",
         "simulator": "disconnected",
         "gsx": "off",
+        "localFeedPort": null,
         "ageSeconds": 0
       }
       """
@@ -108,8 +112,11 @@ Feature: Report the Transponder's status to the flight page
     Then the response status should be 400
 
     Examples:
-      | body                                            |
-      | { "simulator": "connected" }                    |
-      | { "gsx": "connected" }                          |
-      | { "simulator": "paused", "gsx": "connected" }   |
-      | { "simulator": "connected", "gsx": "detected" } |
+      | body                                                                       |
+      | { "simulator": "connected" }                                               |
+      | { "gsx": "connected" }                                                     |
+      | { "simulator": "paused", "gsx": "connected" }                              |
+      | { "simulator": "connected", "gsx": "detected" }                            |
+      | { "simulator": "connected", "gsx": "connected", "localFeedPort": 80 }      |
+      | { "simulator": "connected", "gsx": "connected", "localFeedPort": 65536 }   |
+      | { "simulator": "connected", "gsx": "connected", "localFeedPort": "47744" } |

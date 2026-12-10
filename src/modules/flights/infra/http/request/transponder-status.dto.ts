@@ -1,7 +1,9 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEnum } from 'class-validator';
+import { IsEnum, IsInt, IsOptional, Max, Min } from 'class-validator';
 import {
   GsxConnection,
+  MAX_LOCAL_FEED_PORT,
+  MIN_LOCAL_FEED_PORT,
   SimulatorConnection,
   TransponderStatus,
 } from '../../../model/transponder-status.model';
@@ -23,6 +25,22 @@ export class ReportTransponderStatusDto {
   })
   @IsEnum(GsxConnection)
   gsx!: GsxConnection;
+
+  @ApiProperty({
+    description:
+      "The port the Transponder serves its live GSX feed on at `127.0.0.1`, on the pilot's own computer. Left out by a Transponder without the feed",
+    example: 47744,
+    minimum: MIN_LOCAL_FEED_PORT,
+    maximum: MAX_LOCAL_FEED_PORT,
+    nullable: true,
+    required: false,
+    type: Number,
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(MIN_LOCAL_FEED_PORT)
+  @Max(MAX_LOCAL_FEED_PORT)
+  localFeedPort?: number | null;
 }
 
 export class TransponderStatusResponse {
@@ -34,6 +52,15 @@ export class TransponderStatusResponse {
 
   @ApiProperty({ enum: GsxConnection })
   gsx!: GsxConnection;
+
+  @ApiProperty({
+    description:
+      "The port the Transponder serves its live GSX feed on at `127.0.0.1`, so a browser on the pilot's computer can read the counts as GSX publishes them. Null for a Transponder without the feed",
+    example: 47744,
+    nullable: true,
+    type: Number,
+  })
+  localFeedPort!: number | null;
 
   @ApiProperty({
     description:
@@ -51,6 +78,7 @@ export function toTransponderStatusResponse(
     flightId: status.flightId,
     simulator: status.simulator,
     gsx: status.gsx,
+    localFeedPort: status.localFeedPort,
     ageSeconds: Math.max(
       0,
       Math.floor((now.getTime() - status.receivedAt.getTime()) / 1000),
