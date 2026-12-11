@@ -17,7 +17,6 @@ test-data
 # Editor, agent and planning material
 .idea
 .claude
-openspec
 AGENTS.md
 
 # Docker's own inputs
