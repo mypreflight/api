@@ -1,6 +1,8 @@
 import { Loadsheet } from '../loadsheet.model';
 import { STANDARD_ADULT_KG } from '../../../manifest/model/baggage.model';
 import { roundTo } from '../../../../core/utils/number';
+import { CabinCapacity } from '../../../cabin-layouts/model/cabin-capacity.model';
+import { breakdownFitsCabins } from '../../../manifest/model/policy/manifest.policy';
 
 export function roundToTons(value: number): number {
   return roundTo(value, 3);
@@ -44,4 +46,21 @@ export function capPassengersAtSeatCapacity(
     payload: roundToTons(loadsheet.payload - offloadedTons),
     zeroFuelWeight: roundToTons(loadsheet.zeroFuelWeight - offloadedTons),
   };
+}
+
+export function regeneratedLoadsheet(
+  current: Loadsheet,
+  capacity: CabinCapacity | null,
+): Loadsheet {
+  const capped = capPassengersAtSeatCapacity(
+    current,
+    capacity?.totalSeats ?? null,
+  );
+  const split = capped.passengersByCabin;
+
+  if (!capacity || !split || breakdownFitsCabins(capacity.cabinSizes, split)) {
+    return capped;
+  }
+
+  return { ...capped, passengersByCabin: null };
 }

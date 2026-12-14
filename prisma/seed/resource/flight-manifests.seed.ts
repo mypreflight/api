@@ -35,6 +35,7 @@ export async function loadFlightManifests(
       id: true,
       operatorId: true,
       loadsheets: true,
+      manifestRevision: true,
       aircraft: { select: { cabinLayout: true } },
     },
     orderBy: { flightNumber: 'asc' },
@@ -93,7 +94,11 @@ export async function loadFlightManifests(
 
     await tx.flight.update({
       where: { id: flight.id },
-      data: { cabinLayout: layoutId, cabinLayoutRevision: 1 },
+      data: {
+        cabinLayout: layoutId,
+        cabinLayoutRevision: 1,
+        manifestRevision: Math.max(flight.manifestRevision, 1),
+      },
     });
 
     rows.push(

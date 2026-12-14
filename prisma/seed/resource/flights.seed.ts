@@ -825,6 +825,8 @@ async function loadAAL4908(tx: Prisma.TransactionClient): Promise<void> {
       },
       final: null,
     }),
+    manifestRegeneratedAt: new Date('2026-01-01 12:20'),
+    manifestRevision: 2,
     createdAt: new Date('2026-01-01 00:00'),
     isPathAvailable: true,
     positionReports: [

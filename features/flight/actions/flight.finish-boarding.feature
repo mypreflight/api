@@ -459,6 +459,8 @@ Feature: Finish flight boarding
         "flightId": "92abe9b3-0986-4dc2-9d93-50eadaa73e70",
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
+        "revision": 1,
         "passengerCount": 140,
         "passengersByCabin": { "business": 22, "economy": 118 },
         "passengers": "@any"
@@ -472,6 +474,8 @@ Feature: Finish flight boarding
         "flightId": "92abe9b3-0986-4dc2-9d93-50eadaa73e70",
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
+        "revision": 1,
         "passengerCount": 10,
         "passengersByCabin": { "business": 2, "economy": 8 },
         "passengers": "@any"
@@ -485,6 +489,8 @@ Feature: Finish flight boarding
         "flightId": "92abe9b3-0986-4dc2-9d93-50eadaa73e70",
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
+        "revision": 1,
         "passengerCount": 150,
         "passengersByCabin": { "business": 24, "economy": 126 },
         "passengers": "@any"
@@ -521,6 +527,8 @@ Feature: Finish flight boarding
         "flightId": "92abe9b3-0986-4dc2-9d93-50eadaa73e70",
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
+        "revision": 1,
         "passengerCount": 170,
         "passengersByCabin": { "business": 27, "economy": 143 },
         "passengers": "@any"
@@ -539,6 +547,8 @@ Feature: Finish flight boarding
         "flightId": "92abe9b3-0986-4dc2-9d93-50eadaa73e70",
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
+        "revision": 1,
         "passengerCount": 0,
         "passengersByCabin": {},
         "passengers": "@any"
@@ -572,6 +582,8 @@ Feature: Finish flight boarding
         "flightId": "92abe9b3-0986-4dc2-9d93-50eadaa73e70",
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
+        "revision": 1,
         "passengerCount": 150,
         "passengersByCabin": { "business": 24, "economy": 126 },
         "passengers": "@any"
@@ -585,6 +597,8 @@ Feature: Finish flight boarding
         "flightId": "92abe9b3-0986-4dc2-9d93-50eadaa73e70",
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
+        "revision": 1,
         "passengerCount": 0,
         "passengersByCabin": {},
         "passengers": "@any"
@@ -619,6 +633,8 @@ Feature: Finish flight boarding
         "flightId": "92abe9b3-0986-4dc2-9d93-50eadaa73e70",
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
+        "revision": 1,
         "passengerCount": 150,
         "passengersByCabin": { "business": 18, "economy": 132 },
         "passengers": "@any"
@@ -632,6 +648,8 @@ Feature: Finish flight boarding
         "flightId": "92abe9b3-0986-4dc2-9d93-50eadaa73e70",
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
+        "revision": 1,
         "passengerCount": 6,
         "passengersByCabin": { "business": 6 },
         "passengers": "@any"
@@ -645,6 +663,8 @@ Feature: Finish flight boarding
         "flightId": "92abe9b3-0986-4dc2-9d93-50eadaa73e70",
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
+        "revision": 1,
         "passengerCount": 156,
         "passengersByCabin": { "business": 24, "economy": 132 },
         "passengers": "@any"
@@ -865,6 +885,8 @@ Feature: Finish flight boarding
         "flightId": "92abe9b3-0986-4dc2-9d93-50eadaa73e70",
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
+        "revision": 1,
         "passengerCount": 140,
         "passengersByCabin": { "business": 22, "economy": 118 },
         "passengers": "@any"

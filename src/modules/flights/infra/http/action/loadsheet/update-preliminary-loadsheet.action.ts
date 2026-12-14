@@ -38,7 +38,7 @@ export class UpdatePreliminaryLoadsheetAction {
   @ApiOperation({
     summary: 'Update flight preliminary loadsheet',
     description:
-      '**NOTE:** This action is only allowed for flights in created status. <br />' +
+      '**NOTE:** This action is only allowed until boarding finishes. <br />' +
       '**NOTE:** This endpoint is only available for users with `operations` role.',
   })
   @ApiBearerAuth('jwt')

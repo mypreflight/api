@@ -27,6 +27,7 @@ import { ListFlightsAction } from './infra/http/action/flight/list-flights.actio
 import { GetFlightAction } from './infra/http/action/flight/get-flight.action';
 import { RemoveFlightAction } from './infra/http/action/flight/remove-flight.action';
 import { UpdatePreliminaryLoadsheetAction } from './infra/http/action/loadsheet/update-preliminary-loadsheet.action';
+import { RegeneratePreliminaryLoadsheetAction } from './infra/http/action/loadsheet/regenerate-preliminary-loadsheet.action';
 import { ListFlightLoadsheetsAction } from './infra/http/action/loadsheet/list-flight-loadsheets.action';
 import { UpdateScheduledTimesheetAction } from './infra/http/action/timesheet/update-scheduled-timesheet.action';
 import { UpdatePredictedTimesheetAction } from './infra/http/action/timesheet/update-predicted-timesheet.action';
@@ -99,6 +100,7 @@ import { ReportOnBlockHandler } from './application/command/report-on-block.comm
 import { FinishOffboardingHandler } from './application/command/finish-offboarding.command';
 import { StartOffboardingHandler } from './application/command/start-offboarding.command';
 import { UpdatePreliminaryLoadsheetHandler } from './application/command/update-preliminary-loadsheet.command';
+import { RegeneratePreliminaryLoadsheetHandler } from './application/command/regenerate-preliminary-loadsheet.command';
 import { RecordLoadsheetCabinSplitHandler } from './application/command/record-loadsheet-cabin-split.command';
 import { CloseFlightHandler } from './application/command/close-flight.command';
 import { UpdateScheduledTimesheetHandler } from './application/command/update-scheduled-timesheet.command';
@@ -176,6 +178,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     UpdateAtcCallsignAction,
     RemoveFlightAction,
     UpdatePreliminaryLoadsheetAction,
+    RegeneratePreliminaryLoadsheetAction,
     ListFlightLoadsheetsAction,
     UpdateScheduledTimesheetAction,
     UpdatePredictedTimesheetAction,
@@ -270,6 +273,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     StartOffboardingHandler,
     FinishOffboardingHandler,
     UpdatePreliminaryLoadsheetHandler,
+    RegeneratePreliminaryLoadsheetHandler,
     RecordLoadsheetCabinSplitHandler,
     UpdateScheduledTimesheetHandler,
     UpdatePredictedTimesheetHandler,

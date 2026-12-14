@@ -4,12 +4,13 @@ import {
   plannedPassengerMass,
   roundToTons,
 } from '../calculation/loadsheet.calculation';
-import { assertWithin } from './lifecycle.policy';
+import { assertWithin, statusesWithin } from './lifecycle.policy';
 import {
   InconsistentFuelBlockError,
   InconsistentPassengerBreakdownError,
   InvalidStatusToUpdateLoadsheetError,
   NoPreliminaryLoadsheetToAcceptError,
+  NoPreliminaryLoadsheetToRegenerateError,
   PayloadBelowLoadError,
 } from '../error/flight.error';
 
@@ -18,9 +19,16 @@ export function assertCanUpdatePreliminaryLoadsheet(
 ): void {
   assertWithin(
     status,
-    { from: FlightStatus.Created, until: FlightStatus.Ready },
+    { from: FlightStatus.Created, until: FlightStatus.BoardingFinished },
     InvalidStatusToUpdateLoadsheetError,
   );
+}
+
+export function isManifestRedrawnUnderCaptain(status: FlightStatus): boolean {
+  return statusesWithin({
+    from: FlightStatus.CheckedIn,
+    until: FlightStatus.BoardingFinished,
+  }).includes(status);
 }
 
 export function assertFinalLoadsheetAvailable(
@@ -67,5 +75,13 @@ export function assertPayloadAccountsForLoad(loadsheet: Loadsheet): void {
 
   if (payloadKg < requiredKg) {
     throw new PayloadBelowLoadError(payloadKg, requiredKg);
+  }
+}
+
+export function assertPreliminaryLoadsheetToRegenerate(
+  loadsheet: Loadsheet | null,
+): asserts loadsheet is Loadsheet {
+  if (loadsheet === null) {
+    throw new NoPreliminaryLoadsheetToRegenerateError();
   }
 }

@@ -2,9 +2,12 @@ import { FlightStatus } from '../flight.model';
 import {
   assertCanUpdatePreliminaryLoadsheet,
   assertPayloadAccountsForLoad,
+  assertPreliminaryLoadsheetToRegenerate,
+  isManifestRedrawnUnderCaptain,
 } from './loadsheet.policy';
 import {
   InvalidStatusToUpdateLoadsheetError,
+  NoPreliminaryLoadsheetToRegenerateError,
   PayloadBelowLoadError,
 } from '../error/flight.error';
 import { Loadsheet } from '../loadsheet.model';
@@ -22,19 +25,53 @@ function loadsheet(overrides: Partial<Loadsheet>): Loadsheet {
   } as Loadsheet;
 }
 
+const BEFORE_BOARDING_FINISHES = [
+  FlightStatus.Created,
+  FlightStatus.Ready,
+  FlightStatus.CheckedIn,
+  FlightStatus.BoardingStarted,
+];
+
+const UNDER_CAPTAIN = [FlightStatus.CheckedIn, FlightStatus.BoardingStarted];
+
 describe('assertCanUpdatePreliminaryLoadsheet', () => {
   it.each(Object.values(FlightStatus))(
-    'takes a preliminary loadsheet only while the flight is created, here %s',
+    'takes a preliminary loadsheet only until boarding finishes, here %s',
     (status) => {
       const check = () => assertCanUpdatePreliminaryLoadsheet(status);
 
-      if (status === FlightStatus.Created) {
+      if (BEFORE_BOARDING_FINISHES.includes(status)) {
         expect(check).not.toThrow();
       } else {
         expect(check).toThrow(InvalidStatusToUpdateLoadsheetError);
       }
     },
   );
+});
+
+describe('isManifestRedrawnUnderCaptain', () => {
+  it.each(Object.values(FlightStatus))(
+    'tells the captain of a manifest drawn after check-in and before boarding finishes, here %s',
+    (status) => {
+      expect(isManifestRedrawnUnderCaptain(status)).toBe(
+        UNDER_CAPTAIN.includes(status),
+      );
+    },
+  );
+});
+
+describe('assertPreliminaryLoadsheetToRegenerate', () => {
+  it('refuses to regenerate a flight with no preliminary loadsheet', () => {
+    expect(() => assertPreliminaryLoadsheetToRegenerate(null)).toThrow(
+      NoPreliminaryLoadsheetToRegenerateError,
+    );
+  });
+
+  it('regenerates the preliminary loadsheet a flight has', () => {
+    expect(() =>
+      assertPreliminaryLoadsheetToRegenerate(loadsheet({ passengers: 180 })),
+    ).not.toThrow();
+  });
 });
 
 describe('assertPayloadAccountsForLoad', () => {

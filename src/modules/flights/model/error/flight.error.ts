@@ -246,7 +246,7 @@ export class InvalidStatusToChangeServiceTypeError extends UnprocessableError {
 export class InvalidStatusToUpdateLoadsheetError extends UnprocessableError {
   constructor() {
     super(
-      'Cannot update preliminary loadsheet, because flight was marked as ready.',
+      'Cannot update preliminary loadsheet, because boarding has finished.',
     );
   }
 }
@@ -331,6 +331,14 @@ export class NoPreliminaryLoadsheetToAcceptError extends UnprocessableError {
   constructor() {
     super(
       'Cannot finish boarding. There is no preliminary loadsheet to accept.',
+    );
+  }
+}
+
+export class NoPreliminaryLoadsheetToRegenerateError extends UnprocessableError {
+  constructor() {
+    super(
+      'Cannot regenerate preliminary loadsheet. The flight has none to issue again.',
     );
   }
 }
