@@ -647,6 +647,10 @@ Feature: Update flight preliminary loadsheet
       """json
       "@date('within 1 minute from now')"
       """
+    And the response body property "revision" should contain:
+      """json
+      3
+      """
     And the response body property "passengerCount" should contain:
       """json
       250
@@ -1005,6 +1009,7 @@ Feature: Update flight preliminary loadsheet
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
         "regeneratedAt": null,
+        "revision": 2,
         "passengerCount": 150,
         "passengersByCabin": { "business": 24, "economy": 126 },
         "passengers": "@any"
@@ -1079,6 +1084,7 @@ Feature: Update flight preliminary loadsheet
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
         "regeneratedAt": null,
+        "revision": 2,
         "passengerCount": 220,
         "passengersByCabin": { "business": 36, "economy": 184 },
         "passengers": "@any"
@@ -1120,6 +1126,7 @@ Feature: Update flight preliminary loadsheet
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
         "regeneratedAt": null,
+        "revision": 2,
         "passengerCount": 150,
         "passengersByCabin": { "business": 30, "economy": 120 },
         "passengers": "@any"
@@ -1190,6 +1197,7 @@ Feature: Update flight preliminary loadsheet
         "cabinLayout": "fi-752-1",
         "cabinLayoutRevision": 1,
         "regeneratedAt": null,
+        "revision": 1,
         "passengerCount": 100,
         "passengersByCabin": { "business": 12, "economy": 88 },
         "passengers": "@any"

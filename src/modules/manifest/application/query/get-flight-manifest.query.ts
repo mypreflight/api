@@ -73,6 +73,7 @@ export class GetFlightManifestHandler implements IQueryHandler<GetFlightManifest
       cabinLayout: flight.cabinLayout,
       cabinLayoutRevision: flight.cabinLayoutRevision,
       regeneratedAt: flight.manifestRegeneratedAt,
+      revision: flight.manifestRevision,
       passengerCount: passengers.length,
       passengersByCabin: countByCabin(passengers),
       passengers,

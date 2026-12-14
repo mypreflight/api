@@ -90,6 +90,13 @@ export class FlightManifest {
 
   @ApiProperty({
     description:
+      'Which draw of the passenger manifest this is: 1 for the first, and one more each time operations change the preliminary loadsheet and it is drawn again',
+    example: 1,
+  })
+  revision!: number;
+
+  @ApiProperty({
+    description:
       'Passengers the manifest reports, counting only those matching the status filter when one is given',
     example: 150,
   })

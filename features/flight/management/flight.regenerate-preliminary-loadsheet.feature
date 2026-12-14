@@ -24,6 +24,10 @@ Feature: Regenerate flight preliminary loadsheet
       """json
       null
       """
+    And the response body property "revision" should contain:
+      """json
+      1
+      """
     And the response body property "passengerCount" should contain:
       """json
       293
@@ -115,6 +119,10 @@ Feature: Regenerate flight preliminary loadsheet
       """json
       "de-321"
       """
+    And the response body property "revision" should contain:
+      """json
+      1
+      """
     And the response body property "passengerCount" should contain:
       """json
       220
@@ -133,6 +141,10 @@ Feature: Regenerate flight preliminary loadsheet
       """json
       "@date('in the past')"
       """
+    And the response body property "revision" should contain:
+      """json
+      2
+      """
     When I send a "POST" request to "/api/v1/flight/b3899775-278e-4496-add1-21385a13d93e/loadsheet/preliminary/regenerate"
     Then the response status should be 204
     Given I am signed in as "cabin crew"
@@ -141,6 +153,10 @@ Feature: Regenerate flight preliminary loadsheet
     And the response body property "regeneratedAt" should contain:
       """json
       "@date('within 1 minute from now')"
+      """
+    And the response body property "revision" should contain:
+      """json
+      3
       """
     And the response body property "passengerCount" should contain:
       """json

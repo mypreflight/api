@@ -8,6 +8,7 @@ export type FlightManifestContext = {
   cabinLayout: string | null;
   cabinLayoutRevision: number | null;
   manifestRegeneratedAt: Date | null;
+  manifestRevision: number;
   captainId: string | null;
   greatCircleDistance: number;
 };

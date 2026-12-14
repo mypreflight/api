@@ -28,6 +28,7 @@ const FLIGHT_OVERRIDES: Overrides = {
   actualBlockMinutes: NULL,
   completedAt: NULL,
   manifestRegeneratedAt: NULL,
+  manifestRevision: Prisma.sql`0`,
 };
 
 const TABLES_KEYED_BY_FLIGHT = [

@@ -322,6 +322,7 @@ model Flight {
   cabinLayout                String?
   cabinLayoutRevision        Int?
   manifestRegeneratedAt      DateTime?
+  manifestRevision           Int               @default(0)
 
   operator                 Operator               @relation(fields: [operatorId], references: [id])
   captain                  User?                  @relation("FlightCaptain", fields: [captainId], references: [id])
