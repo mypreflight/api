@@ -284,6 +284,7 @@ export type ManifestPin = {
   operatorId: string;
   cabinLayout: string | null;
   cabinLayoutRevision: number | null;
+  manifestRegeneratedAt: Date | null;
   captainId: string | null;
   greatCircleDistance: number;
 };
@@ -811,10 +812,11 @@ export class FlightsRepository {
     id: string,
     cabinLayout: string,
     cabinLayoutRevision: number,
+    manifestRegeneratedAt: Date | null,
   ): Promise<void> {
     await this.prisma.flight.update({
       where: { id },
-      data: { cabinLayout, cabinLayoutRevision },
+      data: { cabinLayout, cabinLayoutRevision, manifestRegeneratedAt },
     });
   }
 
@@ -826,6 +828,7 @@ export class FlightsRepository {
         operatorId: true,
         cabinLayout: true,
         cabinLayoutRevision: true,
+        manifestRegeneratedAt: true,
         captainId: true,
         greatCircleDistance: true,
       },

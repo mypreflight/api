@@ -10,6 +10,7 @@ Feature: Read the seated passenger manifest of a flight
         "flightId": "a7cd765c-8dcf-40b6-99a5-dae4a5c974b6",
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
         "passengerCount": 150,
         "passengersByCabin": { "business": 24, "economy": 126 },
         "passengers": "@any"
@@ -32,6 +33,7 @@ Feature: Read the seated passenger manifest of a flight
         "flightId": "a7cd765c-8dcf-40b6-99a5-dae4a5c974b6",
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
         "passengerCount": 150,
         "passengersByCabin": { "business": 24, "economy": 126 },
         "passengers": "@any"
@@ -50,6 +52,7 @@ Feature: Read the seated passenger manifest of a flight
         "flightId": "f14a2141-4737-4622-a387-40513ff3baf1",
         "cabinLayout": "aa-77w",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
         "passengerCount": 292,
         "passengersByCabin": { "first": 7, "business": 49, "premium_economy": 26, "economy": 210 },
         "passengers": "@any"
@@ -67,6 +70,7 @@ Feature: Read the seated passenger manifest of a flight
         "flightId": "f14a2141-4737-4622-a387-40513ff3baf1",
         "cabinLayout": "aa-77w",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
         "passengerCount": 4,
         "passengersByCabin": { "business": 1, "premium_economy": 1, "economy": 2 },
         "passengers": "@any"
@@ -84,6 +88,7 @@ Feature: Read the seated passenger manifest of a flight
         "flightId": "f14a2141-4737-4622-a387-40513ff3baf1",
         "cabinLayout": "aa-77w",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
         "passengerCount": 296,
         "passengersByCabin": { "first": 7, "business": 50, "premium_economy": 27, "economy": 212 },
         "passengers": "@any"

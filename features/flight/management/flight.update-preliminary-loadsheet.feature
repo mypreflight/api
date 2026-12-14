@@ -595,9 +595,9 @@ Feature: Update flight preliminary loadsheet
       }
       """
 
-  Scenario: As operations I cannot update preliminary loadsheet of flight with status other than created
+  Scenario: As operations I cannot update preliminary loadsheet of a flight whose boarding has finished
     Given I am signed in as "operations"
-    When I send a "PATCH" request to "/api/v1/flight/23952e79-6b38-49ed-a1db-bd4d9b3cedab/loadsheet/preliminary" with body:
+    When I send a "PATCH" request to "/api/v1/flight/f14a2141-4737-4622-a387-40513ff3baf1/loadsheet/preliminary" with body:
       """json
       {
         "flightCrew": {
@@ -618,9 +618,40 @@ Feature: Update flight preliminary loadsheet
       {
         "statusCode": 422,
         "error": "Unprocessable Content",
-        "message": "Cannot update preliminary loadsheet, because flight was marked as ready."
+        "message": "Cannot update preliminary loadsheet, because boarding has finished."
       }
       """
+
+  Scenario: As operations I can update the preliminary loadsheet of a flight its pilot has checked in to, and the pilot is told the manifest was drawn again
+    Given I am signed in as "operations"
+    When I send a "PATCH" request to "/api/v1/flight/b3899775-278e-4496-add1-21385a13d93e/loadsheet/preliminary" with body:
+      """json
+      {
+        "flightCrew": {
+          "pilots": 2,
+          "reliefPilots": 0,
+          "cabinCrew": 10
+        },
+        "passengers": 250,
+        "payload": 38.5,
+        "cargo": 7.5,
+        "zeroFuelWeight": 197.9,
+        "blockFuel": 72.7
+      }
+      """
+    Then the response status should be 204
+    Given I am signed in as "cabin crew"
+    When I send a "GET" request to "/api/v1/flight/b3899775-278e-4496-add1-21385a13d93e/manifest"
+    Then the response status should be 200
+    And the response body property "regeneratedAt" should contain:
+      """json
+      "@date('within 1 minute from now')"
+      """
+    And the response body property "passengerCount" should contain:
+      """json
+      250
+      """
+    And I set database to initial state
 
   Scenario: As operations I cannot update flight preliminary loadsheet with incorrect payload
     Given I am signed in as "operations"
@@ -973,6 +1004,7 @@ Feature: Update flight preliminary loadsheet
         "flightId": "a5fffa17-7803-4e85-8291-d1dc9276bd46",
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
         "passengerCount": 150,
         "passengersByCabin": { "business": 24, "economy": 126 },
         "passengers": "@any"
@@ -1046,6 +1078,7 @@ Feature: Update flight preliminary loadsheet
         "flightId": "c9c526f4-7b97-4454-b1e4-28b5ea57851f",
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
         "passengerCount": 220,
         "passengersByCabin": { "business": 36, "economy": 184 },
         "passengers": "@any"
@@ -1086,6 +1119,7 @@ Feature: Update flight preliminary loadsheet
         "flightId": "8e5f9f40-34f3-4813-99db-b732ba2b815e",
         "cabinLayout": "de-321",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
         "passengerCount": 150,
         "passengersByCabin": { "business": 30, "economy": 120 },
         "passengers": "@any"
@@ -1155,6 +1189,7 @@ Feature: Update flight preliminary loadsheet
         "flightId": "c51c6b82-c74a-4f8f-9d6b-f768124446c5",
         "cabinLayout": "fi-752-1",
         "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
         "passengerCount": 100,
         "passengersByCabin": { "business": 12, "economy": 88 },
         "passengers": "@any"

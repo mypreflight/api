@@ -27,6 +27,7 @@ const FLIGHT_OVERRIDES: Overrides = {
   actualAirborneMinutes: NULL,
   actualBlockMinutes: NULL,
   completedAt: NULL,
+  manifestRegeneratedAt: NULL,
 };
 
 const TABLES_KEYED_BY_FLIGHT = [

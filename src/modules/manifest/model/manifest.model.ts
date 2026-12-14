@@ -74,10 +74,19 @@ export class FlightManifest {
 
   @ApiProperty({
     description:
-      'Revision of that layout pinned when the flight was released; later revisions never move it',
+      'Revision of that layout pinned when the manifest was drawn; later revisions never move it',
     example: 1,
   })
   cabinLayoutRevision!: number;
+
+  @ApiProperty({
+    description:
+      'When operations last drew the manifest again after the pilot had checked in, so its names, seats and special requests may differ from those the pilot was first given; null when it was drawn before check-in',
+    example: '2026-12-14T09:42:00.000Z',
+    type: Date,
+    nullable: true,
+  })
+  regeneratedAt!: Date | null;
 
   @ApiProperty({
     description:

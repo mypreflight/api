@@ -17,3 +17,14 @@ export function assertBreakdownFitsCabins(
     }
   }
 }
+
+export function breakdownFitsCabins(
+  cabinSizes: Record<string, number>,
+  breakdown: Record<string, number>,
+): boolean {
+  return Object.entries(breakdown).every(
+    ([cabin, count]) =>
+      Object.prototype.hasOwnProperty.call(cabinSizes, cabin) &&
+      count <= cabinSizes[cabin],
+  );
+}

@@ -1,4 +1,7 @@
-import { capPassengersAtSeatCapacity } from './loadsheet.calculation';
+import {
+  capPassengersAtSeatCapacity,
+  regeneratedLoadsheet,
+} from './loadsheet.calculation';
 import { assertPayloadAccountsForLoad } from '../policy/loadsheet.policy';
 import { Loadsheet } from '../loadsheet.model';
 import { STANDARD_ADULT_KG } from '../../../manifest/model/baggage.model';
@@ -80,5 +83,67 @@ describe('capPassengersAtSeatCapacity', () => {
     expect(capped.payload).toBe(
       Math.round((30 - (10 * STANDARD_ADULT_KG) / 1000) * 1000) / 1000,
     );
+  });
+});
+
+describe('regeneratedLoadsheet', () => {
+  const KL738 = { totalSeats: 186, cabinSizes: { business: 30, economy: 156 } };
+
+  it('issues the load again as it stands when the aircraft has no cabin layout', () => {
+    const current = loadsheet({ passengers: 230, payload: 30 });
+
+    expect(regeneratedLoadsheet(current, null)).toBe(current);
+  });
+
+  it('issues the load again as it stands when it fits the cabin', () => {
+    const current = loadsheet({ passengers: 150, payload: 20 });
+
+    expect(regeneratedLoadsheet(current, KL738)).toBe(current);
+  });
+
+  it('offloads the passengers the cabin has no seats for, the way an import does', () => {
+    const current = loadsheet({
+      passengers: 200,
+      passengerMass: 86,
+      payload: 25,
+      zeroFuelWeight: 120,
+    });
+
+    expect(regeneratedLoadsheet(current, KL738)).toEqual(
+      capPassengersAtSeatCapacity(current, KL738.totalSeats),
+    );
+  });
+
+  it('keeps a cabin split the cabin still fits', () => {
+    const current = loadsheet({
+      passengers: 150,
+      passengersByCabin: { business: 20, economy: 130 },
+      payload: 20,
+    });
+
+    expect(regeneratedLoadsheet(current, KL738).passengersByCabin).toEqual({
+      business: 20,
+      economy: 130,
+    });
+  });
+
+  it('drops a cabin split naming a cabin the aircraft no longer has', () => {
+    const current = loadsheet({
+      passengers: 150,
+      passengersByCabin: { first: 8, economy: 142 },
+      payload: 20,
+    });
+
+    expect(regeneratedLoadsheet(current, KL738).passengersByCabin).toBeNull();
+  });
+
+  it('drops a cabin split asking more of a cabin than it holds', () => {
+    const current = loadsheet({
+      passengers: 150,
+      passengersByCabin: { business: 40, economy: 110 },
+      payload: 20,
+    });
+
+    expect(regeneratedLoadsheet(current, KL738).passengersByCabin).toBeNull();
   });
 });
