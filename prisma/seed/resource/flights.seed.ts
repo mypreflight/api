@@ -1155,6 +1155,7 @@ async function loadAAL4909(tx: Prisma.TransactionClient): Promise<void> {
       },
     }),
     loadsheets: seedLoadsheets({
+      issuedById: '721ab705-8608-4386-86b4-2f391a3655a7',
       preliminary: {
         flightCrew: {
           pilots: 2,
@@ -1454,6 +1455,8 @@ async function loadAAL4910(tx: Prisma.TransactionClient): Promise<void> {
       },
     }),
     loadsheets: seedLoadsheets({
+      issuedById: '721ab705-8608-4386-86b4-2f391a3655a7',
+      finalIssuedById: 'fcf6f4bc-290d-43a9-843c-409cd47e143d',
       preliminary: {
         flightCrew: {
           pilots: 2,
@@ -5108,6 +5111,7 @@ async function loadDLH102(tx: Prisma.TransactionClient): Promise<void> {
       },
     }),
     loadsheets: seedLoadsheets({
+      issuedById: '721ab705-8608-4386-86b4-2f391a3655a7',
       preliminary: {
         flightCrew: {
           pilots: 2,
@@ -5638,6 +5642,7 @@ async function loadDLH83(tx: Prisma.TransactionClient): Promise<void> {
       },
     }),
     loadsheets: seedLoadsheets({
+      issuedById: 'fcf6f4bc-290d-43a9-843c-409cd47e143d',
       final: null,
       preliminary: {
         cargo: 8.004,

@@ -100,7 +100,7 @@ import { ReportOnBlockHandler } from './application/command/report-on-block.comm
 import { FinishOffboardingHandler } from './application/command/finish-offboarding.command';
 import { StartOffboardingHandler } from './application/command/start-offboarding.command';
 import { UpdatePreliminaryLoadsheetHandler } from './application/command/update-preliminary-loadsheet.command';
-import { RegeneratePreliminaryLoadsheetHandler } from './application/command/regenerate-preliminary-loadsheet.command';
+import { RegeneratePassengerManifestHandler } from './application/command/regenerate-passenger-manifest.command';
 import { RecordLoadsheetCabinSplitHandler } from './application/command/record-loadsheet-cabin-split.command';
 import { CloseFlightHandler } from './application/command/close-flight.command';
 import { UpdateScheduledTimesheetHandler } from './application/command/update-scheduled-timesheet.command';
@@ -273,7 +273,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     StartOffboardingHandler,
     FinishOffboardingHandler,
     UpdatePreliminaryLoadsheetHandler,
-    RegeneratePreliminaryLoadsheetHandler,
+    RegeneratePassengerManifestHandler,
     RecordLoadsheetCabinSplitHandler,
     UpdateScheduledTimesheetHandler,
     UpdatePredictedTimesheetHandler,

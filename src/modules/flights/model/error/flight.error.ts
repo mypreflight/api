@@ -354,7 +354,7 @@ export class NoPreliminaryLoadsheetToAcceptError extends UnprocessableError {
 export class NoPreliminaryLoadsheetToRegenerateError extends UnprocessableError {
   constructor() {
     super(
-      'Cannot regenerate preliminary loadsheet. The flight has none to issue again.',
+      'Cannot regenerate passenger manifest. The flight has no preliminary loadsheet to seat the passengers from.',
     );
   }
 }

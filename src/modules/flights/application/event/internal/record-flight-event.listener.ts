@@ -32,6 +32,7 @@ export class RecordFlightEventListener {
   @OnEvent(FlightEventType.FlightTrackWasSaved)
   @OnEvent(FlightEventType.LivePositionReceived)
   @OnEvent(FlightEventType.PreliminaryLoadsheetWasUpdated)
+  @OnEvent(FlightEventType.PassengerManifestWasRegenerated)
   @OnEvent(FlightEventType.ScheduledTimesheetWasUpdated)
   @OnEvent(FlightEventType.PredictedTimesheetWasUpdated)
   @OnEvent(FlightEventType.DepartureParkingPositionWasChanged)

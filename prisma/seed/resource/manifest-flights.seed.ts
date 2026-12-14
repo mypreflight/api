@@ -155,7 +155,10 @@ export async function loadManifestFlights(
         totalFuelBurned: 21400,
         createdAt: new Date('2026-01-01 00:00'),
         ...toTimesheetData(timesheetFor(spec.status)),
-        loadsheets: seedLoadsheets({ preliminary: loadsheetFor(spec) }),
+        loadsheets: seedLoadsheets({
+          preliminary: loadsheetFor(spec),
+          issuedById: OPERATIONS,
+        }),
       },
     });
 

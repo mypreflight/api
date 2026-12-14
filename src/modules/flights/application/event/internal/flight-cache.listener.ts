@@ -17,6 +17,7 @@ export class FlightCacheListener {
 
   @OnEvent(FlightEventType.FlightWasCreated)
   @OnEvent(FlightEventType.PreliminaryLoadsheetWasUpdated)
+  @OnEvent(FlightEventType.PassengerManifestWasRegenerated)
   @OnEvent(FlightEventType.ScheduledTimesheetWasUpdated)
   @OnEvent(FlightEventType.PredictedTimesheetWasUpdated)
   @OnEvent(FlightEventType.DepartureParkingPositionWasChanged)

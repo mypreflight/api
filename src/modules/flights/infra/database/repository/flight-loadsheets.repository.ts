@@ -122,7 +122,7 @@ export class FlightLoadsheetsRepository {
   async issueFinal(
     flightId: string,
     loadsheet: Loadsheet,
-    issuedById: string,
+    issuedById: string | null,
   ): Promise<void> {
     await this.issue(
       flightId,
@@ -154,7 +154,7 @@ export class FlightLoadsheetsRepository {
     kind: PrismaLoadsheetKind,
     revision: number,
     loadsheet: Loadsheet,
-    issuedById: string,
+    issuedById: string | null,
   ): Promise<void> {
     try {
       await this.prisma.flightLoadsheet.create({

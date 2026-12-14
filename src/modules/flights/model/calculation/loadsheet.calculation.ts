@@ -45,40 +45,20 @@ export function seatPassengersKeepingWeights(
   return { ...loadsheet, passengers: totalSeats, passengersByCabin: null };
 }
 
-export function capPassengersAtSeatCapacity(
+export function seatedInCabin(
   loadsheet: Loadsheet,
-  totalSeats: number | null,
+  capacity: CabinCapacity | null,
 ): Loadsheet {
-  if (totalSeats === null || loadsheet.passengers <= totalSeats) {
+  if (!capacity) {
     return loadsheet;
   }
 
-  const offloadedTons =
-    ((loadsheet.passengers - totalSeats) * plannedPassengerMass(loadsheet)) /
-    1000;
+  const seated = seatPassengersKeepingWeights(loadsheet, capacity.totalSeats);
+  const split = seated.passengersByCabin;
 
-  return {
-    ...loadsheet,
-    passengers: totalSeats,
-    passengersByCabin: null,
-    payload: roundToTons(loadsheet.payload - offloadedTons),
-    zeroFuelWeight: roundToTons(loadsheet.zeroFuelWeight - offloadedTons),
-  };
-}
-
-export function regeneratedLoadsheet(
-  current: Loadsheet,
-  capacity: CabinCapacity | null,
-): Loadsheet {
-  const capped = capPassengersAtSeatCapacity(
-    current,
-    capacity?.totalSeats ?? null,
-  );
-  const split = capped.passengersByCabin;
-
-  if (!capacity || !split || breakdownFitsCabins(capacity.cabinSizes, split)) {
-    return capped;
+  if (!split || breakdownFitsCabins(capacity.cabinSizes, split)) {
+    return seated;
   }
 
-  return { ...capped, passengersByCabin: null };
+  return { ...seated, passengersByCabin: null };
 }
