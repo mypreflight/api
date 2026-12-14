@@ -1810,7 +1810,7 @@ Feature: Create a flight with Simbrief
     Then the response status should be 200
     And I set database to initial state
 
-  Scenario: Importing a plan with more passengers than the cabin has seats fills the cabin and takes the rest off the load
+  Scenario: Importing a plan with more passengers than the cabin has seats waits until it is accepted, and then keeps the weights as planned
     Given I am signed in as "operations with valid Simbrief ID"
     When I send a "PUT" request to "/api/v1/operator/40b1b34e-aea1-4cec-acbe-f2bf97c06d7d/aircraft/9f5da1a4-f09e-4961-8299-82d688337d1f/cabin-layout" with body:
       """json
@@ -1820,6 +1820,21 @@ Feature: Create a flight with Simbrief
       """
     Then the response status should be 200
     When I send a "POST" request to "/api/v1/flight/create-with-simbrief"
+    Then the response status should be 409
+    And the response body should contain:
+      """json
+      {
+        "statusCode": 409,
+        "error": "Conflict",
+        "message": "The SimBrief plan carries 348 passengers, but the cabin of its aircraft seats 220. Accept the plan to import it with 220 passengers on the passenger list and its weights as planned."
+      }
+      """
+    When I send a "POST" request to "/api/v1/flight/create-with-simbrief" with body:
+      """json
+      {
+        "acceptAboveSeatCapacity": true
+      }
+      """
     Then the response status should be 201
     And I remember the response body property "id" as "flightId"
     When I send a "GET" request to "/api/v1/flight/{{flightId}}/loadsheet"
@@ -1830,11 +1845,15 @@ Feature: Create a flight with Simbrief
       """
     And the response body property "0.payload" should contain:
       """json
-      26.924
+      37.932
       """
     And the response body property "0.zeroFuelWeight" should contain:
       """json
-      195.515
+      206.523
+      """
+    And the response body property "0.cargo" should contain:
+      """json
+      8.004
       """
     When I send a "GET" request to "/api/v1/flight/{{flightId}}/manifest"
     Then the response status should be 200
@@ -1846,4 +1865,162 @@ Feature: Create a flight with Simbrief
     Then the response status should be 200
     When I send a "GET" request to "/api/v1/flight/{{flightId}}/notoc"
     Then the response status should be 200
+    And I set database to initial state
+
+  Scenario: Importing a plan that fits the cabin needs no acceptance, and accepting it changes nothing
+    Given I am signed in as "operations with valid Simbrief ID"
+    When I send a "PUT" request to "/api/v1/operator/40b1b34e-aea1-4cec-acbe-f2bf97c06d7d/aircraft/9f5da1a4-f09e-4961-8299-82d688337d1f/cabin-layout" with body:
+      """json
+      {
+        "cabinLayout": "lh-74h"
+      }
+      """
+    Then the response status should be 200
+    When I send a "POST" request to "/api/v1/flight/create-with-simbrief" with body:
+      """json
+      {
+        "acceptAboveSeatCapacity": true
+      }
+      """
+    Then the response status should be 201
+    And I remember the response body property "id" as "flightId"
+    When I send a "GET" request to "/api/v1/flight/{{flightId}}/loadsheet"
+    Then the response status should be 200
+    And the response body property "0.passengers" should contain:
+      """json
+      348
+      """
+    And I set database to initial state
+
+  Scenario: Accepting a plan with more passengers than seats takes a yes or no
+    Given I am signed in as "operations with valid Simbrief ID"
+    When I send a "POST" request to "/api/v1/flight/create-with-simbrief" with body:
+      """json
+      {
+        "acceptAboveSeatCapacity": "yes"
+      }
+      """
+    Then the response status should be 400
+    And the response body property "violations" should contain:
+      """json
+      {
+        "acceptAboveSeatCapacity": ["acceptAboveSeatCapacity must be a boolean value"]
+      }
+      """
+
+  Scenario: As a cabin crew I accept a plan with more passengers than seats and I am checked in
+    Given I am signed in as "operations with valid Simbrief ID"
+    When I send a "PUT" request to "/api/v1/operator/40b1b34e-aea1-4cec-acbe-f2bf97c06d7d/aircraft/9f5da1a4-f09e-4961-8299-82d688337d1f/cabin-layout" with body:
+      """json
+      {
+        "cabinLayout": "de-321"
+      }
+      """
+    Then the response status should be 200
+    Given I am signed in as "admin"
+    When I send a "POST" request to "/api/v1/user" with body:
+      """json
+      {
+        "name": "Nina Doe",
+        "email": "nina.doe@example.com",
+        "password": "P@$$w0rd",
+        "role": "CabinCrew",
+        "pilotLicenseId": "UK-54321",
+        "homeAirportId": "3c721cc6-c653-4fad-be43-dc9d6a149383",
+        "simbriefUserId": "123456"
+      }
+      """
+    Then the response status should be 201
+    Given I am signed in with a new session as "new cabin crew"
+    When I send a "POST" request to "/api/v1/flight/create-with-simbrief"
+    Then the response status should be 409
+    And the response body property "message" should contain:
+      """json
+      "The SimBrief plan carries 348 passengers, but the cabin of its aircraft seats 220. Accept the plan to import it with 220 passengers on the passenger list and its weights as planned."
+      """
+    When I send a "GET" request to "/api/v1/user/me"
+    Then the response status should be 200
+    And the response body property "currentFlightId" should contain:
+      """json
+      null
+      """
+    When I send a "POST" request to "/api/v1/flight/create-with-simbrief" with body:
+      """json
+      {
+        "acceptAboveSeatCapacity": true
+      }
+      """
+    Then the response status should be 201
+    And the response body property "status" should contain:
+      """json
+      "checked_in"
+      """
+    And I set database to initial state
+
+  Scenario: As a cabin crew who refuses plans with more passengers than seats I cannot import one, even accepting it
+    Given I am signed in as "operations with valid Simbrief ID"
+    When I send a "PUT" request to "/api/v1/operator/40b1b34e-aea1-4cec-acbe-f2bf97c06d7d/aircraft/9f5da1a4-f09e-4961-8299-82d688337d1f/cabin-layout" with body:
+      """json
+      {
+        "cabinLayout": "de-321"
+      }
+      """
+    Then the response status should be 200
+    Given I am signed in as "admin"
+    When I send a "POST" request to "/api/v1/user" with body:
+      """json
+      {
+        "name": "Nina Doe",
+        "email": "nina.doe@example.com",
+        "password": "P@$$w0rd",
+        "role": "CabinCrew",
+        "pilotLicenseId": "UK-54321",
+        "homeAirportId": "3c721cc6-c653-4fad-be43-dc9d6a149383",
+        "simbriefUserId": "123456"
+      }
+      """
+    Then the response status should be 201
+    Given I am signed in with a new session as "new cabin crew"
+    When I send a "PATCH" request to "/api/v1/user/me/simbrief-settings" with body:
+      """json
+      {
+        "refusePlansAboveSeatCapacity": true
+      }
+      """
+    Then the response status should be 200
+    When I send a "POST" request to "/api/v1/flight/create-with-simbrief" with body:
+      """json
+      {
+        "acceptAboveSeatCapacity": true
+      }
+      """
+    Then the response status should be 422
+    And the response body should contain:
+      """json
+      {
+        "statusCode": 422,
+        "error": "Unprocessable Content",
+        "message": "The SimBrief plan carries 348 passengers, but the cabin of its aircraft seats 220. Your settings refuse a plan with more passengers than seats."
+      }
+      """
+    When I send a "GET" request to "/api/v1/user/me"
+    Then the response status should be 200
+    And the response body property "currentFlightId" should contain:
+      """json
+      null
+      """
+    When I send a "PATCH" request to "/api/v1/user/me/simbrief-settings" with body:
+      """json
+      {
+        "refusePlansAboveSeatCapacity": false
+      }
+      """
+    Then the response status should be 200
+    When I send a "POST" request to "/api/v1/flight/create-with-simbrief" with body:
+      """json
+      {
+        "acceptAboveSeatCapacity": true
+      }
+      """
+    Then the response status should be 201
     And I set database to initial state

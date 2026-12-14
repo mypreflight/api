@@ -57,6 +57,10 @@ import { GetGsxSettingsAction } from './infra/http/action/get-gsx-settings.actio
 import { UpdateGsxSettingsAction } from './infra/http/action/update-gsx-settings.action';
 import { GetUserGsxSettingsHandler } from './application/query/get-user-gsx-settings.query';
 import { UpdateGsxSettingsHandler } from './application/command/update-gsx-settings.command';
+import { GetSimbriefSettingsAction } from './infra/http/action/get-simbrief-settings.action';
+import { UpdateSimbriefSettingsAction } from './infra/http/action/update-simbrief-settings.action';
+import { GetUserSimbriefSettingsHandler } from './application/query/get-user-simbrief-settings.query';
+import { UpdateSimbriefSettingsHandler } from './application/command/update-simbrief-settings.command';
 import { VerifySimbriefUserAction } from './infra/http/action/verify-simbrief-user.action';
 import { VerifySimbriefUserHandler } from './application/query/verify-simbrief-user.query';
 import { AssertSimbriefUserExistsHandler } from './application/assert/assert-simbrief-user-exists.query';
@@ -85,6 +89,8 @@ import { SimbriefModule } from '../../core/provider/simbrief/simbrief.module';
     UpdateDiscordSettingsAction,
     GetGsxSettingsAction,
     UpdateGsxSettingsAction,
+    GetSimbriefSettingsAction,
+    UpdateSimbriefSettingsAction,
   ],
   providers: [
     UsersRepository,
@@ -96,6 +102,7 @@ import { SimbriefModule } from '../../core/provider/simbrief/simbrief.module';
     GetUserDiscordIdHandler,
     GetUserDiscordSettingsHandler,
     GetUserGsxSettingsHandler,
+    GetUserSimbriefSettingsHandler,
     GetDiscordPresenceHandler,
     GetDiscordRecipientHandler,
     GetUserWeatherSourceHandler,
@@ -125,6 +132,7 @@ import { SimbriefModule } from '../../core/provider/simbrief/simbrief.module';
     PasswordResetMailListener,
     UpdateDiscordSettingsHandler,
     UpdateGsxSettingsHandler,
+    UpdateSimbriefSettingsHandler,
   ],
   imports: [PrismaModule, MailgunModule, SimbriefModule],
   exports: [UsersRepository, UserTokenRepository],

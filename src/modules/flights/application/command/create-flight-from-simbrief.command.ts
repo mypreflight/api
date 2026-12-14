@@ -19,6 +19,7 @@ import { FlightEventScope } from '../../model/event.model';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
 import { GetUserSimbriefIdQuery } from '../../../users/application/query/get-user-simbrief-id.query';
 import { GetUserByIdQuery } from '../../../users/application/query/get-user-by-id.query';
+import { GetUserSimbriefSettingsQuery } from '../../../users/application/query/get-user-simbrief-settings.query';
 import { SimbriefClient } from '../../../../core/provider/simbrief/client/simbrief.client';
 import { ImportAirportByIcaoCommand } from '../../../airports/application/command/import-airport-by-icao.command';
 import { ImportAircraftByRegistrationCommand } from '../../../aircraft/application/command/import-aircraft-by-registration.command';
@@ -74,8 +75,11 @@ import { mapOceanicTracks } from '../../model/mapper/oceanic-track.mapper';
 import { WaypointsRepository } from '../../../waypoints/infra/database/waypoints.repository';
 import { GetSeatCapacityQuery } from '../../../manifest/application/query/get-seat-capacity.query';
 import { CabinCapacity } from '../../../cabin-layouts/model/cabin-capacity.model';
-import { capPassengersAtSeatCapacity } from '../../model/calculation/loadsheet.calculation';
-import { assertCanImportFlight } from '../../model/policy/flight.policy';
+import { seatPassengersKeepingWeights } from '../../model/calculation/loadsheet.calculation';
+import {
+  assertCanImportFlight,
+  assertCanImportPassengers,
+} from '../../model/policy/flight.policy';
 import { Schedule } from '../../model/timesheet.model';
 import { MarkAsReadyCommand } from './mark-as-ready.command';
 import { CheckInPilotCommand } from './check-in-pilot.command';
@@ -97,6 +101,7 @@ export class CreateFlightFromSimbriefCommand {
     public readonly flightId: string,
     public readonly initiatorId: string,
     public readonly checkInInitiator: boolean,
+    public readonly acceptAboveSeatCapacity: boolean = false,
   ) {}
 }
 
@@ -114,7 +119,8 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
   ) {}
 
   async execute(command: CreateFlightFromSimbriefCommand): Promise<void> {
-    const { flightId, initiatorId, checkInInitiator } = command;
+    const { flightId, initiatorId, checkInInitiator, acceptAboveSeatCapacity } =
+      command;
     const scope = checkInInitiator
       ? FlightEventScope.User
       : FlightEventScope.Operations;
@@ -148,31 +154,43 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
     );
     const operator = await this.queryBus.execute(operatorQuery);
 
+    const aircraftCommand = new ImportAircraftByRegistrationCommand(
+      registration,
+      aircraftType,
+      operator.id,
+    );
+    const aircraftId = await this.commandBus.execute(aircraftCommand);
+
+    const capacityQuery = new GetSeatCapacityQuery(aircraftId);
+    const capacity: CabinCapacity | null =
+      await this.queryBus.execute(capacityQuery);
+    const totalSeats = capacity?.totalSeats ?? null;
+
+    assertCanImportPassengers({
+      passengers: Number(ofp.weights.pax_count),
+      seats: totalSeats,
+      refusedAboveSeats:
+        checkInInitiator && (await this.refusesPlansAboveSeats(initiatorId)),
+      acceptedAboveSeats: acceptAboveSeatCapacity,
+    });
+
     const departureAirportCommand = new ImportAirportByIcaoCommand(
       ofp.origin.icao_code,
     );
     const destinationAirportCommand = new ImportAirportByIcaoCommand(
       ofp.destination.icao_code,
     );
-    const aircraftCommand = new ImportAircraftByRegistrationCommand(
-      registration,
-      aircraftType,
-      operator.id,
-    );
 
     const alternateCandidates = this.collectAlternateCandidates(ofp);
 
-    const [
-      [departureAirport, destinationAirport, aircraftId],
-      alternateAirports,
-    ] = await Promise.all([
-      Promise.all([
-        this.commandBus.execute(departureAirportCommand),
-        this.commandBus.execute(destinationAirportCommand),
-        this.commandBus.execute(aircraftCommand),
-      ]),
-      this.resolveAlternateAirports(alternateCandidates),
-    ]);
+    const [[departureAirport, destinationAirport], alternateAirports] =
+      await Promise.all([
+        Promise.all([
+          this.commandBus.execute(departureAirportCommand),
+          this.commandBus.execute(destinationAirportCommand),
+        ]),
+        this.resolveAlternateAirports(alternateCandidates),
+      ]);
     const departureAirportId = departureAirport.airportId;
     const destinationAirportId = destinationAirport.airportId;
 
@@ -192,12 +210,9 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
       fuel: this.mapFuelBreakdown(ofp, unit),
     };
 
-    const capacityQuery = new GetSeatCapacityQuery(aircraftId);
-    const capacity: CabinCapacity | null =
-      await this.queryBus.execute(capacityQuery);
-    const loadsheet = capPassengersAtSeatCapacity(
+    const loadsheet = seatPassengersKeepingWeights(
       plannedLoadsheet,
-      capacity?.totalSeats ?? null,
+      totalSeats,
     );
 
     const callsign = `${operator.icaoCode}${ofp.general.flight_number}`;
@@ -369,6 +384,14 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
     }
 
     return { airportId: airport.airportId, designator };
+  }
+
+  private async refusesPlansAboveSeats(pilotId: string): Promise<boolean> {
+    const settings = await this.queryBus.execute(
+      new GetUserSimbriefSettingsQuery(pilotId),
+    );
+
+    return settings.refusePlansAboveSeatCapacity;
   }
 
   private async assertNoFlightInProgress(pilotId: string): Promise<void> {

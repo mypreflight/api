@@ -205,6 +205,22 @@ export class PilotHasFlightInProgressError extends ConflictError {
   }
 }
 
+export class SimbriefPlanAboveSeatCapacityRefusedError extends UnprocessableError {
+  constructor(passengers: number, seats: number) {
+    super(
+      `The SimBrief plan carries ${passengers} passengers, but the cabin of its aircraft seats ${seats}. Your settings refuse a plan with more passengers than seats.`,
+    );
+  }
+}
+
+export class SimbriefPlanAboveSeatCapacityNotAcceptedError extends ConflictError {
+  constructor(passengers: number, seats: number) {
+    super(
+      `The SimBrief plan carries ${passengers} passengers, but the cabin of its aircraft seats ${seats}. Accept the plan to import it with ${seats} passengers on the passenger list and its weights as planned.`,
+    );
+  }
+}
+
 export class InvalidStatusToMarkAsReadyError extends UnprocessableError {
   constructor() {
     super('Cannot mark flight as ready. Flight is not in created status.');

@@ -18,8 +18,16 @@ import {
   Times,
 } from '../../../../core/provider/simbrief/type/simbrief.types';
 import { Schedule } from '../../model/timesheet.model';
-import { PilotHasFlightInProgressError } from '../../model/error/flight.error';
+import {
+  PilotHasFlightInProgressError,
+  SimbriefPlanAboveSeatCapacityNotAcceptedError,
+  SimbriefPlanAboveSeatCapacityRefusedError,
+} from '../../model/error/flight.error';
 import { GetUserSimbriefIdQuery } from '../../../users/application/query/get-user-simbrief-id.query';
+import { GetUserSimbriefSettingsQuery } from '../../../users/application/query/get-user-simbrief-settings.query';
+import { GetOperatorByIcaoCodeQuery } from '../../../operators/application/query/get-operator-by-icao-code.query';
+import { GetSeatCapacityQuery } from '../../../manifest/application/query/get-seat-capacity.query';
+import { ImportAircraftByRegistrationCommand } from '../../../aircraft/application/command/import-aircraft-by-registration.command';
 import { CrewMember } from '../../../crew/application/command/assign-crew-to-flight.command';
 import { CrewRole } from '../../../crew/model/crew.model';
 
@@ -428,6 +436,104 @@ describe('CreateFlightFromSimbriefHandler pilot import', () => {
       ),
     ).rejects.toBeInstanceOf(PilotHasFlightInProgressError);
     expect(getOperationalFlightPlan).not.toHaveBeenCalled();
+  });
+});
+
+describe('CreateFlightFromSimbriefHandler plan with more passengers than seats', () => {
+  const ofp = {
+    general: { icao_airline: 'DLH', flight_number: '400' },
+    aircraft: { reg: 'D-AIRC', icaocode: 'A320' },
+    origin: { icao_code: 'EDDF' },
+    destination: { icao_code: 'EPWA' },
+    weights: { pax_count: '200' },
+  } as OperationalFlightPlan;
+
+  const executedCommands: unknown[] = [];
+
+  function buildImportHandler(
+    refusePlansAboveSeatCapacity: boolean,
+  ): CreateFlightFromSimbriefHandler {
+    const queryBus = {
+      execute: jest.fn((query: unknown) => {
+        if (query instanceof GetUserSimbriefIdQuery) {
+          return Promise.resolve('123456');
+        }
+
+        if (query instanceof GetOperatorByIcaoCodeQuery) {
+          return Promise.resolve({ id: 'operator-id', icaoCode: 'DLH' });
+        }
+
+        if (query instanceof GetSeatCapacityQuery) {
+          return Promise.resolve({ totalSeats: 180, cabinSizes: {} });
+        }
+
+        if (query instanceof GetUserSimbriefSettingsQuery) {
+          return Promise.resolve({ refusePlansAboveSeatCapacity });
+        }
+
+        return Promise.resolve({ currentFlightId: null });
+      }),
+    };
+    const commandBus = {
+      execute: jest.fn((command: unknown) => {
+        executedCommands.push(command);
+
+        return Promise.resolve(
+          command instanceof ImportAircraftByRegistrationCommand
+            ? 'aircraft-id'
+            : { airportId: 'airport-id', created: false },
+        );
+      }),
+    };
+
+    return new CreateFlightFromSimbriefHandler(
+      queryBus as never,
+      commandBus as never,
+      { getOperationalFlightPlan: () => Promise.resolve(ofp) } as never,
+      undefined as never,
+      undefined as never,
+      undefined as never,
+      undefined as never,
+      undefined as never,
+    );
+  }
+
+  beforeEach(() => {
+    executedCommands.length = 0;
+  });
+
+  it('asks Operations to accept the plan before importing anything but the aircraft', async () => {
+    await expect(
+      buildImportHandler(false).execute(
+        new CreateFlightFromSimbriefCommand('flight-id', 'ops-id', false),
+      ),
+    ).rejects.toBeInstanceOf(SimbriefPlanAboveSeatCapacityNotAcceptedError);
+    expect(executedCommands).toHaveLength(1);
+    expect(executedCommands[0]).toBeInstanceOf(
+      ImportAircraftByRegistrationCommand,
+    );
+  });
+
+  it('refuses the plan for a pilot who refuses such plans, even when accepted', async () => {
+    await expect(
+      buildImportHandler(true).execute(
+        new CreateFlightFromSimbriefCommand(
+          'flight-id',
+          'pilot-id',
+          true,
+          true,
+        ),
+      ),
+    ).rejects.toBeInstanceOf(SimbriefPlanAboveSeatCapacityRefusedError);
+    expect(executedCommands).toHaveLength(1);
+  });
+
+  it('leaves the setting of Operations out of it', async () => {
+    await expect(
+      buildImportHandler(true).execute(
+        new CreateFlightFromSimbriefCommand('flight-id', 'ops-id', false),
+      ),
+    ).rejects.toBeInstanceOf(SimbriefPlanAboveSeatCapacityNotAcceptedError);
   });
 });
 

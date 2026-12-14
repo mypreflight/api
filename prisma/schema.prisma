@@ -828,6 +828,8 @@ model User {
   gsxAutoBoardingEnabled   Boolean @default(true)
   gsxAutoDeboardingEnabled Boolean @default(true)
 
+  simbriefRefusePlansAboveSeatCapacity Boolean @default(false)
+
   homeAirport           Airport?               @relation("UserHomeAirport", fields: [homeAirportId], references: [id], onDelete: SetNull)
   lastAirport           Airport?               @relation("UserLastAirport", fields: [lastAirportId], references: [id], onDelete: SetNull)
   jwtRefreshToken       JwtRefreshToken[]

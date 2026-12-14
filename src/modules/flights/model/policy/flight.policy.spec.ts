@@ -2,6 +2,7 @@ import { FlightStatus } from '../flight.model';
 import {
   assertCanAssignPlannedRunways,
   assertCanImportFlight,
+  assertCanImportPassengers,
   assertCanRemoveFlight,
   assertCanReportFixFuel,
   mayFillArrivalParkingPositionFromGsx,
@@ -15,6 +16,8 @@ import {
   InvalidStatusToReportFixFuelError,
   PilotHasFlightInProgressError,
   ScheduledFlightCannotBeRemovedError,
+  SimbriefPlanAboveSeatCapacityNotAcceptedError,
+  SimbriefPlanAboveSeatCapacityRefusedError,
 } from '../error/flight.error';
 
 const LIFECYCLE = Object.values(FlightStatus);
@@ -25,6 +28,65 @@ describe('flight policy', () => {
     expect(() => assertCanImportFlight('flight-1')).toThrow(
       PilotHasFlightInProgressError,
     );
+  });
+
+  describe('importing more passengers than seats', () => {
+    const plan = {
+      passengers: 200,
+      seats: 180,
+      refusedAboveSeats: false,
+      acceptedAboveSeats: false,
+    };
+
+    it('imports a plan that fits the cabin', () => {
+      expect(() =>
+        assertCanImportPassengers({ ...plan, passengers: 180 }),
+      ).not.toThrow();
+    });
+
+    it('imports a plan for an aircraft without a cabin layout', () => {
+      expect(() =>
+        assertCanImportPassengers({ ...plan, seats: null }),
+      ).not.toThrow();
+    });
+
+    it('imports a plan that gives no passenger count', () => {
+      expect(() =>
+        assertCanImportPassengers({ ...plan, passengers: Number.NaN }),
+      ).not.toThrow();
+    });
+
+    it('asks to accept a plan with more passengers than seats', () => {
+      expect(() => assertCanImportPassengers(plan)).toThrow(
+        new SimbriefPlanAboveSeatCapacityNotAcceptedError(200, 180),
+      );
+    });
+
+    it('imports an accepted plan with more passengers than seats', () => {
+      expect(() =>
+        assertCanImportPassengers({ ...plan, acceptedAboveSeats: true }),
+      ).not.toThrow();
+    });
+
+    it('refuses such a plan for a pilot who refuses them, accepted or not', () => {
+      expect(() =>
+        assertCanImportPassengers({
+          ...plan,
+          refusedAboveSeats: true,
+          acceptedAboveSeats: true,
+        }),
+      ).toThrow(new SimbriefPlanAboveSeatCapacityRefusedError(200, 180));
+    });
+
+    it('lets a pilot who refuses such plans import one that fits', () => {
+      expect(() =>
+        assertCanImportPassengers({
+          ...plan,
+          passengers: 180,
+          refusedAboveSeats: true,
+        }),
+      ).not.toThrow();
+    });
   });
 
   it.each(LIFECYCLE)(

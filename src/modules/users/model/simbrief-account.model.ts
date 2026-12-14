@@ -58,6 +58,15 @@ export class SimbriefAircraft {
     nullable: true,
   })
   name!: string | null;
+
+  @ApiProperty({
+    description:
+      'Seats of the cabin layout MyPreflight holds for this registration, null when the aircraft is not in the fleet or has no cabin layout',
+    example: 364,
+    type: 'integer',
+    nullable: true,
+  })
+  seats!: number | null;
 }
 
 export class SimbriefFlight {
@@ -75,6 +84,15 @@ export class SimbriefFlight {
 
   @ApiProperty({ type: SimbriefAircraft })
   aircraft!: SimbriefAircraft;
+
+  @ApiProperty({
+    description:
+      'Passengers the plan carries, null when the plan does not give a number',
+    example: 348,
+    type: 'integer',
+    nullable: true,
+  })
+  passengers!: number | null;
 
   @ApiProperty({
     description: 'Scheduled off-block time of the planned flight',

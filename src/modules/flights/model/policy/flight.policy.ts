@@ -1,6 +1,7 @@
 import { FlightStatus } from '../flight.model';
 import { AirportType } from '../../../airports/model/airport.model';
 import { assertWithin, statusesWithin } from './lifecycle.policy';
+import { exceedsSeats } from '../calculation/loadsheet.calculation';
 import {
   FixFuelReportedBeforeTakeoffError,
   InvalidStatusToAssignPlannedRunwaysError,
@@ -13,11 +14,34 @@ import {
   InvalidStatusToUpdateDepartureRunwayError,
   PilotHasFlightInProgressError,
   ScheduledFlightCannotBeRemovedError,
+  SimbriefPlanAboveSeatCapacityNotAcceptedError,
+  SimbriefPlanAboveSeatCapacityRefusedError,
 } from '../error/flight.error';
 
 export function assertCanImportFlight(pilotFlightId: string | null): void {
   if (pilotFlightId !== null) {
     throw new PilotHasFlightInProgressError();
+  }
+}
+
+export function assertCanImportPassengers(plan: {
+  passengers: number;
+  seats: number | null;
+  refusedAboveSeats: boolean;
+  acceptedAboveSeats: boolean;
+}): void {
+  const { passengers, seats } = plan;
+
+  if (!exceedsSeats(passengers, seats)) {
+    return;
+  }
+
+  if (plan.refusedAboveSeats) {
+    throw new SimbriefPlanAboveSeatCapacityRefusedError(passengers, seats);
+  }
+
+  if (!plan.acceptedAboveSeats) {
+    throw new SimbriefPlanAboveSeatCapacityNotAcceptedError(passengers, seats);
   }
 }
 

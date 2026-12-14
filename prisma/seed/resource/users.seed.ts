@@ -49,6 +49,7 @@ export async function loadUsers(tx: Prisma.TransactionClient): Promise<void> {
     gsxIntegrationEnabled: false,
     gsxAutoBoardingEnabled: true,
     gsxAutoDeboardingEnabled: true,
+    simbriefRefusePlansAboveSeatCapacity: false,
   };
 
   const alice: User = {
@@ -81,6 +82,7 @@ export async function loadUsers(tx: Prisma.TransactionClient): Promise<void> {
     gsxIntegrationEnabled: false,
     gsxAutoBoardingEnabled: true,
     gsxAutoDeboardingEnabled: true,
+    simbriefRefusePlansAboveSeatCapacity: false,
   };
 
   const abby: User = {
@@ -113,6 +115,7 @@ export async function loadUsers(tx: Prisma.TransactionClient): Promise<void> {
     gsxIntegrationEnabled: false,
     gsxAutoBoardingEnabled: true,
     gsxAutoDeboardingEnabled: true,
+    simbriefRefusePlansAboveSeatCapacity: false,
   };
 
   const claudia: User = {
@@ -145,6 +148,7 @@ export async function loadUsers(tx: Prisma.TransactionClient): Promise<void> {
     gsxIntegrationEnabled: false,
     gsxAutoBoardingEnabled: true,
     gsxAutoDeboardingEnabled: true,
+    simbriefRefusePlansAboveSeatCapacity: false,
   };
 
   const rick: User = {
@@ -179,6 +183,7 @@ export async function loadUsers(tx: Prisma.TransactionClient): Promise<void> {
     gsxIntegrationEnabled: false,
     gsxAutoBoardingEnabled: true,
     gsxAutoDeboardingEnabled: true,
+    simbriefRefusePlansAboveSeatCapacity: false,
   };
 
   const alan: User = {
@@ -214,6 +219,7 @@ export async function loadUsers(tx: Prisma.TransactionClient): Promise<void> {
     gsxIntegrationEnabled: false,
     gsxAutoBoardingEnabled: true,
     gsxAutoDeboardingEnabled: true,
+    simbriefRefusePlansAboveSeatCapacity: false,
   };
 
   const michael: User = {
@@ -249,6 +255,7 @@ export async function loadUsers(tx: Prisma.TransactionClient): Promise<void> {
     gsxIntegrationEnabled: false,
     gsxAutoBoardingEnabled: true,
     gsxAutoDeboardingEnabled: true,
+    simbriefRefusePlansAboveSeatCapacity: true,
   };
 
   const diana: User = {
@@ -281,6 +288,7 @@ export async function loadUsers(tx: Prisma.TransactionClient): Promise<void> {
     gsxIntegrationEnabled: false,
     gsxAutoBoardingEnabled: true,
     gsxAutoDeboardingEnabled: true,
+    simbriefRefusePlansAboveSeatCapacity: false,
   };
 
   // Address was never proven — the unconfirmed fixture
@@ -314,6 +322,7 @@ export async function loadUsers(tx: Prisma.TransactionClient): Promise<void> {
     gsxIntegrationEnabled: false,
     gsxAutoBoardingEnabled: true,
     gsxAutoDeboardingEnabled: true,
+    simbriefRefusePlansAboveSeatCapacity: false,
   };
 
   // Signs in with Google only — no password to verify, reset or change
@@ -346,6 +355,7 @@ export async function loadUsers(tx: Prisma.TransactionClient): Promise<void> {
     gsxIntegrationEnabled: false,
     gsxAutoBoardingEnabled: true,
     gsxAutoDeboardingEnabled: true,
+    simbriefRefusePlansAboveSeatCapacity: false,
   };
 
   for (const user of [

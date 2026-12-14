@@ -27,6 +27,24 @@ export function withPlannedPassengerMass(
   return planned;
 }
 
+export function exceedsSeats(
+  passengers: number,
+  totalSeats: number | null,
+): totalSeats is number {
+  return totalSeats !== null && passengers > totalSeats;
+}
+
+export function seatPassengersKeepingWeights(
+  loadsheet: Loadsheet,
+  totalSeats: number | null,
+): Loadsheet {
+  if (!exceedsSeats(loadsheet.passengers, totalSeats)) {
+    return loadsheet;
+  }
+
+  return { ...loadsheet, passengers: totalSeats, passengersByCabin: null };
+}
+
 export function capPassengersAtSeatCapacity(
   loadsheet: Loadsheet,
   totalSeats: number | null,
