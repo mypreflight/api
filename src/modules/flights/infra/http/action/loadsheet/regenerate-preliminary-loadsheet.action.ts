@@ -31,7 +31,7 @@ export class RegeneratePreliminaryLoadsheetAction {
     summary: 'Regenerate flight preliminary loadsheet',
     description:
       'Issues the current preliminary loadsheet again as a new revision, against the cabin layout the aircraft has now: ' +
-      'passengers beyond its seats are offloaded the way a SimBrief import offloads them, and a cabin split it no longer fits is dropped. ' +
+      'passengers beyond its seats are offloaded, and their mass at the planned passenger mass comes off the payload and the zero fuel weight; a cabin split it no longer fits is dropped. ' +
       'The passenger and cargo manifests and the preliminary NOTOC are drawn again from it. <br />' +
       '**NOTE:** This action is only allowed until boarding finishes, for a flight that has a preliminary loadsheet. <br />' +
       '**NOTE:** This endpoint is only available for users with `operations` role.',

@@ -1,6 +1,7 @@
 import {
   capPassengersAtSeatCapacity,
   regeneratedLoadsheet,
+  seatPassengersKeepingWeights,
 } from './loadsheet.calculation';
 import { assertPayloadAccountsForLoad } from '../policy/loadsheet.policy';
 import { Loadsheet } from '../loadsheet.model';
@@ -17,6 +18,57 @@ function loadsheet(overrides: Partial<Loadsheet>): Loadsheet {
     ...overrides,
   } as Loadsheet;
 }
+
+describe('seatPassengersKeepingWeights', () => {
+  const planned = loadsheet({
+    passengers: 348,
+    passengerMass: 86,
+    cargo: 8.004,
+    payload: 37.932,
+    zeroFuelWeight: 206.523,
+  });
+
+  it('keeps a load that fits the cabin', () => {
+    expect(seatPassengersKeepingWeights(planned, 348)).toBe(planned);
+  });
+
+  it('keeps the load when the aircraft has no cabin layout', () => {
+    expect(seatPassengersKeepingWeights(planned, null)).toBe(planned);
+  });
+
+  it('keeps a load that gives no passenger count', () => {
+    const unknown = loadsheet({ passengers: Number.NaN });
+
+    expect(seatPassengersKeepingWeights(unknown, 220)).toBe(unknown);
+  });
+
+  it('seats no more passengers than the cabin has seats', () => {
+    expect(seatPassengersKeepingWeights(planned, 220).passengers).toBe(220);
+  });
+
+  it('keeps every weight and the planned passenger mass as planned', () => {
+    const seated = seatPassengersKeepingWeights(planned, 220);
+
+    expect(seated).toMatchObject({
+      payload: 37.932,
+      zeroFuelWeight: 206.523,
+      cargo: 8.004,
+      blockFuel: 10,
+      passengerMass: 86,
+    });
+  });
+
+  it('drops a cabin breakdown that counted the passengers left off', () => {
+    const withBreakdown = loadsheet({
+      passengers: 300,
+      passengersByCabin: { business: 40, economy: 260 },
+    });
+
+    expect(
+      seatPassengersKeepingWeights(withBreakdown, 220).passengersByCabin,
+    ).toBeNull();
+  });
+});
 
 describe('capPassengersAtSeatCapacity', () => {
   const planned = loadsheet({

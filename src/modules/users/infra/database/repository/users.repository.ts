@@ -3,6 +3,7 @@ import { CreateUserDto } from '../../http/request/create-user.dto';
 import { UpdateUserDto } from '../../http/request/update-user.dto';
 import { UpdateDiscordSettingsDto } from '../../http/request/update-discord-settings.dto';
 import { UpdateGsxSettingsDto } from '../../http/request/update-gsx-settings.dto';
+import { UpdateSimbriefSettingsDto } from '../../http/request/update-simbrief-settings.dto';
 import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
 import {
@@ -16,6 +17,7 @@ import { UserRole } from '../../../model/user-role.model';
 import { WeatherSource } from '../../../../airports/model/airport-weather.model';
 import { DiscordSettings } from '../../../model/discord-settings.model';
 import { GsxSettings } from '../../../model/gsx-settings.model';
+import { SimbriefSettings } from '../../../model/simbrief-settings.model';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import type { Cache } from 'cache-manager';
 import { CACHE_KEYS, cacheByUser } from '../../../../../core/cache/cache.key';
@@ -611,6 +613,40 @@ export class UsersRepository {
         gsxIntegrationEnabled: settings.integrationEnabled,
         gsxAutoBoardingEnabled: settings.autoBoardingEnabled,
         gsxAutoDeboardingEnabled: settings.autoDeboardingEnabled,
+      },
+    });
+  }
+
+  async getSimbriefSettings(userId: string): Promise<SimbriefSettings> {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { simbriefRefusePlansAboveSeatCapacity: true },
+    });
+
+    if (!user) {
+      throw new UserWithGivenIdNotFoundError();
+    }
+
+    return {
+      refusePlansAboveSeatCapacity: user.simbriefRefusePlansAboveSeatCapacity,
+    };
+  }
+
+  async updateSimbriefSettings(
+    userId: string,
+    settings: UpdateSimbriefSettingsDto,
+  ): Promise<void> {
+    const user = await this.findOneBy({ id: userId });
+
+    if (!user) {
+      throw new UserWithGivenIdNotFoundError();
+    }
+
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: {
+        simbriefRefusePlansAboveSeatCapacity:
+          settings.refusePlansAboveSeatCapacity,
       },
     });
   }
