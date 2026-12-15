@@ -56,17 +56,18 @@ Feature: Regenerate flight passenger manifest
       """json
       { "first": 6, "business": 64, "premium_economy": 25, "economy": 198 }
       """
-    When I send a "GET" request to "/api/v1/flight/006f0754-1ed7-4ae1-9f91-fae2d446a6e7/loadsheet?type=preliminary"
+    When I send a "GET" request to "/api/v1/flight/006f0754-1ed7-4ae1-9f91-fae2d446a6e7/loadsheet?final=false"
     Then the response status should be 200
     And the response body should contain:
       """json
       [
         {
           "id": "@uuid",
-          "kind": "preliminary",
           "revision": 1,
+          "isFinal": false,
           "issuedById": null,
           "issuedAt": "2026-01-01T00:00:00.000Z",
+          "finalisedAt": null,
           "flightCrew": {
             "pilots": 2,
             "reliefPilots": 1,
@@ -115,17 +116,18 @@ Feature: Regenerate flight passenger manifest
     Then the response status should be 200
     When I send a "POST" request to "/api/v1/flight/006f0754-1ed7-4ae1-9f91-fae2d446a6e7/loadsheet/preliminary/regenerate"
     Then the response status should be 204
-    When I send a "GET" request to "/api/v1/flight/006f0754-1ed7-4ae1-9f91-fae2d446a6e7/loadsheet?type=preliminary"
+    When I send a "GET" request to "/api/v1/flight/006f0754-1ed7-4ae1-9f91-fae2d446a6e7/loadsheet?final=false"
     Then the response status should be 200
     And the response body should contain:
       """json
       [
         {
           "id": "@uuid",
-          "kind": "preliminary",
           "revision": 1,
+          "isFinal": false,
           "issuedById": null,
           "issuedAt": "2026-01-01T00:00:00.000Z",
+          "finalisedAt": null,
           "flightCrew": {
             "pilots": 2,
             "reliefPilots": 1,

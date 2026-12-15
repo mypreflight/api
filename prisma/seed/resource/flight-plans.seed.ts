@@ -29,6 +29,7 @@ import {
   PathPoint,
   recordedTrack,
 } from './flight-plan/track';
+import { isIssuedBeforeBoardingFinished } from './loadsheet.seed';
 
 type PlannedFlight = {
   flightId: string;
@@ -376,7 +377,7 @@ function ofpInput(flight: FlightWithOfpContext, navlog: Navlog): OfpInput {
   const arrival =
     flight.scheduledArrivalTime ?? new Date(takeoff.getTime() + enroute * 1000);
   const loadsheet = flight.loadsheets
-    .filter((entry) => entry.kind === 'preliminary')
+    .filter(isIssuedBeforeBoardingFinished)
     .sort((a, b) => b.revision - a.revision)[0];
 
   return {

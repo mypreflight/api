@@ -1039,7 +1039,7 @@ Feature: Update flight preliminary loadsheet
       }
       """
     Then the response status should be 204
-    When I send a "GET" request to "/api/v1/flight/a5fffa17-7803-4e85-8291-d1dc9276bd46/loadsheet?type=preliminary"
+    When I send a "GET" request to "/api/v1/flight/a5fffa17-7803-4e85-8291-d1dc9276bd46/loadsheet?final=false"
     Then the response status should be 200
     And the response body property "1.revision" should contain:
       """json
@@ -1156,7 +1156,7 @@ Feature: Update flight preliminary loadsheet
       }
       """
     Then the response status should be 204
-    When I send a "GET" request to "/api/v1/flight/a5fffa17-7803-4e85-8291-d1dc9276bd46/loadsheet?type=preliminary"
+    When I send a "GET" request to "/api/v1/flight/a5fffa17-7803-4e85-8291-d1dc9276bd46/loadsheet?final=false"
     Then the response status should be 200
     And the response body property "1.passengersByCabin" should contain:
       """json
@@ -1247,7 +1247,7 @@ Feature: Update flight preliminary loadsheet
         "message": "Aircraft flying this flight has no cabin layout assigned, so the flight has no manifest."
       }
       """
-    When I send a "GET" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/loadsheet?type=preliminary"
+    When I send a "GET" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/loadsheet?final=false"
     Then the response status should be 200
     And the response body property "1.passengersByCabin" should contain:
       """json
@@ -1895,16 +1895,17 @@ Feature: Update flight preliminary loadsheet
       }
       """
     Then the response status should be 204
-    When I send a "GET" request to "/api/v1/flight/6d1a7c4b-95e2-4f38-b7a0-c3e8f1d24a56/loadsheet?type=preliminary"
+    When I send a "GET" request to "/api/v1/flight/6d1a7c4b-95e2-4f38-b7a0-c3e8f1d24a56/loadsheet?final=false"
     Then the response status should be 200
     And the response body property "2" should contain:
       """json
       {
         "id": "@uuid",
-        "kind": "preliminary",
         "revision": 3,
+        "isFinal": false,
         "issuedById": "721ab705-8608-4386-86b4-2f391a3655a7",
         "issuedAt": "@date('within 1 minute from now')",
+        "finalisedAt": null,
         "flightCrew": {
           "pilots": 2,
           "cabinCrew": 12,
@@ -1974,15 +1975,16 @@ Feature: Update flight preliminary loadsheet
       }
       """
     Then the response status should be 204
-    When I send a "GET" request to "/api/v1/flight/6d1a7c4b-95e2-4f38-b7a0-c3e8f1d24a56/loadsheet?type=preliminary"
+    When I send a "GET" request to "/api/v1/flight/6d1a7c4b-95e2-4f38-b7a0-c3e8f1d24a56/loadsheet?final=false"
     Then the response body property "2" should contain:
       """json
       {
         "id": "@uuid",
-        "kind": "preliminary",
         "revision": 3,
+        "isFinal": false,
         "issuedById": "721ab705-8608-4386-86b4-2f391a3655a7",
         "issuedAt": "@date('within 1 minute from now')",
+        "finalisedAt": null,
         "flightCrew": {
           "pilots": 2,
           "cabinCrew": 12,
@@ -2027,16 +2029,17 @@ Feature: Update flight preliminary loadsheet
       }
       """
     Then the response status should be 204
-    When I send a "GET" request to "/api/v1/flight/8e5f9f40-34f3-4813-99db-b732ba2b815e/loadsheet?type=preliminary"
+    When I send a "GET" request to "/api/v1/flight/8e5f9f40-34f3-4813-99db-b732ba2b815e/loadsheet?final=false"
     Then the response status should be 200
     And the response body property "0" should contain:
       """json
       {
         "id": "@uuid",
-        "kind": "preliminary",
         "revision": 1,
+        "isFinal": false,
         "issuedById": "721ab705-8608-4386-86b4-2f391a3655a7",
         "issuedAt": "2026-01-01T00:00:00.000Z",
+        "finalisedAt": null,
         "flightCrew": {
           "pilots": 2,
           "reliefPilots": 1,
@@ -2059,10 +2062,11 @@ Feature: Update flight preliminary loadsheet
       """json
       {
         "id": "@uuid",
-        "kind": "preliminary",
         "revision": 2,
+        "isFinal": false,
         "issuedById": "721ab705-8608-4386-86b4-2f391a3655a7",
         "issuedAt": "@date('within 1 minute from now')",
+        "finalisedAt": null,
         "flightCrew": {
           "pilots": 2,
           "reliefPilots": 0,

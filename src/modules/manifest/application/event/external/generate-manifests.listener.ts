@@ -8,7 +8,6 @@ import {
 } from '../../../../../core/domain/events/dto/flight.events';
 import { GetFlightQuery } from '../../../../flights/application/query/get-flight.query';
 import { GetCurrentLoadsheetQuery } from '../../../../flights/application/query/get-current-loadsheet.query';
-import { LoadsheetKind } from '../../../../flights/model/loadsheet.model';
 import { AirportType } from '../../../../airports/model/airport.model';
 import { scheduledFlightHours } from '../../../../flights/model/calculation/timesheet.calculation';
 import { RecordLoadsheetCabinSplitCommand } from '../../../../flights/application/command/record-loadsheet-cabin-split.command';
@@ -39,10 +38,7 @@ export class GenerateManifestsListener {
   ): Promise<void> {
     const flightQuery = new GetFlightQuery(event.payload.flightId);
     const flight = await this.queryBus.execute(flightQuery);
-    const loadsheetQuery = new GetCurrentLoadsheetQuery(
-      event.payload.flightId,
-      LoadsheetKind.Preliminary,
-    );
+    const loadsheetQuery = new GetCurrentLoadsheetQuery(event.payload.flightId);
     const loadsheet = await this.queryBus.execute(loadsheetQuery);
 
     if (!loadsheet) {

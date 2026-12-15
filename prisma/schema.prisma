@@ -1,8 +1,9 @@
 generator client {
-  provider     = "prisma-client"
-  output       = "../prisma/client"
-  moduleFormat = "cjs"
-  engineType   = "client"
+  provider        = "prisma-client"
+  output          = "../prisma/client"
+  moduleFormat    = "cjs"
+  engineType      = "client"
+  previewFeatures = ["partialIndexes"]
 }
 
 datasource db {
@@ -731,15 +732,9 @@ model FlightFuelImpact {
   @@map("flight_fuel_impact")
 }
 
-enum LoadsheetKind {
-  preliminary
-  final
-}
-
 model FlightLoadsheet {
-  id                       String        @id @default(uuid()) @db.Uuid
-  flightId                 String        @db.Uuid
-  kind                     LoadsheetKind
+  id                       String    @id @default(uuid()) @db.Uuid
+  flightId                 String    @db.Uuid
   revision                 Int
   pilots                   Int
   reliefPilots             Int
@@ -749,36 +744,38 @@ model FlightLoadsheet {
   businessPassengers       Int?
   premiumEconomyPassengers Int?
   economyPassengers        Int?
-  passengerMass            Decimal?      @db.Decimal(4, 1)
-  cargo                    Decimal       @db.Decimal(7, 3)
-  payload                  Decimal       @db.Decimal(7, 3)
-  zeroFuelWeight           Decimal       @db.Decimal(7, 3)
-  blockFuel                Decimal       @db.Decimal(7, 3)
-  fuelBlock                Decimal?      @db.Decimal(7, 3)
-  fuelTaxi                 Decimal?      @db.Decimal(7, 3)
-  fuelTrip                 Decimal?      @db.Decimal(7, 3)
-  fuelAlternate            Decimal?      @db.Decimal(7, 3)
-  fuelReserve              Decimal?      @db.Decimal(7, 3)
-  fuelContingencyType      String?       @db.VarChar(64)
-  fuelContingencyAmount    Decimal?      @db.Decimal(7, 3)
-  fuelMel                  Decimal?      @db.Decimal(7, 3)
-  fuelAtc                  Decimal?      @db.Decimal(7, 3)
-  fuelWxx                  Decimal?      @db.Decimal(7, 3)
-  fuelExtra                Decimal?      @db.Decimal(7, 3)
-  fuelTankering            Decimal?      @db.Decimal(7, 3)
-  fuelEtops                Decimal?      @db.Decimal(7, 3)
-  fuelMinTakeoff           Decimal?      @db.Decimal(7, 3)
-  fuelPlanTakeoff          Decimal?      @db.Decimal(7, 3)
-  fuelPlanLanding          Decimal?      @db.Decimal(7, 3)
-  fuelAverageFlow          Decimal?      @db.Decimal(7, 3)
-  fuelMaxTanks             Decimal?      @db.Decimal(7, 3)
-  issuedById               String?       @db.Uuid
+  passengerMass            Decimal?  @db.Decimal(4, 1)
+  cargo                    Decimal   @db.Decimal(7, 3)
+  payload                  Decimal   @db.Decimal(7, 3)
+  zeroFuelWeight           Decimal   @db.Decimal(7, 3)
+  blockFuel                Decimal   @db.Decimal(7, 3)
+  fuelBlock                Decimal?  @db.Decimal(7, 3)
+  fuelTaxi                 Decimal?  @db.Decimal(7, 3)
+  fuelTrip                 Decimal?  @db.Decimal(7, 3)
+  fuelAlternate            Decimal?  @db.Decimal(7, 3)
+  fuelReserve              Decimal?  @db.Decimal(7, 3)
+  fuelContingencyType      String?   @db.VarChar(64)
+  fuelContingencyAmount    Decimal?  @db.Decimal(7, 3)
+  fuelMel                  Decimal?  @db.Decimal(7, 3)
+  fuelAtc                  Decimal?  @db.Decimal(7, 3)
+  fuelWxx                  Decimal?  @db.Decimal(7, 3)
+  fuelExtra                Decimal?  @db.Decimal(7, 3)
+  fuelTankering            Decimal?  @db.Decimal(7, 3)
+  fuelEtops                Decimal?  @db.Decimal(7, 3)
+  fuelMinTakeoff           Decimal?  @db.Decimal(7, 3)
+  fuelPlanTakeoff          Decimal?  @db.Decimal(7, 3)
+  fuelPlanLanding          Decimal?  @db.Decimal(7, 3)
+  fuelAverageFlow          Decimal?  @db.Decimal(7, 3)
+  fuelMaxTanks             Decimal?  @db.Decimal(7, 3)
+  issuedById               String?   @db.Uuid
   issuedAt                 DateTime
+  finalisedAt              DateTime?
 
   flight   Flight @relation(fields: [flightId], references: [id], onDelete: Cascade)
   issuedBy User?  @relation("LoadsheetIssuer", fields: [issuedById], references: [id], onDelete: SetNull)
 
-  @@unique([flightId, kind, revision])
+  @@unique([flightId, revision])
+  @@unique([flightId], map: "flight_loadsheet_final_key", where: raw("\"finalisedAt\" IS NOT NULL"))
   @@index([flightId])
   @@map("flight_loadsheet")
 }

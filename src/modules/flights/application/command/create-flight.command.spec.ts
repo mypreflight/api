@@ -24,7 +24,7 @@ describe('CreateFlightHandler', () => {
     const handler = new CreateFlightHandler(
       { execute: jest.fn().mockResolvedValue(true) } as never,
       { create: jest.fn() } as never,
-      { issuePreliminary: jest.fn() } as never,
+      { issueRevision: jest.fn() } as never,
       new DomainEventEmitter(emitter),
     );
 

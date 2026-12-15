@@ -1,12 +1,9 @@
 import { IQueryHandler, Query, QueryHandler } from '@nestjs/cqrs';
 import { FlightLoadsheetsRepository } from '../../infra/database/repository/flight-loadsheets.repository';
-import { FlightLoadsheet, LoadsheetKind } from '../../model/loadsheet.model';
+import { FlightLoadsheet } from '../../model/loadsheet.model';
 
 export class GetCurrentLoadsheetQuery extends Query<FlightLoadsheet | null> {
-  constructor(
-    public readonly flightId: string,
-    public readonly kind: LoadsheetKind,
-  ) {
+  constructor(public readonly flightId: string) {
     super();
   }
 }
@@ -18,6 +15,6 @@ export class GetCurrentLoadsheetHandler implements IQueryHandler<GetCurrentLoads
   async execute(
     query: GetCurrentLoadsheetQuery,
   ): Promise<FlightLoadsheet | null> {
-    return this.repository.findCurrent(query.flightId, query.kind);
+    return this.repository.findLatest(query.flightId);
   }
 }

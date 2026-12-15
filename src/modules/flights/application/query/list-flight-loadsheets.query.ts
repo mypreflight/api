@@ -1,11 +1,11 @@
 import { IQueryHandler, Query, QueryHandler } from '@nestjs/cqrs';
 import { FlightLoadsheetsRepository } from '../../infra/database/repository/flight-loadsheets.repository';
-import { FlightLoadsheet, LoadsheetKind } from '../../model/loadsheet.model';
+import { FlightLoadsheet } from '../../model/loadsheet.model';
 
 export class ListFlightLoadsheetsQuery extends Query<FlightLoadsheet[]> {
   constructor(
     public readonly flightId: string,
-    public readonly kind?: LoadsheetKind,
+    public readonly final?: boolean,
   ) {
     super();
   }
@@ -16,6 +16,6 @@ export class ListFlightLoadsheetsHandler implements IQueryHandler<ListFlightLoad
   constructor(private readonly repository: FlightLoadsheetsRepository) {}
 
   async execute(query: ListFlightLoadsheetsQuery): Promise<FlightLoadsheet[]> {
-    return this.repository.listBy(query.flightId, query.kind);
+    return this.repository.listBy(query.flightId, query.final);
   }
 }

@@ -13,8 +13,7 @@ import { DiscordNotification } from '../../../../users/model/discord-settings.mo
 import { ListFlightCrewQuery } from '../../../../crew/application/query/list-flight-crew.query';
 import { FlightsRepository } from '../../../infra/database/repository/flights.repository';
 import { GetFlightQuery } from '../../query/get-flight.query';
-import { GetCurrentLoadsheetQuery } from '../../query/get-current-loadsheet.query';
-import { LoadsheetKind } from '../../../model/loadsheet.model';
+import { GetFinalLoadsheetQuery } from '../../query/get-final-loadsheet.query';
 import { formatLoadsheet } from '../../../model/mapper/discord-message.mapper';
 
 @Injectable()
@@ -56,10 +55,7 @@ export class SendFinalLoadsheetListener {
 
       const flightQuery = new GetFlightQuery(flightId);
       const flight = await this.queryBus.execute(flightQuery);
-      const loadsheetQuery = new GetCurrentLoadsheetQuery(
-        flightId,
-        LoadsheetKind.Final,
-      );
+      const loadsheetQuery = new GetFinalLoadsheetQuery(flightId);
       const loadsheet = await this.queryBus.execute(loadsheetQuery);
 
       if (!loadsheet) {

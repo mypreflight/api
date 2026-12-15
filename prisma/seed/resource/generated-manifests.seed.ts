@@ -3,12 +3,9 @@ import {
   Prisma,
   WeatherInformationType,
 } from '../../client/client';
-import {
-  Loadsheet,
-  LoadsheetKind,
-} from '../../../src/modules/flights/model/loadsheet.model';
+import { Loadsheet } from '../../../src/modules/flights/model/loadsheet.model';
 import { Continent } from '../../../src/modules/airports/model/airport.model';
-import { currentLoadsheet } from './loadsheet.seed';
+import { plannedLoadsheet } from './loadsheet.seed';
 import { AirportType } from '../../../src/modules/airports/model/airport.model';
 import { offeredCommodities } from '../../../src/modules/manifest/model/calculation/commodity-selection.calculation';
 import { offeredCommoditiesFor } from '../../../src/modules/manifest/model/calculation/commodity-selection.calculation';
@@ -109,10 +106,7 @@ export async function loadGeneratedManifests(
   const documented = new Set(notocIssued.map((row) => row.flightId));
 
   for (const flight of flights) {
-    const preliminary = currentLoadsheet(
-      flight.loadsheets,
-      LoadsheetKind.Preliminary,
-    );
+    const preliminary = plannedLoadsheet(flight.loadsheets);
 
     if (!preliminary || loaded.has(flight.id)) {
       continue;
@@ -171,10 +165,7 @@ export async function loadGeneratedManifests(
   }
 
   for (const flight of flights) {
-    const preliminary = currentLoadsheet(
-      flight.loadsheets,
-      LoadsheetKind.Preliminary,
-    );
+    const preliminary = plannedLoadsheet(flight.loadsheets);
     const departure = flight.airports.find(
       (entry) => entry.airportType === AirportType.Departure,
     )?.airport;

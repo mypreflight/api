@@ -66,7 +66,7 @@ export class CreateFlightHandler implements ICommandHandler<CreateFlightCommand>
     );
 
     if (flightData.loadsheet) {
-      await this.loadsheetsRepository.issuePreliminary(
+      await this.loadsheetsRepository.issueRevision(
         flightId,
         flightData.loadsheet,
         initiatorId,

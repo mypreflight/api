@@ -8,10 +8,11 @@ Feature: Read the loadsheets of a flight
       [
         {
           "id": "@uuid",
-          "kind": "preliminary",
           "revision": 1,
+          "isFinal": false,
           "issuedById": null,
           "issuedAt": "2026-01-01T00:00:00.000Z",
+          "finalisedAt": null,
           "flightCrew": {
             "pilots": 2,
             "reliefPilots": 0,
@@ -42,10 +43,11 @@ Feature: Read the loadsheets of a flight
         },
         {
           "id": "@uuid",
-          "kind": "final",
-          "revision": 1,
+          "revision": 2,
+          "isFinal": true,
           "issuedById": null,
           "issuedAt": "2026-01-01T00:00:00.000Z",
+          "finalisedAt": "2026-01-01T00:00:00.000Z",
           "flightCrew": {
             "pilots": 2,
             "reliefPilots": 0,
@@ -63,17 +65,18 @@ Feature: Read the loadsheets of a flight
       ]
       """
 
-  Scenario: As anyone I can read only the preliminary revisions of a flight
-    When I send a "GET" request to "/api/v1/flight/6d1a7c4b-95e2-4f38-b7a0-c3e8f1d24a56/loadsheet?type=preliminary"
+  Scenario: As anyone I can read only the revisions of a flight that are not final
+    When I send a "GET" request to "/api/v1/flight/6d1a7c4b-95e2-4f38-b7a0-c3e8f1d24a56/loadsheet?final=false"
     Then the response status should be 200
     And the response body property "0" should contain:
       """json
       {
         "id": "@uuid",
-        "kind": "preliminary",
         "revision": 1,
+        "isFinal": false,
         "issuedById": null,
         "issuedAt": "2026-01-01T00:00:00.000Z",
+        "finalisedAt": null,
         "flightCrew": {
           "pilots": 2,
           "reliefPilots": 1,
@@ -107,10 +110,11 @@ Feature: Read the loadsheets of a flight
       """json
       {
         "id": "@uuid",
-        "kind": "preliminary",
         "revision": 2,
+        "isFinal": false,
         "issuedById": null,
         "issuedAt": "2026-01-01T00:00:00.000Z",
+        "finalisedAt": null,
         "flightCrew": {
           "pilots": 2,
           "reliefPilots": 1,
@@ -146,18 +150,19 @@ Feature: Read the loadsheets of a flight
       }
       """
 
-  Scenario: As anyone the final loadsheet is reported as a list of one
-    When I send a "GET" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/loadsheet?type=final"
+  Scenario: As anyone the final loadsheet the pilot edited is reported as a list of one
+    When I send a "GET" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/loadsheet?final=true"
     Then the response status should be 200
     And the response body should contain:
       """json
       [
         {
           "id": "@uuid",
-          "kind": "final",
-          "revision": 1,
+          "revision": 2,
+          "isFinal": true,
           "issuedById": null,
           "issuedAt": "2026-01-01T00:00:00.000Z",
+          "finalisedAt": "2026-01-01T00:00:00.000Z",
           "flightCrew": {
             "pilots": 2,
             "reliefPilots": 0,
@@ -175,20 +180,75 @@ Feature: Read the loadsheets of a flight
       ]
       """
 
+  Scenario: As anyone I read a revision the pilot accepted as the final one, with no copy
+    When I send a "GET" request to "/api/v1/flight/1e9f4176-188f-41a5-a9d1-25a96579f46d/loadsheet"
+    Then the response status should be 200
+    And the response body property "0" should contain:
+      """json
+      {
+        "id": "@uuid",
+        "revision": 1,
+        "isFinal": true,
+        "issuedById": "721ab705-8608-4386-86b4-2f391a3655a7",
+        "issuedAt": "2026-01-01T00:00:00.000Z",
+        "finalisedAt": "2026-01-01T13:00:00.000Z",
+        "flightCrew": {
+          "pilots": 2,
+          "reliefPilots": 2,
+          "cabinCrew": 16
+        },
+        "passengers": 335,
+        "passengersByCabin": {
+          "first": 7,
+          "business": 73,
+          "premium_economy": 29,
+          "economy": 226
+        },
+        "passengerMass": null,
+        "cargo": 8.4,
+        "payload": 41.565,
+        "zeroFuelWeight": 168.965,
+        "blockFuel": 47.9,
+        "fuel": {
+          "block": 47.9,
+          "taxi": 0.8,
+          "trip": 39.8,
+          "alternate": 2.9,
+          "reserve": 2.4,
+          "contingencyType": "5%",
+          "contingencyAmount": 2,
+          "mel": 0,
+          "atc": 0,
+          "wxx": 0,
+          "extra": 0,
+          "tankering": 0,
+          "averageFuelFlow": 5.49
+        }
+      }
+      """
+
+  Scenario: As anyone a flight whose only revision was accepted reports no revision that is not final
+    When I send a "GET" request to "/api/v1/flight/1e9f4176-188f-41a5-a9d1-25a96579f46d/loadsheet?final=false"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      []
+      """
+
   Scenario: As anyone I read the cabin split each loadsheet seated its passengers to
     When I send a "GET" request to "/api/v1/flight/5f2c6e3d-9b4a-4d18-8e72-1a3c9f5b8d04/loadsheet"
     Then the response status should be 200
-    And the response body property "0.kind" should contain:
+    And the response body property "0.isFinal" should contain:
       """json
-      "preliminary"
+      false
       """
     And the response body property "0.passengersByCabin" should contain:
       """json
       { "first": 7, "business": 49, "premium_economy": 26, "economy": 205 }
       """
-    And the response body property "1.kind" should contain:
+    And the response body property "1.isFinal" should contain:
       """json
-      "final"
+      true
       """
     And the response body property "1.passengersByCabin" should contain:
       """json
@@ -204,7 +264,7 @@ Feature: Read the loadsheets of a flight
       """
 
   Scenario: As anyone a flight that never carried a final loadsheet reports an empty list
-    When I send a "GET" request to "/api/v1/flight/6d1a7c4b-95e2-4f38-b7a0-c3e8f1d24a56/loadsheet?type=final"
+    When I send a "GET" request to "/api/v1/flight/6d1a7c4b-95e2-4f38-b7a0-c3e8f1d24a56/loadsheet?final=true"
     Then the response status should be 200
     And the response body should contain:
       """json
@@ -213,16 +273,17 @@ Feature: Read the loadsheets of a flight
 
   Scenario: As operations I read the same loadsheets as anyone else
     Given I am signed in as "operations"
-    When I send a "GET" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/loadsheet?type=final"
+    When I send a "GET" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/loadsheet?final=true"
     Then the response status should be 200
     And the response body property "0" should contain:
       """json
       {
         "id": "@uuid",
-        "kind": "final",
-        "revision": 1,
+        "revision": 2,
+        "isFinal": true,
         "issuedById": null,
         "issuedAt": "2026-01-01T00:00:00.000Z",
+        "finalisedAt": "2026-01-01T00:00:00.000Z",
         "flightCrew": {
           "pilots": 2,
           "reliefPilots": 0,
@@ -239,8 +300,8 @@ Feature: Read the loadsheets of a flight
       }
       """
 
-  Scenario: As anyone I cannot ask for a kind of loadsheet that does not exist
-    When I send a "GET" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/loadsheet?type=nonsense"
+  Scenario: As anyone I cannot filter the loadsheets by anything but whether they are final
+    When I send a "GET" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/loadsheet?final=nonsense"
     Then the response status should be 400
     And the response body should contain:
       """json
@@ -249,7 +310,7 @@ Feature: Read the loadsheets of a flight
         "message": "Request validation failed.",
         "error": "Bad Request",
         "violations": {
-          "type": ["type must be one of the following values: preliminary, final"]
+          "final": ["final must be a boolean value"]
         }
       }
       """

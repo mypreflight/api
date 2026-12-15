@@ -4,8 +4,8 @@ import {
 } from './declare-emergency.command';
 import { GetFlightQuery } from '../../query/get-flight.query';
 import { GetCurrentLoadsheetQuery } from '../../query/get-current-loadsheet.query';
+import { GetFinalLoadsheetQuery } from '../../query/get-final-loadsheet.query';
 import { FlightStatus } from '../../../model/flight.model';
-import { LoadsheetKind } from '../../../model/loadsheet.model';
 import { LoadsheetMissingError } from '../../../model/error/flight.error';
 import { GetFlightCargoLoadQuery } from '../../../../manifest/application/query/get-flight-cargo-load.query';
 import { CargoManifestNotGeneratedError } from '../../../../manifest/model/error/cargo.error';
@@ -36,7 +36,11 @@ function declaration() {
   );
 }
 
-function handlerFor(loadsheets: { final?: unknown; preliminary?: unknown }): {
+function handlerFor(loadsheets: {
+  final?: unknown;
+  preliminary?: unknown;
+  latest?: unknown;
+}): {
   handler: DeclareEmergencyHandler;
   repository: { hasUnresolved: jest.Mock; create: jest.Mock };
 } {
@@ -49,11 +53,16 @@ function handlerFor(loadsheets: { final?: unknown; preliminary?: unknown }): {
         });
       }
 
+      if (query instanceof GetFinalLoadsheetQuery) {
+        return Promise.resolve(loadsheets.final ?? null);
+      }
+
       if (query instanceof GetCurrentLoadsheetQuery) {
         return Promise.resolve(
-          query.kind === LoadsheetKind.Final
-            ? (loadsheets.final ?? null)
-            : (loadsheets.preliminary ?? null),
+          loadsheets.latest ??
+            loadsheets.final ??
+            loadsheets.preliminary ??
+            null,
         );
       }
 
@@ -84,6 +93,17 @@ describe('DeclareEmergencyHandler souls on board', () => {
     const { handler, repository } = handlerFor({
       final: crewedLoadsheet(288),
       preliminary: crewedLoadsheet(292),
+    });
+
+    await handler.execute(declaration());
+
+    expect(repository.create.mock.calls[0][1].soulsOnBoard).toBe(296);
+  });
+
+  it('counts the final loadsheet over a revision issued after it', async () => {
+    const { handler, repository } = handlerFor({
+      final: crewedLoadsheet(288),
+      latest: crewedLoadsheet(250),
     });
 
     await handler.execute(declaration());

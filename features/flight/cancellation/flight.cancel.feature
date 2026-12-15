@@ -158,6 +158,102 @@ Feature: Cancel a flight
       """
     And I set database to initial state
 
+  Scenario: A flight put back on the schedule after an accepted final carries the accepted revision, not final
+    Given I am signed in as "cabin crew"
+    When I send a "POST" request to "/api/v1/flight/05986dd3-ff01-4112-ad35-ecd85db05c77/finish-boarding"
+    Then the response status should be 204
+    Given I am signed in as "operations"
+    When I send a "POST" request to "/api/v1/flight/05986dd3-ff01-4112-ad35-ecd85db05c77/cancel" with body:
+      """json
+      {
+        "reason": "aircraft_problem",
+        "note": null,
+        "flyAgain": true
+      }
+      """
+    Then the response status should be 204
+    When I send a "GET" request to "/api/v1/flight/05986dd3-ff01-4112-ad35-ecd85db05c77/cancellation"
+    Then the response status should be 200
+    And I remember the response body property "replacementFlightId" as "replacementId"
+    When I send a "GET" request to "/api/v1/flight/{{replacementId}}/loadsheet"
+    Then the response status should be 200
+    And the response body property "0.revision" should contain:
+      """json
+      1
+      """
+    And the response body property "0.isFinal" should contain:
+      """json
+      false
+      """
+    And the response body property "0.finalisedAt" should contain:
+      """json
+      null
+      """
+    And the response body property "0.passengers" should contain:
+      """json
+      296
+      """
+    When I send a "GET" request to "/api/v1/flight/{{replacementId}}/loadsheet?final=true"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      []
+      """
+    And I set database to initial state
+
+  Scenario: A flight put back on the schedule after an edited final carries only the revisions Operations issued
+    Given I am signed in as "cabin crew"
+    When I send a "POST" request to "/api/v1/flight/05986dd3-ff01-4112-ad35-ecd85db05c77/finish-boarding" with body:
+      """json
+      {
+        "flightCrew": {
+          "pilots": 2,
+          "reliefPilots": 0,
+          "cabinCrew": 3
+        },
+        "passengers": 290,
+        "cargo": 8.5,
+        "payload": 40.3,
+        "zeroFuelWeight": 208.9,
+        "blockFuel": 12.7
+      }
+      """
+    Then the response status should be 204
+    Given I am signed in as "operations"
+    When I send a "POST" request to "/api/v1/flight/05986dd3-ff01-4112-ad35-ecd85db05c77/cancel" with body:
+      """json
+      {
+        "reason": "aircraft_problem",
+        "note": null,
+        "flyAgain": true
+      }
+      """
+    Then the response status should be 204
+    When I send a "GET" request to "/api/v1/flight/05986dd3-ff01-4112-ad35-ecd85db05c77/cancellation"
+    Then the response status should be 200
+    And I remember the response body property "replacementFlightId" as "replacementId"
+    When I send a "GET" request to "/api/v1/flight/{{replacementId}}/loadsheet"
+    Then the response status should be 200
+    And the response body property "length" should contain:
+      """json
+      1
+      """
+    And the response body property "0.passengers" should contain:
+      """json
+      296
+      """
+    And the response body property "0.isFinal" should contain:
+      """json
+      false
+      """
+    When I send a "GET" request to "/api/v1/flight/{{replacementId}}/loadsheet?final=true"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      []
+      """
+    And I set database to initial state
+
   Scenario: As a cabin crew I can drop a planned flight and its rotation moves on to the next leg
     Given I am signed in as "cabin crew"
     When I send a "POST" request to "/api/v1/flight/b3899775-278e-4496-add1-21385a13d93e/cancel" with body:

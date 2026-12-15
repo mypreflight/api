@@ -1,6 +1,5 @@
 import { toCabinColumns, toFlightLoadsheet } from './loadsheet.mapper';
 import { LoadsheetRow } from '../loadsheet.model';
-import { LoadsheetKind } from '../loadsheet.model';
 
 function decimal(value: number): { toNumber(): number } {
   return { toNumber: () => value };
@@ -9,7 +8,6 @@ function decimal(value: number): { toNumber(): number } {
 function row(overrides: Partial<LoadsheetRow> = {}): LoadsheetRow {
   return {
     id: 'ce2a3f26-6f0a-4a0e-9a1b-2f5c0a9f7b31',
-    kind: 'preliminary',
     revision: 1,
     pilots: 2,
     reliefPilots: 1,
@@ -44,6 +42,7 @@ function row(overrides: Partial<LoadsheetRow> = {}): LoadsheetRow {
     fuelMaxTanks: null,
     issuedById: 'a6b2b3a4-52c5-4a0c-9d17-6a1c1a0e5f42',
     issuedAt: new Date('2026-01-01T11:45:00.000Z'),
+    finalisedAt: null,
     ...overrides,
   };
 }
@@ -78,10 +77,19 @@ describe('toFlightLoadsheet', () => {
     });
   });
 
-  it('reports the kind as a domain kind', () => {
-    expect(toFlightLoadsheet(row({ kind: 'final' })).kind).toBe(
-      LoadsheetKind.Final,
-    );
+  it('reports a revision with no finalisation time as not final', () => {
+    const loadsheet = toFlightLoadsheet(row());
+
+    expect(loadsheet.isFinal).toBe(false);
+    expect(loadsheet.finalisedAt).toBeNull();
+  });
+
+  it('reports a revision finalised at boarding as the final one', () => {
+    const finalisedAt = new Date('2026-12-15T12:30:00Z');
+    const loadsheet = toFlightLoadsheet(row({ finalisedAt }));
+
+    expect(loadsheet.isFinal).toBe(true);
+    expect(loadsheet.finalisedAt).toBe(finalisedAt);
   });
 
   it('reports no breakdown when no fuel column is set', () => {

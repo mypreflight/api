@@ -2,7 +2,6 @@ import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { FlightEventScope } from '../../model/event.model';
 import { FlightsRepository } from '../../infra/database/repository/flights.repository';
 import { FlightLoadsheetsRepository } from '../../infra/database/repository/flight-loadsheets.repository';
-import { LoadsheetKind } from '../../model/loadsheet.model';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
 
 export class MarkAsReadyCommand {
@@ -24,10 +23,8 @@ export class MarkFlightAsReadyHandler implements ICommandHandler<MarkAsReadyComm
     const { flightId, initiatorId } = command;
     const flight = await this.flightsRepository.load(flightId);
 
-    const hasPreliminaryLoadsheet = await this.loadsheetsRepository.hasAny(
-      flightId,
-      LoadsheetKind.Preliminary,
-    );
+    const hasPreliminaryLoadsheet =
+      await this.loadsheetsRepository.hasAny(flightId);
 
     flight.markAsReady(
       { id: initiatorId, scope: FlightEventScope.User },

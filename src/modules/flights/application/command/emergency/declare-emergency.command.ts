@@ -7,7 +7,7 @@ import {
   LoadsheetMissingError,
 } from '../../../model/error/flight.error';
 import { GetCurrentLoadsheetQuery } from '../../query/get-current-loadsheet.query';
-import { LoadsheetKind } from '../../../model/loadsheet.model';
+import { GetFinalLoadsheetQuery } from '../../query/get-final-loadsheet.query';
 import { assertCanDeclareEmergency } from '../../../model/policy/emergency.policy';
 import {
   DeclareEmergencyRequest,
@@ -61,16 +61,11 @@ export class DeclareEmergencyHandler implements ICommandHandler<
       await this.emergencyRepository.hasUnresolved(flightId),
     );
 
-    const [finalLoadsheet, preliminaryLoadsheet] = await Promise.all([
-      this.queryBus.execute(
-        new GetCurrentLoadsheetQuery(flightId, LoadsheetKind.Final),
-      ),
-      this.queryBus.execute(
-        new GetCurrentLoadsheetQuery(flightId, LoadsheetKind.Preliminary),
-      ),
+    const [finalLoadsheet, currentLoadsheet] = await Promise.all([
+      this.queryBus.execute(new GetFinalLoadsheetQuery(flightId)),
+      this.queryBus.execute(new GetCurrentLoadsheetQuery(flightId)),
     ]);
-
-    const sheet = finalLoadsheet ?? preliminaryLoadsheet;
+    const sheet = finalLoadsheet ?? currentLoadsheet;
 
     if (!sheet) {
       throw new LoadsheetMissingError();

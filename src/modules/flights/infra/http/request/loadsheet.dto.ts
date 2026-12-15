@@ -1,8 +1,13 @@
-import { IsEnum, IsOptional } from 'class-validator';
-import { LoadsheetKind } from '../../../model/loadsheet.model';
+import { Transform } from 'class-transformer';
+import { IsBoolean, IsOptional } from 'class-validator';
 
 export class LoadsheetListFilters {
   @IsOptional()
-  @IsEnum(LoadsheetKind)
-  type?: LoadsheetKind;
+  @Transform(({ value }) => {
+    if (value === 'true') return true;
+    if (value === 'false') return false;
+    return value;
+  })
+  @IsBoolean()
+  final?: boolean;
 }

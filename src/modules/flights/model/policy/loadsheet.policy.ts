@@ -5,10 +5,13 @@ import {
   roundToTons,
 } from '../calculation/loadsheet.calculation';
 import { assertWithin, statusesWithin } from './lifecycle.policy';
+import { CabinCapacity } from '../../../cabin-layouts/model/cabin-capacity.model';
 import {
   InconsistentFuelBlockError,
   InconsistentPassengerBreakdownError,
   InvalidStatusToUpdateLoadsheetError,
+  LoadsheetAboveCabinSeatsError,
+  LoadsheetAboveSeatsError,
   NoPreliminaryLoadsheetToAcceptError,
   NoPreliminaryLoadsheetToRegenerateError,
   PayloadBelowLoadError,
@@ -31,11 +34,37 @@ export function isManifestRedrawnUnderCaptain(status: FlightStatus): boolean {
   }).includes(status);
 }
 
-export function assertFinalLoadsheetAvailable(
-  loadsheet: Loadsheet | null,
-): asserts loadsheet is Loadsheet {
+export function assertFinalLoadsheetAvailable<T extends Loadsheet>(
+  loadsheet: T | null,
+): asserts loadsheet is T {
   if (loadsheet === null) {
     throw new NoPreliminaryLoadsheetToAcceptError();
+  }
+}
+
+export function assertAcceptableAsFinal(
+  loadsheet: Loadsheet,
+  capacity: CabinCapacity | null,
+): void {
+  if (!capacity) {
+    return;
+  }
+
+  if (loadsheet.passengers > capacity.totalSeats) {
+    throw new LoadsheetAboveSeatsError(
+      loadsheet.passengers,
+      capacity.totalSeats,
+    );
+  }
+
+  for (const [cabin, passengers] of Object.entries(
+    loadsheet.passengersByCabin ?? {},
+  )) {
+    const seats = capacity.cabinSizes[cabin] ?? 0;
+
+    if (passengers > seats) {
+      throw new LoadsheetAboveCabinSeatsError(cabin, passengers, seats);
+    }
   }
 }
 

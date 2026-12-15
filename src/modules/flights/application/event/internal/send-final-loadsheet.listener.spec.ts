@@ -1,7 +1,6 @@
 import { SendFinalLoadsheetListener } from './send-final-loadsheet.listener';
 import { GetFlightQuery } from '../../query/get-flight.query';
-import { GetCurrentLoadsheetQuery } from '../../query/get-current-loadsheet.query';
-import { LoadsheetKind } from '../../../model/loadsheet.model';
+import { GetFinalLoadsheetQuery } from '../../query/get-final-loadsheet.query';
 import { GetDiscordRecipientQuery } from '../../../../users/application/query/get-discord-recipient.query';
 import { DiscordNotification } from '../../../../users/model/discord-settings.model';
 import { ListFlightCrewQuery } from '../../../../crew/application/query/list-flight-crew.query';
@@ -62,9 +61,7 @@ describe('SendFinalLoadsheetListener', () => {
           return Promise.resolve({ id: FLIGHT_ID, flightNumber: 'LH81' });
         }
 
-        if (query instanceof GetCurrentLoadsheetQuery) {
-          expect(query.kind).toBe(LoadsheetKind.Final);
-
+        if (query instanceof GetFinalLoadsheetQuery) {
           return Promise.resolve(final);
         }
 

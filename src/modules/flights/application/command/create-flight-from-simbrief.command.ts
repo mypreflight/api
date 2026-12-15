@@ -245,7 +245,7 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
     } as CreateFlightRequest;
 
     await this.flightsRepository.create(flightId, flightData, initiatorId);
-    await this.loadsheetsRepository.issuePreliminary(
+    await this.loadsheetsRepository.issueRevision(
       flightId,
       loadsheet,
       initiatorId,

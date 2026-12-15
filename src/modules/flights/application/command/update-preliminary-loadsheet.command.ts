@@ -1,7 +1,7 @@
 import { CommandHandler, ICommandHandler, QueryBus } from '@nestjs/cqrs';
 import { FlightsRepository } from '../../infra/database/repository/flights.repository';
 import { FlightLoadsheetsRepository } from '../../infra/database/repository/flight-loadsheets.repository';
-import { Loadsheet, LoadsheetKind } from '../../model/loadsheet.model';
+import { Loadsheet } from '../../model/loadsheet.model';
 import { PreliminaryLoadsheetWasUpdatedEvent } from '../../../../core/domain/events/dto/flight.events';
 import { FlightEventScope } from '../../model/event.model';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
@@ -41,10 +41,7 @@ export class UpdatePreliminaryLoadsheetHandler implements ICommandHandler<Update
 
     assertCanUpdatePreliminaryLoadsheet(flight.status);
 
-    const currentQuery = new GetCurrentLoadsheetQuery(
-      flightId,
-      LoadsheetKind.Preliminary,
-    );
+    const currentQuery = new GetCurrentLoadsheetQuery(flightId);
     const current = await this.queryBus.execute(currentQuery);
 
     const planned = withPlannedPassengerMass(loadsheet, current?.passengerMass);
@@ -73,7 +70,7 @@ export class UpdatePreliminaryLoadsheetHandler implements ICommandHandler<Update
       }
     }
 
-    await this.loadsheetsRepository.issuePreliminary(
+    await this.loadsheetsRepository.issueRevision(
       flightId,
       planned,
       initiatorId,

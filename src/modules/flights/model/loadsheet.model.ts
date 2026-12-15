@@ -12,11 +12,6 @@ import {
 } from '../../../core/validation/is-count-record.validator';
 import { Type } from 'class-transformer';
 
-export enum LoadsheetKind {
-  Preliminary = 'preliminary',
-  Final = 'final',
-}
-
 const tons = { allowNaN: false, allowInfinity: false, maxDecimalPlaces: 3 };
 
 export class FuelBreakdown {
@@ -280,20 +275,26 @@ export class FlightLoadsheet extends Loadsheet {
 
   @ApiProperty({
     description:
-      'Kind of loadsheet <br />' +
-      '**preliminary**: planned by the operations team; a flight keeps every revision it was issued.<br />' +
-      '**final**: settled by the crew when boarding finished; a flight has at most one.',
-    enum: LoadsheetKind,
-    example: LoadsheetKind.Preliminary,
-  })
-  kind!: LoadsheetKind;
-
-  @ApiProperty({
-    description:
-      'Revision of the loadsheet within its kind, counting from 1. A final loadsheet is always revision 1.',
+      'Revision of the loadsheet, counting from 1 in one sequence per flight.',
     example: 2,
   })
   revision!: number;
+
+  @ApiProperty({
+    description:
+      'Whether this revision is the final loadsheet, settled when boarding finished. A flight has at most one.',
+    example: false,
+  })
+  isFinal!: boolean;
+
+  @ApiProperty({
+    description:
+      'Time when boarding finished and this revision became the final loadsheet, or null for any other revision. Equal to `issuedAt` when the pilot edited the final at finish boarding, later when the pilot accepted a revision issued before.',
+    example: null,
+    nullable: true,
+    type: 'string',
+  })
+  finalisedAt!: Date | null;
 
   @ApiProperty({
     description:
@@ -329,7 +330,6 @@ export const CABINS = Object.keys(CABIN_COLUMNS) as CabinName[];
 
 export type LoadsheetRow = {
   id: string;
-  kind: string;
   revision: number;
   pilots: number;
   reliefPilots: number;
@@ -364,4 +364,5 @@ export type LoadsheetRow = {
   fuelMaxTanks: DecimalValue | null;
   issuedById: string | null;
   issuedAt: Date;
+  finalisedAt: Date | null;
 };
