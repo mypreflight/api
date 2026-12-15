@@ -20,6 +20,7 @@ type SeededLoadsheets = {
   preliminary?: Loadsheet | Loadsheet[] | null;
   final?: Loadsheet | null;
   issuedById?: string | null;
+  finalIssuedById?: string | null;
   issuedAt?: Date;
 };
 
@@ -79,7 +80,12 @@ export function seedLoadsheets(
   );
 
   if (loadsheets.final) {
-    rows.push(toRow(loadsheets.final, 'final', 1, issuedById, issuedAt));
+    const finalIssuedById =
+      loadsheets.finalIssuedById === undefined
+        ? issuedById
+        : loadsheets.finalIssuedById;
+
+    rows.push(toRow(loadsheets.final, 'final', 1, finalIssuedById, issuedAt));
   }
 
   return { create: rows };

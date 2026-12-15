@@ -1,11 +1,8 @@
 import {
-  capPassengersAtSeatCapacity,
-  regeneratedLoadsheet,
+  seatedInCabin,
   seatPassengersKeepingWeights,
 } from './loadsheet.calculation';
-import { assertPayloadAccountsForLoad } from '../policy/loadsheet.policy';
 import { Loadsheet } from '../loadsheet.model';
-import { STANDARD_ADULT_KG } from '../../../manifest/model/baggage.model';
 
 function loadsheet(overrides: Partial<Loadsheet>): Loadsheet {
   return {
@@ -70,100 +67,35 @@ describe('seatPassengersKeepingWeights', () => {
   });
 });
 
-describe('capPassengersAtSeatCapacity', () => {
-  const planned = loadsheet({
-    passengers: 348,
-    passengerMass: 86,
-    cargo: 8.004,
-    payload: 37.932,
-    zeroFuelWeight: 206.523,
-  });
-
-  it('keeps a load that fits the cabin', () => {
-    expect(capPassengersAtSeatCapacity(planned, 364)).toBe(planned);
-  });
-
-  it('keeps a load that fills the cabin exactly', () => {
-    expect(capPassengersAtSeatCapacity(planned, 348)).toBe(planned);
-  });
-
-  it('keeps the load when the aircraft has no cabin layout', () => {
-    expect(capPassengersAtSeatCapacity(planned, null)).toBe(planned);
-  });
-
-  it('seats no more passengers than the cabin has seats', () => {
-    expect(capPassengersAtSeatCapacity(planned, 220).passengers).toBe(220);
-  });
-
-  it('takes the mass of every passenger left behind off the payload and the zero fuel weight', () => {
-    const capped = capPassengersAtSeatCapacity(planned, 220);
-
-    expect(capped.payload).toBe(26.924);
-    expect(capped.zeroFuelWeight).toBe(195.515);
-  });
-
-  it('keeps the cargo, the fuel and the planned passenger mass', () => {
-    const capped = capPassengersAtSeatCapacity(planned, 220);
-
-    expect(capped.cargo).toBe(8.004);
-    expect(capped.blockFuel).toBe(10);
-    expect(capped.passengerMass).toBe(86);
-  });
-
-  it('leaves a payload that still accounts for the load it carries', () => {
-    const capped = capPassengersAtSeatCapacity(planned, 220);
-
-    expect(() => assertPayloadAccountsForLoad(capped)).not.toThrow();
-  });
-
-  it('drops a cabin breakdown it can no longer honour', () => {
-    const withBreakdown = loadsheet({
-      passengers: 300,
-      passengersByCabin: { business: 40, economy: 260 },
-      payload: 40,
-    });
-
-    expect(
-      capPassengersAtSeatCapacity(withBreakdown, 220).passengersByCabin,
-    ).toBeNull();
-  });
-
-  it('weighs the passengers left behind at the standard adult when no mass is recorded', () => {
-    const unplanned = loadsheet({ passengers: 230, payload: 30 });
-    const capped = capPassengersAtSeatCapacity(unplanned, 220);
-
-    expect(capped.payload).toBe(
-      Math.round((30 - (10 * STANDARD_ADULT_KG) / 1000) * 1000) / 1000,
-    );
-  });
-});
-
-describe('regeneratedLoadsheet', () => {
+describe('seatedInCabin', () => {
   const KL738 = { totalSeats: 186, cabinSizes: { business: 30, economy: 156 } };
 
-  it('issues the load again as it stands when the aircraft has no cabin layout', () => {
+  it('keeps the load as it stands when the flight has no cabin layout', () => {
     const current = loadsheet({ passengers: 230, payload: 30 });
 
-    expect(regeneratedLoadsheet(current, null)).toBe(current);
+    expect(seatedInCabin(current, null)).toBe(current);
   });
 
-  it('issues the load again as it stands when it fits the cabin', () => {
+  it('keeps the load as it stands when it fits the cabin', () => {
     const current = loadsheet({ passengers: 150, payload: 20 });
 
-    expect(regeneratedLoadsheet(current, KL738)).toBe(current);
+    expect(seatedInCabin(current, KL738)).toBe(current);
   });
 
-  it('offloads the passengers the cabin has no seats for, the way an import does', () => {
+  it('seats no more passengers than the cabin has seats and keeps every weight, the way an accepted import does', () => {
     const current = loadsheet({
       passengers: 200,
+      passengersByCabin: { business: 30, economy: 170 },
       passengerMass: 86,
       payload: 25,
       zeroFuelWeight: 120,
     });
 
-    expect(regeneratedLoadsheet(current, KL738)).toEqual(
-      capPassengersAtSeatCapacity(current, KL738.totalSeats),
-    );
+    expect(seatedInCabin(current, KL738)).toEqual({
+      ...current,
+      passengers: 186,
+      passengersByCabin: null,
+    });
   });
 
   it('keeps a cabin split the cabin still fits', () => {
@@ -173,7 +105,7 @@ describe('regeneratedLoadsheet', () => {
       payload: 20,
     });
 
-    expect(regeneratedLoadsheet(current, KL738).passengersByCabin).toEqual({
+    expect(seatedInCabin(current, KL738).passengersByCabin).toEqual({
       business: 20,
       economy: 130,
     });
@@ -186,7 +118,7 @@ describe('regeneratedLoadsheet', () => {
       payload: 20,
     });
 
-    expect(regeneratedLoadsheet(current, KL738).passengersByCabin).toBeNull();
+    expect(seatedInCabin(current, KL738).passengersByCabin).toBeNull();
   });
 
   it('drops a cabin split asking more of a cabin than it holds', () => {
@@ -196,6 +128,6 @@ describe('regeneratedLoadsheet', () => {
       payload: 20,
     });
 
-    expect(regeneratedLoadsheet(current, KL738).passengersByCabin).toBeNull();
+    expect(seatedInCabin(current, KL738).passengersByCabin).toBeNull();
   });
 });

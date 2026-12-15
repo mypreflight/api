@@ -744,7 +744,7 @@ Feature: Finish flight boarding
       """
     And I set database to initial state
 
-  Scenario: Finishing boarding without a loadsheet accepts the current preliminary one
+  Scenario: Finishing boarding without a loadsheet accepts the current preliminary one under whoever issued it
     Given I am signed in as "cabin crew"
     When I send a "POST" request to "/api/v1/flight/05986dd3-ff01-4112-ad35-ecd85db05c77/finish-boarding"
     Then the response status should be 204
@@ -757,7 +757,7 @@ Feature: Finish flight boarding
           "id": "@uuid",
           "kind": "final",
           "revision": 1,
-          "issuedById": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
+          "issuedById": "721ab705-8608-4386-86b4-2f391a3655a7",
           "issuedAt": "@date('within 1 minute from now')",
           "flightCrew": {
             "pilots": 2,
@@ -812,7 +812,7 @@ Feature: Finish flight boarding
           "id": "@uuid",
           "kind": "final",
           "revision": 1,
-          "issuedById": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
+          "issuedById": "721ab705-8608-4386-86b4-2f391a3655a7",
           "issuedAt": "@date('within 1 minute from now')",
           "flightCrew": {
             "pilots": 2,
@@ -832,6 +832,117 @@ Feature: Finish flight boarding
           "fuel": null
         }
       ]
+      """
+    And I set database to initial state
+
+  Scenario: Accepting Operations' latest loadsheet makes it the final one, issued by Operations
+    Given I am signed in as "operations"
+    When I send a "PATCH" request to "/api/v1/flight/92abe9b3-0986-4dc2-9d93-50eadaa73e70/loadsheet/preliminary" with body:
+      """json
+      {
+        "flightCrew": {
+          "pilots": 2,
+          "reliefPilots": 1,
+          "cabinCrew": 12
+        },
+        "passengers": 160,
+        "passengersByCabin": {
+          "business": 20,
+          "economy": 140
+        },
+        "cargo": 4.5,
+        "payload": 20.9,
+        "zeroFuelWeight": 89.3,
+        "blockFuel": 21.4
+      }
+      """
+    Then the response status should be 204
+    Given I am signed in as "cabin crew"
+    When I send a "POST" request to "/api/v1/flight/92abe9b3-0986-4dc2-9d93-50eadaa73e70/finish-boarding"
+    Then the response status should be 204
+    When I send a "GET" request to "/api/v1/flight/92abe9b3-0986-4dc2-9d93-50eadaa73e70/loadsheet?type=final"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      [
+        {
+          "id": "@uuid",
+          "kind": "final",
+          "revision": 1,
+          "issuedById": "721ab705-8608-4386-86b4-2f391a3655a7",
+          "issuedAt": "@date('within 1 minute from now')",
+          "flightCrew": {
+            "pilots": 2,
+            "reliefPilots": 1,
+            "cabinCrew": 12
+          },
+          "passengers": 160,
+          "passengersByCabin": {
+            "business": 20,
+            "economy": 140
+          },
+          "passengerMass": null,
+          "cargo": 4.5,
+          "payload": 20.9,
+          "zeroFuelWeight": 89.3,
+          "blockFuel": 21.4,
+          "fuel": null
+        }
+      ]
+      """
+    When I send a "GET" request to "/api/v1/flight/92abe9b3-0986-4dc2-9d93-50eadaa73e70/manifest?status=boarded"
+    Then the response status should be 200
+    And the response body property "passengerCount" should contain:
+      """json
+      160
+      """
+    And I set database to initial state
+
+  Scenario: Accepting a loadsheet with more passengers than the manifest seats keeps its weights and stops the count at the seats
+    Given I am signed in as "operations"
+    When I send a "PUT" request to "/api/v1/operator/1f630d38-ad24-47cc-950b-3783e71bbd10/aircraft/a2f425e0-2db0-4d8f-8c4c-b3a95d51eb24/cabin-layout" with body:
+      """json
+      {
+        "cabinLayout": "de-321"
+      }
+      """
+    Then the response status should be 200
+    When I send a "POST" request to "/api/v1/flight/05986dd3-ff01-4112-ad35-ecd85db05c77/loadsheet/preliminary/regenerate"
+    Then the response status should be 204
+    Given I am signed in as "cabin crew"
+    When I send a "POST" request to "/api/v1/flight/05986dd3-ff01-4112-ad35-ecd85db05c77/finish-boarding"
+    Then the response status should be 204
+    When I send a "GET" request to "/api/v1/flight/05986dd3-ff01-4112-ad35-ecd85db05c77/loadsheet?type=final"
+    Then the response status should be 200
+    And the response body property "0.issuedById" should contain:
+      """json
+      "721ab705-8608-4386-86b4-2f391a3655a7"
+      """
+    And the response body property "0.passengers" should contain:
+      """json
+      220
+      """
+    And the response body property "0.passengersByCabin" should contain:
+      """json
+      { "business": 36, "economy": 184 }
+      """
+    And the response body property "0.cargo" should contain:
+      """json
+      8.5
+      """
+    And the response body property "0.payload" should contain:
+      """json
+      40.3
+      """
+    And the response body property "0.zeroFuelWeight" should contain:
+      """json
+      208.9
+      """
+    When I send a "GET" request to "/api/v1/flight/05986dd3-ff01-4112-ad35-ecd85db05c77/manifest?status=boarded"
+    Then the response status should be 200
+    And the response body property "passengerCount" should contain:
+      """json
+      220
       """
     And I set database to initial state
 

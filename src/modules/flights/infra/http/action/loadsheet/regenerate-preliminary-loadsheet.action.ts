@@ -20,7 +20,7 @@ import { ForbiddenResponse } from '../../../../../../core/http/response/forbidde
 import { Role } from '../../../../../../core/http/auth/decorator/role.decorator';
 import { UuidParam } from '../../../../../../core/validation/uuid.param';
 import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
-import { RegeneratePreliminaryLoadsheetCommand } from '../../../../application/command/regenerate-preliminary-loadsheet.command';
+import { RegeneratePassengerManifestCommand } from '../../../../application/command/regenerate-passenger-manifest.command';
 
 @ApiTags('flight')
 @Controller('api/v1/flight')
@@ -28,11 +28,11 @@ export class RegeneratePreliminaryLoadsheetAction {
   constructor(private readonly commandBus: CommandBus) {}
 
   @ApiOperation({
-    summary: 'Regenerate flight preliminary loadsheet',
+    summary: 'Regenerate flight passenger manifest',
     description:
-      'Issues the current preliminary loadsheet again as a new revision, against the cabin layout the aircraft has now: ' +
-      'passengers beyond its seats are offloaded, and their mass at the planned passenger mass comes off the payload and the zero fuel weight; a cabin split it no longer fits is dropped. ' +
-      'The passenger and cargo manifests and the preliminary NOTOC are drawn again from it. <br />' +
+      'Draws the passenger manifest again from the current preliminary loadsheet, against the cabin layout the aircraft has now, and issues the preliminary NOTOC again with it. ' +
+      'The loadsheet keeps its figures and its revision. Passengers beyond the seats stay on the loadsheet and the manifest stops at the seats; a cabin split the cabin no longer fits is left out of the seating. ' +
+      'A loadsheet with no cabin split records the split its passengers were seated to, when every one of them has a seat. The cargo manifest stays as it is. <br />' +
       '**NOTE:** This action is only allowed until boarding finishes, for a flight that has a preliminary loadsheet. <br />' +
       '**NOTE:** This endpoint is only available for users with `operations` role.',
   })
@@ -48,7 +48,7 @@ export class RegeneratePreliminaryLoadsheetAction {
   @ApiNotFoundResponse({ type: GenericNotFoundResponse })
   @ApiUnprocessableEntityResponse({
     description:
-      'Boarding has finished, or the flight has no preliminary loadsheet to issue again.',
+      'Boarding has finished, or the flight has no preliminary loadsheet to seat the passengers from.',
   })
   @Post('/:id/loadsheet/preliminary/regenerate')
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -57,7 +57,7 @@ export class RegeneratePreliminaryLoadsheetAction {
     @UuidParam('id') id: string,
     @Req() request: AuthorizedRequest,
   ): Promise<void> {
-    const command = new RegeneratePreliminaryLoadsheetCommand(
+    const command = new RegeneratePassengerManifestCommand(
       id,
       request.user.sub,
     );

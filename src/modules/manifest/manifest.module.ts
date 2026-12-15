@@ -15,6 +15,7 @@ import { GetFlightManifestHandler } from './application/query/get-flight-manifes
 import { GetPassengerLocaleHandler } from './application/query/get-passenger-locale.query';
 import { GetSeatCapacityHandler } from './application/query/get-seat-capacity.query';
 import { GetSeatingSplitHandler } from './application/query/get-seating-split.query';
+import { GetFlightSeatCapacityHandler } from './application/query/get-flight-seat-capacity.query';
 import { GetFlightCargoManifestHandler } from './application/query/get-flight-cargo-manifest.query';
 import { GetFlightCargoLoadHandler } from './application/query/get-flight-cargo-load.query';
 import { GetHoldLayoutHandler } from './application/query/get-hold-layout.query';
@@ -51,6 +52,7 @@ import { NotocRepository } from './infra/database/repository/notoc.repository';
     GetPassengerLocaleHandler,
     GetSeatCapacityHandler,
     GetSeatingSplitHandler,
+    GetFlightSeatCapacityHandler,
     GetFlightCargoManifestHandler,
     GetFlightCargoLoadHandler,
     GetHoldLayoutHandler,
