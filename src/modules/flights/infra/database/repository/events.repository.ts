@@ -41,7 +41,15 @@ export class EventsRepository {
       select: flightEventWithActor,
       where: {
         flightId,
-        scope: { in: [FlightEventScope.user, FlightEventScope.operations] },
+        OR: [
+          {
+            scope: { in: [FlightEventScope.user, FlightEventScope.operations] },
+          },
+          {
+            scope: FlightEventScope.system,
+            payload: { path: ['source'], equals: 'simbrief' },
+          },
+        ],
       },
       orderBy: { createdAt: 'asc' },
     });

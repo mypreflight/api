@@ -252,7 +252,7 @@ Then('the response body should be empty', () => {
 });
 
 Then('the response body should contain:', async function (docString: string) {
-  const expected = JSON.parse(docString);
+  const expected = JSON.parse(withRememberedValues(docString));
   const actual = apiResponse.data;
 
   deepCompare(actual, expected);
@@ -261,7 +261,7 @@ Then('the response body should contain:', async function (docString: string) {
 Then(
   'the response body property {string} should contain:',
   (property: string, docString: string) => {
-    deepCompare(valueAt(property), JSON.parse(docString));
+    deepCompare(valueAt(property), JSON.parse(withRememberedValues(docString)));
   },
 );
 
@@ -338,7 +338,7 @@ Then(
     );
 
     expect(matching).toHaveLength(1);
-    deepCompare(matching[0], JSON.parse(docString));
+    deepCompare(matching[0], JSON.parse(withRememberedValues(docString)));
   },
 );
 
@@ -351,6 +351,10 @@ function literalOf(value: string): unknown {
 }
 
 function valueAt(property: string): unknown {
+  if (property === '') {
+    return apiResponse.data;
+  }
+
   return property
     .split('.')
     .reduce<any>(
@@ -360,11 +364,11 @@ function valueAt(property: string): unknown {
 }
 
 function itemsOf(listProperty: string): Record<string, any>[] {
-  const items = apiResponse.data[listProperty];
+  const items = valueAt(listProperty);
 
   expect(Array.isArray(items)).toBe(true);
 
-  return items;
+  return items as Record<string, any>[];
 }
 
 Then('I dump response', () => {
@@ -376,9 +380,9 @@ Then(
   (property: string, name: string) => {
     const value = valueAt(property);
 
-    expect(typeof value).toBe('string');
+    expect(['string', 'number']).toContain(typeof value);
 
-    rememberedValues.set(name, value as string);
+    rememberedValues.set(name, String(value));
   },
 );
 

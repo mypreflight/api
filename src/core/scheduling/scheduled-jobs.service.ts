@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { ScheduledJobLeaseRepository } from './scheduled-job-lease.repository';
 
 export const EVERY_MINUTE_SECONDS = 60;
+export const EVERY_2_MINUTES_SECONDS = 120;
 export const EVERY_5_MINUTES_SECONDS = 300;
 
 const LEASE_MARGIN_SECONDS = 5;

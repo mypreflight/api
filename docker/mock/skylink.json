@@ -144,6 +144,70 @@
           "callbacks": []
         },
         {
+          "uuid": "d0755168-8b8a-4aa8-a3d4-863de57fd808",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "icao=EHAM",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "skylink/airports-EHAM.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "icao",
+              "value": "EHAM",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "4c7cd579-2d5e-4a4b-840b-2c23fb410fce",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "icao=KBWI",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "skylink/airports-KBWI.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "icao",
+              "value": "KBWI",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
           "uuid": "52cccc1c-16f9-48a5-a437-bc51071ec1cb",
           "body": "",
           "latency": 0,

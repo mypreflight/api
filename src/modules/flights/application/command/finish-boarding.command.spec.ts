@@ -78,6 +78,7 @@ describe('FinishBoardingHandler settling the final loadsheet', () => {
     issuedById: 'operations-1',
     issuedAt: new Date('2026-12-14T10:00:00Z'),
     finalisedAt: null,
+    flightPlanRelease: null,
     flightCrew: { pilots: 2, reliefPilots: 0, cabinCrew: 6 },
     passengers: 200,
     passengersByCabin: { business: 30, economy: 170 },

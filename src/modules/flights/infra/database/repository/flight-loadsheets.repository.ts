@@ -16,7 +16,12 @@ function toFigures(
   loadsheet: Loadsheet,
 ): Omit<
   Prisma.FlightLoadsheetCreateManyInput,
-  'flightId' | 'revision' | 'issuedById' | 'issuedAt' | 'finalisedAt'
+  | 'flightId'
+  | 'revision'
+  | 'issuedById'
+  | 'issuedAt'
+  | 'finalisedAt'
+  | 'flightPlanRevisionId'
 > {
   return {
     pilots: loadsheet.flightCrew.pilots,
@@ -67,6 +72,10 @@ function finalisedFilter(
   return final ? { not: null } : null;
 }
 
+const withFlightPlanRevision = {
+  flightPlanRevision: { select: { release: true, status: true } },
+} satisfies Prisma.FlightLoadsheetInclude;
+
 @Injectable()
 export class FlightLoadsheetsRepository {
   constructor(private readonly prisma: PrismaService) {}
@@ -78,6 +87,7 @@ export class FlightLoadsheetsRepository {
         finalisedAt: finalisedFilter(final),
       },
       orderBy: { revision: 'asc' },
+      include: withFlightPlanRevision,
     });
 
     return rows.map(toFlightLoadsheet);
@@ -87,14 +97,33 @@ export class FlightLoadsheetsRepository {
     const row = await this.prisma.flightLoadsheet.findFirst({
       where: { flightId },
       orderBy: { revision: 'desc' },
+      include: withFlightPlanRevision,
     });
 
     return row === null ? null : toFlightLoadsheet(row);
   }
 
+  async findLatestOrigin(
+    flightId: string,
+  ): Promise<{ issuedById: string | null; fromFlightPlan: boolean } | null> {
+    const row = await this.prisma.flightLoadsheet.findFirst({
+      where: { flightId },
+      orderBy: { revision: 'desc' },
+      select: { issuedById: true, flightPlanRevisionId: true },
+    });
+
+    return row === null
+      ? null
+      : {
+          issuedById: row.issuedById,
+          fromFlightPlan: row.flightPlanRevisionId !== null,
+        };
+  }
+
   async findFinal(flightId: string): Promise<FlightLoadsheet | null> {
     const row = await this.prisma.flightLoadsheet.findFirst({
       where: { flightId, finalisedAt: { not: null } },
+      include: withFlightPlanRevision,
     });
 
     return row === null ? null : toFlightLoadsheet(row);
@@ -112,8 +141,15 @@ export class FlightLoadsheetsRepository {
     flightId: string,
     loadsheet: Loadsheet,
     issuedById: string,
+    flightPlanRevisionId: string | null = null,
   ): Promise<void> {
-    await this.issue(flightId, loadsheet, issuedById, null);
+    await this.issue(
+      flightId,
+      loadsheet,
+      issuedById,
+      null,
+      flightPlanRevisionId,
+    );
   }
 
   async issueFinal(
@@ -121,7 +157,7 @@ export class FlightLoadsheetsRepository {
     loadsheet: Loadsheet,
     issuedById: string,
   ): Promise<void> {
-    await this.issue(flightId, loadsheet, issuedById, new Date());
+    await this.issue(flightId, loadsheet, issuedById, new Date(), null);
   }
 
   async markFinal(id: string): Promise<void> {
@@ -164,6 +200,7 @@ export class FlightLoadsheetsRepository {
     loadsheet: Loadsheet,
     issuedById: string,
     finalisedAt: Date | null,
+    flightPlanRevisionId: string | null,
   ): Promise<void> {
     const latest = await this.prisma.flightLoadsheet.findFirst({
       where: { flightId },
@@ -180,6 +217,7 @@ export class FlightLoadsheetsRepository {
           issuedById,
           issuedAt: finalisedAt ?? new Date(),
           finalisedAt,
+          flightPlanRevisionId,
         },
       });
     } catch (error) {

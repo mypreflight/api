@@ -61,7 +61,7 @@ const FLIGHTS: ManifestFlightSpec[] = [
     departureAirportId: EDDF,
     destinationAirportId: KJFK,
     alternateAirportId: KPHL,
-    passengers: 220,
+    passengers: 219,
     baggageTonnesPerPassenger: 0.002,
   },
   {
