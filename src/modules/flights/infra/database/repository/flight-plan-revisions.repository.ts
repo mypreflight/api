@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Prisma } from 'prisma/client/client';
+import { AirportsOnFlights, Prisma } from 'prisma/client/client';
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
 import {
   OperationalFlightPlan,
@@ -67,7 +67,7 @@ function toRecord(row: RecordRow): FlightPlanRevisionRecord {
 }
 
 function airportOfType(
-  airports: { airportId: string; airportType: string }[],
+  airports: Pick<AirportsOnFlights, 'airportId' | 'airportType'>[],
   type: AirportType,
 ): string | null {
   return (
