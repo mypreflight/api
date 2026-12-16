@@ -1365,3 +1365,16 @@ Feature: Follow a flight's SimBrief plan until it leaves the stand
       """json
       null
       """
+    When I send a "GET" request to "/api/v1/flight/7e2b8d5c-a6f3-4049-98b1-d4f9a2e35b67/events"
+    Then the response status should be 200
+    And the only entry of the response body list "" with "type" set to "flight.plan-revision-found" should contain:
+      """json
+      {
+        "id": "3f8c2a6e-5d1b-4e9a-8c47-2b6d0e9f1a35",
+        "scope": "system",
+        "type": "flight.plan-revision-found",
+        "payload": { "source": "simbrief", "release": 2, "revisionId": "5e2a9f71-3c8d-4e06-b1a4-7d9c2f5e8a13" },
+        "actor": null,
+        "createdAt": "2026-01-07T08:12:00.000Z"
+      }
+      """

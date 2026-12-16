@@ -1,11 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Prisma } from '../../client/client';
+import { FlightEventScope, Prisma } from '../../client/client';
+import { FlightEventType } from '../../../src/core/domain/events/dto/flight.events';
 import { OperationalFlightPlan } from '../../../src/core/provider/simbrief/type/simbrief.types';
 import { mapPlanFacts } from '../../../src/modules/flights/model/mapper/simbrief-plan.mapper';
-import { FlightPlanRevisionStatus } from '../../../src/modules/flights/model/flight-plan-revision.model';
+import {
+  FlightChangeSource,
+  FlightPlanRevisionStatus,
+} from '../../../src/modules/flights/model/flight-plan-revision.model';
 
 const DLH83_ID = '7e2b8d5c-a6f3-4049-98b1-d4f9a2e35b67';
+const OFFERED_REVISION_ID = '5e2a9f71-3c8d-4e06-b1a4-7d9c2f5e8a13';
+const OFFERED_FOUND_AT = new Date('2026-01-07T08:12:00.000Z');
 const DLH80_PLAN = join(
   __dirname,
   '../../../docker/mock/simbrief/xml.fetcher-123456-2.json',
@@ -93,7 +99,7 @@ export async function loadFlightPlanRevisions(
 
   await tx.flightPlanRevision.create({
     data: {
-      id: '5e2a9f71-3c8d-4e06-b1a4-7d9c2f5e8a13',
+      id: OFFERED_REVISION_ID,
       flightId: DLH83_ID,
       simbriefRequestId: 162595446,
       release: 2,
@@ -101,7 +107,22 @@ export async function loadFlightPlanRevisions(
       status: FlightPlanRevisionStatus.Pending,
       facts: toJson(mapPlanFacts(offered)),
       plan: toJson(offered),
-      foundAt: new Date('2026-01-07T08:12:00.000Z'),
+      foundAt: OFFERED_FOUND_AT,
+    },
+  });
+
+  await tx.flightEvent.create({
+    data: {
+      id: '3f8c2a6e-5d1b-4e9a-8c47-2b6d0e9f1a35',
+      flightId: DLH83_ID,
+      type: FlightEventType.FlightPlanRevisionWasFound,
+      scope: FlightEventScope.system,
+      payload: {
+        source: FlightChangeSource.Simbrief,
+        release: 2,
+        revisionId: OFFERED_REVISION_ID,
+      },
+      createdAt: OFFERED_FOUND_AT,
     },
   });
 }
