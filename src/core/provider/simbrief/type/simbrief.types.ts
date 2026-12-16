@@ -11,6 +11,7 @@ export type Fetch = {
 };
 
 type General = {
+  release?: string | EmptyElement;
   icao_airline: string;
   flight_number: string;
   is_etops: '0' | '1';
@@ -232,6 +233,7 @@ export type Times = {
   est_off?: string | EmptyElement;
   est_on?: string | EmptyElement;
   est_in?: string | EmptyElement;
+  est_time_enroute?: string | EmptyElement;
 };
 
 export type Fuel = {

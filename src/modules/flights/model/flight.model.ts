@@ -64,11 +64,17 @@ export enum FlightServiceType {
 export type FlightActor = {
   id: string | null;
   scope: FlightEventScope;
+  detail?: { source: 'simbrief'; release: number | null };
 };
 
 export type FlightAirport = {
   id: string;
   type: AirportType;
+};
+
+export type AlternateAirportsReplacement = {
+  added: string[];
+  removed: string[];
 };
 
 export type PlannedRunways = {

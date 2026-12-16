@@ -1,6 +1,7 @@
 import { GenerateManifestsListener } from './generate-manifests.listener';
 import { GetFlightQuery } from '../../../../flights/application/query/get-flight.query';
-import { GetCurrentLoadsheetQuery } from '../../../../flights/application/query/get-current-loadsheet.query';
+import { ListFlightLoadsheetsQuery } from '../../../../flights/application/query/list-flight-loadsheets.query';
+import { GetFlightManifestContextQuery } from '../../../../flights/application/query/get-flight-manifest-context.query';
 import { PreliminaryLoadsheetWasUpdatedEvent } from '../../../../../core/domain/events/dto/flight.events';
 import { FlightEventScope } from '../../../../flights/model/event.model';
 import {
@@ -12,6 +13,7 @@ import { GenerateFlightCargoManifestCommand } from '../../command/generate-fligh
 import { IssueNotocCommand } from '../../command/issue-notoc.command';
 import { NotocStageName } from '../../../model/notoc.model';
 import { GetSeatingSplitQuery } from '../../query/get-seating-split.query';
+import { FlightsWithNotocQuery } from '../../query/has-flight-notoc.query';
 import { RecordLoadsheetCabinSplitCommand } from '../../../../flights/application/command/record-loadsheet-cabin-split.command';
 
 const FLIGHT_ID = '8c3a1d61-9e45-4fc8-8b7a-2d5f6a8c9e3b';
@@ -65,19 +67,35 @@ describe('GenerateManifestsListener', () => {
   let commandBus: { execute: jest.Mock };
   let listener: GenerateManifestsListener;
   let preliminary: PreliminaryLoadsheet | null;
+  let previous: PreliminaryLoadsheet | null;
+  let manifestRevision: number;
   let airports: typeof AIRPORTS;
   let seatingSplit: Record<string, number> | null;
+  let hasNotoc: boolean;
 
   beforeEach(() => {
     preliminary = LOADSHEET;
+    previous = null;
+    manifestRevision = 1;
     airports = AIRPORTS;
     seatingSplit = { business: 24, economy: 126 };
+    hasNotoc = true;
 
     commandBus = { execute: jest.fn().mockResolvedValue(undefined) };
     queryBus = {
       execute: jest.fn().mockImplementation((query: unknown) => {
-        if (query instanceof GetCurrentLoadsheetQuery) {
-          return Promise.resolve(preliminary);
+        if (query instanceof ListFlightLoadsheetsQuery) {
+          return Promise.resolve(
+            [previous, preliminary].filter((loadsheet) => loadsheet !== null),
+          );
+        }
+
+        if (query instanceof GetFlightManifestContextQuery) {
+          return Promise.resolve({ manifestRevision });
+        }
+
+        if (query instanceof FlightsWithNotocQuery) {
+          return Promise.resolve(new Set(hasNotoc ? query.flightIds : []));
         }
 
         if (query instanceof GetSeatingSplitQuery) {
@@ -207,6 +225,65 @@ describe('GenerateManifestsListener', () => {
       aircraftRegistration: 'D-AIZA',
       aircraftType: 'A320',
     });
+  });
+
+  it('keeps the passenger list when a new revision carries the same passengers', async () => {
+    previous = { ...LOADSHEET, id: 'previous', cargo: 1.5, payload: 16.5 };
+
+    await listener.onPreliminaryLoadsheetWasUpdated(loadsheetWasUpdated());
+
+    const commands = commandBus.execute.mock.calls.map(([command]) => command);
+
+    expect(commands).not.toContainEqual(
+      expect.any(GenerateFlightManifestCommand),
+    );
+    expect(commands[0]).toBeInstanceOf(GenerateFlightCargoManifestCommand);
+    expect(commands[1]).toBeInstanceOf(IssueNotocCommand);
+  });
+
+  it('draws nothing again when a new revision changes only the fuel', async () => {
+    previous = { ...LOADSHEET, id: 'previous', blockFuel: 19.8 };
+
+    await listener.onPreliminaryLoadsheetWasUpdated(loadsheetWasUpdated());
+
+    expect(commandBus.execute).not.toHaveBeenCalled();
+  });
+
+  it('still records the seated split on a revision that keeps the passenger list', async () => {
+    previous = { ...LOADSHEET, id: 'previous', blockFuel: 19.8 };
+    preliminary = { ...LOADSHEET, passengersByCabin: null };
+
+    await listener.onPreliminaryLoadsheetWasUpdated(loadsheetWasUpdated());
+
+    const commands = commandBus.execute.mock.calls.map(([command]) => command);
+
+    expect(commands).toEqual([expect.any(RecordLoadsheetCabinSplitCommand)]);
+  });
+
+  it('draws the passenger list when the flight has none yet, whatever changed', async () => {
+    previous = { ...LOADSHEET, id: 'previous', blockFuel: 19.8 };
+    manifestRevision = 0;
+
+    await listener.onPreliminaryLoadsheetWasUpdated(loadsheetWasUpdated());
+
+    expect(commandBus.execute.mock.calls[0][0]).toBeInstanceOf(
+      GenerateFlightManifestCommand,
+    );
+    expect(commandBus.execute).toHaveBeenCalledTimes(1);
+  });
+
+  it('draws the cargo manifest and the NOTOC when the flight has none yet, whatever changed', async () => {
+    previous = { ...LOADSHEET, id: 'previous', blockFuel: 19.8 };
+    hasNotoc = false;
+
+    await listener.onPreliminaryLoadsheetWasUpdated(loadsheetWasUpdated());
+
+    const commands = commandBus.execute.mock.calls.map(([command]) => command);
+
+    expect(commands).toEqual([
+      expect.any(GenerateFlightCargoManifestCommand),
+      expect.any(IssueNotocCommand),
+    ]);
   });
 
   it('generates nothing when the flight has no preliminary loadsheet', async () => {

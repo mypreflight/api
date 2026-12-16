@@ -40,6 +40,10 @@ export enum FlightEventType {
   PassengerManifestWasRegenerated = 'flight.passenger-manifest-regenerated',
   ScheduledTimesheetWasUpdated = 'flight.scheduled-timesheet-updated',
   PredictedTimesheetWasUpdated = 'flight.predicted-timesheet-updated',
+  EstimatedTimesheetWasUpdated = 'flight.estimated-timesheet-updated',
+  FlightPlanRevisionWasFound = 'flight.plan-revision-found',
+  FlightPlanRevisionWasAccepted = 'flight.plan-revision-accepted',
+  FlightPlanRevisionWasRejected = 'flight.plan-revision-rejected',
   DepartureParkingPositionWasChanged = 'flight.departure-parking-position-changed',
   DepartureRunwayWasChanged = 'flight.departure-runway-changed',
   ArrivalParkingPositionWasChanged = 'flight.arrival-parking-position-changed',
@@ -144,6 +148,15 @@ export type PlannedRunwayDesignator = {
   designator: string;
 };
 
+export type FlightPlanRevisionEventPayload = FlightEventPayload & {
+  payload: { source: 'simbrief'; release: number | null; revisionId: string };
+};
+
+export type FlightPlanRevisionAcceptedEventPayload =
+  FlightPlanRevisionEventPayload & {
+    weatherAirports: { start: string[]; stop: string[] };
+  };
+
 export type PlanAirportsCreatedEventPayload = FlightEventPayload & {
   airportIds: string[];
   departureRunway: PlannedRunwayDesignator | null;
@@ -186,6 +199,22 @@ export class ScheduledTimesheetWasUpdatedEvent extends FlightLifecycleEvent {
 
 export class PredictedTimesheetWasUpdatedEvent extends FlightLifecycleEvent {
   static readonly name = FlightEventType.PredictedTimesheetWasUpdated;
+}
+
+export class EstimatedTimesheetWasUpdatedEvent extends FlightLifecycleEvent {
+  static readonly name = FlightEventType.EstimatedTimesheetWasUpdated;
+}
+
+export class FlightPlanRevisionWasFoundEvent extends FlightLifecycleEvent<FlightPlanRevisionEventPayload> {
+  static readonly name = FlightEventType.FlightPlanRevisionWasFound;
+}
+
+export class FlightPlanRevisionWasAcceptedEvent extends FlightLifecycleEvent<FlightPlanRevisionAcceptedEventPayload> {
+  static readonly name = FlightEventType.FlightPlanRevisionWasAccepted;
+}
+
+export class FlightPlanRevisionWasRejectedEvent extends FlightLifecycleEvent<FlightPlanRevisionEventPayload> {
+  static readonly name = FlightEventType.FlightPlanRevisionWasRejected;
 }
 
 export class DepartureParkingPositionWasChangedEvent extends FlightLifecycleEvent {

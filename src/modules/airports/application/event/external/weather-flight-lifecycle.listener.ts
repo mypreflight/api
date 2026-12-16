@@ -7,6 +7,7 @@ import {
   PilotCheckedInEvent,
   FlightWasCancelledEvent,
   FlightWasClosedEvent,
+  FlightPlanRevisionWasAcceptedEvent,
 } from '../../../../../core/domain/events/dto/flight.events';
 import { StartMonitoringAirportsWeatherCommand } from '../../command/weather/start-monitoring-airports-weather.command';
 import { StopMonitoringAirportsWeatherCommand } from '../../command/weather/stop-monitoring-airports-weather.command';
@@ -33,6 +34,35 @@ export class WeatherFlightLifecycleListener {
     } catch (error) {
       this.logger.warn(
         `Could not fetch weather at check-in for flight ${flightId}: ${error}`,
+      );
+    }
+  }
+
+  @OnEvent(FlightEventType.FlightPlanRevisionWasAccepted)
+  async onFlightPlanRevisionWasAccepted(
+    event: FlightPlanRevisionWasAcceptedEvent,
+  ): Promise<void> {
+    const { flightId, weatherAirports } = event.payload;
+
+    await this.commandBus.execute(
+      new StopMonitoringAirportsWeatherCommand(weatherAirports.stop),
+    );
+
+    if (weatherAirports.start.length === 0) {
+      return;
+    }
+
+    await this.commandBus.execute(
+      new StartMonitoringAirportsWeatherCommand(weatherAirports.start),
+    );
+
+    try {
+      await this.commandBus.execute(
+        new RefreshWeatherCommand(weatherAirports.start),
+      );
+    } catch (error) {
+      this.logger.warn(
+        `Could not fetch weather for the new alternates of flight ${flightId}: ${error}`,
       );
     }
   }

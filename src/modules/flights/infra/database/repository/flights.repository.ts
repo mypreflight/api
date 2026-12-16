@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import {
+  AlternateAirportsReplacement,
   FlightListOrder,
   FlightListSort,
   FlightOfpDetails,
@@ -9,6 +10,7 @@ import {
   FlightStatus,
   FlightTracking,
 } from '../../../model/flight.model';
+import { PlanIdentityChange } from '../../../model/flight-plan-revision.model';
 import { Flight } from '../../../model/aggregate/flight.aggregate';
 import { NewFlightCancellation } from '../../../model/flight-cancellation.model';
 import { copyFlightAsReplacement } from './flight-replacement.copy';
@@ -32,6 +34,7 @@ import { FlightEventType } from '../../../../../core/domain/events/dto/flight.ev
 import { AircraftCabinLayout } from '../../../../aircraft/model/cabin-layout.model';
 import { toAircraftCabinLayout } from '../../../../aircraft/model/mapper/cabin-layout-assignment.mapper';
 import {
+  AlternateAirportRequest,
   CreateFlightRequest,
   FlightDto,
   FlightListFilters,
@@ -862,6 +865,61 @@ export class FlightsRepository {
         greatCircleDistance,
         totalFuelBurned,
       },
+    });
+  }
+
+  async updatePlanIdentity(
+    id: string,
+    identity: PlanIdentityChange,
+  ): Promise<void> {
+    await this.prisma.flight.update({ where: { id }, data: identity });
+  }
+
+  async replaceAlternateAirports(
+    id: string,
+    alternates: AlternateAirportRequest[],
+  ): Promise<AlternateAirportsReplacement> {
+    return this.prisma.$transaction(async (tx) => {
+      const rows = await tx.airportsOnFlights.findMany({
+        where: { flightId: id },
+        select: { airportId: true, airportType: true },
+      });
+      const primary = new Set(
+        rows
+          .filter(
+            (row) =>
+              row.airportType === AirportType.Departure ||
+              row.airportType === AirportType.Destination,
+          )
+          .map((row) => row.airportId),
+      );
+      const before = rows
+        .filter((row) => !primary.has(row.airportId))
+        .map((row) => row.airportId);
+      const after = alternates
+        .map((alternate) => alternate.airportId)
+        .filter((airportId) => !primary.has(airportId));
+
+      await tx.airportsOnFlights.deleteMany({
+        where: { flightId: id, airportId: { in: before } },
+      });
+      await tx.airportsOnFlights.createMany({
+        data: alternates
+          .filter((alternate) => !primary.has(alternate.airportId))
+          .map((alternate) => ({
+            flightId: id,
+            airportId: alternate.airportId,
+            airportType: alternate.type,
+          })),
+        skipDuplicates: true,
+      });
+
+      return {
+        added: [
+          ...new Set(after.filter((airportId) => !before.includes(airportId))),
+        ],
+        removed: before.filter((airportId) => !after.includes(airportId)),
+      };
     });
   }
 
