@@ -4,7 +4,6 @@ import {
   ICommandHandler,
   QueryBus,
 } from '@nestjs/cqrs';
-import { LoadsheetKind } from '../../model/loadsheet.model';
 import { PassengerManifestWasRegeneratedEvent } from '../../../../core/domain/events/dto/flight.events';
 import { FlightEventScope } from '../../model/event.model';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
@@ -46,10 +45,7 @@ export class RegeneratePassengerManifestHandler implements ICommandHandler<Regen
 
     assertCanUpdatePreliminaryLoadsheet(details.status);
 
-    const currentQuery = new GetCurrentLoadsheetQuery(
-      flightId,
-      LoadsheetKind.Preliminary,
-    );
+    const currentQuery = new GetCurrentLoadsheetQuery(flightId);
     const current = await this.queryBus.execute(currentQuery);
 
     assertPreliminaryLoadsheetToRegenerate(current);

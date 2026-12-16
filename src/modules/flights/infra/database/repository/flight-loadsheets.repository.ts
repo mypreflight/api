@@ -1,13 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
-import {
-  LoadsheetKind as PrismaLoadsheetKind,
-  Prisma,
-} from 'prisma/client/client';
+import { Prisma } from 'prisma/client/client';
 import {
   FlightLoadsheet,
   Loadsheet,
-  LoadsheetKind,
   PassengerCounts,
 } from '../../../model/loadsheet.model';
 import {
@@ -16,13 +12,11 @@ import {
 } from '../../../model/mapper/loadsheet.mapper';
 import { LoadsheetRevisionConflictError } from '../../../model/error/flight.error';
 
-const FINAL_REVISION = 1;
-
 function toFigures(
   loadsheet: Loadsheet,
 ): Omit<
   Prisma.FlightLoadsheetCreateManyInput,
-  'flightId' | 'kind' | 'revision' | 'issuedById' | 'issuedAt'
+  'flightId' | 'revision' | 'issuedById' | 'issuedAt' | 'finalisedAt'
 > {
   return {
     pilots: loadsheet.flightCrew.pilots,
@@ -63,74 +57,90 @@ function isRevisionTaken(error: unknown): boolean {
   );
 }
 
+function finalisedFilter(
+  final: boolean | undefined,
+): Prisma.DateTimeNullableFilter | null | undefined {
+  if (final === undefined) {
+    return undefined;
+  }
+
+  return final ? { not: null } : null;
+}
+
 @Injectable()
 export class FlightLoadsheetsRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async listBy(
-    flightId: string,
-    kind?: LoadsheetKind,
-  ): Promise<FlightLoadsheet[]> {
+  async listBy(flightId: string, final?: boolean): Promise<FlightLoadsheet[]> {
     const rows = await this.prisma.flightLoadsheet.findMany({
-      where: { flightId, kind: kind as PrismaLoadsheetKind | undefined },
-      orderBy: [{ kind: 'asc' }, { revision: 'asc' }],
+      where: {
+        flightId,
+        finalisedAt: finalisedFilter(final),
+      },
+      orderBy: { revision: 'asc' },
     });
 
     return rows.map(toFlightLoadsheet);
   }
 
-  async findCurrent(
-    flightId: string,
-    kind: LoadsheetKind,
-  ): Promise<FlightLoadsheet | null> {
+  async findLatest(flightId: string): Promise<FlightLoadsheet | null> {
     const row = await this.prisma.flightLoadsheet.findFirst({
-      where: { flightId, kind: kind as PrismaLoadsheetKind },
+      where: { flightId },
       orderBy: { revision: 'desc' },
     });
 
     return row === null ? null : toFlightLoadsheet(row);
   }
 
-  async hasAny(flightId: string, kind: LoadsheetKind): Promise<boolean> {
+  async findFinal(flightId: string): Promise<FlightLoadsheet | null> {
+    const row = await this.prisma.flightLoadsheet.findFirst({
+      where: { flightId, finalisedAt: { not: null } },
+    });
+
+    return row === null ? null : toFlightLoadsheet(row);
+  }
+
+  async hasAny(flightId: string): Promise<boolean> {
     const count = await this.prisma.flightLoadsheet.count({
-      where: { flightId, kind: kind as PrismaLoadsheetKind },
+      where: { flightId },
     });
 
     return count > 0;
   }
 
-  async issuePreliminary(
+  async issueRevision(
     flightId: string,
     loadsheet: Loadsheet,
     issuedById: string,
   ): Promise<void> {
-    const current = await this.prisma.flightLoadsheet.findFirst({
-      where: { flightId, kind: PrismaLoadsheetKind.preliminary },
-      orderBy: { revision: 'desc' },
-      select: { revision: true },
-    });
-
-    await this.issue(
-      flightId,
-      PrismaLoadsheetKind.preliminary,
-      (current?.revision ?? 0) + 1,
-      loadsheet,
-      issuedById,
-    );
+    await this.issue(flightId, loadsheet, issuedById, null);
   }
 
   async issueFinal(
     flightId: string,
     loadsheet: Loadsheet,
-    issuedById: string | null,
+    issuedById: string,
   ): Promise<void> {
-    await this.issue(
-      flightId,
-      PrismaLoadsheetKind.final,
-      FINAL_REVISION,
-      loadsheet,
-      issuedById,
-    );
+    await this.issue(flightId, loadsheet, issuedById, new Date());
+  }
+
+  async markFinal(id: string): Promise<void> {
+    try {
+      const { count } = await this.prisma.flightLoadsheet.updateMany({
+        where: { id, finalisedAt: null },
+        data: { finalisedAt: new Date() },
+      });
+
+      if (count === 0) {
+        throw new LoadsheetRevisionConflictError();
+      }
+    } catch (error) {
+      if (isRevisionTaken(error)) {
+        throw new LoadsheetRevisionConflictError();
+      }
+
+      throw error;
+    }
   }
 
   async recordCabinSplit(
@@ -151,20 +161,25 @@ export class FlightLoadsheetsRepository {
 
   private async issue(
     flightId: string,
-    kind: PrismaLoadsheetKind,
-    revision: number,
     loadsheet: Loadsheet,
-    issuedById: string | null,
+    issuedById: string,
+    finalisedAt: Date | null,
   ): Promise<void> {
+    const latest = await this.prisma.flightLoadsheet.findFirst({
+      where: { flightId },
+      orderBy: { revision: 'desc' },
+      select: { revision: true },
+    });
+
     try {
       await this.prisma.flightLoadsheet.create({
         data: {
           ...toFigures(loadsheet),
           flightId,
-          kind,
-          revision,
+          revision: (latest?.revision ?? 0) + 1,
           issuedById,
-          issuedAt: new Date(),
+          issuedAt: finalisedAt ?? new Date(),
+          finalisedAt,
         },
       });
     } catch (error) {

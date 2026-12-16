@@ -14,7 +14,6 @@ import { ListFlightCrewQuery } from '../../../../crew/application/query/list-fli
 import { FlightsRepository } from '../../../infra/database/repository/flights.repository';
 import { GetFlightQuery } from '../../query/get-flight.query';
 import { GetCurrentLoadsheetQuery } from '../../query/get-current-loadsheet.query';
-import { LoadsheetKind } from '../../../model/loadsheet.model';
 import { formatLoadsheet } from '../../../model/mapper/discord-message.mapper';
 
 @Injectable()
@@ -56,10 +55,7 @@ export class SendPreliminaryLoadsheetListener {
 
       const flightQuery = new GetFlightQuery(flightId);
       const flight = await this.queryBus.execute(flightQuery);
-      const loadsheetQuery = new GetCurrentLoadsheetQuery(
-        flightId,
-        LoadsheetKind.Preliminary,
-      );
+      const loadsheetQuery = new GetCurrentLoadsheetQuery(flightId);
       const loadsheet = await this.queryBus.execute(loadsheetQuery);
 
       if (!loadsheet) {

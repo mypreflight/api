@@ -10,7 +10,6 @@ import { DiscordClient } from '../../../../../core/provider/discord/client/disco
 import { getErrorMessage } from '../../../../../core/utils/error-message';
 import { GetFlightQuery } from '../../query/get-flight.query';
 import { GetCurrentLoadsheetQuery } from '../../query/get-current-loadsheet.query';
-import { LoadsheetKind } from '../../../model/loadsheet.model';
 import { resolveFlightRoute } from '../../../model/mapper/flight-route.mapper';
 import {
   calculateBlockTime,
@@ -41,10 +40,7 @@ export class PassengersBoardingNotificationListener {
     try {
       const query = new GetFlightQuery(flightId);
       const flight = await this.queryBus.execute(query);
-      const loadsheetQuery = new GetCurrentLoadsheetQuery(
-        flightId,
-        LoadsheetKind.Preliminary,
-      );
+      const loadsheetQuery = new GetCurrentLoadsheetQuery(flightId);
       const loadsheet = await this.queryBus.execute(loadsheetQuery);
       const { departure, destination } = resolveFlightRoute(flight.airports);
 

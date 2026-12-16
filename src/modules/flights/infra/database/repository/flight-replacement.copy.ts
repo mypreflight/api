@@ -147,7 +147,11 @@ export async function copyFlightAsReplacement(
   await copyRows(
     tx,
     'flight_loadsheet',
-    { id: Prisma.sql`gen_random_uuid()`, flightId: replacement },
-    Prisma.sql`${ofSource} AND "kind" = 'preliminary'`,
+    {
+      id: Prisma.sql`gen_random_uuid()`,
+      flightId: replacement,
+      finalisedAt: NULL,
+    },
+    Prisma.sql`${ofSource} AND ("finalisedAt" IS NULL OR "issuedAt" < "finalisedAt")`,
   );
 }

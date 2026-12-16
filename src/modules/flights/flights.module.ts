@@ -113,6 +113,7 @@ import { GetOceanicCrossingHandler } from './application/query/get-oceanic-cross
 import { GetEtopsBriefingHandler } from './application/query/get-etops-briefing.query';
 import { ListFlightLoadsheetsHandler } from './application/query/list-flight-loadsheets.query';
 import { GetCurrentLoadsheetHandler } from './application/query/get-current-loadsheet.query';
+import { GetFinalLoadsheetHandler } from './application/query/get-final-loadsheet.query';
 import { GetPathHandler } from './application/query/path/get-path.query';
 import { GetFlightTrackingHandler } from './application/query/get-flight-tracking.query';
 import { ChangeFlightVisibilityHandler } from './application/command/change-flight-visibility.command';
@@ -286,6 +287,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     GetEtopsBriefingHandler,
     ListFlightLoadsheetsHandler,
     GetCurrentLoadsheetHandler,
+    GetFinalLoadsheetHandler,
     GetPathHandler,
     GetFlightTrackingHandler,
     ChangeFlightVisibilityHandler,

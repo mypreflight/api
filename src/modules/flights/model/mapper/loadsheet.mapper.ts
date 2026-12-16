@@ -1,7 +1,6 @@
 import {
   FlightLoadsheet,
   FuelBreakdown,
-  LoadsheetKind,
   PassengerCounts,
   CABINS,
   CABIN_COLUMNS,
@@ -98,10 +97,11 @@ export function toCabinColumns(
 export function toFlightLoadsheet(row: LoadsheetRow): FlightLoadsheet {
   return {
     id: row.id,
-    kind: row.kind as LoadsheetKind,
     revision: row.revision,
+    isFinal: row.finalisedAt !== null,
     issuedById: row.issuedById,
     issuedAt: row.issuedAt,
+    finalisedAt: row.finalisedAt,
     flightCrew: {
       pilots: row.pilots,
       reliefPilots: row.reliefPilots,

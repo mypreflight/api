@@ -34,45 +34,85 @@ function prismaWith(currentRevision: number | null) {
 }
 
 describe('FlightLoadsheetsRepository', () => {
-  it('issues the first preliminary loadsheet as revision 1', async () => {
+  it('issues the first loadsheet as revision 1', async () => {
     const prisma = prismaWith(null);
     const repository = new FlightLoadsheetsRepository(prisma as never);
 
-    await repository.issuePreliminary(FLIGHT_ID, loadsheet(), ACTOR_ID);
+    await repository.issueRevision(FLIGHT_ID, loadsheet(), ACTOR_ID);
 
     const { data } = prisma.flightLoadsheet.create.mock.calls[0][0];
     expect(data.revision).toBe(1);
-    expect(data.kind).toBe('preliminary');
+    expect(data.finalisedAt).toBeNull();
     expect(data.flightId).toBe(FLIGHT_ID);
     expect(data.issuedById).toBe(ACTOR_ID);
   });
 
-  it('issues the next preliminary revision after the current one', async () => {
+  it('issues the next revision after the current one', async () => {
     const prisma = prismaWith(2);
     const repository = new FlightLoadsheetsRepository(prisma as never);
 
-    await repository.issuePreliminary(FLIGHT_ID, loadsheet(), ACTOR_ID);
+    await repository.issueRevision(FLIGHT_ID, loadsheet(), ACTOR_ID);
 
     const { data } = prisma.flightLoadsheet.create.mock.calls[0][0];
     expect(data.revision).toBe(3);
   });
 
-  it('issues the final loadsheet as revision 1', async () => {
+  it('issues an edited final as the next revision, final from the moment it is issued', async () => {
     const prisma = prismaWith(4);
     const repository = new FlightLoadsheetsRepository(prisma as never);
 
     await repository.issueFinal(FLIGHT_ID, loadsheet(), ACTOR_ID);
 
     const { data } = prisma.flightLoadsheet.create.mock.calls[0][0];
-    expect(data.revision).toBe(1);
-    expect(data.kind).toBe('final');
+    expect(data.revision).toBe(5);
+    expect(data.finalisedAt).toBeInstanceOf(Date);
+    expect(data.finalisedAt).toBe(data.issuedAt);
+  });
+
+  it('marks an issued revision as the final one', async () => {
+    const prisma = prismaWith(null);
+    const repository = new FlightLoadsheetsRepository(prisma as never);
+
+    await repository.markFinal(LOADSHEET_ID);
+
+    expect(prisma.flightLoadsheet.updateMany).toHaveBeenCalledWith({
+      where: { id: LOADSHEET_ID, finalisedAt: null },
+      data: { finalisedAt: expect.any(Date) },
+    });
+  });
+
+  it('reports a revision that is already final as a conflict', async () => {
+    const prisma = prismaWith(null);
+    prisma.flightLoadsheet.updateMany = jest
+      .fn()
+      .mockResolvedValue({ count: 0 });
+    const repository = new FlightLoadsheetsRepository(prisma as never);
+
+    await expect(repository.markFinal(LOADSHEET_ID)).rejects.toThrow(
+      LoadsheetRevisionConflictError,
+    );
+  });
+
+  it('reports a second final for the flight as a conflict', async () => {
+    const prisma = prismaWith(null);
+    prisma.flightLoadsheet.updateMany = jest.fn().mockRejectedValue(
+      new Prisma.PrismaClientKnownRequestError('unique', {
+        code: 'P2002',
+        clientVersion: '7',
+      }),
+    );
+    const repository = new FlightLoadsheetsRepository(prisma as never);
+
+    await expect(repository.markFinal(LOADSHEET_ID)).rejects.toThrow(
+      LoadsheetRevisionConflictError,
+    );
   });
 
   it('writes no fuel figures when the loadsheet carries no breakdown', async () => {
     const prisma = prismaWith(null);
     const repository = new FlightLoadsheetsRepository(prisma as never);
 
-    await repository.issuePreliminary(FLIGHT_ID, loadsheet(), ACTOR_ID);
+    await repository.issueRevision(FLIGHT_ID, loadsheet(), ACTOR_ID);
 
     const { data } = prisma.flightLoadsheet.create.mock.calls[0][0];
     expect(data.fuelBlock).toBeNull();
@@ -83,7 +123,7 @@ describe('FlightLoadsheetsRepository', () => {
     const prisma = prismaWith(null);
     const repository = new FlightLoadsheetsRepository(prisma as never);
 
-    await repository.issuePreliminary(
+    await repository.issueRevision(
       FLIGHT_ID,
       loadsheet({ passengersByCabin: { business: 24, economy: 150 } }),
       ACTOR_ID,
@@ -107,7 +147,7 @@ describe('FlightLoadsheetsRepository', () => {
     const repository = new FlightLoadsheetsRepository(prisma as never);
 
     await expect(
-      repository.issuePreliminary(FLIGHT_ID, loadsheet(), ACTOR_ID),
+      repository.issueRevision(FLIGHT_ID, loadsheet(), ACTOR_ID),
     ).rejects.toThrow(LoadsheetRevisionConflictError);
   });
 
@@ -118,7 +158,7 @@ describe('FlightLoadsheetsRepository', () => {
     const repository = new FlightLoadsheetsRepository(prisma as never);
 
     await expect(
-      repository.issuePreliminary(FLIGHT_ID, loadsheet(), ACTOR_ID),
+      repository.issueRevision(FLIGHT_ID, loadsheet(), ACTOR_ID),
     ).rejects.toThrow(failure);
   });
 

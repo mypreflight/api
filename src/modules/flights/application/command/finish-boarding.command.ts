@@ -9,21 +9,15 @@ import { FlightsRepository } from '../../infra/database/repository/flights.repos
 import { FlightLoadsheetsRepository } from '../../infra/database/repository/flight-loadsheets.repository';
 import { FlightEventScope } from '../../model/event.model';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
+import { FlightLoadsheet, Loadsheet } from '../../model/loadsheet.model';
 import {
-  FlightLoadsheet,
-  Loadsheet,
-  LoadsheetKind,
-} from '../../model/loadsheet.model';
-import {
+  assertAcceptableAsFinal,
   assertFinalLoadsheetAvailable,
   assertFuelBreakdownConsistent,
   assertPassengerBreakdownConsistent,
   assertPayloadAccountsForLoad,
 } from '../../model/policy/loadsheet.policy';
-import {
-  seatedInCabin,
-  withPlannedPassengerMass,
-} from '../../model/calculation/loadsheet.calculation';
+import { withPlannedPassengerMass } from '../../model/calculation/loadsheet.calculation';
 import { ReconcileFlightManifestCommand } from '../../../manifest/application/command/reconcile-flight-manifest.command';
 import { ReconcileFlightCargoManifestCommand } from '../../../manifest/application/command/reconcile-flight-cargo-manifest.command';
 import { AirportType } from '../../../airports/model/airport.model';
@@ -35,11 +29,6 @@ import { NotocStageName } from '../../../manifest/model/notoc.model';
 import { GetCurrentLoadsheetQuery } from '../query/get-current-loadsheet.query';
 import { GetSeatingSplitQuery } from '../../../manifest/application/query/get-seating-split.query';
 import { GetFlightSeatCapacityQuery } from '../../../manifest/application/query/get-flight-seat-capacity.query';
-
-type IssuedLoadsheet = {
-  loadsheet: Loadsheet;
-  issuedById: string | null;
-};
 
 export class FinishBoardingCommand {
   constructor(
@@ -65,25 +54,58 @@ export class FinishBoardingHandler implements ICommandHandler<FinishBoardingComm
 
     flight.finishBoarding({ id: initiatorId, scope: FlightEventScope.User });
 
-    const query = new GetFlightQuery(flightId);
-    const details = await this.queryBus.execute(query);
+    const currentQuery = new GetCurrentLoadsheetQuery(flightId);
+    const current = await this.queryBus.execute(currentQuery);
 
-    const currentQuery = new GetCurrentLoadsheetQuery(
-      flightId,
-      LoadsheetKind.Preliminary,
-    );
-    const preliminary = await this.queryBus.execute(currentQuery);
+    if (finalLoadsheet === null) {
+      const accepted = await this.acceptable(flightId, current);
+      const settled = await this.settle(flightId, initiatorId, accepted);
 
-    const issued =
-      finalLoadsheet === null
-        ? await this.accepted(flightId, preliminary)
-        : { loadsheet: finalLoadsheet, issuedById: initiatorId };
+      if (settled.passengersByCabin) {
+        await this.loadsheetsRepository.recordCabinSplit(
+          accepted.id,
+          settled.passengersByCabin,
+        );
+      }
 
-    const planned = withPlannedPassengerMass(
-      issued.loadsheet,
-      preliminary?.passengerMass,
-    );
+      await this.loadsheetsRepository.markFinal(accepted.id);
+    } else {
+      const edited = withPlannedPassengerMass(
+        finalLoadsheet,
+        current?.passengerMass,
+      );
+      const settled = await this.settle(flightId, initiatorId, edited);
 
+      await this.loadsheetsRepository.issueFinal(
+        flightId,
+        settled,
+        initiatorId,
+      );
+    }
+
+    await this.flightsRepository.save(flight);
+    this.domainEvents.emitRecorded(flight);
+  }
+
+  private async acceptable(
+    flightId: string,
+    current: FlightLoadsheet | null,
+  ): Promise<FlightLoadsheet> {
+    assertFinalLoadsheetAvailable(current);
+
+    const capacityQuery = new GetFlightSeatCapacityQuery(flightId);
+    const capacity = await this.queryBus.execute(capacityQuery);
+
+    assertAcceptableAsFinal(current, capacity);
+
+    return current;
+  }
+
+  private async settle(
+    flightId: string,
+    initiatorId: string,
+    planned: Loadsheet,
+  ): Promise<Loadsheet> {
     assertFuelBreakdownConsistent(planned);
     assertPassengerBreakdownConsistent(planned);
     assertPayloadAccountsForLoad(planned);
@@ -96,6 +118,9 @@ export class FinishBoardingHandler implements ICommandHandler<FinishBoardingComm
       settled.passengersByCabin,
     );
     await this.commandBus.execute(reconcileManifest);
+
+    const query = new GetFlightQuery(flightId);
+    const details = await this.queryBus.execute(query);
 
     const departure = details.airports.find(
       (airport) => airport.type === AirportType.Departure,
@@ -147,28 +172,7 @@ export class FinishBoardingHandler implements ICommandHandler<FinishBoardingComm
       await this.commandBus.execute(acknowledgeNotoc);
     }
 
-    await this.loadsheetsRepository.issueFinal(
-      flightId,
-      settled,
-      issued.issuedById,
-    );
-    await this.flightsRepository.save(flight);
-    this.domainEvents.emitRecorded(flight);
-  }
-
-  private async accepted(
-    flightId: string,
-    preliminary: FlightLoadsheet | null,
-  ): Promise<IssuedLoadsheet> {
-    assertFinalLoadsheetAvailable(preliminary);
-
-    const capacityQuery = new GetFlightSeatCapacityQuery(flightId);
-    const capacity = await this.queryBus.execute(capacityQuery);
-
-    return {
-      loadsheet: seatedInCabin(preliminary, capacity),
-      issuedById: preliminary.issuedById,
-    };
+    return settled;
   }
 
   private async withSeatingSplit(

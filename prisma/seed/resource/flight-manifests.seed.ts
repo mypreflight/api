@@ -1,6 +1,5 @@
 import { FlightPassengerStatus, Prisma } from '../../client/client';
-import { LoadsheetKind } from '../../../src/modules/flights/model/loadsheet.model';
-import { currentLoadsheet } from './loadsheet.seed';
+import { finalLoadsheet, plannedLoadsheet } from './loadsheet.seed';
 import { toCabinColumns } from '../../../src/modules/flights/model/mapper/loadsheet.mapper';
 import {
   allocateSeats,
@@ -47,11 +46,8 @@ export async function loadFlightManifests(
 
   for (const flight of flights) {
     const layoutId = flight.aircraft.cabinLayout;
-    const preliminary = currentLoadsheet(
-      flight.loadsheets,
-      LoadsheetKind.Preliminary,
-    );
-    const final = currentLoadsheet(flight.loadsheets, LoadsheetKind.Final);
+    const preliminary = plannedLoadsheet(flight.loadsheets);
+    const final = finalLoadsheet(flight.loadsheets);
 
     if (!layoutId || !preliminary) {
       continue;
@@ -130,9 +126,10 @@ export async function loadSeatedCabinSplits(
       sizesByLayout.get(layoutId) ?? cabinSizesOf(seatsOfLayout(layoutId));
     sizesByLayout.set(layoutId, sizes);
 
-    for (const kind of [LoadsheetKind.Preliminary, LoadsheetKind.Final]) {
-      const loadsheet = currentLoadsheet(flight.loadsheets, kind);
-
+    for (const loadsheet of [
+      plannedLoadsheet(flight.loadsheets),
+      finalLoadsheet(flight.loadsheets),
+    ]) {
       if (!loadsheet || loadsheet.passengersByCabin) {
         continue;
       }

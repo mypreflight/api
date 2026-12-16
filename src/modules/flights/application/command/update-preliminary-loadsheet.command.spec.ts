@@ -28,7 +28,7 @@ function submitted(overrides: Partial<Loadsheet> = {}): Loadsheet {
 describe('UpdatePreliminaryLoadsheetHandler planned passenger mass', () => {
   let queryBus: { execute: jest.Mock };
   let flightsRepository: { load: jest.Mock };
-  let loadsheetsRepository: { issuePreliminary: jest.Mock };
+  let loadsheetsRepository: { issueRevision: jest.Mock };
   let domainEvents: { emitAsync: jest.Mock };
   let handler: UpdatePreliminaryLoadsheetHandler;
 
@@ -42,7 +42,7 @@ describe('UpdatePreliminaryLoadsheetHandler planned passenger mass', () => {
     flightsRepository = {
       load: jest.fn().mockResolvedValue(flightIn(FlightStatus.Created)),
     };
-    loadsheetsRepository = { issuePreliminary: jest.fn() };
+    loadsheetsRepository = { issueRevision: jest.fn() };
     domainEvents = { emitAsync: jest.fn() };
 
     return new UpdatePreliminaryLoadsheetHandler(
@@ -63,7 +63,7 @@ describe('UpdatePreliminaryLoadsheetHandler planned passenger mass', () => {
 
     await handler.execute(command);
 
-    const [, stored] = loadsheetsRepository.issuePreliminary.mock.calls[0];
+    const [, stored] = loadsheetsRepository.issueRevision.mock.calls[0];
     expect(stored.passengerMass).toBe(80);
   });
 
@@ -90,7 +90,7 @@ describe('UpdatePreliminaryLoadsheetHandler planned passenger mass', () => {
 
     await handler.execute(command);
 
-    const [, stored] = loadsheetsRepository.issuePreliminary.mock.calls[0];
+    const [, stored] = loadsheetsRepository.issueRevision.mock.calls[0];
     expect(stored.passengerMass).toBe(80);
   });
 
@@ -105,7 +105,7 @@ describe('UpdatePreliminaryLoadsheetHandler planned passenger mass', () => {
     await handler.execute(command);
 
     const [flightId, , issuedById] =
-      loadsheetsRepository.issuePreliminary.mock.calls[0];
+      loadsheetsRepository.issueRevision.mock.calls[0];
     expect(flightId).toBe(FLIGHT_ID);
     expect(issuedById).toBe('actor-1');
   });
@@ -121,7 +121,7 @@ describe('UpdatePreliminaryLoadsheetHandler planned passenger mass', () => {
 
     await handler.execute(command);
 
-    const [, stored] = loadsheetsRepository.issuePreliminary.mock.calls[0];
+    const [, stored] = loadsheetsRepository.issueRevision.mock.calls[0];
     expect(stored.passengerMass).toBeUndefined();
   });
 });

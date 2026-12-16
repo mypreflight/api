@@ -351,6 +351,22 @@ export class NoPreliminaryLoadsheetToAcceptError extends UnprocessableError {
   }
 }
 
+export class LoadsheetAboveSeatsError extends UnprocessableError {
+  constructor(passengers: number, seats: number) {
+    super(
+      `Cannot accept the loadsheet as the final one. It plans ${passengers} passengers and the cabin has ${seats} seats. Edit it to finish boarding.`,
+    );
+  }
+}
+
+export class LoadsheetAboveCabinSeatsError extends UnprocessableError {
+  constructor(cabin: string, passengers: number, seats: number) {
+    super(
+      `Cannot accept the loadsheet as the final one. It plans ${passengers} passengers in cabin "${cabin}", which has ${seats} seats. Edit it to finish boarding.`,
+    );
+  }
+}
+
 export class NoPreliminaryLoadsheetToRegenerateError extends UnprocessableError {
   constructor() {
     super(

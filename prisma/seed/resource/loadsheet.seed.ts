@@ -4,7 +4,6 @@ import { roundTo } from '../../../src/core/utils/number';
 import {
   FlightLoadsheet,
   Loadsheet,
-  LoadsheetKind,
 } from '../../../src/modules/flights/model/loadsheet.model';
 import {
   toCabinColumns,
@@ -14,28 +13,33 @@ import { LoadsheetRow } from '../../../src/modules/flights/model/loadsheet.model
 
 export const SEEDED_LOADSHEET_ISSUED_AT = new Date('2026-01-01 00:00');
 
+const SEEDED_ACCEPTANCE_DELAY_MS = HOUR_MS;
+
 const FLOW_DECIMALS = 2;
 
 type SeededLoadsheets = {
   preliminary?: Loadsheet | Loadsheet[] | null;
-  final?: Loadsheet | null;
+  final?: Loadsheet | 'accepted' | null;
   issuedById?: string | null;
   finalIssuedById?: string | null;
   issuedAt?: Date;
+  finalisedAt?: Date;
 };
+
+type SeededRow = Pick<LoadsheetRow, 'revision' | 'issuedAt' | 'finalisedAt'>;
 
 function toRow(
   loadsheet: Loadsheet,
-  kind: 'preliminary' | 'final',
   revision: number,
   issuedById: string | null,
   issuedAt: Date,
+  finalisedAt: Date | null,
 ): Prisma.FlightLoadsheetCreateWithoutFlightInput {
   return {
-    kind,
     revision,
     issuedBy: issuedById ? { connect: { id: issuedById } } : undefined,
     issuedAt,
+    finalisedAt,
     pilots: loadsheet.flightCrew.pilots,
     reliefPilots: loadsheet.flightCrew.reliefPilots,
     cabinCrew: loadsheet.flightCrew.cabinCrew,
@@ -76,30 +80,54 @@ export function seedLoadsheets(
   const revisions = Array.isArray(preliminary) ? preliminary : [preliminary];
 
   const rows = revisions.map((loadsheet, index) =>
-    toRow(loadsheet, 'preliminary', index + 1, issuedById, issuedAt),
+    toRow(loadsheet, index + 1, issuedById, issuedAt, null),
   );
 
-  if (loadsheets.final) {
+  if (loadsheets.final === 'accepted') {
+    const accepted = rows[rows.length - 1];
+
+    accepted.finalisedAt =
+      loadsheets.finalisedAt ??
+      new Date(issuedAt.getTime() + SEEDED_ACCEPTANCE_DELAY_MS);
+  } else if (loadsheets.final) {
     const finalIssuedById =
       loadsheets.finalIssuedById === undefined
         ? issuedById
         : loadsheets.finalIssuedById;
+    const finalisedAt = loadsheets.finalisedAt ?? issuedAt;
 
-    rows.push(toRow(loadsheets.final, 'final', 1, finalIssuedById, issuedAt));
+    rows.push(
+      toRow(
+        loadsheets.final,
+        rows.length + 1,
+        finalIssuedById,
+        finalisedAt,
+        finalisedAt,
+      ),
+    );
   }
 
   return { create: rows };
 }
 
-export function currentLoadsheet(
-  rows: LoadsheetRow[],
-  kind: LoadsheetKind,
-): FlightLoadsheet | null {
-  const ofKind = rows
-    .filter((row) => row.kind === kind)
-    .sort((left, right) => right.revision - left.revision);
+export function isIssuedBeforeBoardingFinished(row: SeededRow): boolean {
+  return row.finalisedAt === null || row.issuedAt < row.finalisedAt;
+}
 
-  return ofKind.length === 0 ? null : toFlightLoadsheet(ofKind[0]);
+function latestOf(rows: LoadsheetRow[]): FlightLoadsheet | null {
+  const [latest] = [...rows].sort(
+    (left, right) => right.revision - left.revision,
+  );
+
+  return latest === undefined ? null : toFlightLoadsheet(latest);
+}
+
+export function plannedLoadsheet(rows: LoadsheetRow[]): FlightLoadsheet | null {
+  return latestOf(rows.filter(isIssuedBeforeBoardingFinished));
+}
+
+export function finalLoadsheet(rows: LoadsheetRow[]): FlightLoadsheet | null {
+  return latestOf(rows.filter((row) => row.finalisedAt !== null));
 }
 
 function airborneHoursOf(

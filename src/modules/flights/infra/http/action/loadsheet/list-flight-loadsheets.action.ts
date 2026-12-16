@@ -16,10 +16,7 @@ import { SkipAuth } from '../../../../../../core/http/auth/decorator/skip-auth.d
 import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
 import { FlightTracking } from '../../../../model/flight.model';
 import { FlightDoesNotExistError } from '../../../../model/error/flight.error';
-import {
-  FlightLoadsheet,
-  LoadsheetKind,
-} from '../../../../model/loadsheet.model';
+import { FlightLoadsheet } from '../../../../model/loadsheet.model';
 import { GetFlightTrackingQuery } from '../../../../application/query/get-flight-tracking.query';
 import { ListFlightLoadsheetsQuery } from '../../../../application/query/list-flight-loadsheets.query';
 import { LoadsheetListFilters } from '../../request/loadsheet.dto';
@@ -32,8 +29,9 @@ export class ListFlightLoadsheetsAction {
   @ApiOperation({
     summary: 'List flight loadsheets',
     description:
-      'Returns the flight loadsheets in the order they were issued: the preliminary revisions ' +
-      'oldest first, then the final loadsheet where one exists. <br />' +
+      'Returns the flight loadsheet revisions in the order they were issued, oldest first. ' +
+      'The final loadsheet is one of them, marked `isFinal`: the revision the pilot accepted at finish boarding, ' +
+      'or the last revision when the pilot edited it. <br />' +
       '**NOTE:** A flight that was never given a loadsheet reports an empty list.',
   })
   @ApiParam({
@@ -41,11 +39,11 @@ export class ListFlightLoadsheetsAction {
     description: 'Flight unique identifier',
   })
   @ApiQuery({
-    name: 'type',
+    name: 'final',
     required: false,
-    enum: LoadsheetKind,
+    type: Boolean,
     description:
-      'Kind of loadsheet to report. Omitted, every loadsheet the flight carries is reported.',
+      'true reports only the final loadsheet, false every other revision. Omitted, every revision the flight carries is reported.',
   })
   @ApiOkResponse({ type: [FlightLoadsheet] })
   @ApiBadRequestResponse({ type: GenericBadRequestResponse })
@@ -68,7 +66,7 @@ export class ListFlightLoadsheetsAction {
       throw new FlightDoesNotExistError();
     }
 
-    const query = new ListFlightLoadsheetsQuery(id, filters.type);
+    const query = new ListFlightLoadsheetsQuery(id, filters.final);
     return this.queryBus.execute(query);
   }
 }
