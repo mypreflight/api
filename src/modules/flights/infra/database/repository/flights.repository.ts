@@ -10,6 +10,7 @@ import {
   FlightStatus,
   FlightTracking,
 } from '../../../model/flight.model';
+import { PlanIdentityChange } from '../../../model/flight-plan-revision.model';
 import { Flight } from '../../../model/aggregate/flight.aggregate';
 import { NewFlightCancellation } from '../../../model/flight-cancellation.model';
 import { copyFlightAsReplacement } from './flight-replacement.copy';
@@ -869,11 +870,7 @@ export class FlightsRepository {
 
   async updatePlanIdentity(
     id: string,
-    identity: Partial<{
-      flightNumber: string;
-      callsign: string;
-      isEtops: boolean;
-    }>,
+    identity: PlanIdentityChange,
   ): Promise<void> {
     await this.prisma.flight.update({ where: { id }, data: identity });
   }

@@ -116,6 +116,12 @@ export type FlightPlanUpdateContext = {
   baseline: FlightPlanRevisionRecord | null;
 };
 
+export type PlanIdentityChange = {
+  flightNumber?: string;
+  callsign?: string;
+  isEtops?: boolean;
+};
+
 export type LoadsheetProposal = {
   current: FlightLoadsheet | null;
   proposed: Loadsheet;

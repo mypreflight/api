@@ -20,6 +20,7 @@ import {
   FlightPlanUpdateContext,
   FlightPlanUpdateScope,
   LoadsheetProposal,
+  PlanIdentityChange,
 } from '../../model/flight-plan-revision.model';
 import { FlightDoesNotExistError } from '../../model/error/flight.error';
 import { FlightPlanRevisionNotPendingError } from '../../model/error/flight-plan-revision.error';
@@ -73,11 +74,7 @@ type Preparation = {
   replacesAlternates: boolean;
   loadsheet: LoadsheetProposal | null;
   alternates: ResolvedAlternateAirport[];
-  identity: Partial<{
-    flightNumber: string;
-    callsign: string;
-    isEtops: boolean;
-  }>;
+  identity: PlanIdentityChange;
   departureRunwayId: string | null;
   arrivalRunwayId: string | null;
 };
