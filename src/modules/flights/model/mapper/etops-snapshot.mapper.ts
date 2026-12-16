@@ -16,6 +16,7 @@ import {
   AirportIdResolver,
 } from '../etops.model';
 import { OfpMassUnit } from '../ofp.model';
+import { Coordinates } from '../../../../core/utils/distance';
 import { readOfpInteger, readOfpMass, toOfpArray } from './ofp.mapper';
 
 const POSITION_TOLERANCE_DEGREES = 0.001;
@@ -34,10 +35,7 @@ function readText(value: unknown): string | null {
   return typeof value === 'string' && value.length > 0 ? value : null;
 }
 
-function samePosition(
-  first: { latitude: number; longitude: number },
-  second: { latitude: number; longitude: number },
-): boolean {
+function samePosition(first: Coordinates, second: Coordinates): boolean {
   return (
     Math.abs(first.latitude - second.latitude) < POSITION_TOLERANCE_DEGREES &&
     Math.abs(first.longitude - second.longitude) < POSITION_TOLERANCE_DEGREES

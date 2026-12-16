@@ -8,6 +8,7 @@ import {
 } from '../../../../core/provider/osm/type/osm.types';
 import { Coordinates } from '../airport.model';
 import {
+  ProposalSummary,
   ProposedChange,
   ProposedFieldChange,
   ProposedResource,
@@ -466,12 +467,7 @@ export function inApplyOrder(changes: ProposedChange[]): ProposedChange[] {
   return [...changes].sort((a, b) => rank(a) - rank(b));
 }
 
-export function summarize(changes: ProposedChange[]): {
-  added: number;
-  removed: number;
-  updated: number;
-  notChanged: number;
-} {
+export function summarize(changes: ProposedChange[]): ProposalSummary {
   const count = (status: ProposedStatus): number =>
     changes.filter((change) => change.status === status).length;
 

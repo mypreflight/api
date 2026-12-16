@@ -8,6 +8,7 @@ import { ListParkingPositionsByAirportQuery } from '../../../airports/applicatio
 import { ProposeChangeFromGsxCommand } from '../../../change-requests/application/command/propose-change-from-gsx.command';
 import { ChangeRequestResource } from '../../../change-requests/model/change-request.model';
 import { YesOrNoString } from '../../../../core/types/monada';
+import { ParkedStandReport } from '../../model/gsx-stand.model';
 import { FuelingOptions } from '../../../airports/model/parking-position.model';
 import { FlightStatus } from '../../model/flight.model';
 import {
@@ -59,7 +60,7 @@ describe('ReportParkedStandHandler', () => {
     airport: string,
     parking: string,
     gateProperties: string[] = [],
-    position: { latitude: number; longitude: number } | null = null,
+    position: ParkedStandReport['position'] = null,
   ): Promise<void> {
     return handler.execute(
       new ReportParkedStandCommand(FLIGHT_ID, CAPTAIN_ID, {

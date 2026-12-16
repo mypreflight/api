@@ -9,6 +9,11 @@ import {
 import { Response } from 'express';
 import { DomainError } from './domain-error';
 
+type ErrorResponse = {
+  status: number;
+  body: Record<string, unknown>;
+};
+
 const reasonPhrases: Record<number, string> = {
   400: 'Bad Request',
   401: 'Unauthorized',
@@ -37,10 +42,7 @@ export class DomainExceptionFilter implements ExceptionFilter {
     response.status(status).json(body);
   }
 
-  private resolve(exception: unknown): {
-    status: number;
-    body: Record<string, unknown>;
-  } {
+  private resolve(exception: unknown): ErrorResponse {
     if (exception instanceof DomainError) {
       return {
         status: exception.status,
@@ -56,10 +58,7 @@ export class DomainExceptionFilter implements ExceptionFilter {
     return { status, body: this.canonical(status, 'Internal server error.') };
   }
 
-  private fromHttpException(exception: HttpException): {
-    status: number;
-    body: Record<string, unknown>;
-  } {
+  private fromHttpException(exception: HttpException): ErrorResponse {
     const status = exception.getStatus();
     const payload = exception.getResponse();
 

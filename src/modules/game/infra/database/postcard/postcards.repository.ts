@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { City } from 'prisma/client/client';
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
 import { PostcardStatus } from '../../../model/postcard/postcard.model';
 
@@ -182,7 +183,7 @@ export class PostcardsRepository {
   }
 
   async listCitiesWithoutArt(): Promise<
-    { id: string; name: string; country: string }[]
+    Pick<City, 'id' | 'name' | 'country'>[]
   > {
     return this.prisma.city.findMany({
       where: {

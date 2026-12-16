@@ -1,7 +1,7 @@
 const EARTH_RADIUS_NM = 3440.065;
 const METRES_PER_NM = 1852;
 
-type Coordinates = { latitude: number; longitude: number };
+export type Coordinates = { latitude: number; longitude: number };
 
 export function haversineDistanceNm(
   from: Coordinates,

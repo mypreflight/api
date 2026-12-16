@@ -7,6 +7,7 @@ import {
 import { StatisticsRepository } from '../../infra/database/statistics.repository';
 import { GetOperatorByIdQuery } from '../../../operators/application/query/get-operator-by-id.query';
 import { GetAirportByIdQuery } from '../../../airports/application/query/get-airport-by-id.query';
+import { UserStatsByAirport } from '../../../../../prisma/client/client';
 
 export class GetUserStatsSummaryQuery extends Query<GetUserStatsSummaryResponse> {
   constructor(public readonly userId: string) {
@@ -84,7 +85,7 @@ export class GetUserStatsSummaryHandler implements IQueryHandler<GetUserStatsSum
   }
 
   private async resolveMostVisited(
-    top: { airportId: string; icaoCode: string; visits: number } | undefined,
+    top: UserStatsByAirport | undefined,
   ): Promise<MostVisitedAirport | null> {
     if (!top) {
       return null;

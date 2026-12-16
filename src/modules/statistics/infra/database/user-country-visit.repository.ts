@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../core/provider/prisma/prisma.service';
 import { UserCountryVisit } from '../../../../../prisma/client/client';
+import { FirstCountryVisit } from '../../model/statistics.model';
 
 export type CountryVisitSummary = {
   country: string;
@@ -65,9 +66,7 @@ export class UserCountryVisitRepository {
     });
   }
 
-  async listFirstVisits(
-    userId: string,
-  ): Promise<{ country: string; firstVisitAt: Date }[]> {
+  async listFirstVisits(userId: string): Promise<FirstCountryVisit[]> {
     const grouped = await this.prisma.userCountryVisit.groupBy({
       by: ['country'],
       where: { userId },

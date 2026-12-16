@@ -21,6 +21,14 @@ export const MIN_PLAUSIBLE_BAGGAGE_PER_PASSENGER_KG = 4;
 
 export const MAX_PLAUSIBLE_BAGGAGE_PER_PASSENGER_KG = 40;
 
+export type BaggagePlanInput = {
+  payloadTons: number;
+  passengers: number;
+  cargoTons: number;
+  distanceKm: number;
+  passengersByCabin?: Record<string, number> | null;
+};
+
 export type BaggagePlan = {
   source: BaggageSource;
   weightKg: number;

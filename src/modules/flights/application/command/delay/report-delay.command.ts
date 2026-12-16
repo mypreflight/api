@@ -33,12 +33,7 @@ export class ReportDelayHandler implements ICommandHandler<
       throw new DelayRequestNotFoundError();
     }
 
-    await this.delayRepository.addReport(request.id, {
-      delayMinutes: payload.delayMinutes,
-      reasonCode: payload.reasonCode,
-      freeText: payload.freeText,
-      reportedById: actor.sub,
-    });
+    await this.delayRepository.addReport(request.id, payload, actor.sub);
 
     this.domainEvents.emit(
       new DelayReportWasFiledEvent({

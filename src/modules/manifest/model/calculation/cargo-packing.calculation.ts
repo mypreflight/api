@@ -460,6 +460,11 @@ function absorb(unit: PlannedUnit, extraKg: number): void {
   );
 }
 
+type CommodityDraw = {
+  commodity: Commodity;
+  takeKg: number;
+};
+
 type BulkLotRequest = {
   budgetKg: number;
   offered: OfferedCommodity[];
@@ -495,8 +500,8 @@ function densestDraw(
   admissible: OfferedCommodity[],
   headroom: CompartmentUsage,
   random: () => number,
-): { commodity: Commodity; takeKg: number } | null {
-  let best: { commodity: Commodity; takeKg: number } | null = null;
+): CommodityDraw | null {
+  let best: CommodityDraw | null = null;
 
   for (let attempt = 0; attempt < DENSITY_REDRAWS; attempt++) {
     const commodity = drawCommodity(admissible, random());

@@ -24,23 +24,21 @@ export function assertCanImportFlight(pilotFlightId: string | null): void {
   }
 }
 
-export function assertCanImportPassengers(plan: {
-  passengers: number;
-  seats: number | null;
-  refusedAboveSeats: boolean;
-  acceptedAboveSeats: boolean;
-}): void {
-  const { passengers, seats } = plan;
-
+export function assertCanImportPassengers(
+  passengers: number,
+  seats: number | null,
+  refusedAboveSeats: boolean,
+  acceptedAboveSeats: boolean,
+): void {
   if (!exceedsSeats(passengers, seats)) {
     return;
   }
 
-  if (plan.refusedAboveSeats) {
+  if (refusedAboveSeats) {
     throw new SimbriefPlanAboveSeatCapacityRefusedError(passengers, seats);
   }
 
-  if (!plan.acceptedAboveSeats) {
+  if (!acceptedAboveSeats) {
     throw new SimbriefPlanAboveSeatCapacityNotAcceptedError(passengers, seats);
   }
 }

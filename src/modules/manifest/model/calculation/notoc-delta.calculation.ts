@@ -47,9 +47,13 @@ export function notocChanges(
   };
 }
 
+type AirWaybillEntry = {
+  awb: string;
+};
+
 function missingFrom(
-  entries: { awb: string }[],
-  reference: { awb: string }[],
+  entries: AirWaybillEntry[],
+  reference: AirWaybillEntry[],
 ): string[] {
   const known = new Set(reference.map((entry) => entry.awb));
 

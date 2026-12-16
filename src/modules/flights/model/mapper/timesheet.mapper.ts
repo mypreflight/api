@@ -10,6 +10,7 @@ import {
   TimesheetPatch,
   TimesheetRow,
   TimesheetScheduleName,
+  WithTimesheet,
 } from '../timesheet.model';
 
 const COLUMN_NAMES = new Set<string>(TIMESHEET_COLUMN_NAMES);
@@ -47,7 +48,7 @@ export function toTimesheet(row: TimesheetRow): FullTimesheet {
 
 export function withTimesheet<T extends TimesheetRow>(
   row: T,
-): Omit<T, TimesheetColumn> & { timesheet: FullTimesheet } {
+): WithTimesheet<T> {
   const rest = Object.fromEntries(
     Object.entries(row).filter(([key]) => !COLUMN_NAMES.has(key)),
   ) as Omit<T, TimesheetColumn>;

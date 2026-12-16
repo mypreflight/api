@@ -7,6 +7,7 @@ import {
   ChangeRequestResource,
   ChangeRequestSource,
   ChangeRequestStatus,
+  NewChangeRequest,
 } from '../../model/change-request.model';
 
 const participantSelect = {
@@ -71,13 +72,9 @@ type Decision =
 export class ChangeRequestsRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create<R extends ChangeRequestResource>(data: {
-    resource: R;
-    targetId: string;
-    changes: ChangeRequestChanges<R>;
-    source: ChangeRequestSource;
-    requestedById: string | null;
-  }): Promise<string> {
+  async create<R extends ChangeRequestResource>(
+    data: NewChangeRequest<R>,
+  ): Promise<string> {
     const { id } = await this.prisma.changeRequest.create({
       data: {
         resource: data.resource,

@@ -1,7 +1,7 @@
 import { toCabinColumns, toFlightLoadsheet } from './loadsheet.mapper';
-import { LoadsheetRow } from '../loadsheet.model';
+import { DecimalValue, LoadsheetRow } from '../loadsheet.model';
 
-function decimal(value: number): { toNumber(): number } {
+function decimal(value: number): DecimalValue {
   return { toNumber: () => value };
 }
 

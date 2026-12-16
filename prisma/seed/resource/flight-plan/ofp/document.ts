@@ -21,6 +21,7 @@ import {
   TlrRunway,
 } from './tlr';
 import { hashOf, zero } from './text';
+import { Coordinates } from '../../../../../src/core/utils/distance';
 
 export type OfpRunwayInput = {
   designator: string;
@@ -98,6 +99,24 @@ type Conditions = {
   wet: boolean;
 };
 
+type RunwayConditions = {
+  runway: OfpRunwayInput;
+  conditions: Conditions;
+};
+
+type Wind = Pick<SeededWindLevel, 'direction' | 'speed'>;
+
+type FuelColumns = {
+  used: number[];
+  onBoard: number[];
+  takeoff: number;
+};
+
+type TakeoffLimit = {
+  weight: number;
+  limited: boolean;
+};
+
 const FEET_PER_METRE = 3.28084;
 const EARTH_RADIUS_NM = 3440.065;
 const PASSENGER_MASS = 79.4;
@@ -162,10 +181,7 @@ function normalise(heading: number): number {
   return value === 0 ? 360 : value;
 }
 
-function distanceBetween(
-  from: { latitude: number; longitude: number },
-  to: { latitude: number; longitude: number },
-): number {
+function distanceBetween(from: Coordinates, to: Coordinates): number {
   const dLat = radians(to.latitude - from.latitude);
   const dLon = radians(to.longitude - from.longitude);
   const a =
@@ -177,10 +193,7 @@ function distanceBetween(
   return 2 * EARTH_RADIUS_NM * Math.asin(Math.sqrt(a));
 }
 
-function bearingBetween(
-  from: { latitude: number; longitude: number },
-  to: { latitude: number; longitude: number },
-): number {
+function bearingBetween(from: Coordinates, to: Coordinates): number {
   const y =
     Math.sin(radians(to.longitude - from.longitude)) *
     Math.cos(radians(to.latitude));
@@ -296,11 +309,7 @@ function trueAirspeed(
   return Math.round(Math.min(fromIndicated, fromMach));
 }
 
-function completeFuel(fixes: SeededRouteFix[]): {
-  used: number[];
-  onBoard: number[];
-  takeoff: number;
-} {
+function completeFuel(fixes: SeededRouteFix[]): FuelColumns {
   const used: number[] = [];
 
   fixes.forEach((fix, index) => {
@@ -577,7 +586,7 @@ function alternateOf(
   input: OfpAirportInput,
   destination: OfpAirportInput,
   performance: AircraftPerformance,
-  arrivalWind: { direction: number; speed: number },
+  arrivalWind: Wind,
 ): OfpAlternate {
   const distance = Math.round(distanceBetween(destination, input) * 1.08 + 12);
   const trackTrue = bearingBetween(destination, input);
@@ -756,7 +765,7 @@ function takeoffLimit(
   performance: AircraftPerformance,
   lengthFeet: number,
   wet: boolean,
-): { weight: number; limited: boolean } {
+): TakeoffLimit {
   const required = performance.takeoffDistance * (wet ? WET_TAKEOFF_FACTOR : 1);
   const weight = performance.maxTakeoff * Math.sqrt(lengthFeet / required);
 
@@ -924,8 +933,8 @@ function tlrReport(
   takeoffWeight: number,
   landingWeight: number,
   maxPerformanceWeight: number,
-  departure: { runway: OfpRunwayInput; conditions: Conditions },
-  arrival: { runway: OfpRunwayInput; conditions: Conditions },
+  departure: RunwayConditions,
+  arrival: RunwayConditions,
 ): TlrReport {
   const plusTwo = takeoffWeight + 2000;
   const departureRunways = byDesignator(input.departure.runways);
