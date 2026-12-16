@@ -21,7 +21,7 @@ import {
   TlrRunway,
 } from './tlr';
 import { hashOf, zero } from './text';
-import { Coordinates } from '../../../../../src/core/utils/distance';
+import { Coordinates } from '../../../../../src/modules/airports/model/airport.model';
 
 export type OfpRunwayInput = {
   designator: string;

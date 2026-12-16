@@ -16,7 +16,7 @@ import {
   AirportIdResolver,
 } from '../etops.model';
 import { OfpMassUnit } from '../ofp.model';
-import { Coordinates } from '../../../../core/utils/distance';
+import { Coordinates } from '../../../airports/model/airport.model';
 import { readOfpInteger, readOfpMass, toOfpArray } from './ofp.mapper';
 
 const POSITION_TOLERANCE_DEGREES = 0.001;
