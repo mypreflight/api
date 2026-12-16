@@ -2,7 +2,6 @@ import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { JwtUser } from '../../../auth/infra/http/request/jwt-user.dto';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
 import { FlightPlanRevisionWasRejectedEvent } from '../../../../core/domain/events/dto/flight.events';
-import { FlightEventScope } from '../../model/event.model';
 import {
   FlightChangeSource,
   FlightPlanRevisionStatus,
@@ -37,10 +36,7 @@ export class RejectFlightPlanRevisionHandler implements ICommandHandler<RejectFl
     }
 
     const reviewerScope = scopeForActor(reviewer);
-    assertCanReviewFlightPlan({
-      isOperations: reviewerScope === FlightEventScope.Operations,
-      isCaptain: context.captainId === reviewer.sub,
-    });
+    assertCanReviewFlightPlan(reviewerScope, reviewer.sub, context.captainId);
 
     const pending = await this.revisions.findPending(flightId);
     const claimed =

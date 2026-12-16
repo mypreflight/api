@@ -11,6 +11,7 @@ import {
   FlightPlanFacts,
   FlightPlanRevisionRecord,
   FlightPlanRevisionStatus,
+  FlightPlanUpdateContext,
   FlightPlanUpdateScope,
   LatestSimbriefPlan,
 } from '../../model/flight-plan-revision.model';
@@ -153,7 +154,7 @@ export class RecordFlightPlanRevisionHandler implements ICommandHandler<RecordFl
   }
 
   private async changesAnything(
-    context: { flightId: string; captainId: string | null },
+    context: FlightPlanUpdateContext,
     scope: FlightPlanUpdateScope,
     before: FlightPlanFacts,
     after: FlightPlanFacts,

@@ -72,6 +72,11 @@ export type FlightAirport = {
   type: AirportType;
 };
 
+export type AlternateAirportsReplacement = {
+  added: string[];
+  removed: string[];
+};
+
 export type PlannedRunways = {
   departureRunwayId: string | null;
   arrivalRunwayId: string | null;

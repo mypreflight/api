@@ -19,7 +19,6 @@ import {
   assertFlightPlanFollowed,
 } from '../../model/policy/flight-plan-revision.policy';
 import { scopeForActor } from '../../model/mapper/flight-actor.mapper';
-import { FlightEventScope } from '../../model/event.model';
 import { RecordFlightPlanRevisionCommand } from './record-flight-plan-revision.command';
 
 export class CheckFlightPlanRevisionCommand extends Command<FlightPlanCheckResponse> {
@@ -50,10 +49,11 @@ export class CheckFlightPlanRevisionHandler implements ICommandHandler<CheckFlig
       throw new FlightDoesNotExistError();
     }
 
-    assertCanReviewFlightPlan({
-      isOperations: scopeForActor(reviewer) === FlightEventScope.Operations,
-      isCaptain: context.captainId === reviewer.sub,
-    });
+    assertCanReviewFlightPlan(
+      scopeForActor(reviewer),
+      reviewer.sub,
+      context.captainId,
+    );
     assertCanUpdateFlightPlan(context.status as FlightStatus);
     assertFlightPlanFollowed(context.baseline);
 

@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { AirportType } from '../../airports/model/airport.model';
 import { FlightEventScope } from '../../../core/domain/events/dto/flight.events';
 import { EventActor } from './event.model';
+import { FlightLoadsheet, Loadsheet } from './loadsheet.model';
 
 export type AlternateAirportCandidate = {
   icaoCode: string;
@@ -113,6 +114,14 @@ export type FlightPlanUpdateContext = {
   departureAirportId: string | null;
   destinationAirportId: string | null;
   baseline: FlightPlanRevisionRecord | null;
+};
+
+export type LoadsheetProposal = {
+  current: FlightLoadsheet | null;
+  proposed: Loadsheet;
+  plannedPassengers: number;
+  seats: number | null;
+  replacesOperationsRevision: boolean;
 };
 
 export type ManifestRedraws = {

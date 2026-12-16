@@ -4,23 +4,17 @@ import { OperationalFlightPlan } from '../../../../core/provider/simbrief/type/s
 import { GetFlightSeatCapacityQuery } from '../../../manifest/application/query/get-flight-seat-capacity.query';
 import { GetUserSimbriefSettingsQuery } from '../../../users/application/query/get-user-simbrief-settings.query';
 import { FlightLoadsheetsRepository } from '../database/repository/flight-loadsheets.repository';
-import { FlightLoadsheet, Loadsheet } from '../../model/loadsheet.model';
 import { mapPlannedLoadsheet } from '../../model/mapper/simbrief-plan.mapper';
 import {
   describeLoadsheetChange,
   loadsheetsMatch,
   proposeLoadsheet,
 } from '../../model/calculation/flight-plan-revision.calculation';
-import { LoadsheetChange } from '../../model/flight-plan-revision.model';
+import {
+  LoadsheetChange,
+  LoadsheetProposal,
+} from '../../model/flight-plan-revision.model';
 import { aboveSeatsRefusal } from '../../model/policy/flight-plan-revision.policy';
-
-export type LoadsheetProposal = {
-  current: FlightLoadsheet | null;
-  proposed: Loadsheet;
-  plannedPassengers: number;
-  seats: number | null;
-  replacesOperationsRevision: boolean;
-};
 
 @Injectable()
 export class FlightPlanLoadsheetProposer {
@@ -65,7 +59,7 @@ export class FlightPlanLoadsheetProposer {
     proposal: LoadsheetProposal,
     applies: boolean,
   ): LoadsheetChange | null {
-    return describeLoadsheetChange({ ...proposal, applies });
+    return describeLoadsheetChange(proposal, applies);
   }
 
   async refusalFor(
@@ -81,10 +75,10 @@ export class FlightPlanLoadsheetProposer {
       new GetUserSimbriefSettingsQuery(reviewerId),
     );
 
-    return aboveSeatsRefusal({
-      passengers: proposal.plannedPassengers,
-      seats: proposal.seats,
-      refusedAboveSeats: settings.refusePlansAboveSeatCapacity,
-    });
+    return aboveSeatsRefusal(
+      proposal.plannedPassengers,
+      proposal.seats,
+      settings.refusePlansAboveSeatCapacity,
+    );
   }
 }

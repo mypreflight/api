@@ -1,3 +1,4 @@
+import { FlightEventScope } from '../event.model';
 import { FlightStatus } from '../flight.model';
 import {
   FlightPlanRevisionRecord,
@@ -60,37 +61,27 @@ export function assertFlightPlanFollowed(
   }
 }
 
-export function assertCanReviewFlightPlan(reviewer: {
-  isOperations: boolean;
-  isCaptain: boolean;
-}): void {
-  if (!reviewer.isOperations && !reviewer.isCaptain) {
+export function assertCanReviewFlightPlan(
+  reviewerScope: FlightEventScope,
+  reviewerId: string,
+  captainId: string | null,
+): void {
+  if (
+    reviewerScope !== FlightEventScope.Operations &&
+    reviewerId !== captainId
+  ) {
     throw new FlightPlanRevisionReviewableByCaptainOrOperationsError();
   }
 }
 
-export function aboveSeatsRefusal(plan: {
-  passengers: number;
-  seats: number | null;
-  refusedAboveSeats: boolean;
-}): SimbriefPlanAboveSeatCapacityRefusedError | null {
-  const { passengers, seats, refusedAboveSeats } = plan;
-
+export function aboveSeatsRefusal(
+  passengers: number,
+  seats: number | null,
+  refusedAboveSeats: boolean,
+): SimbriefPlanAboveSeatCapacityRefusedError | null {
   if (!refusedAboveSeats || seats === null || passengers <= seats) {
     return null;
   }
 
   return new SimbriefPlanAboveSeatCapacityRefusedError(passengers, seats);
-}
-
-export function assertCanAcceptAboveSeats(plan: {
-  passengers: number;
-  seats: number | null;
-  refusedAboveSeats: boolean;
-}): void {
-  const refusal = aboveSeatsRefusal(plan);
-
-  if (refusal !== null) {
-    throw refusal;
-  }
 }

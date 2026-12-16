@@ -4,6 +4,7 @@ import { Prisma } from 'prisma/client/client';
 import {
   FlightLoadsheet,
   Loadsheet,
+  LoadsheetOrigin,
   PassengerCounts,
 } from '../../../model/loadsheet.model';
 import {
@@ -103,9 +104,7 @@ export class FlightLoadsheetsRepository {
     return row === null ? null : toFlightLoadsheet(row);
   }
 
-  async findLatestOrigin(
-    flightId: string,
-  ): Promise<{ issuedById: string | null; fromFlightPlan: boolean } | null> {
+  async findLatestOrigin(flightId: string): Promise<LoadsheetOrigin | null> {
     const row = await this.prisma.flightLoadsheet.findFirst({
       where: { flightId },
       orderBy: { revision: 'desc' },

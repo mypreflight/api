@@ -337,6 +337,11 @@ export type CabinColumn = (typeof CABIN_COLUMNS)[CabinName];
 
 export const CABINS = Object.keys(CABIN_COLUMNS) as CabinName[];
 
+export type LoadsheetOrigin = {
+  issuedById: string | null;
+  fromFlightPlan: boolean;
+};
+
 export type LoadsheetRow = {
   id: string;
   revision: number;

@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import {
+  AlternateAirportsReplacement,
   FlightListOrder,
   FlightListSort,
   FlightOfpDetails,
@@ -880,7 +881,7 @@ export class FlightsRepository {
   async replaceAlternateAirports(
     id: string,
     alternates: AlternateAirportRequest[],
-  ): Promise<{ added: string[]; removed: string[] }> {
+  ): Promise<AlternateAirportsReplacement> {
     return this.prisma.$transaction(async (tx) => {
       const rows = await tx.airportsOnFlights.findMany({
         where: { flightId: id },

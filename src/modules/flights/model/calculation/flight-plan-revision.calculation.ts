@@ -7,6 +7,7 @@ import {
   FlightPlanIdentity,
   FlightPlanMismatch,
   LoadsheetChange,
+  LoadsheetProposal,
   ManifestRedraws,
   NumberChange,
   TextChange,
@@ -294,15 +295,11 @@ function tons(value: number | null | undefined): number | null {
   return value === null || value === undefined ? null : roundToTons(value);
 }
 
-export function describeLoadsheetChange(proposal: {
-  current: (Loadsheet & { revision: number }) | null;
-  replacesOperationsRevision: boolean;
-  proposed: Loadsheet;
-  plannedPassengers: number;
-  seats: number | null;
-  applies: boolean;
-}): LoadsheetChange | null {
-  const { current, proposed, seats, applies } = proposal;
+export function describeLoadsheetChange(
+  proposal: LoadsheetProposal,
+  applies: boolean,
+): LoadsheetChange | null {
+  const { current, proposed, seats } = proposal;
 
   if (current !== null && loadsheetsMatch(current, proposed)) {
     return null;

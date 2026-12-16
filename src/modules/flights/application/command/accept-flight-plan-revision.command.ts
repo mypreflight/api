@@ -19,6 +19,7 @@ import {
   FlightPlanRevisionStatus,
   FlightPlanUpdateContext,
   FlightPlanUpdateScope,
+  LoadsheetProposal,
 } from '../../model/flight-plan-revision.model';
 import { FlightDoesNotExistError } from '../../model/error/flight.error';
 import { FlightPlanRevisionNotPendingError } from '../../model/error/flight-plan-revision.error';
@@ -51,10 +52,7 @@ import {
   FlightPlanSnapshotWriter,
   ResolvedAlternateAirport,
 } from '../../infra/service/flight-plan-snapshot.writer';
-import {
-  FlightPlanLoadsheetProposer,
-  LoadsheetProposal,
-} from '../../infra/service/flight-plan-loadsheet.proposer';
+import { FlightPlanLoadsheetProposer } from '../../infra/service/flight-plan-loadsheet.proposer';
 
 export class AcceptFlightPlanRevisionCommand {
   constructor(
@@ -106,10 +104,7 @@ export class AcceptFlightPlanRevisionHandler implements ICommandHandler<AcceptFl
     }
 
     const reviewerScope = scopeForActor(reviewer);
-    assertCanReviewFlightPlan({
-      isOperations: reviewerScope === FlightEventScope.Operations,
-      isCaptain: context.captainId === reviewer.sub,
-    });
+    assertCanReviewFlightPlan(reviewerScope, reviewer.sub, context.captainId);
     const scope = assertCanUpdateFlightPlan(context.status as FlightStatus);
     assertFlightPlanFollowed(context.baseline);
 

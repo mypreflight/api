@@ -24,7 +24,7 @@ import { FlightPlanRevisionNotPendingError } from '../../model/error/flight-plan
 import { SimbriefPlanAboveSeatCapacityRefusedError } from '../../model/error/flight.error';
 import { JwtUser } from '../../../auth/infra/http/request/jwt-user.dto';
 import { UserRole } from '../../../users/model/user-role.model';
-import { LoadsheetProposal } from '../../infra/service/flight-plan-loadsheet.proposer';
+import { LoadsheetProposal } from '../../model/flight-plan-revision.model';
 
 const FLIGHT_ID = '7105891a-8008-4b47-b473-c81c97615ad7';
 const REVISION_ID = 'a7dbed6f-0251-4974-95df-54f16eea860e';

@@ -1,3 +1,4 @@
+import { FlightEventScope } from '../event.model';
 import { FlightStatus } from '../flight.model';
 import { FlightPlanUpdateScope } from '../flight-plan-revision.model';
 import {
@@ -9,7 +10,6 @@ import { SimbriefPlanAboveSeatCapacityRefusedError } from '../error/flight.error
 import {
   WATCHED_FOR_FLIGHT_PLAN_UPDATES,
   aboveSeatsRefusal,
-  assertCanAcceptAboveSeats,
   assertCanReviewFlightPlan,
   assertCanUpdateFlightPlan,
   assertFlightPlanFollowed,
@@ -66,59 +66,38 @@ describe('assertFlightPlanFollowed', () => {
 describe('assertCanReviewFlightPlan', () => {
   it('lets the captain and Operations review', () => {
     expect(() =>
-      assertCanReviewFlightPlan({ isOperations: false, isCaptain: true }),
+      assertCanReviewFlightPlan(FlightEventScope.User, 'captain', 'captain'),
     ).not.toThrow();
     expect(() =>
-      assertCanReviewFlightPlan({ isOperations: true, isCaptain: false }),
+      assertCanReviewFlightPlan(
+        FlightEventScope.Operations,
+        'operations',
+        'captain',
+      ),
     ).not.toThrow();
   });
 
   it('refuses any other crew member', () => {
     expect(() =>
-      assertCanReviewFlightPlan({ isOperations: false, isCaptain: false }),
+      assertCanReviewFlightPlan(
+        FlightEventScope.User,
+        'first-officer',
+        'captain',
+      ),
     ).toThrow(FlightPlanRevisionReviewableByCaptainOrOperationsError);
   });
 });
 
 describe('aboveSeatsRefusal', () => {
   it('refuses a plan above the seats for a pilot who refuses such plans', () => {
-    expect(
-      aboveSeatsRefusal({
-        passengers: 348,
-        seats: 220,
-        refusedAboveSeats: true,
-      }),
-    ).toBeInstanceOf(SimbriefPlanAboveSeatCapacityRefusedError);
-    expect(() =>
-      assertCanAcceptAboveSeats({
-        passengers: 348,
-        seats: 220,
-        refusedAboveSeats: true,
-      }),
-    ).toThrow(SimbriefPlanAboveSeatCapacityRefusedError);
+    expect(aboveSeatsRefusal(348, 220, true)).toBeInstanceOf(
+      SimbriefPlanAboveSeatCapacityRefusedError,
+    );
   });
 
   it('accepts it for anyone else, and any plan that fits the seats', () => {
-    expect(
-      aboveSeatsRefusal({
-        passengers: 348,
-        seats: 220,
-        refusedAboveSeats: false,
-      }),
-    ).toBeNull();
-    expect(
-      aboveSeatsRefusal({
-        passengers: 200,
-        seats: 220,
-        refusedAboveSeats: true,
-      }),
-    ).toBeNull();
-    expect(
-      aboveSeatsRefusal({
-        passengers: 348,
-        seats: null,
-        refusedAboveSeats: true,
-      }),
-    ).toBeNull();
+    expect(aboveSeatsRefusal(348, 220, false)).toBeNull();
+    expect(aboveSeatsRefusal(200, 220, true)).toBeNull();
+    expect(aboveSeatsRefusal(348, null, true)).toBeNull();
   });
 });
