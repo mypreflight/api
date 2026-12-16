@@ -1,4 +1,6 @@
 import {
+  Airport,
+  Flight,
   NotocStage,
   Prisma,
   WeatherInformationType,
@@ -61,10 +63,9 @@ function seededRandom(seed: string): () => number {
   };
 }
 
-function flightHoursOf(flight: {
-  scheduledTakeoffTime: Date | null;
-  scheduledArrivalTime: Date | null;
-}): number {
+function flightHoursOf(
+  flight: Pick<Flight, 'scheduledTakeoffTime' | 'scheduledArrivalTime'>,
+): number {
   const { scheduledTakeoffTime, scheduledArrivalTime } = flight;
 
   if (!scheduledTakeoffTime || !scheduledArrivalTime) {
@@ -77,7 +78,7 @@ function flightHoursOf(flight: {
   return hours > 0 ? hours : DEFAULT_FLIGHT_HOURS;
 }
 
-function departureAtOf(flight: { scheduledOffBlockTime: Date | null }): Date {
+function departureAtOf(flight: Pick<Flight, 'scheduledOffBlockTime'>): Date {
   return flight.scheduledOffBlockTime ?? new Date('2026-01-01');
 }
 
@@ -250,7 +251,7 @@ async function plannedUnitsFor(
   flight: SeededFlight,
   loadsheet: Loadsheet,
   endpoints: Endpoints,
-  airports: { iataCode: string; continent: string }[],
+  airports: Pick<Airport, 'iataCode' | 'continent'>[],
   carrierCodes: string[],
 ) {
   const { departure, arrival } = endpoints;

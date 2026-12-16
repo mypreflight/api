@@ -26,6 +26,14 @@ export type ChangeRequestChanges<
   R extends ChangeRequestResource = ChangeRequestResource,
 > = Partial<ChangeRequestValues[R]>;
 
+export type NewChangeRequest<R extends ChangeRequestResource> = {
+  resource: R;
+  targetId: string;
+  changes: ChangeRequestChanges<R>;
+  source: ChangeRequestSource;
+  requestedById: string | null;
+};
+
 export class ChangeRequestParticipant {
   @ApiProperty({
     description: 'User unique system identifier.',

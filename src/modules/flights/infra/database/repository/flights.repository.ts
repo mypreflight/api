@@ -200,6 +200,11 @@ export type FlightHistoryRow = Omit<
   TimesheetColumn
 > & { timesheet: FullTimesheet };
 
+export type FlightHistoryPage = {
+  flights: FlightHistoryRow[];
+  totalCount: number;
+};
+
 const flightOfp = {
   ofpContent: true,
   ofpDocumentUrl: true,
@@ -723,7 +728,7 @@ export class FlightsRepository {
 
   async findHistoryByAircraftId(
     aircraftId: string,
-  ): Promise<{ flights: FlightHistoryRow[]; totalCount: number }> {
+  ): Promise<FlightHistoryPage> {
     const where: Prisma.FlightWhereInput = { aircraftId };
 
     const [flights, totalCount] = await Promise.all([
@@ -1233,10 +1238,7 @@ export class FlightsRepository {
     });
   }
 
-  async updateFlightPath(
-    id: string,
-    track: AdsbFlightTrack,
-  ): Promise<{ isFirstReceipt: boolean }> {
+  async updateFlightPath(id: string, track: AdsbFlightTrack): Promise<boolean> {
     const currentPath = await this.getFlightPath(id);
     const newPath = deduplicatePositionReports([...currentPath, ...track]);
     const isFirstReceipt = currentPath.length === 0 && newPath.length > 0;
@@ -1249,7 +1251,7 @@ export class FlightsRepository {
       },
     });
 
-    return { isFirstReceipt };
+    return isFirstReceipt;
   }
 
   private async airportExist(airportId: string): Promise<boolean> {

@@ -7,6 +7,7 @@ import {
   GroundHandlingState,
   HoldProgress,
   HoldReading,
+  PassengerProgress,
   ProgressAnchor,
 } from '../ground-handling.model';
 
@@ -183,7 +184,7 @@ function remaining(count: Count): number {
 }
 
 function estimateDoneAt(
-  progress: Count & { anchor: ProgressAnchor | null },
+  progress: PassengerProgress | HoldProgress,
   lastSeenAt: Date,
 ): Date | null {
   const left = remaining(progress);

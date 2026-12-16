@@ -7,6 +7,12 @@ import {
   PilotCheckedInEvent,
 } from '../../../../../core/domain/events/dto/flight.events';
 
+type LegStub = {
+  id: string;
+  flightId: string;
+  flightStatus?: string;
+};
+
 const ROTATION_ID = 'a1111111-1111-4111-8111-111111111111';
 
 function checkedInEvent(flightId: string): PilotCheckedInEvent {
@@ -45,10 +51,7 @@ function cancelledEvent(
   });
 }
 
-function rotation(
-  status: RotationStatus,
-  legs: Array<{ id: string; flightId: string; flightStatus?: string }>,
-) {
+function rotation(status: RotationStatus, legs: LegStub[]) {
   return {
     id: ROTATION_ID,
     operatorId: 'op',

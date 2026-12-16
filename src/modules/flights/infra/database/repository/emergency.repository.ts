@@ -4,6 +4,7 @@ import { Prisma } from 'prisma/client/client';
 import { Coordinates } from '../../../../airports/model/airport.model';
 import {
   DangerousGoodsClass,
+  Emergency,
   EmergencyCategory,
   EmergencyIntention,
   EmergencyThreatLevel,
@@ -172,7 +173,7 @@ export class EmergencyRepository {
   public async findById(
     flightId: string,
     emergencyId: string,
-  ): Promise<{ id: string; resolvedAt: Date | null } | null> {
+  ): Promise<Pick<Emergency, 'id' | 'resolvedAt'> | null> {
     return this.prisma.emergencyDeclaration.findFirst({
       where: { id: emergencyId, flightId },
       select: { id: true, resolvedAt: true },

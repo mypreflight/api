@@ -44,8 +44,8 @@ export function diffChangeRequest<T extends object>(
   );
 }
 
-export function changesAnything(
-  diff: readonly { current: unknown; proposed: unknown }[],
+export function changesAnything<T extends object>(
+  diff: readonly FieldChange<T>[],
 ): boolean {
   return diff.some(
     ({ current, proposed }) =>

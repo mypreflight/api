@@ -6,10 +6,9 @@ import {
 } from '../hold-layout.model';
 import { PositionColumns } from '../cargo-unit.model';
 
-export function positionColumnsOf(position: LoadingPosition | null): {
-  positionRow: number | null;
-  positionSide: PrismaHoldPositionSide | null;
-} {
+export function positionColumnsOf(
+  position: LoadingPosition | null,
+): Pick<PositionColumns, 'positionRow' | 'positionSide'> {
   return position === null
     ? { positionRow: null, positionSide: null }
     : {

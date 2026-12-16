@@ -1,5 +1,6 @@
 import { Query, QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import {
+  FirstCountryVisit,
   GetPeriodStatsResponse,
   PeriodComparison,
   PeriodTotals,
@@ -85,7 +86,7 @@ export class GetPeriodStatsHandler implements IQueryHandler<GetPeriodStatsQuery>
     daily: UserStatsDaily[],
     byType: UserStatsByType[],
     byAirport: UserStatsByAirport[],
-    firstVisits: { country: string; firstVisitAt: Date }[],
+    firstVisits: FirstCountryVisit[],
     current: Period,
     previous: Period,
   ): PeriodComparison {

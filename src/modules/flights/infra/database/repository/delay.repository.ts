@@ -2,11 +2,15 @@ import { Injectable } from '@nestjs/common';
 import { Prisma } from 'prisma/client/client';
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
 import { DelayReasonCode } from '../../../model/delay-reason-code.model';
-import { DelayReportStatus } from '../../../model/delay-report.model';
+import {
+  DelayReport,
+  DelayReportStatus,
+} from '../../../model/delay-report.model';
 import { DelayRequestStatus } from '../../../model/delay-request.model';
 import {
   GetDelayReportResponse,
   GetDelayRequestResponse,
+  ReportDelayRequest,
 } from '../../http/request/delay.dto';
 
 const participantSelect = {
@@ -108,7 +112,7 @@ export class DelayRepository {
   public async findReport(
     flightId: string,
     reportId: string,
-  ): Promise<{ id: string; status: DelayReportStatus } | null> {
+  ): Promise<Pick<DelayReport, 'id' | 'status'> | null> {
     const report = await this.prisma.delayReport.findFirst({
       where: { id: reportId, request: { flightId } },
       select: { id: true, status: true },
@@ -121,20 +125,16 @@ export class DelayRepository {
 
   public async addReport(
     requestId: string,
-    data: {
-      delayMinutes: number;
-      reasonCode: DelayReasonCode;
-      freeText?: string | null;
-      reportedById: string;
-    },
+    report: ReportDelayRequest,
+    reportedById: string,
   ): Promise<void> {
     await this.prisma.delayReport.create({
       data: {
         requestId,
-        delayMinutes: data.delayMinutes,
-        reasonCode: data.reasonCode,
-        freeText: data.freeText ?? null,
-        reportedById: data.reportedById,
+        delayMinutes: report.delayMinutes,
+        reasonCode: report.reasonCode,
+        freeText: report.freeText ?? null,
+        reportedById,
       },
     });
   }

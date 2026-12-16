@@ -1,17 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
-import { Crew, CrewRole } from '../../../model/crew.model';
+import { Crew } from '../../../model/crew.model';
 
 @Injectable()
 export class CrewRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async upsert(data: {
-    operatorId: string;
-    role: CrewRole;
-    name: string;
-    email: string;
-  }): Promise<string> {
+  async upsert(
+    data: Pick<Crew, 'operatorId' | 'role' | 'name' | 'email'>,
+  ): Promise<string> {
     const crew = await this.prisma.crew.upsert({
       where: {
         operatorId_role_name: {

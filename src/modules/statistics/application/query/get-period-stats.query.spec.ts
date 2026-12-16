@@ -3,14 +3,13 @@ import {
   GetPeriodStatsQuery,
 } from './get-period-stats.query';
 import { StatisticsRepository } from '../../infra/database/statistics.repository';
+import { FirstCountryVisit } from '../../model/statistics.model';
 import { UserCountryVisitRepository } from '../../infra/database/user-country-visit.repository';
 
 const USER_ID = '3d9f1c26-4b70-4e8a-9c15-7a2e6b0d5f38';
 const NOW = new Date('2026-08-20T12:00:00.000Z');
 
-function handlerWith(
-  firstVisits: { country: string; firstVisitAt: Date }[],
-): GetPeriodStatsHandler {
+function handlerWith(firstVisits: FirstCountryVisit[]): GetPeriodStatsHandler {
   const statistics = {
     listDailyBetween: jest.fn().mockResolvedValue([]),
     listByType: jest.fn().mockResolvedValue([]),

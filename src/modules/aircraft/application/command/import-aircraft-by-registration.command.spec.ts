@@ -1,4 +1,5 @@
 import { QueryBus } from '@nestjs/cqrs';
+import { Aircraft } from 'prisma/client/client';
 import {
   ImportAircraftByRegistrationCommand,
   ImportAircraftByRegistrationHandler,
@@ -11,7 +12,7 @@ import { AircraftCreatedEvent } from '../../../../core/domain/events/dto/aircraf
 
 const OPERATOR_ID = '40b1b34e-aea1-4cec-acbe-f2bf97c06d7d';
 
-function setUp(existing: { id: string; type: string } | null) {
+function setUp(existing: Pick<Aircraft, 'id' | 'type'> | null) {
   const repository = {
     findOneBy: jest.fn().mockResolvedValue(existing),
     createUnconfirmed: jest.fn().mockResolvedValue(undefined),

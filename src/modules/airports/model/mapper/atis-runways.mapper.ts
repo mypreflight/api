@@ -21,6 +21,16 @@ type Run = {
   uses: Use[];
 };
 
+type RunScan = {
+  runs: Run[];
+  unknown: boolean;
+};
+
+type CueScan = {
+  cues: Set<Cue>;
+  clear: boolean;
+};
+
 const RUNWAY_WORDS = new Set(['RWY', 'RWYS', 'RY', 'RUNWAY', 'RUNWAYS']);
 
 const ARRIVAL_WORDS = new Set([
@@ -328,10 +338,7 @@ function tokenize(clause: string): Token[] {
   return tokens;
 }
 
-function findRuns(
-  tokens: Token[],
-  known: Set<string>,
-): { runs: Run[]; unknown: boolean } {
+function findRuns(tokens: Token[], known: Set<string>): RunScan {
   const runs: Run[] = [];
   let unknown = false;
   let i = 0;
@@ -472,7 +479,7 @@ function cuesAlong(
   from: number,
   step: 1 | -1,
   stop: number,
-): { cues: Set<Cue>; clear: boolean } {
+): CueScan {
   const cues = new Set<Cue>();
   let skipped = 0;
 

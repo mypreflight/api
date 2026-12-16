@@ -127,13 +127,15 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
       await this.queryBus.execute(capacityQuery);
     const totalSeats = capacity?.totalSeats ?? null;
 
-    assertCanImportPassengers({
-      passengers: Number(ofp.weights.pax_count),
-      seats: totalSeats,
-      refusedAboveSeats:
-        checkInInitiator && (await this.refusesPlansAboveSeats(initiatorId)),
-      acceptedAboveSeats: acceptAboveSeatCapacity,
-    });
+    const refusedAboveSeats =
+      checkInInitiator && (await this.refusesPlansAboveSeats(initiatorId));
+
+    assertCanImportPassengers(
+      Number(ofp.weights.pax_count),
+      totalSeats,
+      refusedAboveSeats,
+      acceptAboveSeatCapacity,
+    );
 
     const departureAirportCommand = new ImportAirportByIcaoCommand(
       ofp.origin.icao_code,

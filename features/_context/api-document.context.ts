@@ -12,11 +12,11 @@ const SHAPED = [
 
 type SchemaObject = Record<string, Record<string, unknown>>;
 
-let document: { components: { schemas: SchemaObject } } | null = null;
+type ApiDocument = { components: { schemas: SchemaObject } };
 
-async function apiDocument(): Promise<{
-  components: { schemas: SchemaObject };
-}> {
+let document: ApiDocument | null = null;
+
+async function apiDocument(): Promise<ApiDocument> {
   if (document === null) {
     const response = await fetch('http://localhost:3000/api-json');
     document = await response.json();

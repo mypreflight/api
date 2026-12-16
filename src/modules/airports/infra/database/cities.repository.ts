@@ -37,10 +37,9 @@ export class CitiesRepository {
     });
   }
 
-  async findOneBy(criteria: {
-    name: string;
-    country: string;
-  }): Promise<CityRecord | null> {
+  async findOneBy(
+    criteria: Pick<CityRecord, 'name' | 'country'>,
+  ): Promise<CityRecord | null> {
     return this.prisma.city.findUnique({
       where: { name_country: criteria },
       select: { id: true, name: true, country: true },
