@@ -68,6 +68,7 @@ Feature: Regenerate flight passenger manifest
           "issuedById": null,
           "issuedAt": "2026-01-01T00:00:00.000Z",
           "finalisedAt": null,
+          "flightPlanRelease": null,
           "flightCrew": {
             "pilots": 2,
             "reliefPilots": 1,
@@ -128,6 +129,7 @@ Feature: Regenerate flight passenger manifest
           "issuedById": null,
           "issuedAt": "2026-01-01T00:00:00.000Z",
           "finalisedAt": null,
+          "flightPlanRelease": null,
           "flightCrew": {
             "pilots": 2,
             "reliefPilots": 1,

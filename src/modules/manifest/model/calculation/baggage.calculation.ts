@@ -1,5 +1,6 @@
 import {
   BaggagePlan,
+  BaggagePlanInput,
   BaggageSource,
   DERIVED_BAGS_PER_PASSENGER,
   DOMESTIC_LIMIT_KM,
@@ -68,13 +69,7 @@ export function premiumPassengersOf(
     .reduce((sum, [, count]) => sum + count, 0);
 }
 
-export function planBaggage(input: {
-  payloadTons: number;
-  passengers: number;
-  cargoTons: number;
-  distanceKm: number;
-  passengersByCabin?: Record<string, number> | null;
-}): BaggagePlan {
+export function planBaggage(input: BaggagePlanInput): BaggagePlan {
   const { payloadTons, passengers, cargoTons, distanceKm } = input;
   const bagMassKg = bagMassFor(haulTierOf(distanceKm));
 

@@ -1,5 +1,6 @@
 import { GroundHandling } from './ground-handling.aggregate';
 import {
+  Count,
   GroundHandlingReport,
   GroundHandlingService,
   GroundHandlingState,
@@ -12,7 +13,7 @@ function at(seconds: number): Date {
 }
 
 function performing(
-  passengers: { done: number; total: number } | null,
+  passengers: Count | null,
   holds: GroundHandlingReport['holds'] = [],
 ): GroundHandlingReport {
   return {

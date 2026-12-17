@@ -21,6 +21,7 @@ import {
   OnBlockWasReportedEvent,
   PilotCheckedInEvent,
   PredictedTimesheetWasUpdatedEvent,
+  EstimatedTimesheetWasUpdatedEvent,
   ScheduledTimesheetWasUpdatedEvent,
   TakeoffWasReportedEvent,
 } from '../../../../core/domain/events/dto/flight.events';
@@ -72,6 +73,7 @@ import {
   assertCanReschedule,
 } from '../policy/timesheet.policy';
 import { assertCanCancelFlight } from '../policy/cancellation.policy';
+import { assertCanUpdateFlightPlan } from '../policy/flight-plan-revision.policy';
 import {
   assertCanCloseAutomatically,
   assertStillNotOnBlock,
@@ -372,6 +374,13 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
     this.apply(new PredictedTimesheetWasUpdatedEvent(this.eventFor(actor)));
   }
 
+  reviseEstimates(actor: FlightActor, estimated: SchedulePatch): void {
+    assertCanUpdateFlightPlan(this.state.status);
+
+    this.patchTimes('estimated', estimated);
+    this.apply(new EstimatedTimesheetWasUpdatedEvent(this.eventFor(actor)));
+  }
+
   changeAtcCallsign(actor: FlightActor, atcCallsign: string | null): void {
     assertCanChangeAtcCallsign(this.state.status);
 
@@ -568,6 +577,7 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
       flightId: this.state.id,
       scope: actor.scope,
       actorId: actor.id,
+      ...(actor.detail ? { payload: actor.detail } : {}),
     };
   }
 }

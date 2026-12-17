@@ -36,6 +36,10 @@ type RunwayDesignators = {
   departure: string[];
 };
 
+type RunwayReading = RunwayDesignators & {
+  resolved: boolean;
+};
+
 @Injectable()
 export class AtisRunwaysResolver {
   private readonly logger = new Logger(AtisRunwaysResolver.name);
@@ -120,7 +124,7 @@ export class AtisRunwaysResolver {
     source: WeatherSource,
     report: WeatherReport,
     designators: string[],
-  ): Promise<RunwayDesignators & { resolved: boolean }> {
+  ): Promise<RunwayReading> {
     const reading = readAtisRunways(
       report.content,
       report.informationType,

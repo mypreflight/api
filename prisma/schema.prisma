@@ -352,6 +352,7 @@ model Flight {
   crew                     CrewOnFlights[]
   rotationLeg              RotationLeg?
   passengers               FlightPassenger[]
+  planRevisions            FlightPlanRevision[]
   cargoUnits               FlightCargoUnit[]
   cargoShipments           FlightCargoShipment[]
   notocs                   FlightNotoc[]
@@ -770,14 +771,50 @@ model FlightLoadsheet {
   issuedById               String?   @db.Uuid
   issuedAt                 DateTime
   finalisedAt              DateTime?
+  flightPlanRevisionId     String?   @db.Uuid
 
-  flight   Flight @relation(fields: [flightId], references: [id], onDelete: Cascade)
-  issuedBy User?  @relation("LoadsheetIssuer", fields: [issuedById], references: [id], onDelete: SetNull)
+  flight             Flight              @relation(fields: [flightId], references: [id], onDelete: Cascade)
+  issuedBy           User?               @relation("LoadsheetIssuer", fields: [issuedById], references: [id], onDelete: SetNull)
+  flightPlanRevision FlightPlanRevision? @relation(fields: [flightPlanRevisionId], references: [id], onDelete: SetNull)
 
   @@unique([flightId, revision])
   @@unique([flightId], map: "flight_loadsheet_final_key", where: raw("\"finalisedAt\" IS NOT NULL"))
   @@index([flightId])
   @@map("flight_loadsheet")
+}
+
+enum FlightPlanRevisionStatus {
+  imported
+  pending
+  accepted
+  rejected
+  superseded
+  expired
+}
+
+model FlightPlanRevision {
+  id                String                   @id @default(uuid()) @db.Uuid
+  flightId          String                   @db.Uuid
+  simbriefRequestId Int
+  release           Int?
+  generatedAt       DateTime?
+  status            FlightPlanRevisionStatus
+  facts             Json
+  plan              Json?
+  routeMapData      Json?
+  foundAt           DateTime                 @default(now())
+  decidedAt         DateTime?
+  decidedById       String?                  @db.Uuid
+  decidedByScope    FlightEventScope?
+
+  flight     Flight            @relation(fields: [flightId], references: [id], onDelete: Cascade)
+  decidedBy  User?             @relation("FlightPlanRevisionDecider", fields: [decidedById], references: [id], onDelete: SetNull)
+  loadsheets FlightLoadsheet[]
+
+  @@unique([flightId, simbriefRequestId])
+  @@unique([flightId], map: "flight_plan_revision_pending_key", where: raw("\"status\" = 'pending'"))
+  @@index([flightId, foundAt])
+  @@map("flight_plan_revision")
 }
 
 model AirportsOnFlights {
@@ -840,6 +877,7 @@ model User {
   createdFlights        Flight[]               @relation("FlightCreatedBy")
   notocsAcknowledged    FlightNotoc[]          @relation("NotocAcknowledger")
   loadsheetsIssued      FlightLoadsheet[]      @relation("LoadsheetIssuer")
+  planRevisionsDecided  FlightPlanRevision[]   @relation("FlightPlanRevisionDecider")
   delayReportsReported  DelayReport[]          @relation("DelayReportReporter")
   delayReportsDecided   DelayReport[]          @relation("DelayReportDecider")
   flightCancellations   FlightCancellation[]

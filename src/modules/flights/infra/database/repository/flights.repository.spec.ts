@@ -21,32 +21,31 @@ const DETECTED_TIME = new Date('2025-01-01T13:03:00.000Z');
 
 type Where = { id: string; status?: string };
 
+type FindUniqueArgs = { where: Where };
+
+type UpdateManyArgs = {
+  where: Where;
+  data: Partial<FlightAggregateRow>;
+};
+
 function databaseHolding(stored: FlightAggregateRow) {
   const row = { ...stored };
 
   return {
     row,
     flight: {
-      findUnique: jest.fn(async ({ where }: { where: Where }) =>
+      findUnique: jest.fn(async ({ where }: FindUniqueArgs) =>
         where.id === row.id ? { ...row, airports: [...row.airports] } : null,
       ),
-      updateMany: jest.fn(
-        async ({
-          where,
-          data,
-        }: {
-          where: Where;
-          data: Partial<FlightAggregateRow>;
-        }) => {
-          if (where.id !== row.id || where.status !== row.status) {
-            return { count: 0 };
-          }
+      updateMany: jest.fn(async ({ where, data }: UpdateManyArgs) => {
+        if (where.id !== row.id || where.status !== row.status) {
+          return { count: 0 };
+        }
 
-          Object.assign(row, data);
+        Object.assign(row, data);
 
-          return { count: 1 };
-        },
-      ),
+        return { count: 1 };
+      }),
     },
   };
 }

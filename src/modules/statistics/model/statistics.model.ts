@@ -2,6 +2,11 @@ import { ApiProperty } from '@nestjs/swagger';
 import { CountryRef } from '../../countries/model/country.model';
 import { CityRef } from '../../airports/model/city.model';
 
+export type FirstCountryVisit = {
+  country: string;
+  firstVisitAt: Date;
+};
+
 export class LifetimeTotalsLegacy {
   @ApiProperty({ example: 3760, deprecated: true })
   blockTime!: number;

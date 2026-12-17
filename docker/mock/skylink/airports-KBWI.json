@@ -1,0 +1,14 @@
+[
+  {
+    "icao": "KBWI",
+    "iata": "BWI",
+    "name": "Baltimore/Washington International Thurgood Marshall Airport",
+    "city": "Baltimore",
+    "region": "Maryland",
+    "country": "US",
+    "elevation_ft": "146",
+    "latitude": "39.17539978",
+    "longitude": "-76.66829681",
+    "timezone": "America/New_York"
+  }
+]

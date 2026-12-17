@@ -126,7 +126,7 @@ export class PositionService {
     try {
       const callsign = trimCallsign(flight.callsign);
       const track = await this.adsbClient.getTrackHistory(callsign);
-      const { isFirstReceipt } = await this.flightsRepository.updateFlightPath(
+      const isFirstReceipt = await this.flightsRepository.updateFlightPath(
         flight.id,
         track,
       );

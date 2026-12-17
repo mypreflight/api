@@ -16,6 +16,7 @@ import {
 
 const MOCK_DIRECTORY = join(__dirname, '../../docker/mock/simbrief');
 const MOCK_FILE = /^xml\.fetcher-\d+-2\.json$/;
+const RECORDED_FROM_SIMBRIEF = /^xml\.fetcher-(7000[01]\d|700099)-2\.json$/;
 const DIRECT_CRUISE = 36000;
 const DIRECT_SPEED = 'N0450';
 const CLIMB_SECONDS = 20 * 60;
@@ -357,8 +358,8 @@ function replaceText(raw: string, key: string, from: string, to: string) {
 
 async function writeMocks(): Promise<void> {
   const prisma = new PrismaService();
-  const files = readdirSync(MOCK_DIRECTORY).filter((file) =>
-    MOCK_FILE.test(file),
+  const files = readdirSync(MOCK_DIRECTORY).filter(
+    (file) => MOCK_FILE.test(file) && !RECORDED_FROM_SIMBRIEF.test(file),
   );
   const mocks = files.map((file) => {
     const raw = readFileSync(join(MOCK_DIRECTORY, file), 'utf8');

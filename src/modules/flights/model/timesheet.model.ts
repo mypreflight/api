@@ -128,6 +128,10 @@ export type TimesheetColumn =
 
 export type TimesheetRow = Record<TimesheetColumn, Date | null>;
 
+export type WithTimesheet<T extends TimesheetRow> = Omit<T, TimesheetColumn> & {
+  timesheet: FullTimesheet;
+};
+
 export type TimesheetPatch = Partial<
   Record<TimesheetScheduleName, SchedulePatch>
 >;

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Prisma } from 'prisma/client/client';
+import { Prisma, UserAircraft } from 'prisma/client/client';
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
 import {
   UserAircraftEntry,
@@ -45,11 +45,9 @@ type UserAircraftRow = Prisma.UserAircraftGetPayload<{
 export class UserAircraftRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(data: {
-    userId: string;
-    aircraftId: string;
-    flightId: string;
-  }): Promise<void> {
+  async create(
+    data: Pick<UserAircraft, 'userId' | 'aircraftId' | 'flightId'>,
+  ): Promise<void> {
     await this.prisma.userAircraft.create({ data });
   }
 

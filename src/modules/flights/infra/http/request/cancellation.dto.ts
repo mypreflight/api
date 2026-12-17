@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Transform } from 'class-transformer';
+import { Transform, TransformFnParams } from 'class-transformer';
 import {
   IsBoolean,
   IsIn,
@@ -34,7 +34,7 @@ export class CancelFlightRequest {
     maxLength: CANCELLATION_NOTE_MAX_LENGTH,
     example: 'The sim froze over the Atlantic.',
   })
-  @Transform(({ value }: { value: unknown }) =>
+  @Transform(({ value }: TransformFnParams) =>
     typeof value === 'string' ? value.trim() : value,
   )
   @ValidateIf(
