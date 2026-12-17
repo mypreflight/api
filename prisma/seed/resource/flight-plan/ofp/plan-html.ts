@@ -112,6 +112,39 @@ function text(lines: string[]): string {
 
 type BreakStyle = 'newline' | 'inline';
 
+type LogLine1Cells = {
+  airway?: string;
+  level?: string;
+  trackMag?: string;
+  mach?: string;
+  wind?: string;
+  oat?: string;
+  fuelOnBoard: string;
+  burnoff: string;
+};
+
+type LogLine2Cells = {
+  position: string;
+  latitude: string;
+  leg?: string;
+  mora?: string;
+  trackTrue?: string;
+  trueAirspeed?: string;
+  component?: string;
+  deviation?: string;
+};
+
+type LogLine3Cells = {
+  ident: string;
+  longitude: string;
+  total: string;
+  distance?: string;
+  remaining?: string;
+  groundSpeed?: string;
+  shear?: string;
+  tropopause?: string;
+};
+
 const REMOVED = '\u0000';
 
 function paginate(
@@ -435,42 +468,15 @@ function timesAndWeights(ofp: Ofp): string {
   return text(lines);
 }
 
-function logLine1(cells: {
-  airway?: string;
-  level?: string;
-  trackMag?: string;
-  mach?: string;
-  wind?: string;
-  oat?: string;
-  fuelOnBoard: string;
-  burnoff: string;
-}): string {
+function logLine1(cells: LogLine1Cells): string {
   return `${left(cells.airway ?? '', 29)}${left(cells.level ?? '', 3)}${right(cells.trackMag ?? '', 6)}${right(cells.mach ?? '', 5)}${right(cells.wind ?? '', 8)}${right(cells.oat ?? '', 5)}${right(cells.fuelOnBoard, 6)}${right(cells.burnoff, 6)}`;
 }
 
-function logLine2(cells: {
-  position: string;
-  latitude: string;
-  leg?: string;
-  mora?: string;
-  trackTrue?: string;
-  trueAirspeed?: string;
-  component?: string;
-  deviation?: string;
-}): string {
+function logLine2(cells: LogLine2Cells): string {
   return `${left(cells.position, 12)}${cells.latitude}${right(cells.leg ?? '', 5)} ...${right(cells.mora ?? '', 4)}${right(cells.trackTrue ?? '', 6)}${right(cells.trueAirspeed ?? '', 5)}${right(cells.component ?? '', 8)}${right(cells.deviation ?? '', 5)}`;
 }
 
-function logLine3(cells: {
-  ident: string;
-  longitude: string;
-  total: string;
-  distance?: string;
-  remaining?: string;
-  groundSpeed?: string;
-  shear?: string;
-  tropopause?: string;
-}): string {
+function logLine3(cells: LogLine3Cells): string {
   return `${left(cells.ident, 11)}${cells.longitude}${right(cells.total, 5)} ...${right(cells.distance ?? '', 4)}${right(cells.remaining ?? '', 6)}${right(cells.groundSpeed ?? '', 5)}${right(cells.shear ?? '', 8)}${right(cells.tropopause ?? '', 5)}  ....  ....`;
 }
 

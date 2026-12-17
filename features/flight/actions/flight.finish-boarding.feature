@@ -760,6 +760,7 @@ Feature: Finish flight boarding
           "issuedById": "721ab705-8608-4386-86b4-2f391a3655a7",
           "issuedAt": "2026-01-01T00:00:00.000Z",
           "finalisedAt": "@date('within 1 minute from now')",
+          "flightPlanRelease": null,
           "flightCrew": {
             "pilots": 2,
             "reliefPilots": 0,
@@ -816,6 +817,7 @@ Feature: Finish flight boarding
           "issuedById": "721ab705-8608-4386-86b4-2f391a3655a7",
           "issuedAt": "2026-01-01T00:00:00.000Z",
           "finalisedAt": "@date('within 1 minute from now')",
+          "flightPlanRelease": null,
           "flightCrew": {
             "pilots": 2,
             "reliefPilots": 1,
@@ -874,6 +876,7 @@ Feature: Finish flight boarding
           "issuedById": "721ab705-8608-4386-86b4-2f391a3655a7",
           "issuedAt": "@date('within 1 minute from now')",
           "finalisedAt": "@date('within 1 minute from now')",
+          "flightPlanRelease": null,
           "flightCrew": {
             "pilots": 2,
             "reliefPilots": 1,
@@ -2350,6 +2353,7 @@ Feature: Finish flight boarding
           "issuedById": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "issuedAt": "@date('within 1 minute from now')",
           "finalisedAt": "@date('within 1 minute from now')",
+          "flightPlanRelease": null,
           "flightCrew": {
             "pilots": 2,
             "cabinCrew": 12,

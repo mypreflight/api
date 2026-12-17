@@ -4,7 +4,9 @@ import {
   OperationalFlightPlan,
 } from '../../../../core/provider/simbrief/type/simbrief.types';
 
-function fix(overrides: Partial<NavlogFix> & { ident: string }): NavlogFix {
+type FixOverrides = Partial<NavlogFix> & Pick<NavlogFix, 'ident'>;
+
+function fix(overrides: FixOverrides): NavlogFix {
   return {
     pos_lat: '50.000000',
     pos_long: '8.000000',

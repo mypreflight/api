@@ -23,11 +23,26 @@ import { SendDelayApprovalListener } from './application/event/internal/send-del
 import { CreateFlightAction } from './infra/http/action/flight/create-flight.action';
 import { CreateFlightFromSimbriefAction } from './infra/http/action/flight/create-flight-from-simbrief.action';
 import { PositionService } from './infra/service/position.service';
+import { FlightPlanSnapshotWriter } from './infra/service/flight-plan-snapshot.writer';
+import { FlightPlanRevisionsRepository } from './infra/database/repository/flight-plan-revisions.repository';
 import { ListFlightsAction } from './infra/http/action/flight/list-flights.action';
 import { GetFlightAction } from './infra/http/action/flight/get-flight.action';
 import { RemoveFlightAction } from './infra/http/action/flight/remove-flight.action';
 import { UpdatePreliminaryLoadsheetAction } from './infra/http/action/loadsheet/update-preliminary-loadsheet.action';
 import { RegeneratePreliminaryLoadsheetAction } from './infra/http/action/loadsheet/regenerate-preliminary-loadsheet.action';
+import { GetFlightPlanRevisionsAction } from './infra/http/action/flight-plan/get-flight-plan-revisions.action';
+import { CheckFlightPlanRevisionAction } from './infra/http/action/flight-plan/check-flight-plan-revision.action';
+import { AcceptFlightPlanRevisionAction } from './infra/http/action/flight-plan/accept-flight-plan-revision.action';
+import { RejectFlightPlanRevisionAction } from './infra/http/action/flight-plan/reject-flight-plan-revision.action';
+import { GetFlightPlanRevisionsHandler } from './application/query/get-flight-plan-revisions.query';
+import { RecordFlightPlanRevisionHandler } from './application/command/record-flight-plan-revision.command';
+import { CheckFlightPlanRevisionHandler } from './application/command/check-flight-plan-revision.command';
+import { WatchFlightPlansHandler } from './application/command/watch-flight-plans.command';
+import { AcceptFlightPlanRevisionHandler } from './application/command/accept-flight-plan-revision.command';
+import { RejectFlightPlanRevisionHandler } from './application/command/reject-flight-plan-revision.command';
+import { ExpireFlightPlanRevisionListener } from './application/event/internal/expire-flight-plan-revision.listener';
+import { FlightPlanLoadsheetProposer } from './infra/service/flight-plan-loadsheet.proposer';
+import { FlightPlanWatchService } from './infra/service/flight-plan-watch.service';
 import { ListFlightLoadsheetsAction } from './infra/http/action/loadsheet/list-flight-loadsheets.action';
 import { UpdateScheduledTimesheetAction } from './infra/http/action/timesheet/update-scheduled-timesheet.action';
 import { UpdatePredictedTimesheetAction } from './infra/http/action/timesheet/update-predicted-timesheet.action';
@@ -180,6 +195,10 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     RemoveFlightAction,
     UpdatePreliminaryLoadsheetAction,
     RegeneratePreliminaryLoadsheetAction,
+    GetFlightPlanRevisionsAction,
+    CheckFlightPlanRevisionAction,
+    AcceptFlightPlanRevisionAction,
+    RejectFlightPlanRevisionAction,
     ListFlightLoadsheetsAction,
     UpdateScheduledTimesheetAction,
     UpdatePredictedTimesheetAction,
@@ -239,6 +258,10 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     CancellationRepository,
     FlightLoadsheetsRepository,
     FlightFuelPlanRepository,
+    FlightPlanRevisionsRepository,
+    FlightPlanSnapshotWriter,
+    FlightPlanLoadsheetProposer,
+    FlightPlanWatchService,
     EventsRepository,
     GroundHandlingRepository,
     TransponderStatusRepository,
@@ -267,6 +290,12 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     ReportTurnaroundServiceHandler,
     ReportTransponderStatusHandler,
     FinishBoardingHandler,
+    GetFlightPlanRevisionsHandler,
+    RecordFlightPlanRevisionHandler,
+    CheckFlightPlanRevisionHandler,
+    WatchFlightPlansHandler,
+    AcceptFlightPlanRevisionHandler,
+    RejectFlightPlanRevisionHandler,
     ReportOffBlockHandler,
     ReportTakeoffHandler,
     ReportArrivalHandler,
@@ -309,6 +338,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     FlightEventsGateway,
     JwtTokenVerifier,
     RecordFlightEventListener,
+    ExpireFlightPlanRevisionListener,
     FlightCacheListener,
     OffBlockDelayListener,
     DetectTakeoffListener,

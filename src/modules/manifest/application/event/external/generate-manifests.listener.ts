@@ -7,7 +7,9 @@ import {
   ReplacementFlightWasScheduledEvent,
 } from '../../../../../core/domain/events/dto/flight.events';
 import { GetFlightQuery } from '../../../../flights/application/query/get-flight.query';
-import { GetCurrentLoadsheetQuery } from '../../../../flights/application/query/get-current-loadsheet.query';
+import { ListFlightLoadsheetsQuery } from '../../../../flights/application/query/list-flight-loadsheets.query';
+import { GetFlightManifestContextQuery } from '../../../../flights/application/query/get-flight-manifest-context.query';
+import { manifestRedraws } from '../../../../flights/model/calculation/flight-plan-revision.calculation';
 import { AirportType } from '../../../../airports/model/airport.model';
 import { scheduledFlightHours } from '../../../../flights/model/calculation/timesheet.calculation';
 import { RecordLoadsheetCabinSplitCommand } from '../../../../flights/application/command/record-loadsheet-cabin-split.command';
@@ -16,6 +18,7 @@ import { GenerateFlightCargoManifestCommand } from '../../command/generate-fligh
 import { IssueNotocCommand } from '../../command/issue-notoc.command';
 import { notocHeaderContextOf } from '../../../model/mapper/notoc-header.mapper';
 import { NotocStageName } from '../../../model/notoc.model';
+import { FlightsWithNotocQuery } from '../../query/has-flight-notoc.query';
 import { GetSeatingSplitQuery } from '../../query/get-seating-split.query';
 
 @Injectable()
@@ -38,21 +41,35 @@ export class GenerateManifestsListener {
   ): Promise<void> {
     const flightQuery = new GetFlightQuery(event.payload.flightId);
     const flight = await this.queryBus.execute(flightQuery);
-    const loadsheetQuery = new GetCurrentLoadsheetQuery(event.payload.flightId);
-    const loadsheet = await this.queryBus.execute(loadsheetQuery);
+    const loadsheetsQuery = new ListFlightLoadsheetsQuery(
+      event.payload.flightId,
+    );
+    const loadsheets = await this.queryBus.execute(loadsheetsQuery);
+    const loadsheet = loadsheets.at(-1);
 
     if (!loadsheet) {
       return;
     }
 
-    const generateManifest = new GenerateFlightManifestCommand(
-      flight.id,
-      flight.aircraft.id,
-      flight.operator.id,
-      loadsheet.passengers,
-      loadsheet.passengersByCabin,
+    const previous =
+      event instanceof ReplacementFlightWasScheduledEvent
+        ? null
+        : (loadsheets.at(-2) ?? null);
+    const redraws = manifestRedraws(previous, loadsheet);
+    const manifestContext = await this.queryBus.execute(
+      new GetFlightManifestContextQuery(flight.id),
     );
-    await this.commandBus.execute(generateManifest);
+
+    if (redraws.passengerList || manifestContext.manifestRevision === 0) {
+      const generateManifest = new GenerateFlightManifestCommand(
+        flight.id,
+        flight.aircraft.id,
+        flight.operator.id,
+        loadsheet.passengers,
+        loadsheet.passengersByCabin,
+      );
+      await this.commandBus.execute(generateManifest);
+    }
 
     if (!loadsheet.passengersByCabin) {
       const splitQuery = new GetSeatingSplitQuery(
@@ -78,6 +95,10 @@ export class GenerateManifestsListener {
     );
 
     if (!departure || !arrival) {
+      return;
+    }
+
+    if (!redraws.cargoManifest && (await this.hasCargoManifest(flight.id))) {
       return;
     }
 
@@ -114,5 +135,13 @@ export class GenerateManifestsListener {
       notocHeaderContextOf(flight, departure),
     );
     await this.commandBus.execute(issueNotoc);
+  }
+
+  private async hasCargoManifest(flightId: string): Promise<boolean> {
+    const flights = await this.queryBus.execute(
+      new FlightsWithNotocQuery([flightId]),
+    );
+
+    return flights.has(flightId);
   }
 }

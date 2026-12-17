@@ -1,0 +1,14 @@
+[
+  {
+    "icao": "EHAM",
+    "iata": "AMS",
+    "name": "Amsterdam Airport Schiphol",
+    "city": "Amsterdam",
+    "region": "North Holland",
+    "country": "NL",
+    "elevation_ft": "-11",
+    "latitude": "52.30860138",
+    "longitude": "4.76388979",
+    "timezone": "Europe/Amsterdam"
+  }
+]

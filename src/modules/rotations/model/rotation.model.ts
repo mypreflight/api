@@ -70,6 +70,10 @@ export class Rotation {
   canceledAt!: Date | null;
 }
 
+export type RotationFilters = Partial<
+  Pick<Rotation, 'operatorId' | 'pilotId' | 'status'>
+>;
+
 export type LegShape = {
   departureId: string;
   arrivalId: string;

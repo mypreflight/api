@@ -1,6 +1,7 @@
 import { FlightPassengerStatus, Prisma } from '../../client/client';
 import { finalLoadsheet, plannedLoadsheet } from './loadsheet.seed';
 import { toCabinColumns } from '../../../src/modules/flights/model/mapper/loadsheet.mapper';
+import { Loadsheet } from '../../../src/modules/flights/model/loadsheet.model';
 import {
   allocateSeats,
   assignPnrs,
@@ -156,10 +157,7 @@ function applyBoardingOutcome(
   manifest: ManifestRow[],
   seats: AllocatableSeat[],
   sizes: Record<string, number>,
-  final: {
-    passengers: number;
-    passengersByCabin?: Record<string, number> | null;
-  },
+  final: Pick<Loadsheet, 'passengers' | 'passengersByCabin'>,
   nextName: () => string,
 ): void {
   const seated: SeatedPassenger[] = manifest.map((passenger) => ({

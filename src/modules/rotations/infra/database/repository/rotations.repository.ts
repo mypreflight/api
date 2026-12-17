@@ -1,6 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
-import { Rotation, RotationStatus } from '../../../model/rotation.model';
+import { Prisma } from 'prisma/client/client';
+import {
+  Rotation,
+  RotationFilters,
+  RotationStatus,
+} from '../../../model/rotation.model';
 import { FlightStatus } from '../../../../flights/model/flight.model';
 import { elapsedMinutes } from '../../../../../core/utils/date';
 
@@ -27,6 +32,10 @@ const rotationInclude = {
     },
   },
 } as const;
+
+type RotationRow = Prisma.RotationGetPayload<{
+  include: typeof rotationInclude;
+}>;
 
 export type LegRow = {
   id: string;
@@ -97,13 +106,9 @@ export class RotationsRepository {
     return this.toModel(rotation);
   }
 
-  async findAll(criteria: {
-    operatorId?: string;
-    pilotId?: string;
-    status?: RotationStatus;
-  }): Promise<Rotation[]> {
+  async findAll(filters: RotationFilters): Promise<Rotation[]> {
     const rotations = await this.prisma.rotation.findMany({
-      where: criteria,
+      where: filters,
       orderBy: { createdAt: 'asc' },
       include: rotationInclude,
     });
@@ -215,34 +220,7 @@ export class RotationsRepository {
     });
   }
 
-  private toModel(rotation: {
-    id: string;
-    name: string;
-    operatorId: string;
-    pilotId: string;
-    status: string;
-    cancellationReason: string | null;
-    createdAt: Date;
-    updatedAt: Date | null;
-    canceledAt: Date | null;
-    createdBy: { id: string; name: string };
-    updatedBy: { id: string; name: string } | null;
-    canceledBy: { id: string; name: string } | null;
-    legs: Array<{
-      id: string;
-      flightNumber: string;
-      offBlockTime: Date;
-      onBlockTime: Date;
-      departure: {
-        id: string;
-        iataCode: string;
-        icaoCode: string;
-        name: string;
-      };
-      arrival: { id: string; iataCode: string; icaoCode: string; name: string };
-      flight: { id: string; flightNumber: string; status: string } | null;
-    }>;
-  }): Rotation {
+  private toModel(rotation: RotationRow): Rotation {
     return {
       id: rotation.id,
       name: rotation.name,

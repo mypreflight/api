@@ -1,0 +1,385 @@
+{
+  "fetch": {
+    "userid": "700017",
+    "status": "Success"
+  },
+  "params": {
+    "request_id": "196938706",
+    "sequence_id": "629dd1a11308",
+    "time_generated": "1797333151",
+    "units": "kgs"
+  },
+  "general": {
+    "release": "3",
+    "icao_airline": "KLM",
+    "flight_number": "123",
+    "is_etops": "0",
+    "gc_distance": "3157",
+    "total_burn": "93969",
+    "cont_rule": "3%",
+    "costindex": "200",
+    "initial_altitude": "38000",
+    "stepclimb_string": "EHAM/0380/LIMRI/0390/44N050W/0400",
+    "avg_wind_comp": "-64",
+    "route_distance": "3339",
+    "air_distance": "3863",
+    "route": "BERG2S BERGI L60 PENIL M144 BAGSO DCT KORAK DCT MOMIN DCT LIMRI NATE JAROM N56G BRADD DCT PLYMM PARCH4",
+    "route_ifps": "BERGI2S BERGI L60 PENIL M144 BAGSO DCT KORAK DCT MOMIN DCT LIMRI NATE JAROM N56G BRADD DCT PLYMM PARCH4"
+  },
+  "origin": {
+    "icao_code": "EGLL",
+    "iata_code": "AMS",
+    "name": "SCHIPHOL",
+    "plan_rwy": "27R",
+    "pos_lat": "52.308056",
+    "pos_long": "4.764167",
+    "elevation": "-11"
+  },
+  "destination": {
+    "icao_code": "KJFK",
+    "iata_code": "JFK",
+    "name": "JOHN F KENNEDY INTL",
+    "plan_rwy": "22L",
+    "pos_lat": "40.639928",
+    "pos_long": "-73.778692",
+    "elevation": "13"
+  },
+  "alternate": [
+    {
+      "icao_code": "KBWI",
+      "iata_code": "BWI",
+      "name": "BALTIMORE/WASHINGTON INTL",
+      "plan_rwy": "33L",
+      "pos_lat": "39.175728",
+      "pos_long": "-76.668992",
+      "elevation": "143",
+      "cruise_altitude": "26000",
+      "distance": "185",
+      "air_distance": "240",
+      "avg_wind_comp": "M071",
+      "ete": "2762",
+      "burn": "8163"
+    },
+    {
+      "icao_code": "KPHL",
+      "iata_code": "PHL",
+      "name": "PHILADELPHIA INTL",
+      "plan_rwy": "27L",
+      "pos_lat": "39.872083",
+      "pos_long": "-75.240664",
+      "elevation": "36",
+      "cruise_altitude": "22000",
+      "distance": "136",
+      "air_distance": "174",
+      "avg_wind_comp": "M059",
+      "ete": "2304",
+      "burn": "6447"
+    }
+  ],
+  "enroute_altn": {
+    "icao_code": "CYQX",
+    "iata_code": "YQX",
+    "name": "GANDER INTL",
+    "pos_lat": "48.936944",
+    "pos_long": "-54.568056",
+    "elevation": "496"
+  },
+  "fuel": {
+    "taxi": "998",
+    "enroute_burn": "93969",
+    "contingency": "2819",
+    "alternate_burn": "8163",
+    "reserve": "4561",
+    "etops": "0",
+    "extra": "0",
+    "extra_required": "0",
+    "extra_optional": "0",
+    "min_takeoff": "109512",
+    "plan_takeoff": "109512",
+    "plan_ramp": "110510",
+    "plan_landing": "15543",
+    "avg_fuel_flow": "11488",
+    "max_tanks": "253983"
+  },
+  "fuel_extra": {
+    "bucket": [
+      {
+        "label": "MEL",
+        "fuel": "0",
+        "time": "0",
+        "required": "1"
+      },
+      {
+        "label": "ATC",
+        "fuel": "0",
+        "time": "0",
+        "required": {}
+      },
+      {
+        "label": "WXX",
+        "fuel": "0",
+        "time": "0",
+        "required": {}
+      },
+      {
+        "label": "EXTRA",
+        "fuel": "0",
+        "time": "0",
+        "required": {}
+      },
+      {
+        "label": "TANKERING",
+        "fuel": "0",
+        "time": "0",
+        "required": {}
+      },
+      {
+        "label": "FOD ADD",
+        "fuel": "0",
+        "time": "0",
+        "required": {}
+      },
+      {
+        "label": "FOB ADD",
+        "fuel": "0",
+        "time": "0",
+        "required": {}
+      }
+    ]
+  },
+  "impacts": {
+    "minus_6000ft": {
+      "time_enroute": "30163",
+      "time_difference": "715",
+      "enroute_burn": "96150",
+      "burn_difference": "2181",
+      "ramp_fuel": "112757",
+      "initial_fl": "320",
+      "initial_tas": "475",
+      "initial_mach": "0.81",
+      "cost_index": "200"
+    },
+    "minus_4000ft": {
+      "time_enroute": "29905",
+      "time_difference": "457",
+      "enroute_burn": "94280",
+      "burn_difference": "311",
+      "ramp_fuel": "110830",
+      "initial_fl": "340",
+      "initial_tas": "480",
+      "initial_mach": "0.83",
+      "cost_index": "200"
+    },
+    "minus_2000ft": {
+      "time_enroute": "29579",
+      "time_difference": "131",
+      "enroute_burn": "93227",
+      "burn_difference": "-742",
+      "ramp_fuel": "109746",
+      "initial_fl": "360",
+      "initial_tas": "484",
+      "initial_mach": "0.85",
+      "cost_index": "200"
+    },
+    "plus_2000ft": {},
+    "plus_4000ft": {},
+    "plus_6000ft": {},
+    "higher_ci": {
+      "time_enroute": "29055",
+      "time_difference": "-393",
+      "enroute_burn": "95899",
+      "burn_difference": "1930",
+      "ramp_fuel": "112498",
+      "initial_fl": "380",
+      "initial_tas": "491",
+      "initial_mach": "0.87",
+      "cost_index": "500"
+    },
+    "lower_ci": {
+      "time_enroute": "30500",
+      "time_difference": "1052",
+      "enroute_burn": "92042",
+      "burn_difference": "-1927",
+      "ramp_fuel": "108525",
+      "initial_fl": "380",
+      "initial_tas": "472",
+      "initial_mach": "0.84",
+      "cost_index": "0"
+    },
+    "zfw_plus_1000": {
+      "time_enroute": "29423",
+      "time_difference": "-25",
+      "enroute_burn": "94147",
+      "burn_difference": "178",
+      "ramp_fuel": "110693",
+      "initial_fl": "380",
+      "initial_tas": "486",
+      "initial_mach": "0.86",
+      "cost_index": "200"
+    },
+    "zfw_minus_1000": {
+      "time_enroute": "29506",
+      "time_difference": "58",
+      "enroute_burn": "93511",
+      "burn_difference": "-458",
+      "ramp_fuel": "110038",
+      "initial_fl": "380",
+      "initial_tas": "486",
+      "initial_mach": "0.86",
+      "cost_index": "200"
+    }
+  },
+  "aircraft": {
+    "reg": "N388SB",
+    "icaocode": "A388",
+    "name": "A380-800"
+  },
+  "times": {
+    "sched_out": "1797338700",
+    "sched_off": "1797339900",
+    "sched_on": "1797366300",
+    "sched_in": "1797367200",
+    "est_out": "1797338700",
+    "est_off": "1797339900",
+    "est_on": "1797369348",
+    "est_in": "1797370248",
+    "est_time_enroute": "29448"
+  },
+  "weights": {
+    "cargo": "9800",
+    "payload": "40768",
+    "est_zfw": "325768",
+    "pax_count": "392"
+  },
+  "text": {
+    "tlr_section": "TAKEOFF AND LANDING REPORT KLM 123 EHAM-KJFK 15DEC26\nTLR-1 SEQ-196938674 15DEC26 1112Z\nA/C N388SB  A380-800 TRENT 970-84  BEW/CG 285000/00503\n\n/// TAKEOFF DATA ///\n\nAPT   PRWY  POAT PWIND  PQNH  PMRTW FLP MT V1 VR V2 PTOW MFPTW LIMIT\nEHAM  24    12.0 208M12 1023  5750  1   64 34 53 59 4353 4890  AFM\n\nRMKS FLEX - SEL TEMP 64\n     BLEEDS ON\n     WET RUNWAY\n\n---- ---- ------ ----- ------- --- --- ---",
+    "plan_html": "<div style=\"line-height:14px;font-size:13px\"><pre><!--BKMK///OFP///0--><!--BKMK///Summary and Fuel///1--><b>[ OFP ]\n--------------------------------------------------------------------</b>\nKLM0123   15DEC2026    EHAM-KJFK   A388 N388SB  RELEASE 1112 15DEC26\nOFP 2              SCHIPHOL-JOHN F KENNEDY INTL\n     WX PROG 1512 1515 1518 1521 1600   OBS 1506 1506 1506 1506 1506\n\t\n  ATC C/S   KLM123       EHAM/AMS   KJFK/JFK      CRZ SYS     CI 200\n15DEC2026   N388SB       1245/1305  2115/2130     GND DIST      3339\nA380-800 / TRENT 970-84             STA  2040     AIR DIST      3863\n                         CTOT:....                G/C DIST      3157\n                                                  AVG WIND   264/062\nMAXIMUM    TOW 575000  LAW 395000  ZFW 369000     AVG W/C       M064\nESTIMATED  TOW 435280  LAW 341311  ZFW 325768     AVG ISA       M003\n                                                  AVG FF KG/HR 11488\n                                                  FUEL BIAS    P00.0\nALTN KBWI                                         TKOF ALTN  .......\nFL STEPS EHAM/0380/LIMRI/0390/44N050W/0400\n--------------------------------------------------------------------\nDISP RMKS   LVFR A380 GP   RR\n\n--------------------------------------------------------------------\n         PLANNED FUEL\n---------------------------------\nFUEL           ARPT   FUEL   TIME\n---------------------------------\nTRIP            JFK  93969   0810\nCONT 3%         YQX   2819   0015\nALTN            BWI   8163   0046\nFINRES                4561   0030\n---------------------------------\nMINIMUM T/OFF FUEL  109512   0941\n---------------------------------\nEXTRA                    0   0000\n---------------------------------\nT/OFF FUEL          109512   0941\nTAXI            AMS    998   0020\n---------------------------------\nBLOCK FUEL      AMS 110510\nPIC EXTRA            .....\nTOTAL FUEL           .....\n</pre></div>"
+  },
+  "crew": {
+    "pilot_id": "700000",
+    "cpt": "..... .....",
+    "fo": "JESSE QUINN",
+    "dx": "DANNY MOORE",
+    "pu": "EDNA SUAREZ",
+    "fa": [
+      "EMILIO BRIDGES",
+      "JULIA HOBBS",
+      "JIMMIE CALLAHAN",
+      "CINDY GALLEGOS",
+      "RAMONA FLEMING",
+      "WHITNEY BURT",
+      "LETICIA CANTRELL",
+      "ERICA SHAW",
+      "KERRY VAUGHAN",
+      "HAZEL SNIDER",
+      "JODY LYNCH",
+      "LOWELL BIRD",
+      "MARCIA PAUL",
+      "PERCY BOOTH",
+      "SHERMAN RIVERA",
+      "TARA MONTGOMERY",
+      "STACEY JIMENEZ",
+      "MARLON TURNER",
+      "GLENDA PETERSEN",
+      "ERVIN NUNEZ",
+      "BRITTANY DONALDSON"
+    ]
+  },
+  "files": {
+    "directory": "https://www.simbrief.com/ofp/flightplans/",
+    "pdf": {
+      "link": "EHAMKJFK_PDF_1797333151.pdf"
+    }
+  },
+  "map_data": "http://simbrief-mock:1080/ofp/flightplans/MOCK_MJS_1.js",
+  "navlog": {
+    "fix": [
+      {
+        "ident": "AM001",
+        "type": "wpt",
+        "icao_region": "EH",
+        "frequency": {},
+        "pos_lat": "52.275194",
+        "pos_long": "4.701111",
+        "altitude_feet": "2400",
+        "distance": "3",
+        "track_true": "229",
+        "track_mag": "228",
+        "time_total": "109",
+        "via_airway": "BERG2S",
+        "stage": "CLB",
+        "fuel_flow": "26926",
+        "fuel_leg": "1109",
+        "fuel_totalused": "1109",
+        "fuel_min_onboard": "105584",
+        "fuel_plan_onboard": "108403",
+        "oat": "7",
+        "oat_isa_dev": "-3",
+        "wind_dir": "247",
+        "wind_spd": "24",
+        "tropopause_feet": "42800",
+        "mora": "2000",
+        "fir": "EHAA"
+      },
+      {
+        "ident": "AM051",
+        "type": "wpt",
+        "icao_region": "EH",
+        "frequency": {},
+        "pos_lat": "52.243833",
+        "pos_long": "4.651028",
+        "altitude_feet": "4800",
+        "distance": "3",
+        "track_true": "224",
+        "track_mag": "222",
+        "time_total": "149",
+        "via_airway": "BERG2S",
+        "stage": "CLB",
+        "fuel_flow": "27312",
+        "fuel_leg": "398",
+        "fuel_totalused": "1507",
+        "fuel_min_onboard": "105186",
+        "fuel_plan_onboard": "108005",
+        "oat": "7",
+        "oat_isa_dev": "2",
+        "wind_dir": "248",
+        "wind_spd": "23",
+        "tropopause_feet": "42800",
+        "mora": "2000",
+        "fir": "EHAA"
+      },
+      {
+        "ident": "AM009",
+        "type": "wpt",
+        "icao_region": "EH",
+        "frequency": {},
+        "pos_lat": "52.223694",
+        "pos_long": "4.554556",
+        "altitude_feet": "7800",
+        "distance": "4",
+        "track_true": "251",
+        "track_mag": "249",
+        "time_total": "199",
+        "via_airway": "BERG2S",
+        "stage": "CLB",
+        "fuel_flow": "27529",
+        "fuel_leg": "498",
+        "fuel_totalused": "2005",
+        "fuel_min_onboard": "104688",
+        "fuel_plan_onboard": "107507",
+        "oat": "4",
+        "oat_isa_dev": "5",
+        "wind_dir": "249",
+        "wind_spd": "24",
+        "tropopause_feet": "42800",
+        "mora": "2000",
+        "fir": "EHAA"
+      }
+    ]
+  },
+  "atc": {
+    "callsign": "KLM123",
+    "route": "N0486F380 BERG2S BERGI L60 PENIL M144 BAGSO DCT KORAK DCT MOMIN DCT LIMRI/M086F390 NATE 44N050W/M086F400 NATE JAROM N56G LOMPI/N0486F400 N56G BRADD DCT PLYMM PARCH4",
+    "fir_etops": {}
+  }
+}

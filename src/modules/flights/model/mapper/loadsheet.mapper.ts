@@ -1,3 +1,4 @@
+import { FlightPlanRevisionStatus } from '../flight-plan-revision.model';
 import {
   FlightLoadsheet,
   FuelBreakdown,
@@ -102,6 +103,10 @@ export function toFlightLoadsheet(row: LoadsheetRow): FlightLoadsheet {
     issuedById: row.issuedById,
     issuedAt: row.issuedAt,
     finalisedAt: row.finalisedAt,
+    flightPlanRelease:
+      row.flightPlanRevision?.status === FlightPlanRevisionStatus.Accepted
+        ? row.flightPlanRevision.release
+        : null,
     flightCrew: {
       pilots: row.pilots,
       reliefPilots: row.reliefPilots,

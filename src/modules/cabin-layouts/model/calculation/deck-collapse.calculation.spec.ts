@@ -1,5 +1,6 @@
 import { collapseDeckPairs } from './deck-collapse.calculation';
 import { AerolopaLayout } from '../../../../core/provider/aerolopa/type/aerolopa.types';
+import { CollapsedLayout } from '../cabin-layout.model';
 
 function layout(
   id: string,
@@ -11,7 +12,7 @@ function layout(
 }
 
 function byId(id: string) {
-  return (collapsed: { id: string }) => collapsed.id === id;
+  return (collapsed: CollapsedLayout) => collapsed.id === id;
 }
 
 describe('collapseDeckPairs', () => {

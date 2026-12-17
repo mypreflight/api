@@ -13,6 +13,13 @@ import { AircraftState } from '../../../model/aircraft.model';
 import { AircraftWithRegistrationAlreadyExistsError } from '../../../model/error/aircraft.error';
 import { isUniqueConstraintViolation } from '../../../../../core/provider/prisma/unique-constraint';
 
+export type NewAircraft = CreateAircraftRequest & { livery: string };
+
+export type UnconfirmedAircraft = Pick<
+  AircraftEntity,
+  'type' | 'registration' | 'livery'
+>;
+
 const aircraftWithOperatorFields = {
   id: true,
   type: true,
@@ -122,7 +129,7 @@ export class AircraftRepository {
   async create(
     id: string,
     operatorId: string,
-    data: CreateAircraftRequest & { livery: string },
+    data: NewAircraft,
   ): Promise<void> {
     await this.prisma.aircraft.create({
       data: { id, ...data, operatorId, lastAirportId: data.baseAirportId },
@@ -132,7 +139,7 @@ export class AircraftRepository {
   async createUnconfirmed(
     id: string,
     operatorId: string,
-    data: { type: string; registration: string; livery: string },
+    data: UnconfirmedAircraft,
   ): Promise<void> {
     try {
       await this.prisma.aircraft.create({

@@ -1,7 +1,7 @@
 import { toCabinColumns, toFlightLoadsheet } from './loadsheet.mapper';
-import { LoadsheetRow } from '../loadsheet.model';
+import { DecimalValue, LoadsheetRow } from '../loadsheet.model';
 
-function decimal(value: number): { toNumber(): number } {
+function decimal(value: number): DecimalValue {
   return { toNumber: () => value };
 }
 
@@ -75,6 +75,23 @@ describe('toFlightLoadsheet', () => {
       reliefPilots: 1,
       cabinCrew: 6,
     });
+  });
+
+  it('names the SimBrief release of a revision issued by accepting a flight plan update', () => {
+    expect(
+      toFlightLoadsheet(
+        row({ flightPlanRevision: { release: 5, status: 'accepted' } }),
+      ).flightPlanRelease,
+    ).toBe(5);
+  });
+
+  it('names no release for the revision that came with the import, or one a person issued', () => {
+    expect(
+      toFlightLoadsheet(
+        row({ flightPlanRevision: { release: 1, status: 'imported' } }),
+      ).flightPlanRelease,
+    ).toBeNull();
+    expect(toFlightLoadsheet(row()).flightPlanRelease).toBeNull();
   });
 
   it('reports a revision with no finalisation time as not final', () => {

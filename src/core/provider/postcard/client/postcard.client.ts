@@ -25,10 +25,9 @@ const CONFIRM_OPTIONS = { timeoutMs: 10000, retries: 1, backoffMs: 500 };
 
 const ACCEPTED_WITHOUT_RESULT = 202;
 
-function drawnAt(size: string | undefined): {
-  width: number | null;
-  height: number | null;
-} {
+function drawnAt(
+  size: string | undefined,
+): Pick<PostcardArt, 'width' | 'height'> {
   const [width, height] = (size ?? '').split('x').map(Number);
 
   if (!Number.isInteger(width) || !Number.isInteger(height)) {

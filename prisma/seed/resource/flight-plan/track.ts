@@ -39,6 +39,15 @@ export type LevelHold = {
 
 type Position = [number, number];
 
+type TrackState = {
+  position: Position;
+  altitude: number;
+};
+
+type TrackSample = TrackState & {
+  at: Date;
+};
+
 const RADIANS = Math.PI / 180;
 const EARTH_RADIUS_NM = 3440.065;
 const STEP_SECONDS = 240;
@@ -125,10 +134,7 @@ function isLevelChange(from: PathPoint, to: PathPoint): boolean {
   );
 }
 
-function stateAt(
-  path: PathPoint[],
-  elapsedSeconds: number,
-): { position: Position; altitude: number } {
+function stateAt(path: PathPoint[], elapsedSeconds: number): TrackState {
   const lastIndex = path.length - 1;
   const clamped = Math.min(
     Math.max(elapsedSeconds, 0),
@@ -175,12 +181,12 @@ function airborneSamples(
   spec: TrackSpec,
   takeoff: Date,
   arrival: Date,
-): { at: Date; position: Position; altitude: number }[] {
+): TrackSample[] {
   const plannedSeconds = spec.path[spec.path.length - 1].elapsedSeconds;
   const airborneSeconds = (arrival.getTime() - takeoff.getTime()) / MS;
   const scale = plannedSeconds > 0 ? plannedSeconds / airborneSeconds : 1;
   const step = airborneSeconds <= 2 * 3600 ? STEP_SECONDS / 4 : STEP_SECONDS;
-  const samples: { at: Date; position: Position; altitude: number }[] = [];
+  const samples: TrackSample[] = [];
 
   const plannedCeiling = Math.max(...spec.path.map((point) => point.altitude));
   const hold = spec.levelHold;
@@ -214,12 +220,8 @@ function airborneSamples(
   return samples;
 }
 
-function taxiSamples(
-  position: Position,
-  from: Date,
-  to: Date,
-): { at: Date; position: Position; altitude: number }[] {
-  const samples: { at: Date; position: Position; altitude: number }[] = [];
+function taxiSamples(position: Position, from: Date, to: Date): TrackSample[] {
+  const samples: TrackSample[] = [];
 
   for (
     let time = from.getTime();

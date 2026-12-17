@@ -992,7 +992,7 @@ Feature: Update flight preliminary loadsheet
           "cabinCrew": 5,
           "reliefPilots": 0
         },
-        "passengers": 150,
+        "passengers": 160,
         "payload": 19.8,
         "cargo": 4.2,
         "zeroFuelWeight": 88.2,
@@ -1010,6 +1010,45 @@ Feature: Update flight preliminary loadsheet
         "cabinLayoutRevision": 1,
         "regeneratedAt": null,
         "revision": 2,
+        "passengerCount": 160,
+        "passengersByCabin": { "business": 26, "economy": 134 },
+        "passengers": "@any"
+      }
+      """
+    And the response body list "passengers" should have distinct "designator" values
+    And every entry of the response body list "passengers" should have a "name"
+    And every entry of the response body list "passengers" should have a "pnr"
+    And every entry of the response body list "passengers" should have a "cabin"
+    And I set database to initial state
+
+  Scenario: As operations I keep the passenger list when the loadsheet I write has the same passengers
+    Given I am signed in as "operations"
+    When I send a "PATCH" request to "/api/v1/flight/a5fffa17-7803-4e85-8291-d1dc9276bd46/loadsheet/preliminary" with body:
+      """json
+      {
+        "flightCrew": {
+          "pilots": 2,
+          "cabinCrew": 5,
+          "reliefPilots": 0
+        },
+        "passengers": 150,
+        "payload": 19.8,
+        "cargo": 4.2,
+        "zeroFuelWeight": 88.2,
+        "blockFuel": 21.4
+      }
+      """
+    Then the response status should be 204
+    When I send a "GET" request to "/api/v1/flight/a5fffa17-7803-4e85-8291-d1dc9276bd46/manifest"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      {
+        "flightId": "a5fffa17-7803-4e85-8291-d1dc9276bd46",
+        "cabinLayout": "de-321",
+        "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
+        "revision": 1,
         "passengerCount": 150,
         "passengersByCabin": { "business": 24, "economy": 126 },
         "passengers": "@any"
@@ -1107,8 +1146,8 @@ Feature: Update flight preliminary loadsheet
         },
         "passengers": 150,
         "passengersByCabin": {
-          "economy": 120,
-          "business": 30
+          "economy": 130,
+          "business": 20
         },
         "payload": 19.8,
         "cargo": 4.2,
@@ -1128,7 +1167,7 @@ Feature: Update flight preliminary loadsheet
         "regeneratedAt": null,
         "revision": 2,
         "passengerCount": 150,
-        "passengersByCabin": { "business": 30, "economy": 120 },
+        "passengersByCabin": { "business": 20, "economy": 130 },
         "passengers": "@any"
       }
       """
@@ -1825,9 +1864,9 @@ Feature: Update flight preliminary loadsheet
           "reliefPilots": 0
         },
         "passengers": 0,
-        "payload": 18,
-        "cargo": 18,
-        "zeroFuelWeight": 86.4,
+        "payload": 17.5,
+        "cargo": 17.5,
+        "zeroFuelWeight": 85.9,
         "blockFuel": 21.4
       }
       """
@@ -1851,9 +1890,9 @@ Feature: Update flight preliminary loadsheet
             "containerCount": "@any",
             "palletCount": "@any",
             "looseLotCount": "@any",
-            "cargoKg": 18000,
+            "cargoKg": 17500,
             "baggageKg": 0,
-            "deadloadKg": 18000,
+            "deadloadKg": 17500,
             "beyondCount": "@any",
             "tightestConnectionMinutes": "@any"
           },
@@ -1906,6 +1945,7 @@ Feature: Update flight preliminary loadsheet
         "issuedById": "721ab705-8608-4386-86b4-2f391a3655a7",
         "issuedAt": "@date('within 1 minute from now')",
         "finalisedAt": null,
+        "flightPlanRelease": null,
         "flightCrew": {
           "pilots": 2,
           "cabinCrew": 12,
@@ -1985,6 +2025,7 @@ Feature: Update flight preliminary loadsheet
         "issuedById": "721ab705-8608-4386-86b4-2f391a3655a7",
         "issuedAt": "@date('within 1 minute from now')",
         "finalisedAt": null,
+        "flightPlanRelease": null,
         "flightCrew": {
           "pilots": 2,
           "cabinCrew": 12,
@@ -2040,6 +2081,7 @@ Feature: Update flight preliminary loadsheet
         "issuedById": "721ab705-8608-4386-86b4-2f391a3655a7",
         "issuedAt": "2026-01-01T00:00:00.000Z",
         "finalisedAt": null,
+        "flightPlanRelease": null,
         "flightCrew": {
           "pilots": 2,
           "reliefPilots": 1,
@@ -2067,6 +2109,7 @@ Feature: Update flight preliminary loadsheet
         "issuedById": "721ab705-8608-4386-86b4-2f391a3655a7",
         "issuedAt": "@date('within 1 minute from now')",
         "finalisedAt": null,
+        "flightPlanRelease": null,
         "flightCrew": {
           "pilots": 2,
           "reliefPilots": 0,

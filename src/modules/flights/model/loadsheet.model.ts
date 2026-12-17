@@ -311,6 +311,15 @@ export class FlightLoadsheet extends Loadsheet {
     type: 'string',
   })
   issuedAt!: Date;
+
+  @ApiProperty({
+    description:
+      'Release of the SimBrief flight plan this revision was issued from when its update was accepted, or null for a revision a person issued or the one that came with the import. The issuer then confirmed the update: the pilot, or Operations on their behalf.',
+    example: null,
+    nullable: true,
+    type: Number,
+  })
+  flightPlanRelease!: number | null;
 }
 
 export type DecimalValue = { toNumber(): number };
@@ -327,6 +336,11 @@ export type CabinName = keyof typeof CABIN_COLUMNS;
 export type CabinColumn = (typeof CABIN_COLUMNS)[CabinName];
 
 export const CABINS = Object.keys(CABIN_COLUMNS) as CabinName[];
+
+export type LoadsheetOrigin = {
+  issuedById: string | null;
+  fromFlightPlan: boolean;
+};
 
 export type LoadsheetRow = {
   id: string;
@@ -365,4 +379,5 @@ export type LoadsheetRow = {
   issuedById: string | null;
   issuedAt: Date;
   finalisedAt: Date | null;
+  flightPlanRevision?: { release: number | null; status: string } | null;
 };

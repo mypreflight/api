@@ -5,6 +5,13 @@ import {
   InvalidGoogleTokenError,
 } from '../error/google-identity.error';
 
+type SignOverrides = {
+  key?: KeyLike;
+  issuer?: string;
+  audience?: string;
+  expiresIn?: string;
+};
+
 const CLIENT_ID = '1234-test.apps.googleusercontent.com';
 const ISSUER = 'https://accounts.google.com';
 
@@ -32,12 +39,7 @@ describe('GoogleIdentityClient', () => {
 
   async function sign(
     claims: JWTPayload,
-    overrides: {
-      key?: KeyLike;
-      issuer?: string;
-      audience?: string;
-      expiresIn?: string;
-    } = {},
+    overrides: SignOverrides = {},
   ): Promise<string> {
     return new SignJWT(claims)
       .setProtectedHeader({ alg: 'RS256' })

@@ -10,6 +10,17 @@ import { LoadsheetMissingError } from '../../../model/error/flight.error';
 import { GetFlightCargoLoadQuery } from '../../../../manifest/application/query/get-flight-cargo-load.query';
 import { CargoManifestNotGeneratedError } from '../../../../manifest/model/error/cargo.error';
 
+type LoadsheetAnswers = {
+  final?: unknown;
+  preliminary?: unknown;
+  latest?: unknown;
+};
+
+type HandlerSetUp = {
+  handler: DeclareEmergencyHandler;
+  repository: { hasUnresolved: jest.Mock; create: jest.Mock };
+};
+
 const FLIGHT_ID = 'b3899775-278e-4496-add1-21385a13d93e';
 const ACTOR_ID = 'fcf6f4bc-290d-43a9-843c-409cd47e143d';
 
@@ -36,14 +47,7 @@ function declaration() {
   );
 }
 
-function handlerFor(loadsheets: {
-  final?: unknown;
-  preliminary?: unknown;
-  latest?: unknown;
-}): {
-  handler: DeclareEmergencyHandler;
-  repository: { hasUnresolved: jest.Mock; create: jest.Mock };
-} {
+function handlerFor(loadsheets: LoadsheetAnswers): HandlerSetUp {
   const queryBus = {
     execute: jest.fn().mockImplementation((query: unknown) => {
       if (query instanceof GetFlightQuery) {

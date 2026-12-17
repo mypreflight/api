@@ -13,6 +13,7 @@ Feature: Read the loadsheets of a flight
           "issuedById": null,
           "issuedAt": "2026-01-01T00:00:00.000Z",
           "finalisedAt": null,
+          "flightPlanRelease": null,
           "flightCrew": {
             "pilots": 2,
             "reliefPilots": 0,
@@ -48,6 +49,7 @@ Feature: Read the loadsheets of a flight
           "issuedById": null,
           "issuedAt": "2026-01-01T00:00:00.000Z",
           "finalisedAt": "2026-01-01T00:00:00.000Z",
+          "flightPlanRelease": null,
           "flightCrew": {
             "pilots": 2,
             "reliefPilots": 0,
@@ -77,6 +79,7 @@ Feature: Read the loadsheets of a flight
         "issuedById": null,
         "issuedAt": "2026-01-01T00:00:00.000Z",
         "finalisedAt": null,
+        "flightPlanRelease": null,
         "flightCrew": {
           "pilots": 2,
           "reliefPilots": 1,
@@ -115,6 +118,7 @@ Feature: Read the loadsheets of a flight
         "issuedById": null,
         "issuedAt": "2026-01-01T00:00:00.000Z",
         "finalisedAt": null,
+        "flightPlanRelease": null,
         "flightCrew": {
           "pilots": 2,
           "reliefPilots": 1,
@@ -163,6 +167,7 @@ Feature: Read the loadsheets of a flight
           "issuedById": null,
           "issuedAt": "2026-01-01T00:00:00.000Z",
           "finalisedAt": "2026-01-01T00:00:00.000Z",
+          "flightPlanRelease": null,
           "flightCrew": {
             "pilots": 2,
             "reliefPilots": 0,
@@ -192,6 +197,7 @@ Feature: Read the loadsheets of a flight
         "issuedById": "721ab705-8608-4386-86b4-2f391a3655a7",
         "issuedAt": "2026-01-01T00:00:00.000Z",
         "finalisedAt": "2026-01-01T13:00:00.000Z",
+        "flightPlanRelease": null,
         "flightCrew": {
           "pilots": 2,
           "reliefPilots": 2,
@@ -284,6 +290,7 @@ Feature: Read the loadsheets of a flight
         "issuedById": null,
         "issuedAt": "2026-01-01T00:00:00.000Z",
         "finalisedAt": "2026-01-01T00:00:00.000Z",
+        "flightPlanRelease": null,
         "flightCrew": {
           "pilots": 2,
           "reliefPilots": 0,
