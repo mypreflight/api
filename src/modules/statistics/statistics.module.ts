@@ -24,6 +24,7 @@ import { CountryVisitListener } from './application/event/external/country-visit
 import { CityVisitListener } from './application/event/external/city-visit.listener';
 import { GetMyCountriesHandler } from './application/query/get-my-countries.query';
 import { GetMyCitiesHandler } from './application/query/get-my-cities.query';
+import { GetMyCityLandingsHandler } from './application/query/get-my-city-landings.query';
 import { GetMyCountryStampsHandler } from './application/query/get-my-country-stamps.query';
 
 @Module({
@@ -54,6 +55,7 @@ import { GetMyCountryStampsHandler } from './application/query/get-my-country-st
     CityVisitListener,
     GetMyCountriesHandler,
     GetMyCitiesHandler,
+    GetMyCityLandingsHandler,
     GetMyCountryStampsHandler,
   ],
   imports: [PrismaModule],
