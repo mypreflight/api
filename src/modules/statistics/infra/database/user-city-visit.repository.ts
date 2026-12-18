@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../core/provider/prisma/prisma.service';
 import { CityRef } from '../../../airports/model/city.model';
+import { CityLandings } from '../../model/statistics.model';
 
 export type CityVisitSummary = {
   city: CityRef;
@@ -30,6 +31,44 @@ export class UserCityVisitRepository {
 
   async countVisitsToCity(userId: string, cityId: string): Promise<number> {
     return this.prisma.userCityVisit.count({ where: { userId, cityId } });
+  }
+
+  async summarizeLandingsByCity(userId: string): Promise<CityLandings[]> {
+    const visits = await this.prisma.userCityVisit.findMany({
+      where: { userId },
+      orderBy: [{ visitedAt: 'asc' }, { id: 'asc' }],
+      select: {
+        cityId: true,
+        visitedAt: true,
+        airport: {
+          select: { id: true, icaoCode: true, name: true, timezone: true },
+        },
+        flight: { select: { id: true, flightNumber: true } },
+      },
+    });
+
+    const landings = new Map<string, CityLandings>();
+
+    for (const visit of visits) {
+      const known = landings.get(visit.cityId);
+
+      if (known) {
+        known.visits += 1;
+        continue;
+      }
+
+      landings.set(visit.cityId, {
+        cityId: visit.cityId,
+        visits: 1,
+        firstLanding: {
+          landedAt: visit.visitedAt,
+          airport: visit.airport,
+          flight: visit.flight,
+        },
+      });
+    }
+
+    return [...landings.values()];
   }
 
   async summarizeByCity(userId: string): Promise<CityVisitSummary[]> {

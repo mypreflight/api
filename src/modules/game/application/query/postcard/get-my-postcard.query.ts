@@ -1,8 +1,9 @@
-import { IQueryHandler, Query, QueryHandler } from '@nestjs/cqrs';
+import { IQueryHandler, Query, QueryBus, QueryHandler } from '@nestjs/cqrs';
 import { UserPostcardsRepository } from '../../../infra/database/postcard/user-postcards.repository';
 import { MyPostcard } from '../../../model/postcard/postcard.model';
 import { PostcardNotFoundError } from '../../../model/postcard/error/postcard.error';
-import { toCountryRef } from '../../../../countries/model/mapper/country.mapper';
+import { toMyPostcard } from '../../../model/postcard/mapper/my-postcard.mapper';
+import { GetMyCityLandingsQuery } from '../../../../statistics/application/query/get-my-city-landings.query';
 
 export class GetMyPostcardQuery extends Query<MyPostcard> {
   constructor(
@@ -15,7 +16,10 @@ export class GetMyPostcardQuery extends Query<MyPostcard> {
 
 @QueryHandler(GetMyPostcardQuery)
 export class GetMyPostcardHandler implements IQueryHandler<GetMyPostcardQuery> {
-  constructor(private readonly repository: UserPostcardsRepository) {}
+  constructor(
+    private readonly queryBus: QueryBus,
+    private readonly repository: UserPostcardsRepository,
+  ) {}
 
   async execute(query: GetMyPostcardQuery): Promise<MyPostcard> {
     const held = await this.repository.findHeld(query.userId, query.postcardId);
@@ -24,16 +28,13 @@ export class GetMyPostcardHandler implements IQueryHandler<GetMyPostcardQuery> {
       throw new PostcardNotFoundError();
     }
 
-    return {
-      id: held.postcard.id,
-      city: { id: held.postcard.city.id, name: held.postcard.city.name },
-      country: toCountryRef(held.postcard.city.country),
-      imageUrl: held.postcard.imageUrl,
-      width: held.postcard.width,
-      height: held.postcard.height,
-      status: held.postcard.status,
-      awardedAt: held.awardedAt,
-      seenAt: held.seenAt,
-    };
+    const landings = await this.queryBus.execute(
+      new GetMyCityLandingsQuery(query.userId),
+    );
+
+    return toMyPostcard(
+      held,
+      landings.find((entry) => entry.cityId === held.postcard.city.id),
+    );
   }
 }
