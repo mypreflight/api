@@ -44,6 +44,30 @@ Feature: Pull airport data from OpenStreetMap in the background
       }
       """
 
+  Scenario: As an operations user I pull again while a pull is held, and OpenStreetMap is read afresh
+    Given I am signed in as "operations"
+    When I send a "POST" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/enrich/pull"
+    And I send a "GET" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/enrich/pull" until the response body property "status" is no longer "pulling"
+    And I send a "GET" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/enrich"
+    And I remember the response body property "pulledAt" as "firstRead"
+    And I send a "POST" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/enrich/pull"
+    Then the response status should be 202
+    And the response body should contain:
+      """json
+      {
+        "airportId": "5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf",
+        "status": "@any",
+        "held": true,
+        "elapsedSeconds": "@any",
+        "attempt": "@any",
+        "failure": null
+      }
+      """
+    When I send a "GET" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/enrich/pull" until the response body property "status" is no longer "pulling"
+    And I send a "GET" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/enrich"
+    Then the response status should be 200
+    And the response body property "pulledAt" should differ from what I remembered as "firstRead"
+
   Scenario: OpenStreetMap being unreachable fails the pull after three reads
     Given I am signed in as "operations"
     When I send a "POST" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a/enrich/pull"

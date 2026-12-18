@@ -412,6 +412,15 @@ Then(
   },
 );
 
+Then(
+  'the response body property {string} should differ from what I remembered as {string}',
+  (property: string, name: string) => {
+    expect(String(valueAt(property))).not.toBe(
+      withRememberedValues(`{{${name}}}`),
+    );
+  },
+);
+
 After(() => {
   bearerToken = null;
   rememberedValues.clear();
