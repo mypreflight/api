@@ -105,6 +105,13 @@ import { PushOsmDataAction } from './infra/http/action/enrich/push-osm-data.acti
 import { PullAirportOsmDataHandler } from './application/query/osm/pull-airport-osm-data.query';
 import { PushAirportOsmDataHandler } from './application/command/osm/push-airport-osm-data.command';
 import { ImportAirportOsmDataHandler } from './application/command/osm/import-airport-osm-data.command';
+import { StartOsmPullAction } from './infra/http/action/enrich/start-osm-pull.action';
+import { GetOsmPullAction } from './infra/http/action/enrich/get-osm-pull.action';
+import { StartAirportOsmPullHandler } from './application/command/osm/start-airport-osm-pull.command';
+import { RunAirportOsmPullHandler } from './application/command/osm/run-airport-osm-pull.command';
+import { GetAirportOsmPullHandler } from './application/query/osm/get-airport-osm-pull.query';
+import { OsmPullJobsRepository } from './infra/cache/osm-pull-jobs.repository';
+import { OsmPullListener } from './application/event/internal/osm-pull.listener';
 import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module';
 
 @Module({
@@ -151,6 +158,8 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     ListNotamsAction,
     PullOsmDataAction,
     PushOsmDataAction,
+    StartOsmPullAction,
+    GetOsmPullAction,
   ],
   providers: [
     AirportsRepository,
@@ -220,6 +229,11 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     PullAirportOsmDataHandler,
     PushAirportOsmDataHandler,
     ImportAirportOsmDataHandler,
+    StartAirportOsmPullHandler,
+    RunAirportOsmPullHandler,
+    GetAirportOsmPullHandler,
+    OsmPullJobsRepository,
+    OsmPullListener,
   ],
 })
 export class AirportsModule {}
