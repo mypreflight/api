@@ -23,7 +23,21 @@ Feature: Get the postcards I have collected
             "height": 1536,
             "status": "ready",
             "awardedAt": "2026-01-01T14:31:00.000Z",
-            "seenAt": null
+            "seenAt": null,
+            "visits": 7,
+            "firstLanding": {
+              "landedAt": "2026-01-01T14:31:00.000Z",
+              "airport": {
+                "id": "e764251b-bb25-4e8b-8cc7-11b0397b4554",
+                "icaoCode": "KPHL",
+                "name": "Philadelphia Intl",
+                "timezone": "America/New_York"
+              },
+              "flight": {
+                "id": "23da8bc9-a21b-4678-b2e9-1151d3bd15ab",
+                "flightNumber": "AA4905"
+              }
+            }
           },
           {
             "id": "ede93ece-e158-44d9-9f5b-4bd295b605ec",
@@ -40,7 +54,21 @@ Feature: Get the postcards I have collected
             "height": 1536,
             "status": "ready",
             "awardedAt": "2026-01-02T02:45:00.000Z",
-            "seenAt": null
+            "seenAt": null,
+            "visits": 1,
+            "firstLanding": {
+              "landedAt": "2026-01-02T02:45:00.000Z",
+              "airport": {
+                "id": "3c721cc6-c653-4fad-be43-dc9d6a149383",
+                "icaoCode": "KJFK",
+                "name": "New York JFK",
+                "timezone": "America/New_York"
+              },
+              "flight": {
+                "id": "48760636-9520-4863-b32f-f3618556feb7",
+                "flightNumber": "LH40"
+              }
+            }
           },
           {
             "id": "057741fa-357e-462e-a5c6-0d4e6091c685",
@@ -57,7 +85,21 @@ Feature: Get the postcards I have collected
             "height": 1536,
             "status": "ready",
             "awardedAt": "2026-01-03T11:45:00.000Z",
-            "seenAt": null
+            "seenAt": null,
+            "visits": 1,
+            "firstLanding": {
+              "landedAt": "2026-01-03T11:45:00.000Z",
+              "airport": {
+                "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+                "icaoCode": "EDDF",
+                "name": "Frankfurt Rhein/Main",
+                "timezone": "Europe/Berlin"
+              },
+              "flight": {
+                "id": "d4a25ef2-39cf-484c-af00-a548999e8699",
+                "flightNumber": "LH43"
+              }
+            }
           }
         ],
         "total": 13
