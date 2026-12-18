@@ -33,10 +33,10 @@ export class UserCityVisitRepository {
     return this.prisma.userCityVisit.count({ where: { userId, cityId } });
   }
 
-  async summarizeLandingsByCity(userId: string): Promise<CityLandings[]> {
+  async listLandingsByCity(userId: string): Promise<CityLandings[]> {
     const visits = await this.prisma.userCityVisit.findMany({
       where: { userId },
-      orderBy: [{ visitedAt: 'asc' }, { id: 'asc' }],
+      orderBy: [{ visitedAt: 'asc' }, { flightId: 'asc' }],
       select: {
         cityId: true,
         visitedAt: true,
@@ -50,22 +50,19 @@ export class UserCityVisitRepository {
     const landings = new Map<string, CityLandings>();
 
     for (const visit of visits) {
+      const landing = {
+        landedAt: visit.visitedAt,
+        airport: visit.airport,
+        flight: visit.flight,
+      };
       const known = landings.get(visit.cityId);
 
       if (known) {
-        known.visits += 1;
+        known.landings.push(landing);
         continue;
       }
 
-      landings.set(visit.cityId, {
-        cityId: visit.cityId,
-        visits: 1,
-        firstLanding: {
-          landedAt: visit.visitedAt,
-          airport: visit.airport,
-          flight: visit.flight,
-        },
-      });
+      landings.set(visit.cityId, { cityId: visit.cityId, landings: [landing] });
     }
 
     return [...landings.values()];

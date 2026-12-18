@@ -2941,7 +2941,113 @@ Feature: Report on-block
                 "id": "23da8bc9-a21b-4678-b2e9-1151d3bd15ab",
                 "flightNumber": "AA4905"
               }
-            }
+            },
+            "landings": [
+              {
+                "landedAt": "2026-01-01T14:31:00.000Z",
+                "airport": {
+                  "id": "e764251b-bb25-4e8b-8cc7-11b0397b4554",
+                  "icaoCode": "KPHL",
+                  "name": "Philadelphia Intl",
+                  "timezone": "America/New_York"
+                },
+                "flight": {
+                  "id": "23da8bc9-a21b-4678-b2e9-1151d3bd15ab",
+                  "flightNumber": "AA4905"
+                }
+              },
+              {
+                "landedAt": "2026-01-01T14:41:00.000Z",
+                "airport": {
+                  "id": "e764251b-bb25-4e8b-8cc7-11b0397b4554",
+                  "icaoCode": "KPHL",
+                  "name": "Philadelphia Intl",
+                  "timezone": "America/New_York"
+                },
+                "flight": {
+                  "id": "17d2f703-957d-4ad1-a620-3c187a70c26a",
+                  "flightNumber": "AA4914"
+                }
+              },
+              {
+                "landedAt": "2026-01-01T14:41:00.000Z",
+                "airport": {
+                  "id": "e764251b-bb25-4e8b-8cc7-11b0397b4554",
+                  "icaoCode": "KPHL",
+                  "name": "Philadelphia Intl",
+                  "timezone": "America/New_York"
+                },
+                "flight": {
+                  "id": "38644393-deee-434d-bfd1-7242abdbc4e1",
+                  "flightNumber": "AA4916"
+                }
+              },
+              {
+                "landedAt": "2026-01-01T14:41:00.000Z",
+                "airport": {
+                  "id": "e764251b-bb25-4e8b-8cc7-11b0397b4554",
+                  "icaoCode": "KPHL",
+                  "name": "Philadelphia Intl",
+                  "timezone": "America/New_York"
+                },
+                "flight": {
+                  "id": "5aada8ba-60c1-4e93-bcee-b59a7c555fdd",
+                  "flightNumber": "AA4915"
+                }
+              },
+              {
+                "landedAt": "2026-01-01T14:41:00.000Z",
+                "airport": {
+                  "id": "e764251b-bb25-4e8b-8cc7-11b0397b4554",
+                  "icaoCode": "KPHL",
+                  "name": "Philadelphia Intl",
+                  "timezone": "America/New_York"
+                },
+                "flight": {
+                  "id": "5f2c6e3d-9b4a-4d18-8e72-1a3c9f5b8d04",
+                  "flightNumber": "AA4918"
+                }
+              },
+              {
+                "landedAt": "2026-01-01T14:41:00.000Z",
+                "airport": {
+                  "id": "e764251b-bb25-4e8b-8cc7-11b0397b4554",
+                  "icaoCode": "KPHL",
+                  "name": "Philadelphia Intl",
+                  "timezone": "America/New_York"
+                },
+                "flight": {
+                  "id": "7d8a3c91-5e62-4b41-9c08-2f6b1d7e3a45",
+                  "flightNumber": "AA4919"
+                }
+              },
+              {
+                "landedAt": "2026-01-01T14:41:00.000Z",
+                "airport": {
+                  "id": "e764251b-bb25-4e8b-8cc7-11b0397b4554",
+                  "icaoCode": "KPHL",
+                  "name": "Philadelphia Intl",
+                  "timezone": "America/New_York"
+                },
+                "flight": {
+                  "id": "d085c107-308d-48e6-9c93-beca6552a8a3",
+                  "flightNumber": "AA4917"
+                }
+              },
+              {
+                "landedAt": "@date('within 1 minute from now')",
+                "airport": {
+                  "id": "e764251b-bb25-4e8b-8cc7-11b0397b4554",
+                  "icaoCode": "KPHL",
+                  "name": "Philadelphia Intl",
+                  "timezone": "America/New_York"
+                },
+                "flight": {
+                  "id": "04be266c-df78-4bec-9f50-281cc02ce7f2",
+                  "flightNumber": "AA4913"
+                }
+              }
+            ]
           },
           {
             "id": "ede93ece-e158-44d9-9f5b-4bd295b605ec",
@@ -2972,7 +3078,22 @@ Feature: Report on-block
                 "id": "48760636-9520-4863-b32f-f3618556feb7",
                 "flightNumber": "LH40"
               }
-            }
+            },
+            "landings": [
+              {
+                "landedAt": "2026-01-02T02:45:00.000Z",
+                "airport": {
+                  "id": "3c721cc6-c653-4fad-be43-dc9d6a149383",
+                  "icaoCode": "KJFK",
+                  "name": "New York JFK",
+                  "timezone": "America/New_York"
+                },
+                "flight": {
+                  "id": "48760636-9520-4863-b32f-f3618556feb7",
+                  "flightNumber": "LH40"
+                }
+              }
+            ]
           },
           {
             "id": "057741fa-357e-462e-a5c6-0d4e6091c685",
@@ -3003,7 +3124,22 @@ Feature: Report on-block
                 "id": "d4a25ef2-39cf-484c-af00-a548999e8699",
                 "flightNumber": "LH43"
               }
-            }
+            },
+            "landings": [
+              {
+                "landedAt": "2026-01-03T11:45:00.000Z",
+                "airport": {
+                  "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+                  "icaoCode": "EDDF",
+                  "name": "Frankfurt Rhein/Main",
+                  "timezone": "Europe/Berlin"
+                },
+                "flight": {
+                  "id": "d4a25ef2-39cf-484c-af00-a548999e8699",
+                  "flightNumber": "LH43"
+                }
+              }
+            ]
           }
         ],
         "total": 13

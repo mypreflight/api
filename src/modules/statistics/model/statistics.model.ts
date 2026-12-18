@@ -22,8 +22,7 @@ export type CityLanding = {
 
 export type CityLandings = {
   cityId: string;
-  visits: number;
-  firstLanding: CityLanding;
+  landings: CityLanding[];
 };
 
 export type FirstCountryVisit = {

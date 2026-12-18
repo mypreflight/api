@@ -2,6 +2,8 @@ import { ApiProperty } from '@nestjs/swagger';
 import { CityRef } from '../../../airports/model/city.model';
 import { CountryRef } from '../../../countries/model/country.model';
 
+export const POSTCARD_LANDINGS_SHOWN = 8;
+
 export enum PostcardStatus {
   Pending = 'pending',
   Ready = 'ready',
@@ -107,6 +109,12 @@ export class MyPostcard {
     nullable: true,
   })
   firstLanding!: PostcardLanding | null;
+
+  @ApiProperty({
+    description: `The landings in the city as captain, oldest first: every one up to ${POSTCARD_LANDINGS_SHOWN}, beyond that the first and the ${POSTCARD_LANDINGS_SHOWN - 1} latest. Empty when no landing there is on record`,
+    type: [PostcardLanding],
+  })
+  landings!: PostcardLanding[];
 }
 
 export class GetMyPostcardsResponse {
