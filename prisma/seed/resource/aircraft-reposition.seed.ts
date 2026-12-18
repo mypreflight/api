@@ -287,6 +287,19 @@ export async function loadAircraftReposition(
       },
     }, // DLH40 Closed
     {
+      aircraftId: 'b84e4c67-7565-4846-84c4-ab8215308fbd',
+      flightId: 'e9f9f5db-955b-445f-a72a-96d010d28d7f',
+      deadhead: dh(KJFK, EDDF, 3342),
+      performing: {
+        from: EDDF,
+        to: KJFK,
+        distance: 3342,
+        finished: true,
+        createdAt: new Date('2026-01-03 08:45'),
+        updatedAt: new Date('2026-01-03 18:44'),
+      },
+    }, // DLH404 Closed
+    {
       aircraftId: 'a9b9205d-53b1-4eec-bb24-548a12159997',
       flightId: 'd4a25ef2-39cf-484c-af00-a548999e8699',
       deadhead: dh(EDDF, KJFK, 3342),

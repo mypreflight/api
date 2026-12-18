@@ -7,6 +7,7 @@ const ALICE = '721ab705-8608-4386-86b4-2f391a3655a7';
 const ALAN = '725f5df2-0c78-4fe8-89a2-52566c89cf7f';
 const RICK = 'fcf6f4bc-290d-43a9-843c-409cd47e143d';
 const MICHAEL = '629be07f-5e65-429a-9d69-d34b99185f50';
+const VERA = '3b56438e-b8c9-4c82-b23e-5897aab2b662';
 
 const EDDF = 'f35c094a-bec5-4803-be32-bd80a14b441a';
 const KJFK = '3c721cc6-c653-4fad-be43-dc9d6a149383';
@@ -18,6 +19,8 @@ const DLH81 = '11087d20-ead0-4b7e-97ee-f1ef0ea29e4f';
 const AAL4908 = 'b3899775-278e-4496-add1-21385a13d93e';
 const AAL4905 = '23da8bc9-a21b-4678-b2e9-1151d3bd15ab';
 const AAL4917 = 'd085c107-308d-48e6-9c93-beca6552a8a3';
+const DLH404 = 'e9f9f5db-955b-445f-a72a-96d010d28d7f';
+const DLH405 = '57fccfed-61df-4ebf-8594-9ee62935f090';
 
 const CREATED_AT = new Date('2026-01-01T00:00:00.000Z');
 const CANCELED_AT = new Date('2026-01-03T09:00:00.000Z');
@@ -369,6 +372,37 @@ export async function loadRotations(
           offBlockTime: new Date('2026-02-04T12:00:00.000Z'),
           onBlockTime: new Date('2026-02-04T20:00:00.000Z'),
           flightId: null,
+        },
+      ],
+    },
+    {
+      // Vera is between its two legs: DLH404 closed at KJFK, DLH405 ready next
+      id: '8876b5c3-9604-4e2f-b72d-acf334fc304b',
+      name: 'FRA-JFK-FRA 2026-01-03',
+      operatorId: LUFTHANSA,
+      pilotId: VERA,
+      createdById: ALICE,
+      status: 'in_progress',
+      createdAt: new Date('2026-01-02T00:00:00.000Z'),
+      updatedAt: null,
+      legs: [
+        {
+          id: '28bbdc81-f3fe-4f9d-89fd-3cd8a1ba44b7',
+          flightNumber: 'LH404',
+          departureId: EDDF,
+          arrivalId: KJFK,
+          offBlockTime: new Date('2026-01-03T10:00:00.000Z'),
+          onBlockTime: new Date('2026-01-03T18:35:00.000Z'),
+          flightId: DLH404,
+        },
+        {
+          id: '32928e0c-ad73-47cf-9bc7-1823640b3238',
+          flightNumber: 'LH405',
+          departureId: KJFK,
+          arrivalId: EDDF,
+          offBlockTime: new Date('2026-01-04T17:40:00.000Z'),
+          onBlockTime: new Date('2026-01-05T01:55:00.000Z'),
+          flightId: DLH405,
         },
       ],
     },

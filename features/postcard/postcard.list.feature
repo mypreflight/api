@@ -132,7 +132,7 @@ Feature: Get every postcard and its art
             "status": "ready",
             "statusChangedAt": null,
             "failureReason": null,
-            "heldBy": 1
+            "heldBy": 2
           },
           {
             "id": "3b2409d5-3f5a-47e3-b25a-7b7e648094c3",

@@ -324,6 +324,8 @@ const DLH102 = '1e9f4176-188f-41a5-a9d1-25a96579f46d';
 const DLH103 = 'd5e8f1a2-3b4c-4d5e-9f6a-7b8c9d0e1f2a';
 const DLH500 = 'eaa29705-1c4b-47a8-b93f-5789df4cd3ef';
 const DLH880 = 'b88f1c0d-3a55-4ce0-9f7b-1c2d3e4f5a6b';
+const DLH404 = 'e9f9f5db-955b-445f-a72a-96d010d28d7f';
+const DLH405 = '57fccfed-61df-4ebf-8594-9ee62935f090';
 
 const threeCabinAmericanCrew = [
   jamesCarter,
@@ -350,6 +352,12 @@ const augmentedLufthansaCrew = [
   felixWagner,
   claudiaRichter,
   ...lufthansaCabin.slice(0, 11),
+];
+
+const veraRotationCrew = [
+  matthiasBecker,
+  claudiaRichter,
+  ...lufthansaCabin.slice(4, 14),
 ];
 
 const rosters: { flightId: string; members: SeededCrew[] }[] = [
@@ -418,6 +426,8 @@ const rosters: { flightId: string; members: SeededCrew[] }[] = [
     flightId: DLH500,
     members: [felixWagner, thomasKlein, ...lufthansaCabin.slice(15, 17)],
   },
+  { flightId: DLH404, members: veraRotationCrew },
+  { flightId: DLH405, members: veraRotationCrew },
 ];
 
 export async function loadCrew(tx: Prisma.TransactionClient): Promise<void> {

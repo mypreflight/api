@@ -94,7 +94,7 @@ Feature: Cancel a flight
       """
     When I send a "GET" request to "/api/v1/flight?phase=upcoming"
     Then the response status should be 200
-    And the response header "X-Total-Count" should be "27"
+    And the response header "X-Total-Count" should be "28"
     When I send a "GET" request to "/api/v1/rotation/d182d0f0-5b7d-4092-b6d9-0c3c11775a85"
     Then the response status should be 200
     And the response body should contain:

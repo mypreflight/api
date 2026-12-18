@@ -85,6 +85,17 @@ Feature: List users
           "lastAirportUpdatedAt": null
         },
         {
+          "id": "3b56438e-b8c9-4c82-b23e-5897aab2b662",
+          "name": "Vera Doe",
+          "email": "vera.doe@example.com",
+          "role": "CabinCrew",
+          "pilotLicenseId": "UK-40418",
+          "currentFlightId": null,
+          "homeAirportId": "f35c094a-bec5-4803-be32-bd80a14b441a",
+          "lastAirportId": "3c721cc6-c653-4fad-be43-dc9d6a149383",
+          "lastAirportUpdatedAt": "2026-01-03T18:44:00.000Z"
+        },
+        {
           "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
           "name": "Rick Doe",
           "email": "cabin-crew@example.com",

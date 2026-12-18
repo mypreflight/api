@@ -6135,6 +6135,416 @@ async function loadDLH500(tx: Prisma.TransactionClient): Promise<void> {
   });
 }
 
+/**
+ * DLH404 | e9f9f5db-955b-445f-a72a-96d010d28d7f
+ * Frankfurt (EDDF) -> New York JFK (KJFK)
+ * status: Closed — Vera Doe's first leg of her FRA-JFK-FRA rotation, parked at
+ * stand B20B, so she is on the ground between flights with DLH405 ready next
+ */
+async function loadDLH404(tx: Prisma.TransactionClient): Promise<void> {
+  const data = {
+    id: 'e9f9f5db-955b-445f-a72a-96d010d28d7f',
+    departureParkingPositionId: 'ad5a6ebd-dad8-4400-8bb4-b7cee3b00fa9',
+    departureRunwayId: '32121288-2550-4b81-a558-9a7193ef6c97',
+    arrivalParkingPositionId: 'e74b3184-4bdd-4055-b8ce-62d7d95df0fb', // KJFK T1 "B20B"
+    arrivalRunwayId: null,
+    flightNumber: 'LH404',
+    callsign: 'DLH404',
+    atcCallsign: 'DLH4MA',
+    isEtops: true,
+    captainId: '3b56438e-b8c9-4c82-b23e-5897aab2b662', // Vera Doe
+    status: FlightStatus.Closed,
+    aircraftId: 'b84e4c67-7565-4846-84c4-ab8215308fbd', // D-AIMD A339
+    operatorId: '40b1b34e-aea1-4cec-acbe-f2bf97c06d7d', // Lufthansa,
+    ...toTimesheetData({
+      scheduled: {
+        offBlockTime: new Date('2026-01-03 10:00'),
+        takeoffTime: new Date('2026-01-03 10:20'),
+        arrivalTime: new Date('2026-01-03 18:20'),
+        onBlockTime: new Date('2026-01-03 18:35'),
+      },
+      estimated: {
+        offBlockTime: new Date('2026-01-03 10:05'),
+        takeoffTime: new Date('2026-01-03 10:24'),
+        arrivalTime: new Date('2026-01-03 18:31'),
+        onBlockTime: new Date('2026-01-03 18:44'),
+      },
+      actual: {
+        offBlockTime: new Date('2026-01-03 10:05'),
+        takeoffTime: new Date('2026-01-03 10:24'),
+        arrivalTime: new Date('2026-01-03 18:31'),
+        onBlockTime: new Date('2026-01-03 18:44'),
+      },
+    }),
+    loadsheets: seedLoadsheets({
+      preliminary: {
+        flightCrew: {
+          pilots: 2,
+          reliefPilots: 0,
+          cabinCrew: 10,
+        },
+        passengers: 281,
+        payload: 34.865,
+        cargo: 7.1,
+        zeroFuelWeight: 162.165,
+        blockFuel: 51.655,
+        fuel: {
+          block: 51.655,
+          taxi: 0.8,
+          trip: 42.77,
+          alternate: 3.546,
+          reserve: 2.4,
+          contingencyType: '5%',
+          contingencyAmount: 2.139,
+          mel: 0,
+          atc: 0,
+          wxx: 0,
+          extra: 0,
+          tankering: 0,
+        },
+      },
+      final: 'accepted',
+      finalisedAt: new Date('2026-01-03 09:55'),
+    }),
+    createdAt: new Date('2026-01-02 11:00'),
+    greatCircleDistance: 3350,
+    totalFuelBurned: 156000,
+    route: null,
+  };
+
+  const departureAirport = await tx.airport.findFirstOrThrow({
+    where: { id: 'f35c094a-bec5-4803-be32-bd80a14b441a' }, // Frankfurt
+  });
+
+  const arrivalAirport = await tx.airport.findFirstOrThrow({
+    where: { id: '3c721cc6-c653-4fad-be43-dc9d6a149383' }, // New York JFK
+  });
+
+  const alternateAirport = await tx.airport.findFirstOrThrow({
+    where: { id: 'e764251b-bb25-4e8b-8cc7-11b0397b4554' }, // Philadelphia
+  });
+
+  const etopsAlternateAirport = await tx.airport.findFirstOrThrow({
+    where: { id: '523b2d2f-9b60-405a-bd5a-90eed1b58e9a' }, // Reykjavik
+  });
+
+  const etops2AlternateAirport = await tx.airport.findFirstOrThrow({
+    where: { id: '6cf1fcd8-d072-46b5-8132-bd885b43dd97' }, // St. John's
+  });
+
+  const flight = await tx.flight.create({ data });
+
+  await tx.airportsOnFlights.create({
+    data: {
+      airport: { connect: { id: departureAirport.id } },
+      flight: { connect: { id: flight.id } },
+      airportType: AirportType.Departure,
+    },
+  });
+
+  await tx.airportsOnFlights.create({
+    data: {
+      airport: { connect: { id: arrivalAirport.id } },
+      flight: { connect: { id: flight.id } },
+      airportType: AirportType.Destination,
+    },
+  });
+
+  await tx.airportsOnFlights.create({
+    data: {
+      airport: { connect: { id: alternateAirport.id } },
+      flight: { connect: { id: flight.id } },
+      airportType: AirportType.DestinationAlternate,
+    },
+  });
+
+  await tx.airportsOnFlights.create({
+    data: {
+      airport: { connect: { id: etopsAlternateAirport.id } },
+      flight: { connect: { id: flight.id } },
+      airportType: AirportType.EtopsEntry,
+    },
+  });
+
+  await tx.airportsOnFlights.create({
+    data: {
+      airport: { connect: { id: etops2AlternateAirport.id } },
+      flight: { connect: { id: flight.id } },
+      airportType: AirportType.EtopsExit,
+    },
+  });
+
+  const alice = '721ab705-8608-4386-86b4-2f391a3655a7';
+  const vera = '3b56438e-b8c9-4c82-b23e-5897aab2b662';
+
+  await tx.flightEvent.createMany({
+    data: [
+      {
+        id: 'af2ff13a-76a0-4a0a-964b-e46aef58acc9',
+        actorId: alice,
+        flightId: flight.id,
+        type: FlightEventType.FlightWasCreated,
+        scope: FlightEventScope.operations,
+        createdAt: new Date('2026-01-02 11:00'),
+      },
+      {
+        id: 'a9c3a89c-7ae9-43cb-94cd-5b57fd5f703e',
+        actorId: alice,
+        flightId: flight.id,
+        type: FlightEventType.PreliminaryLoadsheetWasUpdated,
+        scope: FlightEventScope.operations,
+        createdAt: new Date('2026-01-02 11:05'),
+      },
+      {
+        id: 'ad3efc6e-94e8-434b-9439-7bebeaf0b6f8',
+        actorId: alice,
+        flightId: flight.id,
+        type: FlightEventType.FlightWasReleased,
+        scope: FlightEventScope.operations,
+        createdAt: new Date('2026-01-02 11:10'),
+      },
+      {
+        id: 'bde47097-3587-419f-9f75-7d1d435f4079',
+        actorId: vera,
+        flightId: flight.id,
+        type: FlightEventType.PilotCheckedIn,
+        scope: FlightEventScope.user,
+        createdAt: new Date('2026-01-03 08:45'),
+      },
+      {
+        id: 'bbcd97c9-3509-49e0-8413-3478bc6e3bc2',
+        actorId: vera,
+        flightId: flight.id,
+        type: FlightEventType.BoardingWasStarted,
+        scope: FlightEventScope.user,
+        createdAt: new Date('2026-01-03 09:20'),
+      },
+      {
+        id: '2df05046-2602-428d-97c8-8c5eb0ebcc7c',
+        actorId: vera,
+        flightId: flight.id,
+        type: FlightEventType.BoardingWasFinished,
+        scope: FlightEventScope.user,
+        createdAt: new Date('2026-01-03 09:55'),
+      },
+      {
+        id: '547e0dac-23fa-4f87-a4e2-b838eb5d6e7c',
+        actorId: vera,
+        flightId: flight.id,
+        type: FlightEventType.OffBlockWasReported,
+        scope: FlightEventScope.user,
+        createdAt: new Date('2026-01-03 10:05'),
+      },
+      {
+        id: 'c5b53389-acc6-45c1-8dd8-08fa634c29c6',
+        actorId: vera,
+        flightId: flight.id,
+        type: FlightEventType.TakeoffWasReported,
+        scope: FlightEventScope.user,
+        createdAt: new Date('2026-01-03 10:24'),
+      },
+      {
+        id: '154aadb2-965c-4c21-aef0-12bc5ba38222',
+        actorId: vera,
+        flightId: flight.id,
+        type: FlightEventType.ArrivalWasReported,
+        scope: FlightEventScope.user,
+        createdAt: new Date('2026-01-03 18:31'),
+      },
+      {
+        id: '1e7b9734-6c89-4609-ae25-15390743d8c1',
+        actorId: vera,
+        flightId: flight.id,
+        type: FlightEventType.OnBlockWasReported,
+        scope: FlightEventScope.user,
+        createdAt: new Date('2026-01-03 18:44'),
+      },
+      {
+        id: '3c87efea-f2a5-4865-91b1-87b601151652',
+        actorId: vera,
+        flightId: flight.id,
+        type: FlightEventType.OffboardingWasStarted,
+        scope: FlightEventScope.user,
+        createdAt: new Date('2026-01-03 18:47'),
+      },
+      {
+        id: '497390d2-254b-48cd-85e2-5adade6a7d7c',
+        actorId: vera,
+        flightId: flight.id,
+        type: FlightEventType.OffboardingWasFinished,
+        scope: FlightEventScope.user,
+        createdAt: new Date('2026-01-03 19:10'),
+      },
+      {
+        id: '7d72f271-0280-4f56-90b4-e57cde9382cc',
+        actorId: vera,
+        flightId: flight.id,
+        type: FlightEventType.FlightWasClosed,
+        scope: FlightEventScope.user,
+        createdAt: new Date('2026-01-03 19:20'),
+      },
+    ],
+  });
+}
+
+/**
+ * DLH405 | 57fccfed-61df-4ebf-8594-9ee62935f090
+ * New York JFK (KJFK) -> Frankfurt (EDDF)
+ * status: Ready — the next leg of Vera Doe's FRA-JFK-FRA rotation, from the
+ * stand DLH404 parked at
+ */
+async function loadDLH405(tx: Prisma.TransactionClient): Promise<void> {
+  const data = {
+    id: '57fccfed-61df-4ebf-8594-9ee62935f090',
+    departureParkingPositionId: 'e74b3184-4bdd-4055-b8ce-62d7d95df0fb', // KJFK T1 "B20B"
+    departureRunwayId: '6bbf43a4-9242-4f04-b195-6a7bcd1f14c4',
+    arrivalParkingPositionId: null,
+    arrivalRunwayId: null,
+    flightNumber: 'LH405',
+    callsign: 'DLH405',
+    atcCallsign: 'DLH4MB',
+    isEtops: true,
+    captainId: null,
+    status: FlightStatus.Ready,
+    aircraftId: 'b84e4c67-7565-4846-84c4-ab8215308fbd', // D-AIMD A339
+    operatorId: '40b1b34e-aea1-4cec-acbe-f2bf97c06d7d', // Lufthansa,
+    ...toTimesheetData({
+      scheduled: {
+        offBlockTime: new Date('2026-01-04 17:40'),
+        takeoffTime: new Date('2026-01-04 18:00'),
+        arrivalTime: new Date('2026-01-05 01:40'),
+        onBlockTime: new Date('2026-01-05 01:55'),
+      },
+    }),
+    loadsheets: seedLoadsheets({
+      preliminary: {
+        flightCrew: {
+          pilots: 2,
+          reliefPilots: 0,
+          cabinCrew: 10,
+        },
+        passengers: 302,
+        payload: 37.42,
+        cargo: 7.3,
+        zeroFuelWeight: 164.72,
+        blockFuel: 47.9,
+        fuel: {
+          block: 47.9,
+          taxi: 0.8,
+          trip: 39.8,
+          alternate: 2.9,
+          reserve: 2.4,
+          contingencyType: '5%',
+          contingencyAmount: 2,
+          mel: 0,
+          atc: 0,
+          wxx: 0,
+          extra: 0,
+          tankering: 0,
+        },
+      },
+      final: null,
+    }),
+    createdAt: new Date('2026-01-02 11:20'),
+    greatCircleDistance: 3350,
+    totalFuelBurned: 156000,
+    route: null,
+  };
+
+  const departureAirport = await tx.airport.findFirstOrThrow({
+    where: { id: '3c721cc6-c653-4fad-be43-dc9d6a149383' }, // New York JFK
+  });
+
+  const arrivalAirport = await tx.airport.findFirstOrThrow({
+    where: { id: 'f35c094a-bec5-4803-be32-bd80a14b441a' }, // Frankfurt
+  });
+
+  const alternateAirport = await tx.airport.findFirstOrThrow({
+    where: { id: '5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf' }, // Bremen
+  });
+
+  const etopsAlternateAirport = await tx.airport.findFirstOrThrow({
+    where: { id: '523b2d2f-9b60-405a-bd5a-90eed1b58e9a' }, // Reykjavik
+  });
+
+  const etops2AlternateAirport = await tx.airport.findFirstOrThrow({
+    where: { id: '6cf1fcd8-d072-46b5-8132-bd885b43dd97' }, // St. John's
+  });
+
+  const flight = await tx.flight.create({ data });
+
+  await tx.airportsOnFlights.create({
+    data: {
+      airport: { connect: { id: departureAirport.id } },
+      flight: { connect: { id: flight.id } },
+      airportType: AirportType.Departure,
+    },
+  });
+
+  await tx.airportsOnFlights.create({
+    data: {
+      airport: { connect: { id: arrivalAirport.id } },
+      flight: { connect: { id: flight.id } },
+      airportType: AirportType.Destination,
+    },
+  });
+
+  await tx.airportsOnFlights.create({
+    data: {
+      airport: { connect: { id: alternateAirport.id } },
+      flight: { connect: { id: flight.id } },
+      airportType: AirportType.DestinationAlternate,
+    },
+  });
+
+  await tx.airportsOnFlights.create({
+    data: {
+      airport: { connect: { id: etopsAlternateAirport.id } },
+      flight: { connect: { id: flight.id } },
+      airportType: AirportType.EtopsEntry,
+    },
+  });
+
+  await tx.airportsOnFlights.create({
+    data: {
+      airport: { connect: { id: etops2AlternateAirport.id } },
+      flight: { connect: { id: flight.id } },
+      airportType: AirportType.EtopsExit,
+    },
+  });
+
+  const alice = '721ab705-8608-4386-86b4-2f391a3655a7';
+
+  await tx.flightEvent.createMany({
+    data: [
+      {
+        id: '45c7e24c-348a-4fc9-aac3-b982b2a0829b',
+        actorId: alice,
+        flightId: flight.id,
+        type: FlightEventType.FlightWasCreated,
+        scope: FlightEventScope.operations,
+        createdAt: new Date('2026-01-02 11:20'),
+      },
+      {
+        id: '0d782b42-ef9e-4a06-beb8-a8e36b2e790c',
+        actorId: alice,
+        flightId: flight.id,
+        type: FlightEventType.PreliminaryLoadsheetWasUpdated,
+        scope: FlightEventScope.operations,
+        createdAt: new Date('2026-01-02 11:25'),
+      },
+      {
+        id: 'aba5ee8f-d632-4ebc-990c-792aca051222',
+        actorId: alice,
+        flightId: flight.id,
+        type: FlightEventType.FlightWasReleased,
+        scope: FlightEventScope.operations,
+        createdAt: new Date('2026-01-02 11:30'),
+      },
+    ],
+  });
+}
+
 async function loadRecentCarrierFlights(
   tx: Prisma.TransactionClient,
 ): Promise<void> {
@@ -6312,6 +6722,8 @@ export async function loadFlights(tx: Prisma.TransactionClient): Promise<void> {
   await loadDLH82(tx);
   await loadDLH83(tx);
   await loadDLH880(tx);
+  await loadDLH404(tx);
+  await loadDLH405(tx);
   await loadRecentCarrierFlights(tx);
   await backfillFlightCreators(tx);
 }
