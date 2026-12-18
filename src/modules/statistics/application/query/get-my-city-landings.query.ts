@@ -13,6 +13,6 @@ export class GetMyCityLandingsHandler implements IQueryHandler<GetMyCityLandings
   constructor(private readonly repository: UserCityVisitRepository) {}
 
   execute(query: GetMyCityLandingsQuery): Promise<CityLandings[]> {
-    return this.repository.summarizeLandingsByCity(query.userId);
+    return this.repository.listLandingsByCity(query.userId);
   }
 }

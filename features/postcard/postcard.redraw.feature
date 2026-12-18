@@ -41,7 +41,22 @@ Feature: Replace a postcard's art
             "id": "d4a25ef2-39cf-484c-af00-a548999e8699",
             "flightNumber": "LH43"
           }
-        }
+        },
+        "landings": [
+          {
+            "landedAt": "2026-01-03T11:45:00.000Z",
+            "airport": {
+              "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+              "icaoCode": "EDDF",
+              "name": "Frankfurt Rhein/Main",
+              "timezone": "Europe/Berlin"
+            },
+            "flight": {
+              "id": "d4a25ef2-39cf-484c-af00-a548999e8699",
+              "flightNumber": "LH43"
+            }
+          }
+        ]
       }
       """
     And I set database to initial state
