@@ -293,6 +293,7 @@ model Flight {
   serviceType                FlightServiceType @default(passenger)
   createdAt                  DateTime          @default(now())
   positionReports            Json              @default("[]")
+  pathOutline                Json?
   runwayAnalysis             String?
   ofpContent                 String?
   ofpDocumentUrl             String?
