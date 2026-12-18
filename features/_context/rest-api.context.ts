@@ -209,6 +209,32 @@ When(
   },
 );
 
+// Something the API does in the background, such as an OpenStreetMap pull,
+// finishes after the request that started it has been answered: ask again
+// until it has moved on.
+const POLL_TIMEOUT_MS = 10000;
+const POLL_INTERVAL_MS = 100;
+
+When(
+  'I send a {string} request to {string} until the response body property {string} is no longer {string}',
+  async (method: string, path: string, property: string, value: string) => {
+    const deadline = Date.now() + POLL_TIMEOUT_MS;
+
+    await sendApiRequest(method, path);
+
+    while (valueAt(property) === value) {
+      if (Date.now() > deadline) {
+        throw new Error(
+          `"${property}" was still "${value}" after ${POLL_TIMEOUT_MS}ms`,
+        );
+      }
+
+      await new Promise((resolve) => setTimeout(resolve, POLL_INTERVAL_MS));
+      await sendApiRequest(method, path);
+    }
+  },
+);
+
 When(
   'I send a {string} request to {string} with body:',
   async (method: string, path: string, body: string) => {
