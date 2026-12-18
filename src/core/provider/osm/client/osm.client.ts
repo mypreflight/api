@@ -16,7 +16,9 @@ import { DomainError } from '../../../errors/domain-error';
 import { getErrorMessage } from '../../../utils/error-message';
 import { fetchWithRetry } from '../../http/fetch-with-retry';
 
-const FETCH_OPTIONS = { timeoutMs: 60000, retries: 0 };
+// The function may spend most of a minute on a slow Overpass mirror, and
+// Cloudflare closes a proxied request at 100 seconds.
+const FETCH_OPTIONS = { timeoutMs: 90000, retries: 0 };
 
 const ICAO_ERRORS: Partial<
   Record<OsmErrorCode, new (icaoCode: string) => DomainError>
