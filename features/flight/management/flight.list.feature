@@ -4,25 +4,25 @@ Feature: Get flights list
     Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/flight"
     Then the response status should be 200
-    And the response header "X-Total-Count" should be "53"
+    And the response header "X-Total-Count" should be "55"
 
   Scenario: As operations I can get flight
     Given I am signed in as "operations"
     When I send a "GET" request to "/api/v1/flight"
     Then the response status should be 200
-    And the response header "X-Total-Count" should be "53"
+    And the response header "X-Total-Count" should be "55"
 
   Scenario: As a cabin crew I can get flight
     Given I am signed in as "cabin crew"
     When I send a "GET" request to "/api/v1/flight"
     Then the response status should be 200
-    And the response header "X-Total-Count" should be "53"
+    And the response header "X-Total-Count" should be "55"
 
   Scenario: As cabin crew I can get flight filtered by flight phase
     Given I am signed in as "cabin crew"
     When I send a "GET" request to "/api/v1/flight?phase=upcoming"
     Then the response status should be 200
-    And the response header "X-Total-Count" should be "26"
+    And the response header "X-Total-Count" should be "27"
 
   Scenario: As operations I can list flights with unresolved emergencies
     Given I am signed in as "operations"
@@ -50,7 +50,7 @@ Feature: Get flights list
     Given I am signed in as "cabin crew"
     When I send a "GET" request to "/api/v1/flight?limit=2&page=3"
     Then the response status should be 200
-    And the response header "X-Total-Count" should be "53"
+    And the response header "X-Total-Count" should be "55"
 
   Scenario: As cabin crew I cannot get flight filtered by incorrect pagination
     Given I am signed in as "cabin crew"
@@ -134,7 +134,7 @@ Feature: Get flights list
     Given I am signed in as "cabin crew"
     When I send a "GET" request to "/api/v1/flight?phase=upcoming&sort=scheduledOffBlockTime&order=asc&limit=5"
     Then the response status should be 200
-    And the response header "X-Total-Count" should be "26"
+    And the response header "X-Total-Count" should be "27"
     And the response body property "0.flightNumber" should contain:
       """json
       "LH450"
@@ -148,7 +148,7 @@ Feature: Get flights list
     Given I am signed in as "cabin crew"
     When I send a "GET" request to "/api/v1/flight?phase=upcoming&sort=scheduledOffBlockTime&order=asc&limit=2&page=2"
     Then the response status should be 200
-    And the response header "X-Total-Count" should be "26"
+    And the response header "X-Total-Count" should be "27"
     And the response body property "1.flightNumber" should contain:
       """json
       "LH41"
@@ -158,10 +158,10 @@ Feature: Get flights list
     Given I am signed in as "cabin crew"
     When I send a "GET" request to "/api/v1/flight?phase=closed&sort=actualOnBlockTime&order=desc&limit=1"
     Then the response status should be 200
-    And the response header "X-Total-Count" should be "3"
+    And the response header "X-Total-Count" should be "4"
     And the response body property "0.flightNumber" should contain:
       """json
-      "LH40"
+      "LH404"
       """
 
   Scenario: As cabin crew I cannot order flights by an unknown field or direction

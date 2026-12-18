@@ -81,7 +81,8 @@ This app uses docker-based virtualization to run. To set up the project, follow 
    | Rick Doe    | Cabin crew | cabin-crew@example.com  |                                                                            |
    | Alan Doe    | Cabin crew | alan.doe@example.com    |                                                                            |
    | Michael Doe | Cabin crew | michael.doe@example.com | Discord linked — receives briefing DMs                                     |
-   | Grace Doe   | Operations | grace.doe@example.com   | Google-only — no password; Discord linked, so it cannot be unlinked either |
+   | Grace Doe   | Cabin crew | grace.doe@example.com   | Google-only — no password; Discord linked, so it cannot be unlinked either |
+   | Vera Doe    | Cabin crew | vera.doe@example.com    | Between flights — LH404 parked at JFK, LH405 ready next in her rotation    |
 
 ### Websockets
 

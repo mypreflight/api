@@ -100,7 +100,7 @@ Feature: List aircraft
             },
             "location": "@coordinates"
           },
-          "lastAirportUpdatedAt": "2026-01-02T02:45:00.000Z",
+          "lastAirportUpdatedAt": "2026-01-03T18:44:00.000Z",
           "holdVariant": null,
           "lastParkingPosition": {
             "id": "e74b3184-4bdd-4055-b8ce-62d7d95df0fb",

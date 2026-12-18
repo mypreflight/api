@@ -2,6 +2,7 @@ import { Prisma, UserTravelStatus, UserTravelType } from '../../client/client';
 
 const ALAN = '725f5df2-0c78-4fe8-89a2-52566c89cf7f';
 const RICK = 'fcf6f4bc-290d-43a9-843c-409cd47e143d';
+const VERA = '3b56438e-b8c9-4c82-b23e-5897aab2b662';
 
 const KJFK = '3c721cc6-c653-4fad-be43-dc9d6a149383';
 const EDDF = 'f35c094a-bec5-4803-be32-bd80a14b441a';
@@ -10,6 +11,7 @@ const KPHL = 'e764251b-bb25-4e8b-8cc7-11b0397b4554';
 
 const LH42 = '006f0754-1ed7-4ae1-9f91-fae2d446a6e7';
 const AAL4913 = '04be266c-df78-4bec-9f50-281cc02ce7f2';
+const DLH404 = 'e9f9f5db-955b-445f-a72a-96d010d28d7f';
 
 export async function loadUserTravel(
   tx: Prisma.TransactionClient,
@@ -77,6 +79,19 @@ export async function loadUserTravel(
         flightId: LH42,
         createdAt: new Date('2026-01-03 09:00'),
         updatedAt: null,
+      },
+      {
+        // Vera's latest leg, finished on-block at KJFK: she is between flights
+        id: '6ae228e4-4e4d-4f66-97a7-209606f489ce',
+        userId: VERA,
+        type: UserTravelType.performing_flight,
+        status: UserTravelStatus.finished,
+        departureAirportId: EDDF,
+        destinationAirportId: KJFK,
+        distance: 3342,
+        flightId: DLH404,
+        createdAt: new Date('2026-01-03 08:45'),
+        updatedAt: new Date('2026-01-03 18:44'),
       },
     ],
   });

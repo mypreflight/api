@@ -16,6 +16,7 @@ export const USER_IDS = {
   diana: '3e6903a8-f4ab-484a-98f6-c3b45d6c64bb',
   emma: 'c341231b-7aa0-47a1-ad23-636cbd959442',
   grace: '59bd52f0-6523-4a04-b1f7-96098db05fd0',
+  vera: '3b56438e-b8c9-4c82-b23e-5897aab2b662',
 } as const;
 
 export async function loadUsers(tx: Prisma.TransactionClient): Promise<void> {
@@ -358,6 +359,40 @@ export async function loadUsers(tx: Prisma.TransactionClient): Promise<void> {
     simbriefRefusePlansAboveSeatCapacity: false,
   };
 
+  // On the ground between flights: DLH404 closed at KJFK, DLH405 ready next
+  const vera: User = {
+    id: USER_IDS.vera,
+    name: 'Vera Doe',
+    email: 'vera.doe@example.com',
+    emailConfirmedAt: CONFIRMED_AT,
+    role: UserRole.CabinCrew,
+    // password: 'P@$$w0rd' — bcrypt with 12 rounds
+    password: '$2a$12$9MvL6NtPLtmU3GSfANn5IuRd64UJNTxWv3ZQE6Cs/AJQFW6zw3S/2',
+    googleId: null,
+    googleEmail: null,
+    discordId: null,
+    discordUsername: null,
+    discordGlobalName: null,
+    discordAvatar: null,
+    pilotLicenseId: 'UK-40418',
+    currentFlightId: null,
+    simbriefUserId: null,
+    homeAirportId: 'f35c094a-bec5-4803-be32-bd80a14b441a', // EDDF
+    lastAirportId: '3c721cc6-c653-4fad-be43-dc9d6a149383', // KJFK
+    lastAirportUpdatedAt: new Date('2026-01-03 18:44'),
+    defaultWeatherSource: WeatherSource.AviationWeatherGov,
+    defaultAtisSource: WeatherSource.SayIntentions,
+    discordBriefingsEnabled: true,
+    discordPreliminaryLoadsheetEnabled: true,
+    discordFinalLoadsheetEnabled: true,
+    discordDelayUpdatesEnabled: true,
+    discordRichPresenceEnabled: false,
+    gsxIntegrationEnabled: false,
+    gsxAutoBoardingEnabled: true,
+    gsxAutoDeboardingEnabled: true,
+    simbriefRefusePlansAboveSeatCapacity: false,
+  };
+
   for (const user of [
     john,
     alice,
@@ -369,6 +404,7 @@ export async function loadUsers(tx: Prisma.TransactionClient): Promise<void> {
     diana,
     emma,
     grace,
+    vera,
   ]) {
     await tx.user.create({ data: user });
   }

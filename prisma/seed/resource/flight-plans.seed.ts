@@ -60,6 +60,7 @@ const FRA_JFK_FLIGHTS = [
   '6d1a7c4b-95e2-4f38-b7a0-c3e8f1d24a56',
   '7e2b8d5c-a6f3-4049-98b1-d4f9a2e35b67',
   'd5e8f1a2-3b4c-4d5e-9f6a-7b8c9d0e1f2a',
+  'e9f9f5db-955b-445f-a72a-96d010d28d7f',
 ];
 
 const JFK_FRA_FLIGHTS = [
@@ -67,6 +68,7 @@ const JFK_FRA_FLIGHTS = [
   '006f0754-1ed7-4ae1-9f91-fae2d446a6e7',
   'd4a25ef2-39cf-484c-af00-a548999e8699',
   '1e9f4176-188f-41a5-a9d1-25a96579f46d',
+  '57fccfed-61df-4ebf-8594-9ee62935f090',
 ];
 
 const MANUAL_FLIGHTS = [

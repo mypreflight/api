@@ -90,7 +90,7 @@ export async function loadAircraft(
   const atCheckIn = new Date('2026-01-01 12:00');
   const aalOnBlock = new Date('2026-01-01 14:31');
   const onBlock = new Date('2026-01-01 14:41');
-  const dlh40OnBlock = new Date('2026-01-02 02:45');
+  const dlh404OnBlock = new Date('2026-01-03 18:44');
 
   const mk = (
     id: string,
@@ -311,10 +311,10 @@ export async function loadAircraft(
       DLH,
       EDDF,
       KJFK,
-      dlh40OnBlock,
+      dlh404OnBlock,
       AircraftState.idle,
-      'e74b3184-4bdd-4055-b8ce-62d7d95df0fb', // KJFK T1 gate "B22" parking position
-    ), // DLH40 Closed (EDDF->KJFK)
+      'e74b3184-4bdd-4055-b8ce-62d7d95df0fb', // KJFK T1 "B20B" parking position
+    ), // DLH40 Closed (EDDF->KJFK), then DLH404 Closed (EDDF->KJFK), DLH405 Ready
     mk(
       'becc1596-dfa0-452b-81ec-3f1f2fa0dce2',
       'A339',
