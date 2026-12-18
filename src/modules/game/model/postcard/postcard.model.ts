@@ -8,6 +8,46 @@ export enum PostcardStatus {
   Failed = 'failed',
 }
 
+export class PostcardLandingAirport {
+  @ApiProperty({ example: 'c3a8f1d2-5b6e-4f70-8a9b-0c1d2e3f4a5b' })
+  id!: string;
+
+  @ApiProperty({ example: 'EKCH' })
+  icaoCode!: string;
+
+  @ApiProperty({ example: 'Copenhagen Kastrup' })
+  name!: string;
+
+  @ApiProperty({
+    description: "The airport's IANA time zone, for the time of day there",
+    example: 'Europe/Copenhagen',
+  })
+  timezone!: string;
+}
+
+export class PostcardLandingFlight {
+  @ApiProperty({ example: '2d1c92f6-8ed1-4921-9a70-f71b1ed2e72d' })
+  id!: string;
+
+  @ApiProperty({ example: 'SK1415' })
+  flightNumber!: string;
+}
+
+export class PostcardLanding {
+  @ApiProperty({
+    description: 'When the flight came on block in the city',
+    type: String,
+    example: '2026-08-26T18:30:00.000Z',
+  })
+  landedAt!: Date;
+
+  @ApiProperty({ type: PostcardLandingAirport })
+  airport!: PostcardLandingAirport;
+
+  @ApiProperty({ type: PostcardLandingFlight })
+  flight!: PostcardLandingFlight;
+}
+
 export class MyPostcard {
   @ApiProperty({ example: '0f3d6a2e-9c14-4f0b-8a7d-2b5e1c8f4a63' })
   id!: string;
@@ -52,6 +92,21 @@ export class MyPostcard {
     example: '2026-08-26T18:31:00.000Z',
   })
   seenAt!: Date | null;
+
+  @ApiProperty({
+    description:
+      'How many times the pilot has landed in the city as captain, the first landing included',
+    example: 3,
+  })
+  visits!: number;
+
+  @ApiProperty({
+    description:
+      'The first landing in the city as captain, the one that earned the postcard. Null when no landing there is on record',
+    type: PostcardLanding,
+    nullable: true,
+  })
+  firstLanding!: PostcardLanding | null;
 }
 
 export class GetMyPostcardsResponse {
