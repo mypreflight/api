@@ -2,6 +2,30 @@ import { ApiProperty } from '@nestjs/swagger';
 import { CountryRef } from '../../countries/model/country.model';
 import { CityRef } from '../../airports/model/city.model';
 
+export type CityLandingAirport = {
+  id: string;
+  icaoCode: string;
+  name: string;
+  timezone: string;
+};
+
+export type CityLandingFlight = {
+  id: string;
+  flightNumber: string;
+};
+
+export type CityLanding = {
+  landedAt: Date;
+  airport: CityLandingAirport;
+  flight: CityLandingFlight;
+};
+
+export type CityLandings = {
+  cityId: string;
+  visits: number;
+  firstLanding: CityLanding;
+};
+
 export type FirstCountryVisit = {
   country: string;
   firstVisitAt: Date;
