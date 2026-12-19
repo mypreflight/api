@@ -13,6 +13,8 @@ import {
   FIXTURE_FLIGHT_ID,
   flightIn,
 } from '../../../model/aggregate/flight.fixture';
+import { AirportType } from '../../../../airports/model/airport.model';
+import { OutlinePoint } from '../../../model/path-outline.model';
 
 const PILOT: FlightActor = { id: 'pilot-1', scope: FlightEventScope.User };
 const DETECTOR: FlightActor = { id: null, scope: FlightEventScope.User };
@@ -163,6 +165,117 @@ describe('FlightsRepository', () => {
         repository.save(flightIn(FlightStatus.Created)),
       ).rejects.toThrow('was not loaded by this repository');
       expect(database.flight.updateMany).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('findMyFlightHistory', () => {
+    const OPERATOR = {
+      id: 'operator-1',
+      icaoCode: 'DLH',
+      iataCode: 'LH',
+      shortName: 'Lufthansa',
+      logoUrl: null,
+    };
+    const FRANKFURT = {
+      id: 'frankfurt',
+      icaoCode: 'EDDF',
+      iataCode: 'FRA',
+      name: 'Frankfurt am Main',
+      location: { latitude: 50.0333, longitude: 8.5706 },
+      city: { id: 'city-frankfurt', name: 'Frankfurt' },
+    };
+    const NEW_YORK = {
+      id: 'new-york',
+      icaoCode: 'KJFK',
+      iataCode: 'JFK',
+      name: 'John F. Kennedy International',
+      location: { latitude: 40.6413, longitude: -73.7781 },
+      city: { id: 'city-new-york', name: 'New York' },
+    };
+    const OFF_BLOCK = new Date('2026-10-12T09:05:00Z');
+    const ON_BLOCK = new Date('2026-10-12T17:40:00Z');
+
+    function historyRow(
+      id: string,
+      pathOutline: OutlinePoint[] | null,
+      airportTypes: AirportType[] = [
+        AirportType.Destination,
+        AirportType.Departure,
+      ],
+    ) {
+      return {
+        id,
+        flightNumber: 'LH400',
+        actualOffBlockTime: OFF_BLOCK,
+        actualOnBlockTime: ON_BLOCK,
+        pathOutline,
+        operator: OPERATOR,
+        airports: airportTypes.map((airportType) => ({
+          airportType,
+          airport: airportType === AirportType.Departure ? FRANKFURT : NEW_YORK,
+        })),
+      };
+    }
+
+    function historyEntry(id: string, path: OutlinePoint[] | null) {
+      return {
+        id,
+        flightNumber: 'LH400',
+        operator: OPERATOR,
+        departureAirport: FRANKFURT,
+        destinationAirport: NEW_YORK,
+        actualOffBlockTime: OFF_BLOCK,
+        actualOnBlockTime: ON_BLOCK,
+        path,
+      };
+    }
+
+    it('reads the closed flights the captain flew, latest off-block first, and answers a path only where one has two points or more', async () => {
+      const flown: OutlinePoint[] = [
+        [50.0333, 8.5706],
+        [55.1, -20.2],
+        [40.6413, -73.7781],
+      ];
+      const findMany = jest.fn(async () => [
+        historyRow('flown', flown),
+        historyRow('never-tracked', null),
+        historyRow('one-report', [[50.0333, 8.5706]]),
+      ]);
+      const repository = new FlightsRepository({
+        flight: { findMany },
+      } as never);
+
+      const history = await repository.findMyFlightHistory('pilot-1');
+
+      expect(findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { captainId: 'pilot-1', status: FlightStatus.Closed },
+          orderBy: [
+            { actualOffBlockTime: { sort: 'desc', nulls: 'last' } },
+            { createdAt: 'desc' },
+            { id: 'asc' },
+          ],
+        }),
+      );
+      expect(history).toEqual([
+        historyEntry('flown', flown),
+        historyEntry('never-tracked', null),
+        historyEntry('one-report', null),
+      ]);
+    });
+
+    it('leaves out a flight missing its departure or destination rather than drawing it at 0°, 0°', async () => {
+      const findMany = jest.fn(async () => [
+        historyRow('no-destination', null, [AirportType.Departure]),
+        historyRow('whole', null),
+      ]);
+      const repository = new FlightsRepository({
+        flight: { findMany },
+      } as never);
+
+      const history = await repository.findMyFlightHistory('pilot-1');
+
+      expect(history.map((entry) => entry.id)).toEqual(['whole']);
     });
   });
 
