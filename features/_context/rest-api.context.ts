@@ -16,7 +16,8 @@ export type ApiUserType =
   | 'cabin crew'
   | 'new cabin crew'
   | 'Alan Doe'
-  | 'Michael Doe';
+  | 'Michael Doe'
+  | 'Vera Doe';
 
 const apiUsers: Record<ApiUserType, { email: string; password: string }> = {
   admin: {
@@ -57,6 +58,10 @@ const apiUsers: Record<ApiUserType, { email: string; password: string }> = {
   },
   'Michael Doe': {
     email: 'michael.doe@example.com',
+    password: 'P@$$w0rd',
+  },
+  'Vera Doe': {
+    email: 'vera.doe@example.com',
     password: 'P@$$w0rd',
   },
 };
