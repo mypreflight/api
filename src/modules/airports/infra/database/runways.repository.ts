@@ -53,6 +53,18 @@ export class RunwaysRepository {
     });
   }
 
+  async findAllByAirportIds(airportIds: string[]): Promise<RunwayView[]> {
+    if (airportIds.length === 0) {
+      return [];
+    }
+
+    return this.prisma.runway.findMany({
+      where: { airportId: { in: airportIds } },
+      select: selectRunway,
+      orderBy: { designator: 'asc' },
+    });
+  }
+
   async findOneBy(
     criteria: Partial<Record<keyof Runway, any>>,
   ): Promise<RunwayView | null> {

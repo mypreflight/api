@@ -12,6 +12,8 @@ import {
   UpdateAirportResponse,
 } from '../http/request/airport.dto';
 import { FlightStatus } from '../../../flights/model/flight.model';
+import { Coordinates } from '../../model/airport.model';
+import { NearestAirportCandidate } from '../../model/nearest-airport.model';
 
 export type WeatherAirport = { airportId: string; icaoCode: string };
 
@@ -38,7 +40,7 @@ const selectAirport = {
   shape: true,
 } as const satisfies Prisma.AirportSelect;
 
-type AirportView = Prisma.AirportGetPayload<{
+export type AirportView = Prisma.AirportGetPayload<{
   select: typeof selectAirport;
 }>;
 
@@ -86,6 +88,28 @@ export class AirportsRepository {
       },
       select: selectAirport,
     });
+  }
+
+  async findAllByIds(ids: string[]): Promise<AirportView[]> {
+    if (ids.length === 0) {
+      return [];
+    }
+
+    return this.prisma.airport.findMany({
+      where: { id: { in: ids } },
+      select: selectAirport,
+    });
+  }
+
+  async findLocations(): Promise<NearestAirportCandidate[]> {
+    const airports = await this.prisma.airport.findMany({
+      select: { id: true, icaoCode: true, location: true },
+    });
+
+    return airports.map((airport) => ({
+      ...airport,
+      location: airport.location as unknown as Coordinates,
+    }));
   }
 
   async findById(id: string): Promise<AirportView> {

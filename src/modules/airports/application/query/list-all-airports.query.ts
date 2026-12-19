@@ -1,5 +1,8 @@
 import { Query, QueryHandler, IQueryHandler } from '@nestjs/cqrs';
-import { AirportsRepository } from '../../infra/database/airports.repository';
+import {
+  AirportsRepository,
+  AirportView,
+} from '../../infra/database/airports.repository';
 import { toCountryRef } from '../../../countries/model/mapper/country.mapper';
 import { Continent, Coordinates, DataQuality } from '../../model/airport.model';
 import {
@@ -20,13 +23,17 @@ export class ListAllAirportsHandler implements IQueryHandler<ListAllAirportsQuer
   async execute(query: ListAllAirportsQuery): Promise<GetAirportResponse[]> {
     const airports = await this.repository.findAll(query.filters);
 
-    return airports.map((airport) => ({
-      ...airport,
-      location: airport.location as unknown as Coordinates,
-      country: toCountryRef(airport.country),
-      continent: airport.continent as Continent,
-      dataQuality: airport.dataQuality as DataQuality,
-      shape: airport.shape as unknown as Coordinates[] | null,
-    }));
+    return airports.map(toAirportResponse);
   }
+}
+
+export function toAirportResponse(airport: AirportView): GetAirportResponse {
+  return {
+    ...airport,
+    location: airport.location as unknown as Coordinates,
+    country: toCountryRef(airport.country),
+    continent: airport.continent as Continent,
+    dataQuality: airport.dataQuality as DataQuality,
+    shape: airport.shape as unknown as Coordinates[] | null,
+  };
 }

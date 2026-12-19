@@ -1,9 +1,28 @@
-import { ApiProperty, OmitType, PartialType } from '@nestjs/swagger';
-import { IsEnum, IsNotEmpty, IsOptional, IsString } from 'class-validator';
-import { Transform } from 'class-transformer';
+import {
+  ApiProperty,
+  ApiPropertyOptional,
+  OmitType,
+  PartialType,
+} from '@nestjs/swagger';
+import {
+  IsEnum,
+  IsInt,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+  Max,
+  Min,
+} from 'class-validator';
+import { Transform, TransformFnParams, Type } from 'class-transformer';
 import { Airport, Continent, DataQuality } from '../../../model/airport.model';
+import {
+  NEAREST_AIRPORTS_DEFAULT_LIMIT,
+  NEAREST_AIRPORTS_MAX_LIMIT,
+} from '../../../model/nearest-airport.model';
 import { IsCountryCode } from '../../../../countries/infra/http/request/is-country-code.validator';
 import { normalizeCountryCode } from '../../../../countries/model/mapper/country.mapper';
+import { GetRunwayResponse } from './runway.dto';
 
 export class CreateAirportRequest extends OmitType(Airport, [
   'id',
@@ -43,4 +62,65 @@ export class AirportListFilters {
   @IsEnum(DataQuality)
   @IsOptional()
   dataQuality?: DataQuality;
+}
+
+// A blank coordinate stays blank and fails as a missing number, where
+// `@Type(() => Number)` would read it as 0, which is a coordinate.
+const toCoordinate = ({ value }: TransformFnParams): unknown =>
+  typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
+
+export class NearestAirportsFilters {
+  @ApiProperty({
+    description: 'Latitude of the point, in decimal degrees',
+    example: 40.6413,
+    minimum: -90,
+    maximum: 90,
+  })
+  @Transform(toCoordinate)
+  @IsNumber({ allowNaN: false, allowInfinity: false })
+  @Min(-90)
+  @Max(90)
+  latitude!: number;
+
+  @ApiProperty({
+    description: 'Longitude of the point, in decimal degrees',
+    example: -73.7781,
+    minimum: -180,
+    maximum: 180,
+  })
+  @Transform(toCoordinate)
+  @IsNumber({ allowNaN: false, allowInfinity: false })
+  @Min(-180)
+  @Max(180)
+  longitude!: number;
+
+  @ApiPropertyOptional({
+    description: 'Maximum number of airports to return',
+    example: NEAREST_AIRPORTS_DEFAULT_LIMIT,
+    default: NEAREST_AIRPORTS_DEFAULT_LIMIT,
+    minimum: 1,
+    maximum: NEAREST_AIRPORTS_MAX_LIMIT,
+  })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(NEAREST_AIRPORTS_MAX_LIMIT)
+  limit: number = NEAREST_AIRPORTS_DEFAULT_LIMIT;
+}
+
+export class GetNearestAirportResponse extends GetAirportResponse {
+  @ApiProperty({
+    description:
+      'Great-circle distance from the point, in whole nautical miles',
+    example: 82,
+  })
+  distanceNm!: number;
+
+  @ApiProperty({
+    description: 'Runways at the airport, ordered by designator',
+    type: GetRunwayResponse,
+    isArray: true,
+  })
+  runways!: GetRunwayResponse[];
 }
