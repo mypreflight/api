@@ -71,7 +71,16 @@ import {
 import { Airframe } from '../../../../airframes/model/airframe.model';
 import { findAirframeByType } from '../../../../airframes/data/airframes';
 import { AirframeNotFoundError } from '../../../../airframes/model/error/airframe.error';
-import { AirportType } from '../../../../airports/model/airport.model';
+import {
+  AirportType,
+  Coordinates,
+} from '../../../../airports/model/airport.model';
+import { OutlinePoint } from '../../../model/path-outline.model';
+import {
+  MyFlightHistoryAirport,
+  MyFlightHistoryEntry,
+} from '../../../model/my-flight-history.model';
+import { outlinePath } from '../../../model/calculation/path-outline.calculation';
 import {
   EtopsPointKind,
   EtopsSnapshot,
@@ -194,6 +203,85 @@ const flightHistoryFields = {
     },
   },
 } as const satisfies Prisma.FlightSelect;
+
+const myFlightHistoryAirportFields = {
+  id: true,
+  icaoCode: true,
+  iataCode: true,
+  name: true,
+  location: true,
+  city: { select: { id: true, name: true } },
+} as const satisfies Prisma.AirportSelect;
+
+const myFlightHistoryFields = {
+  id: true,
+  flightNumber: true,
+  actualOffBlockTime: true,
+  actualOnBlockTime: true,
+  pathOutline: true,
+  operator: {
+    select: {
+      id: true,
+      icaoCode: true,
+      iataCode: true,
+      shortName: true,
+      logoUrl: true,
+    },
+  },
+  airports: {
+    where: {
+      airportType: { in: [AirportType.Departure, AirportType.Destination] },
+    },
+    select: {
+      airportType: true,
+      airport: { select: myFlightHistoryAirportFields },
+    },
+  },
+} as const satisfies Prisma.FlightSelect;
+
+type MyFlightHistoryRow = Prisma.FlightGetPayload<{
+  select: typeof myFlightHistoryFields;
+}>;
+
+type MyFlightHistoryAirportRow = Prisma.AirportGetPayload<{
+  select: typeof myFlightHistoryAirportFields;
+}>;
+
+function toMyFlightHistoryAirport(
+  airport: MyFlightHistoryAirportRow,
+): MyFlightHistoryAirport {
+  return {
+    ...airport,
+    location: airport.location as unknown as Coordinates,
+  };
+}
+
+// A flight always has its departure and destination, so a row without either is left out rather than drawn at 0°, 0°
+function toMyFlightHistoryEntries(
+  row: MyFlightHistoryRow,
+): MyFlightHistoryEntry[] {
+  const airportOf = (type: AirportType) =>
+    row.airports.find((airportOnFlight) => airportOnFlight.airportType === type)
+      ?.airport;
+  const departure = airportOf(AirportType.Departure);
+  const destination = airportOf(AirportType.Destination);
+  const path = row.pathOutline as unknown as OutlinePoint[] | null;
+
+  if (departure === undefined || destination === undefined) return [];
+
+  return [
+    {
+      id: row.id,
+      flightNumber: row.flightNumber,
+      operator: row.operator,
+      departureAirport: toMyFlightHistoryAirport(departure),
+      destinationAirport: toMyFlightHistoryAirport(destination),
+      actualOffBlockTime: row.actualOffBlockTime,
+      actualOnBlockTime: row.actualOnBlockTime,
+      path: path !== null && path.length > 1 ? path : null,
+    },
+  ];
+}
 
 export type FlightHistoryRow = Omit<
   Prisma.FlightGetPayload<{ select: typeof flightHistoryFields }>,
@@ -597,6 +685,46 @@ export class FlightsRepository {
       data.positionReports as unknown as AdsbPositionReportApiInput[];
 
     return positionReports.map(transformPositionReport);
+  }
+
+  async findClosedIdsWithoutPathOutline(captainId: string): Promise<string[]> {
+    const flights = await this.prisma.flight.findMany({
+      where: {
+        captainId,
+        status: FlightStatus.Closed,
+        isPathAvailable: true,
+        pathOutline: { equals: Prisma.DbNull },
+      },
+      select: { id: true },
+    });
+
+    return flights.map((flight) => flight.id);
+  }
+
+  async savePathOutline(
+    flightId: string,
+    outline: OutlinePoint[],
+  ): Promise<void> {
+    await this.prisma.flight.update({
+      where: { id: flightId },
+      data: { pathOutline: outline },
+    });
+  }
+
+  async findMyFlightHistory(
+    captainId: string,
+  ): Promise<MyFlightHistoryEntry[]> {
+    const flights = await this.prisma.flight.findMany({
+      where: { captainId, status: FlightStatus.Closed },
+      select: myFlightHistoryFields,
+      orderBy: [
+        { actualOffBlockTime: { sort: 'desc', nulls: 'last' } },
+        { createdAt: 'desc' },
+        { id: 'asc' },
+      ],
+    });
+
+    return flights.flatMap(toMyFlightHistoryEntries);
   }
 
   async getOfpByFlightId(id: string): Promise<FlightOfpDetails> {
@@ -1247,6 +1375,7 @@ export class FlightsRepository {
       where: { id },
       data: {
         positionReports: newPath,
+        pathOutline: outlinePath(newPath),
         ...(isFirstReceipt && { isPathAvailable: true }),
       },
     });

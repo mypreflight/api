@@ -12,6 +12,7 @@ const FLIGHT_OVERRIDES: Overrides = {
   status: Prisma.sql`${FlightStatus.Ready}`,
   createdAt: Prisma.sql`now()`,
   positionReports: Prisma.sql`'[]'::jsonb`,
+  pathOutline: NULL,
   isPathAvailable: FALSE,
   isEmergencyDeclared: FALSE,
   isDiversionDeclared: FALSE,

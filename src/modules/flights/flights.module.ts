@@ -82,6 +82,7 @@ import { GetPlannedRouteAction } from './infra/http/action/route/get-planned-rou
 import { GetOceanicCrossingAction } from './infra/http/action/oceanic/get-oceanic-crossing.action';
 import { GetEtopsBriefingAction } from './infra/http/action/etops/get-etops-briefing.action';
 import { GetPathAction } from './infra/http/action/path/get-path.action';
+import { ListMyFlightHistoryAction } from './infra/http/action/history/list-my-flight-history.action';
 import { DeclareEmergencyHandler } from './application/command/emergency/declare-emergency.command';
 import { UpdateEmergencyHandler } from './application/command/emergency/update-emergency.command';
 import { ResolveEmergencyHandler } from './application/command/emergency/resolve-emergency.command';
@@ -130,6 +131,8 @@ import { ListFlightLoadsheetsHandler } from './application/query/list-flight-loa
 import { GetCurrentLoadsheetHandler } from './application/query/get-current-loadsheet.query';
 import { GetFinalLoadsheetHandler } from './application/query/get-final-loadsheet.query';
 import { GetPathHandler } from './application/query/path/get-path.query';
+import { ListMyFlightHistoryHandler } from './application/query/history/list-my-flight-history.query';
+import { OutlineClosedFlightPathsHandler } from './application/command/path/outline-closed-flight-paths.command';
 import { GetFlightTrackingHandler } from './application/query/get-flight-tracking.query';
 import { ChangeFlightVisibilityHandler } from './application/command/change-flight-visibility.command';
 import { UpdateFlightHandler } from './application/command/update-flight.command';
@@ -238,6 +241,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     GetOceanicCrossingAction,
     GetEtopsBriefingAction,
     GetPathAction,
+    ListMyFlightHistoryAction,
     GetDelayRequestAction,
     ReportDelayAction,
     RemoveDelayReportAction,
@@ -318,6 +322,8 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     GetCurrentLoadsheetHandler,
     GetFinalLoadsheetHandler,
     GetPathHandler,
+    ListMyFlightHistoryHandler,
+    OutlineClosedFlightPathsHandler,
     GetFlightTrackingHandler,
     ChangeFlightVisibilityHandler,
     UpdateFlightHandler,
