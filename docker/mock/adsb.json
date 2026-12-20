@@ -759,6 +759,54 @@
       "responseMode": null,
       "streamingMode": null,
       "streamingInterval": 0
+    },
+    {
+      "uuid": "b4debb73-00d4-4f61-9576-61eb21c8766f",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "api/v1/position",
+      "responses": [
+        {
+          "uuid": "f015bccd-5db4-4753-a9e8-0ec9efb3dad1",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Fallback",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "GET, POST, OPTIONS"
+            },
+            {
+              "key": "Access-Control-Allow-Headers",
+              "value": "Content-Type, Authorization"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "adsb/latest.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
     }
   ],
   "rootChildren": [
@@ -825,6 +873,10 @@
     {
       "type": "route",
       "uuid": "9e3fe871-3208-4756-a151-5811a30c7e25"
+    },
+    {
+      "type": "route",
+      "uuid": "b4debb73-00d4-4f61-9576-61eb21c8766f"
     }
   ],
   "proxyMode": false,

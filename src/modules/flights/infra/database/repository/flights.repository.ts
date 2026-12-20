@@ -6,6 +6,7 @@ import {
   FlightOfpDetails,
   FlightPathElement,
   FlightPhase,
+  FlightServiceType,
   FlightSource,
   FlightStatus,
   FlightTracking,
@@ -16,6 +17,9 @@ import { NewFlightCancellation } from '../../../model/flight-cancellation.model'
 import { copyFlightAsReplacement } from './flight-replacement.copy';
 import { isOperationsUser } from './flight-planner.mapper';
 import { statusesWithin } from '../../../model/policy/lifecycle.policy';
+import { LIVE_TRACKED } from '../../../model/policy/live-position.policy';
+import { LiveFlightCandidate } from '../../../model/live-flight.model';
+import { trimCallsign } from '../../../model/mapper/callsign.mapper';
 import {
   NOT_BOARDED,
   NOT_ON_BLOCK,
@@ -304,6 +308,65 @@ const flightIdAndCallsign = {
   callsign: true,
 } as const satisfies Prisma.FlightSelect;
 
+const flightCallsignAndStatus = {
+  callsign: true,
+  status: true,
+} as const satisfies Prisma.FlightSelect;
+
+const liveFlightCandidateFields = {
+  id: true,
+  flightNumber: true,
+  callsign: true,
+  status: true,
+  serviceType: true,
+  operator: {
+    select: { icaoCode: true, iataCode: true, shortName: true, logoUrl: true },
+  },
+  aircraft: { select: { type: true, registration: true } },
+  airports: {
+    where: {
+      airportType: { in: [AirportType.Departure, AirportType.Destination] },
+    },
+    select: {
+      airportType: true,
+      airport: { select: { icaoCode: true, iataCode: true } },
+    },
+  },
+} as const satisfies Prisma.FlightSelect;
+
+type LiveFlightCandidateRow = Prisma.FlightGetPayload<{
+  select: typeof liveFlightCandidateFields;
+}>;
+
+function toLiveFlightCandidates(
+  row: LiveFlightCandidateRow,
+): LiveFlightCandidate[] {
+  const departure = row.airports.find(
+    (entry) => entry.airportType === AirportType.Departure,
+  );
+  const destination = row.airports.find(
+    (entry) => entry.airportType === AirportType.Destination,
+  );
+
+  if (departure === undefined || destination === undefined) {
+    return [];
+  }
+
+  return [
+    {
+      id: row.id,
+      flightNumber: row.flightNumber,
+      callsign: trimCallsign(row.callsign),
+      status: row.status as FlightStatus,
+      serviceType: row.serviceType as FlightServiceType,
+      operator: row.operator,
+      aircraft: row.aircraft,
+      departure: departure.airport,
+      destination: destination.airport,
+    },
+  ];
+}
+
 const repositionFlightFields = {
   source: true,
   greatCircleDistance: true,
@@ -389,6 +452,11 @@ export type ManifestPin = {
 export type FlightIdAndCallsign = Prisma.FlightGetPayload<{
   select: typeof flightIdAndCallsign;
 }>;
+
+export type FlightCallsignAndStatus = {
+  callsign: string;
+  status: FlightStatus;
+};
 
 export type DerivedFlightStatus = {
   isFlightDiverted: boolean;
@@ -781,6 +849,33 @@ export class FlightsRepository {
       },
       select: flightIdAndCallsign,
     });
+  }
+
+  async findCallsignAndStatus(
+    id: string,
+  ): Promise<FlightCallsignAndStatus | null> {
+    const flight = await this.prisma.flight.findUnique({
+      where: { id },
+      select: flightCallsignAndStatus,
+    });
+
+    return flight
+      ? { callsign: flight.callsign, status: flight.status as FlightStatus }
+      : null;
+  }
+
+  async findLiveCandidates(): Promise<LiveFlightCandidate[]> {
+    const flights = await this.prisma.flight.findMany({
+      where: {
+        status: { in: LIVE_TRACKED },
+        tracking: FlightTracking.Public,
+        isPathAvailable: true,
+      },
+      select: liveFlightCandidateFields,
+      orderBy: [{ flightNumber: 'asc' }, { id: 'asc' }],
+    });
+
+    return flights.flatMap(toLiveFlightCandidates);
   }
 
   async findAwaitingOffBlock(): Promise<FlightIdAndCallsign[]> {

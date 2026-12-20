@@ -16,6 +16,8 @@ export const CACHE_KEYS = {
   CARGO_HOLDS_LIST: 'cargo-holds:list',
   PILOT_CARD: 'pilot-card',
   OCEANIC_TRACKS: 'oceanic-tracks:current',
+  ADSB_LATEST_POSITIONS: 'adsb:latest-positions',
+  LIVE_FLIGHT_CANDIDATES: 'live-flight:candidates',
 };
 
 export const FLIGHT_CACHE_RESOURCE = {
@@ -39,7 +41,14 @@ export const CACHE_TTL_MS = {
   OPERATORS_LIST_RECENT: 60_000,
   OCEANIC_TRACKS: 900_000,
   TRANSPONDER_STATUS: 45_000,
+  ADSB_LATEST_POSITIONS: 10_000,
+  ADSB_TRACK: 5_000,
+  LIVE_FLIGHT_CANDIDATES: 5_000,
 };
+
+export function adsbTrackCacheKey(callsign: string): string {
+  return `adsb:track:${callsign}`;
+}
 
 export function cacheByUser(key: string, userId: string): string {
   const prefix = USER_REQUEST_CACHE_PREFIX.replace('{id}', userId);

@@ -83,6 +83,11 @@ import { GetOceanicCrossingAction } from './infra/http/action/oceanic/get-oceani
 import { GetEtopsBriefingAction } from './infra/http/action/etops/get-etops-briefing.action';
 import { GetPathAction } from './infra/http/action/path/get-path.action';
 import { ListMyFlightHistoryAction } from './infra/http/action/history/list-my-flight-history.action';
+import { GetLivePathAction } from './infra/http/action/path/get-live-path.action';
+import { ListLiveFlightsAction } from './infra/http/action/live/list-live-flights.action';
+import { GetLivePathHandler } from './application/query/path/get-live-path.query';
+import { ListLiveFlightsHandler } from './application/query/live/list-live-flights.query';
+import { LivePositionsService } from './infra/service/live-positions.service';
 import { DeclareEmergencyHandler } from './application/command/emergency/declare-emergency.command';
 import { UpdateEmergencyHandler } from './application/command/emergency/update-emergency.command';
 import { ResolveEmergencyHandler } from './application/command/emergency/resolve-emergency.command';
@@ -242,6 +247,8 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     GetEtopsBriefingAction,
     GetPathAction,
     ListMyFlightHistoryAction,
+    GetLivePathAction,
+    ListLiveFlightsAction,
     GetDelayRequestAction,
     ReportDelayAction,
     RemoveDelayReportAction,
@@ -250,6 +257,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
   ],
   providers: [
     PositionService,
+    LivePositionsService,
     SendFlightBriefingListener,
     EnrichCreatedAirportsListener,
     PassengersBoardingNotificationListener,
@@ -324,6 +332,8 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     GetPathHandler,
     ListMyFlightHistoryHandler,
     OutlineClosedFlightPathsHandler,
+    GetLivePathHandler,
+    ListLiveFlightsHandler,
     GetFlightTrackingHandler,
     ChangeFlightVisibilityHandler,
     UpdateFlightHandler,

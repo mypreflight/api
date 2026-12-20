@@ -4,7 +4,10 @@ import { Inject } from '@nestjs/common';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import type { Cache } from 'cache-manager';
 import { FlightsRepository } from '../../infra/database/repository/flights.repository';
-import { flightBodyCacheKeys } from '../../../../core/cache/cache.key';
+import {
+  CACHE_KEYS,
+  flightBodyCacheKeys,
+} from '../../../../core/cache/cache.key';
 
 export class ChangeFlightVisibilityCommand {
   constructor(
@@ -29,7 +32,9 @@ export class ChangeFlightVisibilityHandler implements ICommandHandler<ChangeFlig
     await this.flightsRepository.save(flight);
 
     await Promise.all(
-      flightBodyCacheKeys(flightId).map((key) => this.cacheManager.del(key)),
+      [...flightBodyCacheKeys(flightId), CACHE_KEYS.LIVE_FLIGHT_CANDIDATES].map(
+        (key) => this.cacheManager.del(key),
+      ),
     );
   }
 }
