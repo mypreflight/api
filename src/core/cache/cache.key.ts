@@ -18,6 +18,7 @@ export const CACHE_KEYS = {
   OCEANIC_TRACKS: 'oceanic-tracks:current',
   ADSB_LATEST_POSITIONS: 'adsb:latest-positions',
   LIVE_FLIGHT_CANDIDATES: 'live-flight:candidates',
+  LIVE_FLIGHT_RECENT: 'live-flight:recent',
 };
 
 export const FLIGHT_CACHE_RESOURCE = {
@@ -44,6 +45,7 @@ export const CACHE_TTL_MS = {
   ADSB_LATEST_POSITIONS: 10_000,
   ADSB_TRACK: 5_000,
   LIVE_FLIGHT_CANDIDATES: 5_000,
+  LIVE_FLIGHT_RECENT: 60_000,
 };
 
 export function adsbTrackCacheKey(callsign: string): string {

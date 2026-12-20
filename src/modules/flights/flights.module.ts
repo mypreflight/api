@@ -86,8 +86,10 @@ import { GetPathAction } from './infra/http/action/path/get-path.action';
 import { ListMyFlightHistoryAction } from './infra/http/action/history/list-my-flight-history.action';
 import { GetLivePathAction } from './infra/http/action/path/get-live-path.action';
 import { ListLiveFlightsAction } from './infra/http/action/live/list-live-flights.action';
+import { ListRecentFlightsAction } from './infra/http/action/live/list-recent-flights.action';
 import { GetLivePathHandler } from './application/query/path/get-live-path.query';
 import { ListLiveFlightsHandler } from './application/query/live/list-live-flights.query';
+import { ListRecentFlightsHandler } from './application/query/live/list-recent-flights.query';
 import { LivePositionsService } from './infra/service/live-positions.service';
 import { DeclareEmergencyHandler } from './application/command/emergency/declare-emergency.command';
 import { UpdateEmergencyHandler } from './application/command/emergency/update-emergency.command';
@@ -250,6 +252,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     ListMyFlightHistoryAction,
     GetLivePathAction,
     ListLiveFlightsAction,
+    ListRecentFlightsAction,
     GetDelayRequestAction,
     ReportDelayAction,
     RemoveDelayReportAction,
@@ -336,6 +339,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     OutlineClosedFlightPathsHandler,
     GetLivePathHandler,
     ListLiveFlightsHandler,
+    ListRecentFlightsHandler,
     GetFlightTrackingHandler,
     ChangeFlightVisibilityHandler,
     UpdateFlightHandler,

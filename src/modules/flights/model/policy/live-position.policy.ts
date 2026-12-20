@@ -13,6 +13,15 @@ export const LIVE_TRACKED = statusesWithin({
   until: FlightStatus.OnBlock,
 });
 
+/**
+ * A flight that has come on block, whether or not it has closed. The live
+ * map lists the latest of them while nobody is in the air.
+ */
+export const ARRIVED = [
+  ...statusesWithin({ from: FlightStatus.OnBlock, until: FlightStatus.Closed }),
+  FlightStatus.Closed,
+];
+
 export function isLiveTracked(status: FlightStatus): boolean {
   return LIVE_TRACKED.includes(status);
 }
