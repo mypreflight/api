@@ -12,27 +12,16 @@ Feature: List every public flight the receiver hears now
         {
           "id": "b3899775-278e-4496-add1-21385a13d93e",
           "flightNumber": "AA4908",
-          "callsign": "AAL4908",
           "status": "checked_in",
           "serviceType": "passenger",
           "operator": {
             "icaoCode": "AAL",
             "iataCode": "AA",
-            "shortName": "American Airlines",
-            "logoUrl": "https://api-ninjas-data.s3.us-west-2.amazonaws.com/airline_logos/brandmark/american_airlines.png"
+            "shortName": "American Airlines"
           },
-          "aircraft": {
-            "type": "B77W",
-            "registration": "N720AN"
-          },
-          "departure": {
-            "icaoCode": "KBOS",
-            "iataCode": "BOS"
-          },
-          "destination": {
-            "icaoCode": "KPHL",
-            "iataCode": "PHL"
-          },
+          "registration": "N720AN",
+          "departure": "KBOS",
+          "destination": "KPHL",
           "position": {
             "ageSeconds": "@any",
             "latitude": 42.36454,
@@ -46,27 +35,16 @@ Feature: List every public flight the receiver hears now
         {
           "id": "05986dd3-ff01-4112-ad35-ecd85db05c77",
           "flightNumber": "AA4909",
-          "callsign": "AAL4909",
           "status": "boarding_started",
           "serviceType": "passenger",
           "operator": {
             "icaoCode": "AAL",
             "iataCode": "AA",
-            "shortName": "American Airlines",
-            "logoUrl": "https://api-ninjas-data.s3.us-west-2.amazonaws.com/airline_logos/brandmark/american_airlines.png"
+            "shortName": "American Airlines"
           },
-          "aircraft": {
-            "type": "B77W",
-            "registration": "N721AN"
-          },
-          "departure": {
-            "icaoCode": "KBOS",
-            "iataCode": "BOS"
-          },
-          "destination": {
-            "icaoCode": "KPHL",
-            "iataCode": "PHL"
-          },
+          "registration": "N721AN",
+          "departure": "KBOS",
+          "destination": "KPHL",
           "position": {
             "ageSeconds": "@any",
             "latitude": 42.36454,
@@ -80,27 +58,16 @@ Feature: List every public flight the receiver hears now
         {
           "id": "2d1c92f6-8ed1-4921-9a70-f71b1ed2e72d",
           "flightNumber": "AA4912",
-          "callsign": "AAL4912",
           "status": "in_cruise",
           "serviceType": "passenger",
           "operator": {
             "icaoCode": "AAL",
             "iataCode": "AA",
-            "shortName": "American Airlines",
-            "logoUrl": "https://api-ninjas-data.s3.us-west-2.amazonaws.com/airline_logos/brandmark/american_airlines.png"
+            "shortName": "American Airlines"
           },
-          "aircraft": {
-            "type": "B77W",
-            "registration": "N724AN"
-          },
-          "departure": {
-            "icaoCode": "KBOS",
-            "iataCode": "BOS"
-          },
-          "destination": {
-            "icaoCode": "KPHL",
-            "iataCode": "PHL"
-          },
+          "registration": "N724AN",
+          "departure": "KBOS",
+          "destination": "KPHL",
           "position": {
             "ageSeconds": "@any",
             "latitude": 41.42673,
@@ -114,27 +81,16 @@ Feature: List every public flight the receiver hears now
         {
           "id": "04be266c-df78-4bec-9f50-281cc02ce7f2",
           "flightNumber": "AA4913",
-          "callsign": "AAL4913",
           "status": "taxiing_in",
           "serviceType": "passenger",
           "operator": {
             "icaoCode": "AAL",
             "iataCode": "AA",
-            "shortName": "American Airlines",
-            "logoUrl": "https://api-ninjas-data.s3.us-west-2.amazonaws.com/airline_logos/brandmark/american_airlines.png"
+            "shortName": "American Airlines"
           },
-          "aircraft": {
-            "type": "B77W",
-            "registration": "N78881"
-          },
-          "departure": {
-            "icaoCode": "KBOS",
-            "iataCode": "BOS"
-          },
-          "destination": {
-            "icaoCode": "KPHL",
-            "iataCode": "PHL"
-          },
+          "registration": "N78881",
+          "departure": "KBOS",
+          "destination": "KPHL",
           "position": {
             "ageSeconds": "@any",
             "latitude": 39.8719,
@@ -148,27 +104,16 @@ Feature: List every public flight the receiver hears now
         {
           "id": "b88f1c0d-3a55-4ce0-9f7b-1c2d3e4f5a6b",
           "flightNumber": "LH880",
-          "callsign": "DLH880",
           "status": "in_cruise",
           "serviceType": "passenger",
           "operator": {
             "icaoCode": "DLH",
             "iataCode": "LH",
-            "shortName": "Lufthansa",
-            "logoUrl": "https://api-ninjas-data.s3.us-west-2.amazonaws.com/airline_logos/brandmark/lufthansa.png"
+            "shortName": "Lufthansa"
           },
-          "aircraft": {
-            "type": "A339",
-            "registration": "D-AIML"
-          },
-          "departure": {
-            "icaoCode": "EDDF",
-            "iataCode": "FRA"
-          },
-          "destination": {
-            "icaoCode": "LFPG",
-            "iataCode": "CDG"
-          },
+          "registration": "D-AIML",
+          "departure": "EDDF",
+          "destination": "LFPG",
           "position": {
             "ageSeconds": "@any",
             "latitude": 49.64616,
@@ -207,27 +152,16 @@ Feature: List every public flight the receiver hears now
         {
           "id": "b3899775-278e-4496-add1-21385a13d93e",
           "flightNumber": "AA4908",
-          "callsign": "AAL4908",
           "status": "checked_in",
           "serviceType": "passenger",
           "operator": {
             "icaoCode": "AAL",
             "iataCode": "AA",
-            "shortName": "American Airlines",
-            "logoUrl": "https://api-ninjas-data.s3.us-west-2.amazonaws.com/airline_logos/brandmark/american_airlines.png"
+            "shortName": "American Airlines"
           },
-          "aircraft": {
-            "type": "B77W",
-            "registration": "N720AN"
-          },
-          "departure": {
-            "icaoCode": "KBOS",
-            "iataCode": "BOS"
-          },
-          "destination": {
-            "icaoCode": "KPHL",
-            "iataCode": "PHL"
-          },
+          "registration": "N720AN",
+          "departure": "KBOS",
+          "destination": "KPHL",
           "position": {
             "ageSeconds": "@any",
             "latitude": 42.36454,
@@ -241,27 +175,16 @@ Feature: List every public flight the receiver hears now
         {
           "id": "05986dd3-ff01-4112-ad35-ecd85db05c77",
           "flightNumber": "AA4909",
-          "callsign": "AAL4909",
           "status": "boarding_started",
           "serviceType": "passenger",
           "operator": {
             "icaoCode": "AAL",
             "iataCode": "AA",
-            "shortName": "American Airlines",
-            "logoUrl": "https://api-ninjas-data.s3.us-west-2.amazonaws.com/airline_logos/brandmark/american_airlines.png"
+            "shortName": "American Airlines"
           },
-          "aircraft": {
-            "type": "B77W",
-            "registration": "N721AN"
-          },
-          "departure": {
-            "icaoCode": "KBOS",
-            "iataCode": "BOS"
-          },
-          "destination": {
-            "icaoCode": "KPHL",
-            "iataCode": "PHL"
-          },
+          "registration": "N721AN",
+          "departure": "KBOS",
+          "destination": "KPHL",
           "position": {
             "ageSeconds": "@any",
             "latitude": 42.36454,
@@ -275,27 +198,16 @@ Feature: List every public flight the receiver hears now
         {
           "id": "b88f1c0d-3a55-4ce0-9f7b-1c2d3e4f5a6b",
           "flightNumber": "LH880",
-          "callsign": "DLH880",
           "status": "in_cruise",
           "serviceType": "passenger",
           "operator": {
             "icaoCode": "DLH",
             "iataCode": "LH",
-            "shortName": "Lufthansa",
-            "logoUrl": "https://api-ninjas-data.s3.us-west-2.amazonaws.com/airline_logos/brandmark/lufthansa.png"
+            "shortName": "Lufthansa"
           },
-          "aircraft": {
-            "type": "A339",
-            "registration": "D-AIML"
-          },
-          "departure": {
-            "icaoCode": "EDDF",
-            "iataCode": "FRA"
-          },
-          "destination": {
-            "icaoCode": "LFPG",
-            "iataCode": "CDG"
-          },
+          "registration": "D-AIML",
+          "departure": "EDDF",
+          "destination": "LFPG",
           "position": {
             "ageSeconds": "@any",
             "latitude": 49.64616,
@@ -320,27 +232,16 @@ Feature: List every public flight the receiver hears now
         {
           "id": "b3899775-278e-4496-add1-21385a13d93e",
           "flightNumber": "AA4908",
-          "callsign": "AAL4908",
           "status": "checked_in",
           "serviceType": "passenger",
           "operator": {
             "icaoCode": "AAL",
             "iataCode": "AA",
-            "shortName": "American Airlines",
-            "logoUrl": "https://api-ninjas-data.s3.us-west-2.amazonaws.com/airline_logos/brandmark/american_airlines.png"
+            "shortName": "American Airlines"
           },
-          "aircraft": {
-            "type": "B77W",
-            "registration": "N720AN"
-          },
-          "departure": {
-            "icaoCode": "KBOS",
-            "iataCode": "BOS"
-          },
-          "destination": {
-            "icaoCode": "KPHL",
-            "iataCode": "PHL"
-          },
+          "registration": "N720AN",
+          "departure": "KBOS",
+          "destination": "KPHL",
           "position": {
             "ageSeconds": "@any",
             "latitude": 42.36454,
@@ -354,27 +255,16 @@ Feature: List every public flight the receiver hears now
         {
           "id": "05986dd3-ff01-4112-ad35-ecd85db05c77",
           "flightNumber": "AA4909",
-          "callsign": "AAL4909",
           "status": "boarding_started",
           "serviceType": "passenger",
           "operator": {
             "icaoCode": "AAL",
             "iataCode": "AA",
-            "shortName": "American Airlines",
-            "logoUrl": "https://api-ninjas-data.s3.us-west-2.amazonaws.com/airline_logos/brandmark/american_airlines.png"
+            "shortName": "American Airlines"
           },
-          "aircraft": {
-            "type": "B77W",
-            "registration": "N721AN"
-          },
-          "departure": {
-            "icaoCode": "KBOS",
-            "iataCode": "BOS"
-          },
-          "destination": {
-            "icaoCode": "KPHL",
-            "iataCode": "PHL"
-          },
+          "registration": "N721AN",
+          "departure": "KBOS",
+          "destination": "KPHL",
           "position": {
             "ageSeconds": "@any",
             "latitude": 42.36454,
@@ -388,27 +278,16 @@ Feature: List every public flight the receiver hears now
         {
           "id": "2d1c92f6-8ed1-4921-9a70-f71b1ed2e72d",
           "flightNumber": "AA4912",
-          "callsign": "AAL4912",
           "status": "in_cruise",
           "serviceType": "passenger",
           "operator": {
             "icaoCode": "AAL",
             "iataCode": "AA",
-            "shortName": "American Airlines",
-            "logoUrl": "https://api-ninjas-data.s3.us-west-2.amazonaws.com/airline_logos/brandmark/american_airlines.png"
+            "shortName": "American Airlines"
           },
-          "aircraft": {
-            "type": "B77W",
-            "registration": "N724AN"
-          },
-          "departure": {
-            "icaoCode": "KBOS",
-            "iataCode": "BOS"
-          },
-          "destination": {
-            "icaoCode": "KPHL",
-            "iataCode": "PHL"
-          },
+          "registration": "N724AN",
+          "departure": "KBOS",
+          "destination": "KPHL",
           "position": {
             "ageSeconds": "@any",
             "latitude": 41.42673,
@@ -422,27 +301,16 @@ Feature: List every public flight the receiver hears now
         {
           "id": "04be266c-df78-4bec-9f50-281cc02ce7f2",
           "flightNumber": "AA4913",
-          "callsign": "AAL4913",
           "status": "taxiing_in",
           "serviceType": "passenger",
           "operator": {
             "icaoCode": "AAL",
             "iataCode": "AA",
-            "shortName": "American Airlines",
-            "logoUrl": "https://api-ninjas-data.s3.us-west-2.amazonaws.com/airline_logos/brandmark/american_airlines.png"
+            "shortName": "American Airlines"
           },
-          "aircraft": {
-            "type": "B77W",
-            "registration": "N78881"
-          },
-          "departure": {
-            "icaoCode": "KBOS",
-            "iataCode": "BOS"
-          },
-          "destination": {
-            "icaoCode": "KPHL",
-            "iataCode": "PHL"
-          },
+          "registration": "N78881",
+          "departure": "KBOS",
+          "destination": "KPHL",
           "position": {
             "ageSeconds": "@any",
             "latitude": 39.8719,
@@ -456,27 +324,16 @@ Feature: List every public flight the receiver hears now
         {
           "id": "b88f1c0d-3a55-4ce0-9f7b-1c2d3e4f5a6b",
           "flightNumber": "LH880",
-          "callsign": "DLH880",
           "status": "in_cruise",
           "serviceType": "passenger",
           "operator": {
             "icaoCode": "DLH",
             "iataCode": "LH",
-            "shortName": "Lufthansa",
-            "logoUrl": "https://api-ninjas-data.s3.us-west-2.amazonaws.com/airline_logos/brandmark/lufthansa.png"
+            "shortName": "Lufthansa"
           },
-          "aircraft": {
-            "type": "A339",
-            "registration": "D-AIML"
-          },
-          "departure": {
-            "icaoCode": "EDDF",
-            "iataCode": "FRA"
-          },
-          "destination": {
-            "icaoCode": "LFPG",
-            "iataCode": "CDG"
-          },
+          "registration": "D-AIML",
+          "departure": "EDDF",
+          "destination": "LFPG",
           "position": {
             "ageSeconds": "@any",
             "latitude": 49.64616,

@@ -8,22 +8,6 @@ import { FlightServiceType, FlightStatus } from './flight.model';
  */
 export const LIVE_POSITION_MAX_AGE_SECONDS = 600;
 
-export class LiveFlightAirport {
-  @ApiProperty({ description: 'ICAO code', example: 'EDDF' })
-  icaoCode!: string;
-
-  @ApiProperty({ description: 'IATA code', example: 'FRA' })
-  iataCode!: string;
-}
-
-export class LiveFlightAircraft {
-  @ApiProperty({ description: 'ICAO type designator', example: 'B748' })
-  type!: string;
-
-  @ApiProperty({ description: 'Registration', example: 'D-ABYA' })
-  registration!: string;
-}
-
 export class LiveFlightOperator {
   @ApiProperty({ description: 'ICAO airline code', example: 'DLH' })
   icaoCode!: string;
@@ -33,16 +17,6 @@ export class LiveFlightOperator {
 
   @ApiProperty({ description: 'Short name', example: 'Lufthansa' })
   shortName!: string;
-
-  @ApiProperty({
-    description:
-      "The airline's logo, which the web app shows where it has no tail fin for the airline",
-    example:
-      'https://api-ninjas-data.s3.us-west-2.amazonaws.com/airline_logos/brandmark/condor.png',
-    type: String,
-    nullable: true,
-  })
-  logoUrl!: string | null;
 }
 
 export class LivePosition {
@@ -103,12 +77,6 @@ export class LiveFlight {
   @ApiProperty({ example: 'LH400' })
   flightNumber!: string;
 
-  @ApiProperty({
-    description: 'Callsign the Transponder reports under',
-    example: 'DLH400',
-  })
-  callsign!: string;
-
   @ApiProperty({ description: 'Flight status', enum: FlightStatus })
   status!: FlightStatus;
 
@@ -122,18 +90,33 @@ export class LiveFlight {
   @ApiProperty({ type: LiveFlightOperator })
   operator!: LiveFlightOperator;
 
-  @ApiProperty({ type: LiveFlightAircraft })
-  aircraft!: LiveFlightAircraft;
+  @ApiProperty({
+    description: "The aircraft's registration",
+    example: 'D-ABYA',
+  })
+  registration!: string;
 
-  @ApiProperty({ type: LiveFlightAirport })
-  departure!: LiveFlightAirport;
+  @ApiProperty({
+    description: "The departure airport's ICAO code",
+    example: 'EDDF',
+  })
+  departure!: string;
 
-  @ApiProperty({ type: LiveFlightAirport })
-  destination!: LiveFlightAirport;
+  @ApiProperty({
+    description: "The destination airport's ICAO code",
+    example: 'KJFK',
+  })
+  destination!: string;
 
   @ApiProperty({ type: LivePosition })
   position!: LivePosition;
 }
 
-/** A public flight in the tracking window, before its position is known. */
-export type LiveFlightCandidate = Omit<LiveFlight, 'position'>;
+/**
+ * A public flight in the tracking window, before its position is known, with
+ * the callsign its position is found under. The callsign stays out of the
+ * answer, which carries only what the map draws.
+ */
+export interface LiveFlightCandidate extends Omit<LiveFlight, 'position'> {
+  callsign: string;
+}

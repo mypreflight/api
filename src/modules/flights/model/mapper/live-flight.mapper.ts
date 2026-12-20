@@ -37,7 +37,19 @@ export function toLiveFlights(
       return [];
     }
 
-    return [{ ...candidate, position: toLivePosition(position, ageSeconds) }];
+    return [
+      {
+        id: candidate.id,
+        flightNumber: candidate.flightNumber,
+        status: candidate.status,
+        serviceType: candidate.serviceType,
+        operator: candidate.operator,
+        registration: candidate.registration,
+        departure: candidate.departure,
+        destination: candidate.destination,
+        position: toLivePosition(position, ageSeconds),
+      },
+    ];
   });
 }
 

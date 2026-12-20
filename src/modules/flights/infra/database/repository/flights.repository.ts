@@ -320,16 +320,16 @@ const liveFlightCandidateFields = {
   status: true,
   serviceType: true,
   operator: {
-    select: { icaoCode: true, iataCode: true, shortName: true, logoUrl: true },
+    select: { icaoCode: true, iataCode: true, shortName: true },
   },
-  aircraft: { select: { type: true, registration: true } },
+  aircraft: { select: { registration: true } },
   airports: {
     where: {
       airportType: { in: [AirportType.Departure, AirportType.Destination] },
     },
     select: {
       airportType: true,
-      airport: { select: { icaoCode: true, iataCode: true } },
+      airport: { select: { icaoCode: true } },
     },
   },
 } as const satisfies Prisma.FlightSelect;
@@ -360,9 +360,9 @@ function toLiveFlightCandidates(
       status: row.status as FlightStatus,
       serviceType: row.serviceType as FlightServiceType,
       operator: row.operator,
-      aircraft: row.aircraft,
-      departure: departure.airport,
-      destination: destination.airport,
+      registration: row.aircraft.registration,
+      departure: departure.airport.icaoCode,
+      destination: destination.airport.icaoCode,
     },
   ];
 }

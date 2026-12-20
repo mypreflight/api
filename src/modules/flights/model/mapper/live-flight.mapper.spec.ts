@@ -15,15 +15,10 @@ function candidate(
     callsign,
     status: FlightStatus.InCruise,
     serviceType: FlightServiceType.Passenger,
-    operator: {
-      icaoCode: 'DLH',
-      iataCode: 'LH',
-      shortName: 'Lufthansa',
-      logoUrl: null,
-    },
-    aircraft: { type: 'B748', registration: 'D-ABYA' },
-    departure: { icaoCode: 'EDDF', iataCode: 'FRA' },
-    destination: { icaoCode: 'KJFK', iataCode: 'JFK' },
+    operator: { icaoCode: 'DLH', iataCode: 'LH', shortName: 'Lufthansa' },
+    registration: 'D-ABYA',
+    departure: 'EDDF',
+    destination: 'KJFK',
   };
 }
 
@@ -48,7 +43,7 @@ function position(
 }
 
 describe('toLiveFlights', () => {
-  it("puts each flight at its callsign's latest report, aged by the receiver's clock", () => {
+  it("puts each flight at its callsign's latest report, aged by the receiver's clock, without the callsign", () => {
     const flights = toLiveFlights(
       [candidate('LH400', 'DLH400')],
       [position('DLH400', '2026-12-18T12:09:48.400Z')],
@@ -57,7 +52,14 @@ describe('toLiveFlights', () => {
 
     expect(flights).toEqual([
       {
-        ...candidate('LH400', 'DLH400'),
+        id: 'id-LH400',
+        flightNumber: 'LH400',
+        status: FlightStatus.InCruise,
+        serviceType: FlightServiceType.Passenger,
+        operator: { icaoCode: 'DLH', iataCode: 'LH', shortName: 'Lufthansa' },
+        registration: 'D-ABYA',
+        departure: 'EDDF',
+        destination: 'KJFK',
         position: {
           ageSeconds: 12,
           latitude: 52,
