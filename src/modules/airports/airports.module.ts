@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { AirportsRepository } from './infra/database/airports.repository';
 import { CitiesRepository } from './infra/database/cities.repository';
 import { CreateAirportAction } from './infra/http/action/airport/create-airport.action';
+import { ImportAirportAction } from './infra/http/action/airport/import-airport.action';
 import { ListAirportsAction } from './infra/http/action/airport/list-airports.action';
 import { ListNearestAirportsAction } from './infra/http/action/airport/list-nearest-airports.action';
 import { ListAirportMarkersAction } from './infra/http/action/airport/list-airport-markers.action';
@@ -12,6 +13,7 @@ import { PrismaModule } from '../../core/provider/prisma/prisma.module';
 import { SkyLinkModule } from '../../core/provider/skylink/skylink.module';
 import { CreateAirportHandler } from './application/command/create-airport.command';
 import { ImportAirportByIcaoHandler } from './application/command/import-airport-by-icao.command';
+import { CreateAirportFromIataHandler } from './application/command/create-airport-from-iata.command';
 import { UpdateAirportHandler } from './application/command/update-airport.command';
 import { RemoveAirportHandler } from './application/command/remove-airport.command';
 import { GetAirportByIdHandler } from './application/query/get-airport-by-id.query';
@@ -113,6 +115,9 @@ import { StartOsmPullAction } from './infra/http/action/enrich/start-osm-pull.ac
 import { GetOsmPullAction } from './infra/http/action/enrich/get-osm-pull.action';
 import { StartAirportOsmPullHandler } from './application/command/osm/start-airport-osm-pull.command';
 import { RunAirportOsmPullHandler } from './application/command/osm/run-airport-osm-pull.command';
+import { RunAirportOsmUpdateHandler } from './application/command/osm/run-airport-osm-update.command';
+import { OsmUpdateListener } from './application/event/internal/osm-update.listener';
+import { OsmUpdateService } from './infra/service/osm-update.service';
 import { GetAirportOsmPullHandler } from './application/query/osm/get-airport-osm-pull.query';
 import { OsmPullJobsRepository } from './infra/cache/osm-pull-jobs.repository';
 import { OsmPullListener } from './application/event/internal/osm-pull.listener';
@@ -134,6 +139,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
   controllers: [
     ListCitiesAction,
     CreateAirportAction,
+    ImportAirportAction,
     ListAirportsAction,
     ListNearestAirportsAction,
     ListAirportMarkersAction,
@@ -176,6 +182,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     RunwaysRepository,
     CreateAirportHandler,
     ImportAirportByIcaoHandler,
+    CreateAirportFromIataHandler,
     UpdateAirportHandler,
     ReassignAirportCityHandler,
     RemoveAirportHandler,
@@ -239,9 +246,12 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     ImportAirportOsmDataHandler,
     StartAirportOsmPullHandler,
     RunAirportOsmPullHandler,
+    RunAirportOsmUpdateHandler,
     GetAirportOsmPullHandler,
     OsmPullJobsRepository,
     OsmPullListener,
+    OsmUpdateListener,
+    OsmUpdateService,
   ],
 })
 export class AirportsModule {}

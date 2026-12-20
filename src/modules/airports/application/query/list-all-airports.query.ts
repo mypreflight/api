@@ -5,6 +5,7 @@ import {
 } from '../../infra/database/airports.repository';
 import { toCountryRef } from '../../../countries/model/mapper/country.mapper';
 import { Continent, Coordinates, DataQuality } from '../../model/airport.model';
+import { OsmPullFailureReason } from '../../model/osm-pull.model';
 import {
   AirportListFilters,
   GetAirportResponse,
@@ -28,12 +29,21 @@ export class ListAllAirportsHandler implements IQueryHandler<ListAllAirportsQuer
 }
 
 export function toAirportResponse(airport: AirportView): GetAirportResponse {
+  const { osmUpdateAttemptedAt, osmUpdateFailure, ...fields } = airport;
+
   return {
-    ...airport,
+    ...fields,
     location: airport.location as unknown as Coordinates,
     country: toCountryRef(airport.country),
     continent: airport.continent as Continent,
     dataQuality: airport.dataQuality as DataQuality,
     shape: airport.shape as unknown as Coordinates[] | null,
+    osmUpdateFailure:
+      osmUpdateFailure === null || osmUpdateAttemptedAt === null
+        ? null
+        : {
+            reason: osmUpdateFailure as OsmPullFailureReason,
+            failedAt: osmUpdateAttemptedAt,
+          },
   };
 }

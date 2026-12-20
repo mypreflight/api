@@ -27,6 +27,8 @@ Feature: List airports
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -49,6 +51,8 @@ Feature: List airports
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -71,6 +75,8 @@ Feature: List airports
           },
           "continent": "north_america",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -93,6 +99,8 @@ Feature: List airports
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -115,6 +123,8 @@ Feature: List airports
           },
           "continent": "north_america",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -137,6 +147,8 @@ Feature: List airports
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -159,6 +171,8 @@ Feature: List airports
           },
           "continent": "north_america",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -181,6 +195,8 @@ Feature: List airports
           },
           "continent": "north_america",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -203,6 +219,8 @@ Feature: List airports
           },
           "continent": "north_america",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -225,6 +243,8 @@ Feature: List airports
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -247,6 +267,8 @@ Feature: List airports
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": true,
+          "osmUpdateFailure": null,
           "shape": null
         },
         {
@@ -269,6 +291,11 @@ Feature: List airports
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": true,
+          "osmUpdateFailure": {
+            "reason": "unavailable",
+            "failedAt": "2026-01-03T18:42:00.000Z"
+          },
           "shape": "@coordinates"
         },
         {
@@ -291,6 +318,8 @@ Feature: List airports
           },
           "continent": "north_america",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -313,6 +342,11 @@ Feature: List airports
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": {
+            "reason": "unavailable",
+            "failedAt": "2026-01-03T18:52:00.000Z"
+          },
           "shape": "@coordinates"
         }
       ]
@@ -355,6 +389,8 @@ Feature: List airports
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -377,6 +413,8 @@ Feature: List airports
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -399,6 +437,8 @@ Feature: List airports
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -421,6 +461,8 @@ Feature: List airports
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -443,6 +485,8 @@ Feature: List airports
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -465,6 +509,8 @@ Feature: List airports
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": true,
+          "osmUpdateFailure": null,
           "shape": null
         },
         {
@@ -487,6 +533,11 @@ Feature: List airports
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": true,
+          "osmUpdateFailure": {
+            "reason": "unavailable",
+            "failedAt": "2026-01-03T18:42:00.000Z"
+          },
           "shape": "@coordinates"
         },
         {
@@ -509,6 +560,11 @@ Feature: List airports
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": {
+            "reason": "unavailable",
+            "failedAt": "2026-01-03T18:52:00.000Z"
+          },
           "shape": "@coordinates"
         }
       ]
@@ -563,6 +619,8 @@ Feature: List airports
           "timezone": "Europe/Berlin",
           "continent": "europe",
           "dataQuality": "flagship",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "location": {
             "longitude": 8.57397,
             "latitude": 50.04693

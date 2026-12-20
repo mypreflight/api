@@ -13,7 +13,11 @@ import {
   FlightPlanRevisionStatus,
   FlightPlanUpdateContext,
 } from '../../../model/flight-plan-revision.model';
-import { FlightSource, FlightStatus } from '../../../model/flight.model';
+import {
+  FlightSource,
+  FlightStatus,
+  PlannedRunwayDesignator,
+} from '../../../model/flight.model';
 import { AirportType } from '../../../../airports/model/airport.model';
 
 export type PendingFlightPlanRevision = FlightPlanRevisionRecord & {
@@ -24,6 +28,13 @@ export type PendingFlightPlanRevision = FlightPlanRevisionRecord & {
 export type WatchedFlight = {
   flightId: string;
   createdById: string;
+};
+
+/** The runways a flight's current plan names at one airport it still lacks. */
+export type FlightAwaitingPlannedRunways = {
+  flightId: string;
+  departure: PlannedRunwayDesignator | null;
+  arrival: PlannedRunwayDesignator | null;
 };
 
 export type FlightPlanDecision = {
@@ -326,5 +337,80 @@ export class FlightPlanRevisionsRepository {
       flightId: flight.id,
       createdById: flight.createdById as string,
     }));
+  }
+
+  /**
+   * Flights in the given statuses that depart from or arrive at the airport
+   * without a runway there, with the runway their current plan names for it.
+   */
+  async listAwaitingPlannedRunways(
+    airportId: string,
+    statuses: FlightStatus[],
+  ): Promise<FlightAwaitingPlannedRunways[]> {
+    const flights = await this.prisma.flight.findMany({
+      where: {
+        status: { in: statuses },
+        source: FlightSource.Simbrief,
+        OR: [
+          {
+            departureRunwayId: null,
+            airports: {
+              some: { airportId, airportType: AirportType.Departure },
+            },
+          },
+          {
+            arrivalRunwayId: null,
+            airports: {
+              some: { airportId, airportType: AirportType.Destination },
+            },
+          },
+        ],
+      },
+      select: {
+        id: true,
+        departureRunwayId: true,
+        arrivalRunwayId: true,
+        airports: {
+          where: { airportId },
+          select: { airportType: true },
+        },
+        planRevisions: {
+          where: { status: { in: [...BASELINE_REVISION_STATUSES] } },
+          orderBy: { foundAt: 'desc' },
+          take: 1,
+          select: { facts: true },
+        },
+      },
+      orderBy: { id: 'asc' },
+    });
+
+    return flights.flatMap((flight) => {
+      const [baseline] = flight.planRevisions;
+
+      if (!baseline) {
+        return [];
+      }
+
+      const facts = baseline.facts as unknown as FlightPlanFacts;
+      const types = flight.airports.map((airport) => airport.airportType);
+      const plannedAt = (designator: string | null, missing: boolean) =>
+        missing && designator !== null ? { airportId, designator } : null;
+
+      return [
+        {
+          flightId: flight.id,
+          departure: plannedAt(
+            facts.departureRunway,
+            flight.departureRunwayId === null &&
+              types.includes(AirportType.Departure),
+          ),
+          arrival: plannedAt(
+            facts.arrivalRunway,
+            flight.arrivalRunwayId === null &&
+              types.includes(AirportType.Destination),
+          ),
+        },
+      ];
+    });
   }
 }

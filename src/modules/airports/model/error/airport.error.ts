@@ -27,3 +27,9 @@ export class AirportIcaoAlreadyExistsError extends BadRequestError {
     super('Aircraft with given ICAO code already exists.');
   }
 }
+
+export class AirportAlreadyExistsError extends ConflictError {
+  constructor(icaoCode: string, iataCode: string) {
+    super(`Airport ${icaoCode} (${iataCode}) already exists.`);
+  }
+}

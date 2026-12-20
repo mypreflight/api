@@ -82,6 +82,12 @@ export type PlannedRunways = {
   arrivalRunwayId: string | null;
 };
 
+/** A runway a flight's plan names at one of its airports, before it is looked up. */
+export type PlannedRunwayDesignator = {
+  airportId: string;
+  designator: string;
+};
+
 export type FlightTimes = {
   offBlockTime: Date | null;
   takeoffTime: Date | null;

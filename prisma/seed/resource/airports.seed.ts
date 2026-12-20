@@ -1,5 +1,6 @@
 import { Prisma } from '../../client/client';
 import { Continent } from '../../../src/modules/airports/model/airport.model';
+import { OsmPullFailureReason } from '../../../src/modules/airports/model/osm-pull.model';
 import { CITY_IDS } from './cities.seed';
 
 export const AIRPORT_IDS = {
@@ -656,6 +657,8 @@ export async function loadAirports(
       longitude: 2.35944,
       latitude: 48.7233,
     },
+    // Still waiting for its first attempt to import OpenStreetMap's data.
+    awaitsOsmUpdate: true,
   };
 
   const shannon: Prisma.AirportCreateManyInput = {
@@ -671,6 +674,11 @@ export async function loadAirports(
       longitude: -8.924817,
       latitude: 52.701978,
     },
+    // OpenStreetMap could not be reached on the first attempt; two remain.
+    awaitsOsmUpdate: true,
+    osmUpdateAttempts: 1,
+    osmUpdateAttemptedAt: new Date('2026-01-03T18:42:00.000Z'),
+    osmUpdateFailure: OsmPullFailureReason.Unavailable,
     shape: [
       { latitude: 52.691057, longitude: -8.908737 },
       { latitude: 52.692355, longitude: -8.903989 },
@@ -793,6 +801,11 @@ export async function loadAirports(
       longitude: -8.818611,
       latitude: 53.910278,
     },
+    // The import gave up after OpenStreetMap could not be reached three times.
+    awaitsOsmUpdate: false,
+    osmUpdateAttempts: 3,
+    osmUpdateAttemptedAt: new Date('2026-01-03T18:52:00.000Z'),
+    osmUpdateFailure: OsmPullFailureReason.Unavailable,
     shape: [
       { latitude: 53.909752, longitude: -8.807061 },
       { latitude: 53.910045, longitude: -8.804927 },

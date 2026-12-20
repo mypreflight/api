@@ -48,6 +48,38 @@
           "callbacks": []
         },
         {
+          "uuid": "799cc952-0aae-4861-96fa-c97ef5417b6c",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "iata=GWT",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "skylink/airports-GWT.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "iata",
+              "value": "GWT",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
           "uuid": "88175960-f5b1-480d-85a7-cdfd2fb01a71",
           "body": "[]",
           "latency": 0,

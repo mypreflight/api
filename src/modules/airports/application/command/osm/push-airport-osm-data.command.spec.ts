@@ -76,7 +76,11 @@ const CURRENT: CurrentAirportData = {
 };
 
 describe('PushAirportOsmDataHandler', () => {
-  let airportsRepository: { findById: jest.Mock; update: jest.Mock };
+  let airportsRepository: {
+    findById: jest.Mock;
+    update: jest.Mock;
+    finishOsmUpdate: jest.Mock;
+  };
   let runwaysRepository: { update: jest.Mock; create: jest.Mock };
   let osmAirportData: { retained: jest.Mock; snapshot: jest.Mock };
   let handler: PushAirportOsmDataHandler;
@@ -102,6 +106,7 @@ describe('PushAirportOsmDataHandler', () => {
         dataQuality: DataQuality.Low,
       }),
       update: jest.fn().mockResolvedValue(undefined),
+      finishOsmUpdate: jest.fn().mockResolvedValue(undefined),
     };
     runwaysRepository = {
       update: jest.fn().mockResolvedValue(undefined),
@@ -137,6 +142,14 @@ describe('PushAirportOsmDataHandler', () => {
     });
   });
 
+  it('settles the background import when a reviewed change lands', async () => {
+    await handler.execute(
+      new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:27']),
+    );
+
+    expect(airportsRepository.finishOsmUpdate).toHaveBeenCalledWith(AIRPORT_ID);
+  });
+
   it('leaves the grade alone when nobody reviewed the changes it lands', async () => {
     const result = await handler.execute(
       new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:27'], false),
@@ -145,6 +158,7 @@ describe('PushAirportOsmDataHandler', () => {
     expect(result.totals.updated).toBe(1);
     expect(runwaysRepository.update).toHaveBeenCalledTimes(1);
     expect(airportsRepository.update).not.toHaveBeenCalled();
+    expect(airportsRepository.finishOsmUpdate).not.toHaveBeenCalled();
   });
 
   it('writes only what OpenStreetMap changed on a stand, so its curated max wingspan stays', async () => {

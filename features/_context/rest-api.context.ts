@@ -227,7 +227,7 @@ When(
 
     await sendApiRequest(method, path);
 
-    while (valueAt(property) === value) {
+    while (String(valueAt(property)) === value) {
       if (Date.now() > deadline) {
         throw new Error(
           `"${property}" was still "${value}" after ${POLL_TIMEOUT_MS}ms`,

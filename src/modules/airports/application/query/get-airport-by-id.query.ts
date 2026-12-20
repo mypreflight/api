@@ -1,8 +1,7 @@
 import { Query, QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { GetAirportResponse } from '../../infra/http/request/airport.dto';
 import { AirportsRepository } from '../../infra/database/airports.repository';
-import { toCountryRef } from '../../../countries/model/mapper/country.mapper';
-import { Continent, Coordinates, DataQuality } from '../../model/airport.model';
+import { toAirportResponse } from './list-all-airports.query';
 import { AirportNotFoundError } from '../../model/error/airport.error';
 
 export class GetAirportByIdQuery extends Query<GetAirportResponse> {
@@ -22,13 +21,6 @@ export class GetAirportByIdHandler implements IQueryHandler<GetAirportByIdQuery>
       throw new AirportNotFoundError();
     }
 
-    return {
-      ...airport,
-      location: airport.location as unknown as Coordinates,
-      country: toCountryRef(airport.country),
-      continent: airport.continent as Continent,
-      dataQuality: airport.dataQuality as DataQuality,
-      shape: airport.shape as unknown as Coordinates[] | null,
-    };
+    return toAirportResponse(airport);
   }
 }

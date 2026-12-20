@@ -75,6 +75,8 @@ Feature: Create airport
         },
         "continent": "north_america",
         "dataQuality": "low",
+        "awaitsOsmUpdate": false,
+        "osmUpdateFailure": null,
         "shape": [
           { "latitude": 25.7933, "longitude": -80.2906 },
           { "latitude": 25.8033, "longitude": -80.2906 },
@@ -361,6 +363,8 @@ Feature: Create airport
         "timezone": "Europe/Berlin",
         "continent": "europe",
         "dataQuality": "low",
+        "awaitsOsmUpdate": false,
+        "osmUpdateFailure": null,
         "location": {
           "latitude": 49.9487,
           "longitude": 7.2639
@@ -424,6 +428,8 @@ Feature: Create airport
         "timezone": "Europe/Berlin",
         "continent": "europe",
         "dataQuality": "low",
+        "awaitsOsmUpdate": false,
+        "osmUpdateFailure": null,
         "location": {
           "latitude": 49.9599,
           "longitude": 8.6413

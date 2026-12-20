@@ -14,6 +14,8 @@ import {
 import { FlightStatus } from '../../../flights/model/flight.model';
 import { Coordinates } from '../../model/airport.model';
 import { NearestAirportCandidate } from '../../model/nearest-airport.model';
+import { OsmPullFailureReason } from '../../model/osm-pull.model';
+import { OsmUpdateClaim } from '../../model/osm-update.model';
 
 export type WeatherAirport = { airportId: string; icaoCode: string };
 
@@ -38,6 +40,9 @@ const selectAirport = {
   continent: true,
   dataQuality: true,
   shape: true,
+  awaitsOsmUpdate: true,
+  osmUpdateAttemptedAt: true,
+  osmUpdateFailure: true,
 } as const satisfies Prisma.AirportSelect;
 
 const selectAirportMarker = {
@@ -59,6 +64,26 @@ export type AirportView = Prisma.AirportGetPayload<{
   select: typeof selectAirport;
 }>;
 
+type OsmUpdateClaimRow = {
+  id: string;
+  icaoCode: string;
+  osmUpdateAttempts: number;
+};
+
+function toClaim(rows: OsmUpdateClaimRow[]): OsmUpdateClaim | null {
+  const [row] = rows;
+
+  if (!row) {
+    return null;
+  }
+
+  return {
+    airportId: row.id,
+    icaoCode: row.icaoCode,
+    attempt: row.osmUpdateAttempts,
+  };
+}
+
 @Injectable()
 export class AirportsRepository {
   constructor(private readonly prisma: PrismaService) {}
@@ -67,6 +92,7 @@ export class AirportsRepository {
     airportId: string,
     data: CreateAirportRequest,
     cityId: string,
+    awaitsOsmUpdate: boolean,
   ): Promise<AirportView> {
     const airport = await this.findOneBy({ icaoCode: data.icaoCode });
 
@@ -90,8 +116,87 @@ export class AirportsRepository {
           data.shape == null
             ? Prisma.DbNull
             : (data.shape as unknown as Prisma.InputJsonValue),
+        awaitsOsmUpdate,
       },
       select: selectAirport,
+    });
+  }
+
+  /**
+   * Takes the airport that has waited longest for its OpenStreetMap import and
+   * that no attempt holds, and starts its next attempt: an attempt holds the
+   * airport for `holdSeconds`, so the next one starts no sooner than that.
+   */
+  async claimNextOsmUpdate(
+    holdSeconds: number,
+  ): Promise<OsmUpdateClaim | null> {
+    const rows = await this.prisma.$queryRaw<OsmUpdateClaimRow[]>`
+      UPDATE "airport"
+      SET "osmUpdateAttemptedAt" = now(),
+          "osmUpdateAttempts" = "osmUpdateAttempts" + 1
+      WHERE "id" = (
+        SELECT "id" FROM "airport"
+        WHERE "awaitsOsmUpdate"
+          AND ("osmUpdateAttemptedAt" IS NULL
+            OR "osmUpdateAttemptedAt" <= now() - make_interval(secs => ${holdSeconds}))
+        ORDER BY "osmUpdateAttemptedAt" ASC NULLS FIRST, "icaoCode" ASC
+        LIMIT 1
+        FOR UPDATE SKIP LOCKED
+      )
+        AND "awaitsOsmUpdate"
+        AND ("osmUpdateAttemptedAt" IS NULL
+          OR "osmUpdateAttemptedAt" <= now() - make_interval(secs => ${holdSeconds}))
+      RETURNING "id", "icaoCode", "osmUpdateAttempts"
+    `;
+
+    return toClaim(rows);
+  }
+
+  /** Starts the next attempt for one airport, under the same conditions. */
+  async claimOsmUpdate(
+    airportId: string,
+    holdSeconds: number,
+  ): Promise<OsmUpdateClaim | null> {
+    const rows = await this.prisma.$queryRaw<OsmUpdateClaimRow[]>`
+      UPDATE "airport"
+      SET "osmUpdateAttemptedAt" = now(),
+          "osmUpdateAttempts" = "osmUpdateAttempts" + 1
+      WHERE "id" = ${airportId}::uuid
+        AND "awaitsOsmUpdate"
+        AND ("osmUpdateAttemptedAt" IS NULL
+          OR "osmUpdateAttemptedAt" <= now() - make_interval(secs => ${holdSeconds}))
+      RETURNING "id", "icaoCode", "osmUpdateAttempts"
+    `;
+
+    return toClaim(rows);
+  }
+
+  /** No import awaited and no failure on record. */
+  async finishOsmUpdate(airportId: string): Promise<void> {
+    await this.prisma.airport.updateMany({
+      where: { id: airportId },
+      data: {
+        awaitsOsmUpdate: false,
+        osmUpdateAttempts: 0,
+        osmUpdateAttemptedAt: null,
+        osmUpdateFailure: null,
+      },
+    });
+  }
+
+  /**
+   * Records why the attempt failed, keeping its start as the failure's time.
+   * An import Operations settled meanwhile, by applying OpenStreetMap data
+   * themselves, stays settled.
+   */
+  async recordOsmUpdateFailure(
+    airportId: string,
+    reason: OsmPullFailureReason,
+    awaitsAnother: boolean,
+  ): Promise<void> {
+    await this.prisma.airport.updateMany({
+      where: { id: airportId, awaitsOsmUpdate: true },
+      data: { awaitsOsmUpdate: awaitsAnother, osmUpdateFailure: reason },
     });
   }
 

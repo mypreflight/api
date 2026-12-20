@@ -1099,6 +1099,8 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -1121,6 +1123,8 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -1143,6 +1147,8 @@ Feature: Create a flight with Simbrief
           },
           "continent": "north_america",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -1165,6 +1171,8 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -1187,6 +1195,8 @@ Feature: Create a flight with Simbrief
           },
           "continent": "north_america",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -1209,6 +1219,8 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -1231,6 +1243,8 @@ Feature: Create a flight with Simbrief
           },
           "continent": "north_america",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -1253,6 +1267,8 @@ Feature: Create a flight with Simbrief
           },
           "continent": "north_america",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -1275,6 +1291,8 @@ Feature: Create a flight with Simbrief
           },
           "continent": "north_america",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -1297,6 +1315,8 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -1319,6 +1339,8 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": true,
+          "osmUpdateFailure": null,
           "shape": null
         },
         {
@@ -1341,6 +1363,11 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": true,
+          "osmUpdateFailure": {
+            "reason": "unavailable",
+            "failedAt": "2026-01-03T18:42:00.000Z"
+          },
           "shape": "@coordinates"
         },
         {
@@ -1363,6 +1390,8 @@ Feature: Create a flight with Simbrief
           },
           "continent": "north_america",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates"
         },
         {
@@ -1385,6 +1414,11 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": {
+            "reason": "unavailable",
+            "failedAt": "2026-01-03T18:52:00.000Z"
+          },
           "shape": "@coordinates"
         },
         {
@@ -1407,6 +1441,8 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "low",
+          "awaitsOsmUpdate": true,
+          "osmUpdateFailure": null,
           "shape": null
         }
       ]

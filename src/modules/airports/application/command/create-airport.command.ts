@@ -24,7 +24,7 @@ export class CreateAirportHandler implements ICommandHandler<CreateAirportComman
     const { airportId, data } = command;
 
     const city = await this.cities.findOrCreate(data.city, data.country);
-    await this.repository.create(airportId, data, city.id);
+    await this.repository.create(airportId, data, city.id, false);
 
     if (city.created) {
       const event = new CityWasCreatedEvent({

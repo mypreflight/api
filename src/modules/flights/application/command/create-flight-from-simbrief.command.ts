@@ -11,8 +11,6 @@ import {
 import { FlightsRepository } from '../../infra/database/repository/flights.repository';
 import {
   FlightWasCreatedEvent,
-  PlanAirportsWereCreatedEvent,
-  PlannedRunwayDesignator,
   PreliminaryLoadsheetWasUpdatedEvent,
 } from '../../../../core/domain/events/dto/flight.events';
 import { FlightEventScope } from '../../model/event.model';
@@ -29,7 +27,6 @@ import {
   AlternateAirportRequest,
   CreateFlightRequest,
 } from '../../infra/http/request/flight.dto';
-import { ImportedAirport } from '../../../airports/model/airport.model';
 import { ReplaceAirportNotamsCommand } from '../../../airports/application/command/notam/replace-airport-notams.command';
 import { OperationalFlightPlan } from '../../../../core/provider/simbrief/type/simbrief.types';
 import { GetRunwayByDesignatorQuery } from '../../../airports/application/query/runway/get-runway-by-designator.query';
@@ -263,63 +260,6 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
         new CheckInPilotCommand(flightId, initiatorId, estimatedSchedule(ofp)),
       );
     }
-
-    const createdAirportsEvent = this.createdAirportsEvent(
-      flightId,
-      scope,
-      initiatorId,
-      ofp,
-      [departureAirport, destinationAirport, ...alternateAirports],
-    );
-
-    if (createdAirportsEvent !== null) {
-      this.domainEvents.emit(createdAirportsEvent);
-    }
-  }
-
-  private createdAirportsEvent(
-    flightId: string,
-    scope: FlightEventScope,
-    actorId: string,
-    ofp: OperationalFlightPlan,
-    airports: [ImportedAirport, ImportedAirport, ...ImportedAirport[]],
-  ): PlanAirportsWereCreatedEvent | null {
-    const airportIds = [
-      ...new Set(
-        airports
-          .filter((airport) => airport.created)
-          .map((airport) => airport.airportId),
-      ),
-    ];
-
-    if (airportIds.length === 0) {
-      return null;
-    }
-
-    const [departure, destination] = airports;
-
-    return new PlanAirportsWereCreatedEvent({
-      flightId,
-      scope,
-      actorId,
-      airportIds,
-      departureRunway: this.plannedRunwayAt(departure, ofp.origin.plan_rwy),
-      arrivalRunway: this.plannedRunwayAt(
-        destination,
-        ofp.destination.plan_rwy,
-      ),
-    });
-  }
-
-  private plannedRunwayAt(
-    airport: ImportedAirport,
-    designator?: string,
-  ): PlannedRunwayDesignator | null {
-    if (!airport.created || !designator) {
-      return null;
-    }
-
-    return { airportId: airport.airportId, designator };
   }
 
   private async refusesPlansAboveSeats(pilotId: string): Promise<boolean> {
