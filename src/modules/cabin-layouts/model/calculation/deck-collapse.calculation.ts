@@ -25,11 +25,23 @@ function asOwnLayout(layout: AerolopaLayout): CollapsedLayout {
   };
 }
 
+function withUpperDeck(
+  mainDeck: AerolopaLayout,
+  upperDeck: AerolopaLayout,
+): CollapsedLayout {
+  return {
+    ...asOwnLayout(mainDeck),
+    sourceSlugs: [mainDeck.id, upperDeck.id],
+  };
+}
+
 export function collapseDeckPairs(
   layouts: AerolopaLayout[],
 ): CollapsedLayout[] {
-  const standaloneIds = new Set(
-    layouts.filter((layout) => !deckOf(layout.variant)).map(({ id }) => id),
+  const standalone = new Map(
+    layouts
+      .filter((layout) => !deckOf(layout.variant))
+      .map((layout) => [layout.id, layout]),
   );
 
   const groups = new Map<string, AerolopaLayout[]>();
@@ -53,11 +65,17 @@ export function collapseDeckPairs(
   for (const group of groups.values()) {
     const decks = new Set(group.map((layout) => deckOf(layout.variant)));
     const mergedId = group[0].id.replace(DECK_SUFFIX, '');
+    const mainDeck = standalone.get(mergedId);
+
+    if (group.length === 1 && decks.has('u') && mainDeck !== undefined) {
+      merged.set(mergedId, withUpperDeck(mainDeck, group[0]));
+      continue;
+    }
 
     if (
       decks.size !== 2 ||
       group.length !== 2 ||
-      standaloneIds.has(mergedId) ||
+      mainDeck !== undefined ||
       new Set(group.map(({ id }) => id.replace(DECK_SUFFIX, ''))).size !== 1
     ) {
       continue;

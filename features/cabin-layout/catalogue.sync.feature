@@ -7,9 +7,9 @@ Feature: Synchronise the cabin layout catalogue
     And the response body should contain:
       """json
       {
-        "reported": 14,
-        "catalogued": 13,
-        "created": 6,
+        "reported": 16,
+        "catalogued": 14,
+        "created": 7,
         "retired": 0,
         "restored": 1,
         "skipped": 0
@@ -26,8 +26,8 @@ Feature: Synchronise the cabin layout catalogue
     And the response body should contain:
       """json
       {
-        "reported": 14,
-        "catalogued": 13,
+        "reported": 16,
+        "catalogued": 14,
         "created": 0,
         "retired": 0,
         "restored": 0,
@@ -36,7 +36,7 @@ Feature: Synchronise the cabin layout catalogue
       """
     And I set database to initial state
 
-  Scenario: A double-deck aircraft is catalogued as one layout
+  Scenario: A double-deck aircraft AeroLOPA lists with its upper deck is catalogued as one layout read from both
     Given I am signed in as "operations"
     When I send a "POST" request to "/api/v1/cabin-layout/sync"
     Then the response status should be 200
@@ -49,8 +49,28 @@ Feature: Synchronise the cabin layout catalogue
         "airlineIata": "LH",
         "aircraftIata": "74H",
         "variant": null,
-        "sourceSlugs": ["lh-74h-m", "lh-74h-u"],
+        "sourceSlugs": ["lh-74h", "lh-74h-u"],
         "firstSeenAt": "2026-08-01T09:00:00.000Z",
+        "retiredAt": null
+      }
+      """
+    And I set database to initial state
+
+  Scenario: A double-deck aircraft AeroLOPA lists deck by deck is catalogued as one layout
+    Given I am signed in as "operations"
+    When I send a "POST" request to "/api/v1/cabin-layout/sync"
+    Then the response status should be 200
+    When I send a "GET" request to "/api/v1/cabin-layout/ba-744-2000"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      {
+        "id": "ba-744-2000",
+        "airlineIata": "BA",
+        "aircraftIata": "744",
+        "variant": "2000",
+        "sourceSlugs": ["ba-744-2000-m", "ba-744-2000-u"],
+        "firstSeenAt": "@date('within 1 minute from now')",
         "retiredAt": null
       }
       """
@@ -60,16 +80,18 @@ Feature: Synchronise the cabin layout catalogue
     Given I am signed in as "operations"
     When I send a "POST" request to "/api/v1/cabin-layout/sync"
     Then the response status should be 200
-    When I send a "GET" request to "/api/v1/cabin-layout/lh-74h-m"
+    When I send a "GET" request to "/api/v1/cabin-layout/lh-74h-u"
     Then the response status should be 404
     And the response body should contain:
       """json
       {
         "statusCode": 404,
         "error": "Not Found",
-        "message": "Cabin layout lh-74h-m does not exist."
+        "message": "Cabin layout lh-74h-u does not exist."
       }
       """
+    When I send a "GET" request to "/api/v1/cabin-layout/ba-744-2000-m"
+    Then the response status should be 404
     And I set database to initial state
 
   Scenario: A deck-marked layout without a sibling is catalogued unchanged

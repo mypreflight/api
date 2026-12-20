@@ -3,6 +3,7 @@ import { Logger } from '@nestjs/common';
 import { AerolopaClient } from '../../../../core/provider/aerolopa/client/aerolopa.client';
 import { CabinLayoutsRepository } from '../../infra/database/repository/cabin-layouts.repository';
 import { CabinLayoutSyncResult } from '../../model/cabin-layout.model';
+import { CabinLayoutIndexEmptyError } from '../../model/error/cabin-layout.error';
 import { collapseDeckPairs } from '../../model/calculation/deck-collapse.calculation';
 
 export class SyncCabinLayoutsCommand extends Command<CabinLayoutSyncResult> {}
@@ -23,6 +24,10 @@ export class SyncCabinLayoutsCommandHandler implements ICommandHandler<SyncCabin
       (layout) => layout.id && layout.airlineIata && layout.aircraftIata,
     );
     const skipped = index.count - usable.length;
+
+    if (usable.length === 0) {
+      throw new CabinLayoutIndexEmptyError();
+    }
 
     const collapsed = collapseDeckPairs(usable);
 
