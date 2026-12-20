@@ -4,6 +4,7 @@ import { CitiesRepository } from './infra/database/cities.repository';
 import { CreateAirportAction } from './infra/http/action/airport/create-airport.action';
 import { ListAirportsAction } from './infra/http/action/airport/list-airports.action';
 import { ListNearestAirportsAction } from './infra/http/action/airport/list-nearest-airports.action';
+import { ListAirportMarkersAction } from './infra/http/action/airport/list-airport-markers.action';
 import { GetAirportAction } from './infra/http/action/airport/get-airport.action';
 import { UpdateAirportAction } from './infra/http/action/airport/update-airport.action';
 import { DeleteAirportAction } from './infra/http/action/airport/delete-airport.action';
@@ -16,6 +17,7 @@ import { RemoveAirportHandler } from './application/command/remove-airport.comma
 import { GetAirportByIdHandler } from './application/query/get-airport-by-id.query';
 import { ListAllAirportsHandler } from './application/query/list-all-airports.query';
 import { ListNearestAirportsHandler } from './application/query/list-nearest-airports.query';
+import { ListAirportMarkersHandler } from './application/query/list-airport-markers.query';
 import { ListCitiesHandler } from './application/query/city/list-cities.query';
 import { FindCityHandler } from './application/query/city/find-city.query';
 import { ListCitiesAction } from './infra/http/action/city/list-cities.action';
@@ -134,6 +136,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     CreateAirportAction,
     ListAirportsAction,
     ListNearestAirportsAction,
+    ListAirportMarkersAction,
     GetAirportAction,
     UpdateAirportAction,
     DeleteAirportAction,
@@ -181,6 +184,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     GetAirportCountryByIataCodeHandler,
     ListAllAirportsHandler,
     ListNearestAirportsHandler,
+    ListAirportMarkersHandler,
     ListCitiesHandler,
     FindCityHandler,
     CreateTerminalHandler,

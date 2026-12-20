@@ -40,6 +40,21 @@ const selectAirport = {
   shape: true,
 } as const satisfies Prisma.AirportSelect;
 
+const selectAirportMarker = {
+  id: true,
+  icaoCode: true,
+  iataCode: true,
+  name: true,
+  city: { select: { id: true, name: true } },
+  country: true,
+  timezone: true,
+  location: true,
+} as const satisfies Prisma.AirportSelect;
+
+export type AirportMarkerView = Prisma.AirportGetPayload<{
+  select: typeof selectAirportMarker;
+}>;
+
 export type AirportView = Prisma.AirportGetPayload<{
   select: typeof selectAirport;
 }>;
@@ -98,6 +113,13 @@ export class AirportsRepository {
     return this.prisma.airport.findMany({
       where: { id: { in: ids } },
       select: selectAirport,
+    });
+  }
+
+  async findMarkers(): Promise<AirportMarkerView[]> {
+    return this.prisma.airport.findMany({
+      select: selectAirportMarker,
+      orderBy: { icaoCode: 'asc' },
     });
   }
 

@@ -33,7 +33,7 @@ export function nearestAirports(
 
 // The location column is JSON, and creating an airport doesn't validate the
 // coordinates inside it, so an airport may hold none that can be measured.
-function hasCoordinates(location: Coordinates): boolean {
+export function hasCoordinates(location: Coordinates): boolean {
   return (
     Number.isFinite(location.latitude) && Number.isFinite(location.longitude)
   );

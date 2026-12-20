@@ -1,6 +1,11 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { AdsbFlightTrack, transformPositionReport } from '../type/adsb.types';
+import {
+  AdsbFlightTrack,
+  AdsbLatestPositionApiInput,
+  transformPositionReport,
+} from '../type/adsb.types';
+import { AdsbReceiverUnavailableError } from '../error/adsb.error';
 import * as path from 'path';
 import { promises as fs } from 'fs';
 import { getErrorMessage } from '../../../utils/error-message';
@@ -43,6 +48,37 @@ export class AdsbClient {
         `Error fetching track history for ${callsign}: ${message}`,
       );
       throw error;
+    }
+  }
+
+  /**
+   * The latest report of every callsign the receiver heard within
+   * `maxAgeSeconds`, by its own clock. Answered raw, so it can be cached as
+   * plain JSON; `transformLatestPosition` turns it into dates.
+   */
+  async listLatestPositions(
+    maxAgeSeconds: number,
+  ): Promise<AdsbLatestPositionApiInput[]> {
+    const url = `${this.baseUrl}/api/v1/position?maxAgeSeconds=${maxAgeSeconds}`;
+
+    try {
+      const response = await fetchWithRetry(url, {
+        headers: {
+          Authorization: `Bearer ${this.apiKey}`,
+          Accept: 'application/json',
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(`the receiver answered ${response.status}`);
+      }
+
+      return (await response.json()) as AdsbLatestPositionApiInput[];
+    } catch (error) {
+      this.logger.error(
+        `Error fetching the latest positions: ${getErrorMessage(error)}`,
+      );
+      throw new AdsbReceiverUnavailableError();
     }
   }
 }

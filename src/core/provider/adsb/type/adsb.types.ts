@@ -57,3 +57,21 @@ export function deduplicatePositionReports(
     (entry) => !(entry.latitude === 0 && entry.longitude === 0),
   );
 }
+
+export type AdsbLatestPositionApiInput = AdsbPositionReportApiInput & {
+  receivedAt: string;
+};
+
+export type AdsbLatestPosition = AdsbPositionReport & {
+  receivedAt: Date;
+};
+
+export function transformLatestPosition(
+  input: AdsbLatestPositionApiInput,
+): AdsbLatestPosition {
+  return {
+    ...input,
+    date: new Date(input.date),
+    receivedAt: new Date(input.receivedAt),
+  };
+}
