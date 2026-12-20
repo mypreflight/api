@@ -1294,6 +1294,43 @@ Feature: Update flight preliminary loadsheet
       """
     And I set database to initial state
 
+  Scenario: As operations I write the loadsheet of a flight whose seat map AeroLOPA cannot serve, and the flight keeps no passenger manifest
+    Given I am signed in as "operations"
+    When I send a "PUT" request to "/api/v1/operator/1f630d38-ad24-47cc-950b-3783e71bbd10/aircraft/ed247c36-58f0-43ff-81fd-ffae548a73e2/cabin-layout" with body:
+      """json
+      {
+        "cabinLayout": "aa-77w-2"
+      }
+      """
+    Then the response status should be 200
+    When I send a "PATCH" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/loadsheet/preliminary" with body:
+      """json
+      {
+        "flightCrew": {
+          "pilots": 2,
+          "cabinCrew": 6,
+          "reliefPilots": 0
+        },
+        "passengers": 296,
+        "payload": 40.3,
+        "cargo": 8.5,
+        "zeroFuelWeight": 208.9,
+        "blockFuel": 12.7
+      }
+      """
+    Then the response status should be 204
+    When I send a "GET" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/manifest"
+    Then the response status should be 404
+    And the response body should contain:
+      """json
+      {
+        "statusCode": 404,
+        "error": "Not Found",
+        "message": "Flight has no manifest yet. It is generated from the preliminary loadsheet."
+      }
+      """
+    And I set database to initial state
+
   Scenario: As operations I load the hold when I write the loadsheet of a widebody
     Given I am signed in as "operations"
     When I send a "PATCH" request to "/api/v1/flight/1b6f4c9a-2d78-4e51-9a03-7c8e5f1b2d64/loadsheet/preliminary" with body:
