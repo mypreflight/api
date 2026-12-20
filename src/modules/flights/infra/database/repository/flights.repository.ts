@@ -17,8 +17,14 @@ import { NewFlightCancellation } from '../../../model/flight-cancellation.model'
 import { copyFlightAsReplacement } from './flight-replacement.copy';
 import { isOperationsUser } from './flight-planner.mapper';
 import { statusesWithin } from '../../../model/policy/lifecycle.policy';
-import { LIVE_TRACKED } from '../../../model/policy/live-position.policy';
-import { LiveFlightCandidate } from '../../../model/live-flight.model';
+import {
+  ARRIVED,
+  LIVE_TRACKED,
+} from '../../../model/policy/live-position.policy';
+import {
+  LiveFlightCandidate,
+  RecentFlight,
+} from '../../../model/live-flight.model';
 import { trimCallsign } from '../../../model/mapper/callsign.mapper';
 import {
   NOT_BOARDED,
@@ -363,6 +369,61 @@ function toLiveFlightCandidates(
       registration: row.aircraft.registration,
       departure: departure.airport.icaoCode,
       destination: destination.airport.icaoCode,
+    },
+  ];
+}
+
+const recentFlightFields = {
+  id: true,
+  flightNumber: true,
+  actualOnBlockTime: true,
+  isDiversionDeclared: true,
+  operator: {
+    select: { icaoCode: true, iataCode: true, shortName: true },
+  },
+  airports: {
+    where: {
+      airportType: { in: [AirportType.Departure, AirportType.Destination] },
+    },
+    select: {
+      airportType: true,
+      airport: { select: { icaoCode: true } },
+    },
+  },
+  diversion: { select: { airport: { select: { icaoCode: true } } } },
+} as const satisfies Prisma.FlightSelect;
+
+type RecentFlightRow = Prisma.FlightGetPayload<{
+  select: typeof recentFlightFields;
+}>;
+
+function toRecentFlights(row: RecentFlightRow): RecentFlight[] {
+  const departure = row.airports.find(
+    (entry) => entry.airportType === AirportType.Departure,
+  );
+  const destination = row.airports.find(
+    (entry) => entry.airportType === AirportType.Destination,
+  );
+
+  if (
+    departure === undefined ||
+    destination === undefined ||
+    row.actualOnBlockTime === null
+  ) {
+    return [];
+  }
+
+  return [
+    {
+      id: row.id,
+      flightNumber: row.flightNumber,
+      operator: row.operator,
+      departure: departure.airport.icaoCode,
+      destination: destination.airport.icaoCode,
+      diversion: row.isDiversionDeclared
+        ? (row.diversion[0]?.airport.icaoCode ?? null)
+        : null,
+      onBlockTime: row.actualOnBlockTime,
     },
   ];
 }
@@ -876,6 +937,26 @@ export class FlightsRepository {
     });
 
     return flights.flatMap(toLiveFlightCandidates);
+  }
+
+  async findRecentArrivals(count: number): Promise<RecentFlight[]> {
+    const flights = await this.prisma.flight.findMany({
+      where: {
+        status: { in: ARRIVED },
+        tracking: FlightTracking.Public,
+        isPathAvailable: true,
+        actualOnBlockTime: { not: null },
+      },
+      select: recentFlightFields,
+      orderBy: [
+        { actualOnBlockTime: 'desc' },
+        { flightNumber: 'asc' },
+        { id: 'asc' },
+      ],
+      take: count,
+    });
+
+    return flights.flatMap(toRecentFlights);
   }
 
   async findAwaitingOffBlock(): Promise<FlightIdAndCallsign[]> {

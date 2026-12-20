@@ -32,9 +32,11 @@ export class ChangeFlightVisibilityHandler implements ICommandHandler<ChangeFlig
     await this.flightsRepository.save(flight);
 
     await Promise.all(
-      [...flightBodyCacheKeys(flightId), CACHE_KEYS.LIVE_FLIGHT_CANDIDATES].map(
-        (key) => this.cacheManager.del(key),
-      ),
+      [
+        ...flightBodyCacheKeys(flightId),
+        CACHE_KEYS.LIVE_FLIGHT_CANDIDATES,
+        CACHE_KEYS.LIVE_FLIGHT_RECENT,
+      ].map((key) => this.cacheManager.del(key)),
     );
   }
 }
