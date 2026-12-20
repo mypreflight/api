@@ -193,3 +193,36 @@ Feature: List the public flights that came on block last
       ]
       """
     And I set database to initial state
+
+  Scenario: A diverted flight is listed with the airport it came on block at
+    Given I am signed in as "operations"
+    When I send a "PATCH" request to "/api/v1/flight/d5e8f1a2-3b4c-4d5e-9f6a-7b8c9d0e1f2a/tracking" with body:
+      """json
+      {
+        "tracking": "public"
+      }
+      """
+    Then the response status should be 204
+    Given I am signed in as "cabin crew"
+    When I send a "POST" request to "/api/v1/flight/d5e8f1a2-3b4c-4d5e-9f6a-7b8c9d0e1f2a/report-on-block"
+    Then the response status should be 204
+    Given I am signed out
+    When I send a "GET" request to "/api/v1/live-flight/recent"
+    Then the response status should be 200
+    And the response body property "0" should contain:
+      """json
+      {
+        "id": "d5e8f1a2-3b4c-4d5e-9f6a-7b8c9d0e1f2a",
+        "flightNumber": "LH103",
+        "operator": {
+          "icaoCode": "DLH",
+          "iataCode": "LH",
+          "shortName": "Lufthansa"
+        },
+        "departure": "EDDF",
+        "destination": "KJFK",
+        "diversion": "EDDW",
+        "onBlockTime": "@date('within 1 minute from now')"
+      }
+      """
+    And I set database to initial state
