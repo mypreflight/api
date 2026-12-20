@@ -1,4 +1,4 @@
-import { hashSeatMaps } from './layout-version.calculation';
+import { hashSeatMaps, hasSeatPositions } from './layout-version.calculation';
 import { realisticDeckPair, seat, seatMap } from '../mapper/seat-map.fixture';
 
 describe('hashSeatMaps', () => {
@@ -42,5 +42,65 @@ describe('hashSeatMaps', () => {
     };
 
     expect(hashSeatMaps([upper, shuffled])).toBe(hashSeatMaps([main, upper]));
+  });
+});
+
+describe('hashSeatMaps without seat positions', () => {
+  const unlinked = seatMap('kl-738', {
+    assets: {
+      image: 'https://cdn.example/kl-738.webp?v=1',
+      imageNeutral: 'https://cdn.example/kl-738.neutral.webp?v=1',
+      svg: null,
+      seatRects: null,
+    },
+    seats: [
+      {
+        ...seat('01A', 'business'),
+        x: null,
+        y: null,
+        width: null,
+        height: null,
+        rotation: null,
+        reversed: null,
+        color: null,
+      },
+    ],
+  });
+
+  it('hashes a seat map whose drawing links AeroLOPA no longer publishes', () => {
+    expect(hashSeatMaps([unlinked])).toBe(hashSeatMaps([{ ...unlinked }]));
+  });
+
+  it('differs from the same seats with their positions', () => {
+    const positioned = seatMap('kl-738', {
+      assets: unlinked.assets,
+      seats: [{ ...seat('01A', 'business'), color: null }],
+    });
+
+    expect(hashSeatMaps([unlinked])).not.toBe(hashSeatMaps([positioned]));
+  });
+});
+
+describe('hasSeatPositions', () => {
+  const withoutPosition = {
+    ...seat('02A', 'economy'),
+    x: null,
+    y: null,
+    width: null,
+    height: null,
+    rotation: null,
+    reversed: null,
+  };
+
+  it('holds when every seat on every deck has a position', () => {
+    expect(hasSeatPositions(realisticDeckPair())).toBe(true);
+  });
+
+  it('fails when a deck carries seats without positions', () => {
+    const [main, upper] = realisticDeckPair();
+
+    expect(
+      hasSeatPositions([main, { ...upper, seats: [withoutPosition] }]),
+    ).toBe(false);
   });
 });

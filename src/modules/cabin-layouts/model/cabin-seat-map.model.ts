@@ -20,25 +20,32 @@ export class CabinSeat {
 
   @ApiProperty({
     description:
-      'Left edge in the coordinate space of the deck this seat is on',
+      'Left edge in the coordinate space of the deck this seat is on. Null, like the rest of its position, when AeroLOPA published the layout without seat positions: then no seat of the layout has one, and the cabin cannot be drawn',
     example: 177.9,
+    nullable: true,
+    type: Number,
   })
-  x!: number;
+  x!: number | null;
 
-  @ApiProperty({ example: 849.5 })
-  y!: number;
+  @ApiProperty({ example: 849.5, nullable: true, type: Number })
+  y!: number | null;
 
-  @ApiProperty({ example: 57.3 })
-  width!: number;
+  @ApiProperty({ example: 57.3, nullable: true, type: Number })
+  width!: number | null;
 
-  @ApiProperty({ example: 77.2 })
-  height!: number;
+  @ApiProperty({ example: 77.2, nullable: true, type: Number })
+  height!: number | null;
 
-  @ApiProperty({ description: 'Degrees, clockwise positive', example: 0 })
-  rotation!: number;
+  @ApiProperty({
+    description: 'Degrees, clockwise positive',
+    example: 0,
+    nullable: true,
+    type: Number,
+  })
+  rotation!: number | null;
 
-  @ApiProperty({ example: false })
-  reversed!: boolean;
+  @ApiProperty({ example: false, nullable: true, type: Boolean })
+  reversed!: boolean | null;
 
   @ApiProperty({
     description:
@@ -55,8 +62,13 @@ export class CabinSeat {
   })
   rating!: string | null;
 
-  @ApiProperty({ example: '#dc3c3c' })
-  color!: string;
+  @ApiProperty({
+    description: 'Null when AeroLOPA gave the seat no colour',
+    example: '#dc3c3c',
+    nullable: true,
+    type: String,
+  })
+  color!: string | null;
 
   @ApiProperty({ example: true })
   bookable!: boolean;
@@ -105,9 +117,10 @@ export class CabinSeatMapDeck {
   lastUpdated!: string;
 
   @ApiProperty({
-    description: 'Seat map images the provider published for this deck',
+    description:
+      'Seat map images the provider published for this deck; a link AeroLOPA no longer publishes is null',
     type: 'object',
-    additionalProperties: { type: 'string' },
+    additionalProperties: { type: 'string', nullable: true },
   })
   assets!: AerolopaAssets;
 

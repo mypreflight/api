@@ -5,6 +5,8 @@ import { CabinLayoutsRepository } from '../../infra/database/repository/cabin-la
 import { CabinLayoutNotFoundError } from '../../model/error/cabin-layout.error';
 import { CabinLayoutRefreshResult } from '../../model/cabin-seat-map.model';
 import { assembleVersion } from '../../model/mapper/layout-version.mapper';
+import { hasSeatPositions } from '../../model/calculation/layout-version.calculation';
+import { assertKeepsSeatPositions } from '../../model/policy/cabin-layout.policy';
 
 export class RefreshCabinLayoutCommand extends Command<CabinLayoutRefreshResult> {
   constructor(public readonly layoutId: string) {
@@ -48,6 +50,18 @@ export class RefreshCabinLayoutCommandHandler implements ICommandHandler<Refresh
         changed: false,
         revision: currentRevision as number,
       };
+    }
+
+    if (currentRevision !== null) {
+      assertKeepsSeatPositions(
+        layout.id,
+        currentRevision,
+        await this.cabinLayoutsRepository.hasSeatPositions(
+          layout.id,
+          currentRevision,
+        ),
+        hasSeatPositions(seatMaps),
+      );
     }
 
     const revision = (currentRevision ?? 0) + 1;
