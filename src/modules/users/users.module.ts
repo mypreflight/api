@@ -27,7 +27,9 @@ import { CreateManualTravelHandler } from './application/command/create-manual-t
 import { ListUserTravelHandler } from './application/query/list-user-travel.query';
 import { UserAircraftRepository } from './infra/database/repository/user-aircraft.repository';
 import { GetMyAircraftAction } from './infra/http/action/get-my-aircraft.action';
+import { ListMyAircraftHistoryAction } from './infra/http/action/list-my-aircraft-history.action';
 import { ListUserAircraftHandler } from './application/query/list-user-aircraft.query';
+import { ListMyAircraftHistoryHandler } from './application/query/list-my-aircraft-history.query';
 import { UserAircraftListener } from './application/event/external/user-aircraft.listener';
 import { UserEmailCacheListener } from './application/event/internal/user-email-cache.listener';
 import { UserTokenRepository } from './infra/database/repository/user-token.repository';
@@ -72,6 +74,7 @@ import { SimbriefModule } from '../../core/provider/simbrief/simbrief.module';
     ListUsersAction,
     GetCurrentUserAction,
     GetMyAircraftAction,
+    ListMyAircraftHistoryAction,
     VerifySimbriefUserAction,
     GetUserAction,
     UpdateOwnProfileAction,
@@ -119,6 +122,7 @@ import { SimbriefModule } from '../../core/provider/simbrief/simbrief.module';
     CreateManualTravelHandler,
     ListUserTravelHandler,
     ListUserAircraftHandler,
+    ListMyAircraftHistoryHandler,
     FlightLifecycleListener,
     UserAircraftListener,
     UserEmailCacheListener,
