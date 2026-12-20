@@ -93,6 +93,15 @@ Feature: Browse the cabin layout catalogue
       {
         "items": [
           {
+            "id": "ba-744-2000",
+            "airlineIata": "BA",
+            "aircraftIata": "744",
+            "variant": "2000",
+            "sourceSlugs": ["ba-744-2000-m", "ba-744-2000-u"],
+            "firstSeenAt": "@date('within 1 minute from now')",
+            "retiredAt": null
+          },
+          {
             "id": "de-321",
             "airlineIata": "DE",
             "aircraftIata": "321",
@@ -100,18 +109,9 @@ Feature: Browse the cabin layout catalogue
             "sourceSlugs": ["de-321"],
             "firstSeenAt": "2026-08-01T09:00:00.000Z",
             "retiredAt": null
-          },
-          {
-            "id": "fi-752-1",
-            "airlineIata": "FI",
-            "aircraftIata": "752",
-            "variant": "1",
-            "sourceSlugs": ["fi-752-1"],
-            "firstSeenAt": "2026-08-01T09:00:00.000Z",
-            "retiredAt": null
           }
         ],
-        "total": 13,
+        "total": 14,
         "limit": 2,
         "offset": 2
       }

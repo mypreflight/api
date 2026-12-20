@@ -121,6 +121,58 @@ describe('collapseDeckPairs', () => {
     ]);
   });
 
+  it('pairs a layout with the upper deck AeroLOPA lists beside it', () => {
+    const result = collapseDeckPairs([
+      layout('lh-74h', 'LH', '74H', null),
+      layout('lh-74h-u', 'LH', '74H', 'u'),
+    ]);
+
+    expect(result).toEqual([
+      {
+        id: 'lh-74h',
+        airlineIata: 'LH',
+        aircraftIata: '74H',
+        variant: null,
+        sourceSlugs: ['lh-74h', 'lh-74h-u'],
+      },
+    ]);
+  });
+
+  it('keeps the ordinal when a numbered layout is listed with its upper deck', () => {
+    const result = collapseDeckPairs([
+      layout('ey-388-2', 'EY', '388', '2'),
+      layout('ey-388-2-u', 'EY', '388', '2-u'),
+    ]);
+
+    expect(result).toEqual([
+      {
+        id: 'ey-388-2',
+        airlineIata: 'EY',
+        aircraftIata: '388',
+        variant: '2',
+        sourceSlugs: ['ey-388-2', 'ey-388-2-u'],
+      },
+    ]);
+  });
+
+  it('leaves an upper deck alone when no layout of its name is listed', () => {
+    const result = collapseDeckPairs([
+      layout('ba-38a-u', 'BA', '38A', 'u'),
+      layout('ba-38e', 'BA', '38E', null),
+    ]);
+
+    expect(result.map(({ id }) => id).sort()).toEqual(['ba-38a-u', 'ba-38e']);
+  });
+
+  it('never pairs a main deck with a layout of its name', () => {
+    const result = collapseDeckPairs([
+      layout('xx-999', 'XX', '999', null),
+      layout('xx-999-m', 'XX', '999', 'm'),
+    ]);
+
+    expect(result.map(({ id }) => id).sort()).toEqual(['xx-999', 'xx-999-m']);
+  });
+
   it('collapses a realistic index without losing or duplicating layouts', () => {
     const result = collapseDeckPairs([
       layout('lh-32n', 'LH', '32N', null),
@@ -128,15 +180,18 @@ describe('collapseDeckPairs', () => {
       layout('lo-7m8-2', 'LO', '7M8', '2'),
       layout('aa-77w', 'AA', '77W', null),
       layout('aa-77w-2', 'AA', '77W', '2'),
-      layout('lh-74h-m', 'LH', '74H', 'm'),
+      layout('lh-74h', 'LH', '74H', null),
       layout('lh-74h-u', 'LH', '74H', 'u'),
+      layout('ba-744-2000-m', 'BA', '744', '2000-m'),
+      layout('ba-744-2000-u', 'BA', '744', '2000-u'),
       layout('sq-359-m', 'SQ', '359', 'm'),
     ]);
 
-    expect(result).toHaveLength(7);
+    expect(result).toHaveLength(8);
     expect(result.filter(byId('lh-74h'))).toHaveLength(1);
-    expect(result.filter(byId('lh-74h-m'))).toHaveLength(0);
     expect(result.filter(byId('lh-74h-u'))).toHaveLength(0);
+    expect(result.filter(byId('ba-744-2000'))).toHaveLength(1);
+    expect(result.filter(byId('ba-744-2000-m'))).toHaveLength(0);
     expect(result.filter(byId('sq-359-m'))).toHaveLength(1);
     expect(new Set(result.map(({ id }) => id)).size).toBe(result.length);
   });

@@ -1,5 +1,5 @@
 {
-  "count": 14,
+  "count": 16,
   "layouts": [
     {
       "id": "lh-32n",
@@ -68,10 +68,10 @@
       "variant": "2"
     },
     {
-      "id": "lh-74h-m",
+      "id": "lh-74h",
       "airlineIata": "LH",
       "aircraftIata": "74H",
-      "variant": "m"
+      "variant": null
     },
     {
       "id": "lh-74h-u",
@@ -84,6 +84,18 @@
       "airlineIata": "SQ",
       "aircraftIata": "359",
       "variant": "m"
+    },
+    {
+      "id": "ba-744-2000-m",
+      "airlineIata": "BA",
+      "aircraftIata": "744",
+      "variant": "2000-m"
+    },
+    {
+      "id": "ba-744-2000-u",
+      "airlineIata": "BA",
+      "aircraftIata": "744",
+      "variant": "2000-u"
     }
   ]
 }
