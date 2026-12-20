@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import {
@@ -20,9 +20,12 @@ import { notocHeaderContextOf } from '../../../model/mapper/notoc-header.mapper'
 import { NotocStageName } from '../../../model/notoc.model';
 import { FlightsWithNotocQuery } from '../../query/has-flight-notoc.query';
 import { GetSeatingSplitQuery } from '../../query/get-seating-split.query';
+import { isSeatMapFetchError } from '../../../../../core/provider/aerolopa/error/aerolopa.error';
 
 @Injectable()
 export class GenerateManifestsListener {
+  private readonly logger = new Logger(GenerateManifestsListener.name);
+
   constructor(
     private readonly queryBus: QueryBus,
     private readonly commandBus: CommandBus,
@@ -68,7 +71,7 @@ export class GenerateManifestsListener {
         loadsheet.passengers,
         loadsheet.passengersByCabin,
       );
-      await this.commandBus.execute(generateManifest);
+      await this.generatePassengerManifest(generateManifest);
     }
 
     if (!loadsheet.passengersByCabin) {
@@ -135,6 +138,22 @@ export class GenerateManifestsListener {
       notocHeaderContextOf(flight, departure),
     );
     await this.commandBus.execute(issueNotoc);
+  }
+
+  private async generatePassengerManifest(
+    command: GenerateFlightManifestCommand,
+  ): Promise<void> {
+    try {
+      await this.commandBus.execute(command);
+    } catch (error) {
+      if (!isSeatMapFetchError(error)) {
+        throw error;
+      }
+
+      this.logger.warn(
+        `Flight ${command.flightId} keeps no passenger manifest: the seat map of its cabin layout could not be fetched (${error.constructor.name}).`,
+      );
+    }
   }
 
   private async hasCargoManifest(flightId: string): Promise<boolean> {

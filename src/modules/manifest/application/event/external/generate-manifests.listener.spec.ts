@@ -15,6 +15,12 @@ import { NotocStageName } from '../../../model/notoc.model';
 import { GetSeatingSplitQuery } from '../../query/get-seating-split.query';
 import { FlightsWithNotocQuery } from '../../query/has-flight-notoc.query';
 import { RecordLoadsheetCabinSplitCommand } from '../../../../flights/application/command/record-loadsheet-cabin-split.command';
+import {
+  AerolopaUnavailableError,
+  SeatMapNotFoundError,
+  SeatMapUnreadableError,
+} from '../../../../../core/provider/aerolopa/error/aerolopa.error';
+import { SeatCapacityExceededError } from '../../../model/error/manifest.error';
 
 const FLIGHT_ID = '8c3a1d61-9e45-4fc8-8b7a-2d5f6a8c9e3b';
 const AIRCRAFT_ID = '2f0b0b3c-6b5e-4a35-8f5e-9a2ac0f7f2a1';
@@ -299,6 +305,47 @@ describe('GenerateManifestsListener', () => {
 
     await listener.onPreliminaryLoadsheetWasUpdated(loadsheetWasUpdated());
 
+    expect(commandBus.execute).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    new AerolopaUnavailableError(),
+    new SeatMapNotFoundError('aa-77w-2'),
+    new SeatMapUnreadableError('aa-77w-2'),
+  ])(
+    'leaves the flight without a passenger list but builds its load when the seat map cannot be fetched (%p)',
+    async (error) => {
+      commandBus.execute.mockImplementation((command: unknown) =>
+        command instanceof GenerateFlightManifestCommand
+          ? Promise.reject(error)
+          : Promise.resolve(undefined),
+      );
+
+      await listener.onPreliminaryLoadsheetWasUpdated(loadsheetWasUpdated());
+
+      const commands = commandBus.execute.mock.calls.map(
+        ([command]) => command,
+      );
+
+      expect(commands).toEqual([
+        expect.any(GenerateFlightManifestCommand),
+        expect.any(GenerateFlightCargoManifestCommand),
+        expect.any(IssueNotocCommand),
+      ]);
+    },
+  );
+
+  it('fails when the passengers cannot be seated for any other reason', async () => {
+    const error = new SeatCapacityExceededError(150, 120);
+    commandBus.execute.mockImplementation((command: unknown) =>
+      command instanceof GenerateFlightManifestCommand
+        ? Promise.reject(error)
+        : Promise.resolve(undefined),
+    );
+
+    await expect(
+      listener.onPreliminaryLoadsheetWasUpdated(loadsheetWasUpdated()),
+    ).rejects.toBe(error);
     expect(commandBus.execute).toHaveBeenCalledTimes(1);
   });
 });
