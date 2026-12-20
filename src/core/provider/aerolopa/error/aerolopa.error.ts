@@ -17,3 +17,16 @@ export class SeatMapUnreadableError extends BadGatewayError {
     super(`Seat map payload for configuration ${slug} could not be read.`);
   }
 }
+
+export function isSeatMapFetchError(
+  error: unknown,
+): error is
+  | SeatMapNotFoundError
+  | AerolopaUnavailableError
+  | SeatMapUnreadableError {
+  return (
+    error instanceof SeatMapNotFoundError ||
+    error instanceof AerolopaUnavailableError ||
+    error instanceof SeatMapUnreadableError
+  );
+}
