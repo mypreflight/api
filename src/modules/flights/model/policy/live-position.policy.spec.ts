@@ -1,5 +1,6 @@
 import { FlightStatus } from '../flight.model';
 import {
+  ARRIVED,
   isLivePositionCurrent,
   isLiveTracked,
   LIVE_TRACKED,
@@ -17,6 +18,15 @@ describe('live position policy', () => {
     ]);
     expect(isLiveTracked(FlightStatus.Ready)).toBe(false);
     expect(isLiveTracked(FlightStatus.OnBlock)).toBe(false);
+  });
+
+  it('counts a flight as arrived from on-block, closed included', () => {
+    expect(ARRIVED).toEqual([
+      FlightStatus.OnBlock,
+      FlightStatus.OffboardingStarted,
+      FlightStatus.OffboardingFinished,
+      FlightStatus.Closed,
+    ]);
   });
 
   it('counts a position as current for 10 minutes', () => {
