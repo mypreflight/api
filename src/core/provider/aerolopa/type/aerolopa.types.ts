@@ -27,15 +27,15 @@ export interface AerolopaSeatComment {
 
 export interface AerolopaSeat {
   designator: string;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  rotation: number;
-  reversed: boolean;
+  x: number | null;
+  y: number | null;
+  width: number | null;
+  height: number | null;
+  rotation: number | null;
+  reversed: boolean | null;
   cabin: CabinClass;
   rating: SeatRating | null;
-  color: string;
+  color: string | null;
   bookable: boolean;
   blocked: boolean;
   crewRest: boolean;
@@ -58,8 +58,8 @@ export interface AerolopaCabin {
 export interface AerolopaAssets {
   image: string;
   imageNeutral: string;
-  svg: string;
-  seatRects: string;
+  svg: string | null;
+  seatRects: string | null;
 }
 
 export interface AerolopaCanvas {

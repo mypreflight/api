@@ -14,6 +14,7 @@ const MOCK_DIR = path.join(__dirname, '../../../docker/mock/functions');
 const SEEDED_LAYOUTS: Record<string, string[]> = {
   'aa-77w': ['aa-77w'],
   'de-321': ['de-321'],
+  'kl-738': ['kl-738'],
   'lh-74h': ['lh-74h-m', 'lh-74h-u'],
 };
 

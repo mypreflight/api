@@ -147,8 +147,8 @@ Feature: Read the seats of a cabin layout
           "business": 30,
           "premium_economy": 0
         },
-        "lastUpdated": "2026-03-20",
-        "fetchedAt": "@date('within 1 minute from now')",
+        "lastUpdated": "2025-03-20",
+        "fetchedAt": "@date('in the past')",
         "decks": [
           {
             "deck": "main",
@@ -158,11 +158,11 @@ Feature: Read the seats of a cabin layout
               "height": 4213
             },
             "seatCount": 186,
-            "lastUpdated": "2026-03-20",
+            "lastUpdated": "2025-03-20",
             "assets": {
-              "svg": "https://maptool.aerolopa.com/api/v1/aircraft/kl-738/svg",
+              "svg": null,
               "image": "https://d9k46j35fmriq.cloudfront.net/maptool/seatmaps/kl-738.webp?v=1786776298",
-              "seatRects": "https://maptool.aerolopa.com/api/v1/aircraft/kl-738/seat-rects",
+              "seatRects": null,
               "imageNeutral": "https://d9k46j35fmriq.cloudfront.net/maptool/seatmaps/kl-738.neutral.webp?v=1786776298"
             },
             "cabins": [
@@ -170,16 +170,42 @@ Feature: Read the seats of a cabin layout
                 "code": "M",
                 "name": "Economy seats",
                 "rows": "1 to 32",
-                "pitch": "30\" to 33\"",
-                "width": "17\"",
-                "recline": "3\"",
+                "pitch": null,
+                "width": null,
+                "recline": null,
                 "seatCount": 186,
-                "description": "186 Recaro SL3710 fabric upholstered seats featuring an adjustable headrest, a personal device holder, and moveable armrests"
+                "description": null
               }
             ],
             "seats": "@any"
           }
         ]
+      }
+      """
+    And I set database to initial state
+
+  Scenario: A layout AeroLOPA publishes without seat positions answers its seats without them
+    When I send a "GET" request to "/api/v1/cabin-layout/kl-738/seat-map"
+    Then the response status should be 200
+    And the response body property "decks.0.seats.0" should contain:
+      """json
+      {
+        "designator": "01A",
+        "x": null,
+        "y": null,
+        "width": null,
+        "height": null,
+        "rotation": null,
+        "reversed": null,
+        "cabin": "business",
+        "rating": null,
+        "color": null,
+        "bookable": true,
+        "blocked": false,
+        "crewRest": false,
+        "windowStatus": null,
+        "seatProduct": null,
+        "comments": []
       }
       """
     And I set database to initial state

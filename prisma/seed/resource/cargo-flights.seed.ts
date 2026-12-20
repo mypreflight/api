@@ -203,6 +203,7 @@ const FLIGHTS: CargoFlightSpec[] = [
     destinationAirportId: EPWA,
     alternateAirportId: LFPG,
     cargo: 10,
+    passengers: 150,
   },
   {
     id: '6a1e9b4f-7c23-4da6-8f58-0b3d4e6a7c19',

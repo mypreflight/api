@@ -1244,6 +1244,50 @@ Feature: Update flight preliminary loadsheet
       """
     And I set database to initial state
 
+  Scenario: As operations I seat a flight against a cabin AeroLOPA publishes without seat positions
+    Given I am signed in as "operations"
+    When I send a "POST" request to "/api/v1/cabin-layout/sync"
+    Then the response status should be 200
+    When I send a "PUT" request to "/api/v1/operator/e4ba1445-b413-49a9-b0c5-c8bd3df14b42/aircraft/fa413d0a-09f9-4864-9ee6-a5a008764765/cabin-layout" with body:
+      """json
+      {
+        "cabinLayout": "fi-752-2"
+      }
+      """
+    Then the response status should be 200
+    When I send a "PATCH" request to "/api/v1/flight/c51c6b82-c74a-4f8f-9d6b-f768124446c5/loadsheet/preliminary" with body:
+      """json
+      {
+        "flightCrew": {
+          "pilots": 2,
+          "cabinCrew": 4,
+          "reliefPilots": 0
+        },
+        "passengers": 100,
+        "payload": 14.2,
+        "cargo": 1.4,
+        "zeroFuelWeight": 72.4,
+        "blockFuel": 14.8
+      }
+      """
+    Then the response status should be 204
+    When I send a "GET" request to "/api/v1/flight/c51c6b82-c74a-4f8f-9d6b-f768124446c5/manifest"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      {
+        "flightId": "c51c6b82-c74a-4f8f-9d6b-f768124446c5",
+        "cabinLayout": "fi-752-2",
+        "cabinLayoutRevision": 1,
+        "regeneratedAt": null,
+        "revision": 1,
+        "passengerCount": 100,
+        "passengersByCabin": { "business": 10, "economy": 90 },
+        "passengers": "@any"
+      }
+      """
+    And I set database to initial state
+
   Scenario: As operations I write the loadsheet of a flight whose aircraft has no cabin layout
     Given I am signed in as "operations"
     When I send a "PATCH" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/loadsheet/preliminary" with body:

@@ -122,6 +122,14 @@ export class CabinLayoutsRepository {
     return result.count;
   }
 
+  async hasSeatPositions(layoutId: string, revision: number): Promise<boolean> {
+    const withoutPosition = await this.prisma.cabinLayoutSeat.count({
+      where: { x: null, deck: { version: { layoutId, revision } } },
+    });
+
+    return withoutPosition === 0;
+  }
+
   async findNewestVersionHash(layoutId: string): Promise<string | null> {
     const version = await this.prisma.cabinLayoutVersion.findFirst({
       where: { layoutId },

@@ -33,6 +33,56 @@ Feature: Refresh a cabin layout from AeroLOPA
       """
     And I set database to initial state
 
+  Scenario: Refreshing a layout AeroLOPA publishes without seat positions stores its first revision with every seat
+    When I send a "POST" request to "/api/v1/cabin-layout/fi-752-2/refresh"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      {
+        "layoutId": "fi-752-2",
+        "changed": true,
+        "revision": 1
+      }
+      """
+    When I send a "GET" request to "/api/v1/cabin-layout/fi-752-2/seat-map"
+    Then the response status should be 200
+    And the response body property "totalSeats" should contain:
+      """json
+      184
+      """
+    And the response body property "decks.0.seats.0" should contain:
+      """json
+      {
+        "designator": "01A",
+        "x": null,
+        "y": null,
+        "width": null,
+        "height": null,
+        "rotation": null,
+        "reversed": null,
+        "cabin": "business",
+        "rating": null,
+        "color": null,
+        "bookable": true,
+        "blocked": false,
+        "crewRest": false,
+        "windowStatus": null,
+        "seatProduct": null,
+        "comments": []
+      }
+      """
+    When I send a "POST" request to "/api/v1/cabin-layout/fi-752-2/refresh"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      {
+        "layoutId": "fi-752-2",
+        "changed": false,
+        "revision": 1
+      }
+      """
+    And I set database to initial state
+
   Scenario: Refreshing a layout AeroLOPA left undated stores its first revision
     When I send a "POST" request to "/api/v1/cabin-layout/kl-77w/refresh"
     Then the response status should be 200
