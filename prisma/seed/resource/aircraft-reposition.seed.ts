@@ -6,6 +6,7 @@ import {
 
 const D_AIDA = '7d27a031-5abb-415f-bde5-1aa563ad394e';
 const N78881 = 'a10c21e3-3ac1-4265-9d12-da9baefa2d98';
+const N728AN = '30a0d850-5440-436d-95a2-fa8fdc79f715';
 
 const EDDF = 'f35c094a-bec5-4803-be32-bd80a14b441a';
 const KJFK = '3c721cc6-c653-4fad-be43-dc9d6a149383';
@@ -19,6 +20,18 @@ export async function loadAircraftReposition(
 ): Promise<void> {
   await tx.aircraftReposition.createMany({
     data: [
+      {
+        id: '4ddd5895-7bc0-49f0-be1d-97ec33ae0b0b',
+        aircraftId: N728AN,
+        type: AircraftRepositionType.dead_head_manual,
+        status: AircraftRepositionStatus.finished,
+        departureAirportId: KPHL,
+        destinationAirportId: KJFK,
+        distance: 80,
+        flightId: null,
+        createdAt: new Date('2026-01-02 09:00'),
+        updatedAt: null,
+      },
       {
         // pending leg N78881 is performing on AAL4913 (KBOS -> KPHL);
         // flipped to finished when the flight reports on-block

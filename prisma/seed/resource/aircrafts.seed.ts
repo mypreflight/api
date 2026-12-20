@@ -273,10 +273,10 @@ export async function loadAircraft(
       'Stand Up To Cancer (2023)',
       AAL,
       KJFK,
-      KPHL,
-      onBlock,
+      KJFK,
+      new Date('2026-01-02 09:00'),
       AircraftState.idle,
-    ), // AAL4917 Closed
+    ), // AAL4917 Closed, then repositioned KPHL -> KJFK
     mk(
       '7e059d96-260c-44e3-a08c-a216cb76398b',
       'B77W',
