@@ -22,6 +22,8 @@ Feature: Get airport
         "timezone": "Europe/Berlin",
         "continent": "europe",
         "dataQuality": "low",
+        "awaitsOsmUpdate": false,
+        "osmUpdateFailure": null,
         "location": {
           "longitude": 8.57397,
           "latitude": 50.04693
@@ -52,6 +54,8 @@ Feature: Get airport
         "timezone": "Europe/Berlin",
         "continent": "europe",
         "dataQuality": "low",
+        "awaitsOsmUpdate": false,
+        "osmUpdateFailure": null,
         "location": {
           "longitude": 8.57397,
           "latitude": 50.04693
@@ -82,6 +86,8 @@ Feature: Get airport
         "timezone": "Europe/Berlin",
         "continent": "europe",
         "dataQuality": "low",
+        "awaitsOsmUpdate": false,
+        "osmUpdateFailure": null,
         "location": {
           "longitude": 8.57397,
           "latitude": 50.04693
@@ -138,6 +144,8 @@ Feature: Get airport
         "timezone": "Europe/Paris",
         "continent": "europe",
         "dataQuality": "low",
+        "awaitsOsmUpdate": true,
+        "osmUpdateFailure": null,
         "location": {
           "longitude": 2.35944,
           "latitude": 48.7233
@@ -168,6 +176,8 @@ Feature: Get airport
         "timezone": "Europe/Paris",
         "continent": "europe",
         "dataQuality": "low",
+        "awaitsOsmUpdate": false,
+        "osmUpdateFailure": null,
         "location": {
           "longitude": 2.55412,
           "latitude": 49.00896

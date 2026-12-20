@@ -88,6 +88,8 @@ Feature: Reject a change request
         },
         "continent": "europe",
         "dataQuality": "low",
+        "awaitsOsmUpdate": false,
+        "osmUpdateFailure": null,
         "shape": "@coordinates"
       }
       """

@@ -35,7 +35,6 @@ export enum TurnaroundServiceState {
 
 export enum FlightEventType {
   FlightWasCreated = 'flight.created',
-  PlanAirportsWereCreated = 'flight.plan-airports-created',
   PreliminaryLoadsheetWasUpdated = 'flight.preliminary-loadsheet-updated',
   PassengerManifestWasRegenerated = 'flight.passenger-manifest-regenerated',
   ScheduledTimesheetWasUpdated = 'flight.scheduled-timesheet-updated',
@@ -143,11 +142,6 @@ export type TurnaroundServiceEventPayload = FlightEventPayload & {
   };
 };
 
-export type PlannedRunwayDesignator = {
-  airportId: string;
-  designator: string;
-};
-
 export type FlightPlanRevisionEventPayload = FlightEventPayload & {
   payload: { source: 'simbrief'; release: number | null; revisionId: string };
 };
@@ -156,12 +150,6 @@ export type FlightPlanRevisionAcceptedEventPayload =
   FlightPlanRevisionEventPayload & {
     weatherAirports: { start: string[]; stop: string[] };
   };
-
-export type PlanAirportsCreatedEventPayload = FlightEventPayload & {
-  airportIds: string[];
-  departureRunway: PlannedRunwayDesignator | null;
-  arrivalRunway: PlannedRunwayDesignator | null;
-};
 
 export abstract class FlightLifecycleEvent<
   P extends FlightEventPayload = FlightEventPayload,
@@ -179,10 +167,6 @@ export abstract class FlightLifecycleEvent<
 
 export class FlightWasCreatedEvent extends FlightLifecycleEvent<AircraftFlightEventPayload> {
   static readonly name = FlightEventType.FlightWasCreated;
-}
-
-export class PlanAirportsWereCreatedEvent extends FlightLifecycleEvent<PlanAirportsCreatedEventPayload> {
-  static readonly name = FlightEventType.PlanAirportsWereCreated;
 }
 
 export class PreliminaryLoadsheetWasUpdatedEvent extends FlightLifecycleEvent {

@@ -76,6 +76,11 @@ Feature: Accept a change request
         },
         "continent": "europe",
         "dataQuality": "low",
+        "awaitsOsmUpdate": false,
+        "osmUpdateFailure": {
+          "reason": "unavailable",
+          "failedAt": "2026-01-03T18:52:00.000Z"
+        },
         "shape": "@coordinates"
       }
       """
@@ -200,6 +205,8 @@ Feature: Accept a change request
         },
         "continent": "europe",
         "dataQuality": "low",
+        "awaitsOsmUpdate": true,
+        "osmUpdateFailure": null,
         "shape": [
           {
             "latitude": 48.7389,
@@ -312,6 +319,8 @@ Feature: Accept a change request
         },
         "continent": "europe",
         "dataQuality": "low",
+        "awaitsOsmUpdate": false,
+        "osmUpdateFailure": null,
         "shape": "@coordinates"
       }
       """
@@ -393,6 +402,8 @@ Feature: Accept a change request
         },
         "continent": "europe",
         "dataQuality": "flagship",
+        "awaitsOsmUpdate": false,
+        "osmUpdateFailure": null,
         "shape": "@coordinates"
       }
       """

@@ -1,0 +1,14 @@
+[
+  {
+    "icao": "EDXW",
+    "iata": "GWT",
+    "name": "Sylt Airport",
+    "city": "Westerland",
+    "region": "Schleswig-Holstein",
+    "country": "DE",
+    "elevation_ft": "51",
+    "latitude": "54.91320038",
+    "longitude": "8.34047031",
+    "timezone": "Europe/Berlin"
+  }
+]

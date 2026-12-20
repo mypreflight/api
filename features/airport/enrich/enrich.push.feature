@@ -41,6 +41,8 @@ Feature: Push reviewed OpenStreetMap data into an airport
         "timezone": "Europe/Berlin",
         "continent": "europe",
         "dataQuality": "flagship",
+        "awaitsOsmUpdate": false,
+        "osmUpdateFailure": null,
         "location": {
           "longitude": 8.786667,
           "latitude": 53.0475
@@ -162,6 +164,8 @@ Feature: Push reviewed OpenStreetMap data into an airport
         "timezone": "Europe/Berlin",
         "continent": "europe",
         "dataQuality": "low",
+        "awaitsOsmUpdate": false,
+        "osmUpdateFailure": null,
         "location": {
           "longitude": 8.786667,
           "latitude": 53.0475

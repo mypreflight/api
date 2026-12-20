@@ -150,10 +150,13 @@ export class PushAirportOsmDataHandler implements ICommandHandler<
 
     const totals = this.tally(applied);
 
+    // A person applying OpenStreetMap data settles the background import: it
+    // would otherwise apply what they chose to leave out.
     if (reviewed && totals.added + totals.updated + totals.removed > 0) {
       await this.airportsRepository.update(airportId, {
         dataQuality: DataQuality.Flagship,
       });
+      await this.airportsRepository.finishOsmUpdate(airportId);
     }
 
     return {

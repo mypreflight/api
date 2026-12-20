@@ -1,4 +1,4 @@
-import { FlightStatus } from '../flight.model';
+import { FlightStatus, StatusWindow } from '../flight.model';
 import { AirportType } from '../../../airports/model/airport.model';
 import { assertWithin, statusesWithin } from './lifecycle.policy';
 import { exceedsSeats } from '../calculation/loadsheet.calculation';
@@ -78,10 +78,18 @@ export function mayFillDepartureParkingPositionFromGsx(
   }).includes(status);
 }
 
+const PLANNED_RUNWAYS_WINDOW: StatusWindow = {
+  from: FlightStatus.Created,
+  until: FlightStatus.BoardingFinished,
+};
+
+/** The statuses in which a flight still takes the runways its plan names. */
+export const TAKES_PLANNED_RUNWAYS = statusesWithin(PLANNED_RUNWAYS_WINDOW);
+
 export function assertCanAssignPlannedRunways(status: FlightStatus): void {
   assertWithin(
     status,
-    { from: FlightStatus.Created, until: FlightStatus.BoardingFinished },
+    PLANNED_RUNWAYS_WINDOW,
     InvalidStatusToAssignPlannedRunwaysError,
   );
 }

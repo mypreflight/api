@@ -8,7 +8,6 @@ import { JwtUser } from '../../../auth/infra/http/request/jwt-user.dto';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
 import {
   FlightPlanRevisionWasAcceptedEvent,
-  PlanAirportsWereCreatedEvent,
   PreliminaryLoadsheetWasUpdatedEvent,
 } from '../../../../core/domain/events/dto/flight.events';
 import { FlightEventScope } from '../../model/event.model';
@@ -325,27 +324,6 @@ export class AcceptFlightPlanRevisionHandler implements ICommandHandler<AcceptFl
           : { start: [], stop: [] },
       }),
     );
-
-    const createdAirportIds = [
-      ...new Set(
-        preparation.alternates
-          .filter((airport) => airport.created)
-          .map((airport) => airport.airportId),
-      ),
-    ];
-
-    if (createdAirportIds.length > 0) {
-      this.domainEvents.emit(
-        new PlanAirportsWereCreatedEvent({
-          flightId,
-          scope: FlightEventScope.System,
-          actorId: null,
-          airportIds: createdAirportIds,
-          departureRunway: null,
-          arrivalRunway: null,
-        }),
-      );
-    }
   }
 
   private async changedRunway(

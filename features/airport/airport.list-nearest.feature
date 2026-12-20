@@ -27,6 +27,8 @@ Feature: List the airports nearest to a point
           },
           "continent": "north_america",
           "dataQuality": "low",
+          "awaitsOsmUpdate": false,
+          "osmUpdateFailure": null,
           "shape": "@coordinates",
           "distanceNm": 0,
           "runways": "@any"
@@ -42,6 +44,8 @@ Feature: List the airports nearest to a point
           "location": "@any",
           "continent": "@any",
           "dataQuality": "@any",
+          "awaitsOsmUpdate": "@any",
+          "osmUpdateFailure": "@any",
           "shape": "@any",
           "distanceNm": 82,
           "runways": "@any"
@@ -57,6 +61,8 @@ Feature: List the airports nearest to a point
           "location": "@any",
           "continent": "@any",
           "dataQuality": "@any",
+          "awaitsOsmUpdate": "@any",
+          "osmUpdateFailure": "@any",
           "shape": "@any",
           "distanceNm": 162,
           "runways": "@any"
@@ -72,6 +78,8 @@ Feature: List the airports nearest to a point
           "location": "@any",
           "continent": "@any",
           "dataQuality": "@any",
+          "awaitsOsmUpdate": "@any",
+          "osmUpdateFailure": "@any",
           "shape": "@any",
           "distanceNm": 934,
           "runways": "@any"
@@ -87,6 +95,8 @@ Feature: List the airports nearest to a point
           "location": "@any",
           "continent": "@any",
           "dataQuality": "@any",
+          "awaitsOsmUpdate": "@any",
+          "osmUpdateFailure": "@any",
           "shape": "@any",
           "distanceNm": 954,
           "runways": []
@@ -102,6 +112,8 @@ Feature: List the airports nearest to a point
           "location": "@any",
           "continent": "@any",
           "dataQuality": "@any",
+          "awaitsOsmUpdate": "@any",
+          "osmUpdateFailure": "@any",
           "shape": "@any",
           "distanceNm": 994,
           "runways": "@any"
@@ -117,6 +129,8 @@ Feature: List the airports nearest to a point
           "location": "@any",
           "continent": "@any",
           "dataQuality": "@any",
+          "awaitsOsmUpdate": "@any",
+          "osmUpdateFailure": "@any",
           "shape": "@any",
           "distanceNm": 2248,
           "runways": "@any"
@@ -132,6 +146,8 @@ Feature: List the airports nearest to a point
           "location": "@any",
           "continent": "@any",
           "dataQuality": "@any",
+          "awaitsOsmUpdate": "@any",
+          "osmUpdateFailure": "@any",
           "shape": "@any",
           "distanceNm": 2661,
           "runways": []
@@ -147,6 +163,8 @@ Feature: List the airports nearest to a point
           "location": "@any",
           "continent": "@any",
           "dataQuality": "@any",
+          "awaitsOsmUpdate": "@any",
+          "osmUpdateFailure": "@any",
           "shape": "@any",
           "distanceNm": 2671,
           "runways": []
@@ -162,6 +180,8 @@ Feature: List the airports nearest to a point
           "location": "@any",
           "continent": "@any",
           "dataQuality": "@any",
+          "awaitsOsmUpdate": "@any",
+          "osmUpdateFailure": "@any",
           "shape": "@any",
           "distanceNm": 3149,
           "runways": []
@@ -187,6 +207,8 @@ Feature: List the airports nearest to a point
           "location": "@any",
           "continent": "@any",
           "dataQuality": "@any",
+          "awaitsOsmUpdate": "@any",
+          "osmUpdateFailure": "@any",
           "shape": "@any",
           "distanceNm": 0,
           "runways": "@any"
@@ -202,6 +224,8 @@ Feature: List the airports nearest to a point
           "location": "@any",
           "continent": "@any",
           "dataQuality": "@any",
+          "awaitsOsmUpdate": "@any",
+          "osmUpdateFailure": "@any",
           "shape": "@any",
           "distanceNm": 82,
           "runways": "@any"
@@ -217,6 +241,8 @@ Feature: List the airports nearest to a point
           "location": "@any",
           "continent": "@any",
           "dataQuality": "@any",
+          "awaitsOsmUpdate": "@any",
+          "osmUpdateFailure": "@any",
           "shape": "@any",
           "distanceNm": 162,
           "runways": "@any"

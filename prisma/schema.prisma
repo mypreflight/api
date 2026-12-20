@@ -68,6 +68,11 @@ model Airport {
 
   monitorWeather Boolean @default(false)
 
+  awaitsOsmUpdate      Boolean           @default(false)
+  osmUpdateAttempts    Int               @default(0)
+  osmUpdateAttemptedAt DateTime?
+  osmUpdateFailure     OsmUpdateFailure?
+
   city                      City                          @relation(fields: [cityId], references: [id])
   airportsOnFlights         AirportsOnFlights[]
   etopsPointsAsAdequate     FlightEtopsPoint[]            @relation("EtopsPointAdequateAirport")
@@ -1259,6 +1264,12 @@ enum DataQuality {
   low
   high
   flagship
+}
+
+enum OsmUpdateFailure {
+  aerodrome_not_found
+  too_large
+  unavailable
 }
 
 enum WeatherSource {

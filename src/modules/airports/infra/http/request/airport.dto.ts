@@ -11,6 +11,7 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  Matches,
   Max,
   Min,
 } from 'class-validator';
@@ -23,6 +24,7 @@ import {
 import { IsCountryCode } from '../../../../countries/infra/http/request/is-country-code.validator';
 import { normalizeCountryCode } from '../../../../countries/model/mapper/country.mapper';
 import { GetRunwayResponse } from './runway.dto';
+import { AirportOsmUpdateFailure } from '../../../model/osm-update.model';
 
 export class CreateAirportRequest extends OmitType(Airport, [
   'id',
@@ -50,7 +52,36 @@ export class CreateAirportRequest extends OmitType(Airport, [
 
 export class UpdateAirportResponse extends PartialType(CreateAirportRequest) {}
 
-export class GetAirportResponse extends Airport {}
+export class ImportAirportRequest {
+  @ApiProperty({
+    description:
+      'IATA code of the airport to create; SkyLink fills in everything else',
+    example: 'BRE',
+  })
+  @Transform(({ value }) =>
+    typeof value === 'string' ? value.trim().toUpperCase() : value,
+  )
+  @IsString()
+  @Matches(/^[A-Z]{3}$/, { message: 'iataCode must be three letters' })
+  iataCode!: string;
+}
+
+export class GetAirportResponse extends Airport {
+  @ApiProperty({
+    description:
+      "Whether OpenStreetMap's boundary, runways, terminals, stands and gates are still to be imported into this airport in the background, unreviewed. An airport Operations create from its IATA code, or one a SimBrief plan names that we did not hold, waits for this import until it succeeds or fails for good.",
+    example: false,
+  })
+  awaitsOsmUpdate!: boolean;
+
+  @ApiProperty({
+    description:
+      'Why the last attempt to import OpenStreetMap data in the background failed: while the airport waits for another attempt, or after the last one. Null when no attempt failed, after one succeeded, and once Operations apply OpenStreetMap data themselves.',
+    type: AirportOsmUpdateFailure,
+    nullable: true,
+  })
+  osmUpdateFailure!: AirportOsmUpdateFailure | null;
+}
 
 export class AirportListFilters {
   @ApiProperty({ required: false, enum: Continent })

@@ -13,7 +13,8 @@ import { TransponderStatusRepository } from './infra/cache/transponder-status.re
 import { DiversionRepository } from './infra/database/repository/diversion.repository';
 import { EmergencyRepository } from './infra/database/repository/emergency.repository';
 import { SendFlightBriefingListener } from './application/event/internal/send-flight-briefing.listener';
-import { EnrichCreatedAirportsListener } from './application/event/internal/enrich-created-airports.listener';
+import { AirportOsmImportListener } from './application/event/external/airport-osm-import.listener';
+import { AssignPlannedRunwaysAtAirportHandler } from './application/command/assign-planned-runways-at-airport.command';
 import { PassengersBoardingNotificationListener } from './application/event/internal/passengers-boarding-notification.listener';
 import { FlightArrivalNotificationListener } from './application/event/internal/flight-arrival-notification.listener';
 import { SendPreliminaryLoadsheetListener } from './application/event/internal/send-preliminary-loadsheet.listener';
@@ -262,7 +263,8 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     PositionService,
     LivePositionsService,
     SendFlightBriefingListener,
-    EnrichCreatedAirportsListener,
+    AirportOsmImportListener,
+    AssignPlannedRunwaysAtAirportHandler,
     PassengersBoardingNotificationListener,
     FlightArrivalNotificationListener,
     SendPreliminaryLoadsheetListener,

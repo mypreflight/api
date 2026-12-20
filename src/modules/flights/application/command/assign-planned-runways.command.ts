@@ -1,9 +1,11 @@
 import { CommandHandler, ICommandHandler, QueryBus } from '@nestjs/cqrs';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
-import { PlannedRunwayDesignator } from '../../../../core/domain/events/dto/flight.events';
 import { GetRunwayByDesignatorQuery } from '../../../airports/application/query/runway/get-runway-by-designator.query';
 import { FlightsRepository } from '../../infra/database/repository/flights.repository';
-import { PlannedRunways } from '../../model/flight.model';
+import {
+  PlannedRunwayDesignator,
+  PlannedRunways,
+} from '../../model/flight.model';
 
 export class AssignPlannedRunwaysCommand {
   constructor(

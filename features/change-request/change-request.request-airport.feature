@@ -89,6 +89,8 @@ Feature: Propose a change to an airport
         },
         "continent": "europe",
         "dataQuality": "low",
+        "awaitsOsmUpdate": false,
+        "osmUpdateFailure": null,
         "shape": "@coordinates"
       }
       """
