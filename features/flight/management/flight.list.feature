@@ -102,6 +102,20 @@ Feature: Get flights list
       []
       """
 
+  Scenario: As a pilot I list the flights released to me, earliest first
+    Given I am signed in as "Vera Doe"
+    When I send a "GET" request to "/api/v1/flight?phase=upcoming&captain=me&sort=scheduledOffBlockTime&order=asc"
+    Then the response status should be 200
+    And the response header "X-Total-Count" should be "1"
+    And the response body property "0.flightNumber" should contain:
+      """json
+      "LH405"
+      """
+    And the response body property "0.status" should contain:
+      """json
+      "ready"
+      """
+
   Scenario: As an unauthorized user I cannot list my own flights
     When I send a "GET" request to "/api/v1/flight?captain=me"
     Then the response status should be 401

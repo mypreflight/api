@@ -65,7 +65,7 @@ export class ListFlightsAction {
   @ApiQuery({
     name: 'captain',
     description:
-      'Only the flights the signed-in user captained, that is checked in to. Requires signing in.',
+      'Only the flights the signed-in user captains: released to them by Operations, or checked in to. Requires signing in.',
     type: 'string',
     enum: FlightListCaptain,
     required: false,

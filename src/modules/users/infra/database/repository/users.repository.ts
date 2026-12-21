@@ -91,9 +91,16 @@ export class UsersRepository {
     });
   }
 
-  async findAll(filters: ListUsersFilters): Promise<GetUserDto[]> {
+  async findAll(
+    filters: ListUsersFilters,
+    pilotsOnly: boolean,
+  ): Promise<GetUserDto[]> {
     const users = await this.prisma.user.findMany({
-      where: filters,
+      where: {
+        pilotLicenseId: filters.pilotLicenseId,
+        email: filters.email ? normalizeEmail(filters.email) : undefined,
+        role: pilotsOnly ? UserRole.CabinCrew : undefined,
+      },
     });
 
     return users.map((user) => this.returnWithoutPassword(user));

@@ -92,6 +92,17 @@ Feature: Cancel a flight
         "replacementFlightId": "@uuid"
       }
       """
+    And I remember the response body property "replacementFlightId" as "replacementId"
+    When I send a "GET" request to "/api/v1/flight/{{replacementId}}"
+    Then the response status should be 200
+    And the response body property "status" should contain:
+      """json
+      "ready"
+      """
+    And the response body property "pilot.id" should contain:
+      """json
+      "fcf6f4bc-290d-43a9-843c-409cd47e143d"
+      """
     When I send a "GET" request to "/api/v1/flight?phase=upcoming"
     Then the response status should be 200
     And the response header "X-Total-Count" should be "28"
@@ -351,7 +362,7 @@ Feature: Cancel a flight
       """
 
   Scenario: As a cabin crew I cannot cancel a flight I am not the captain of
-    Given I am signed in as "cabin crew"
+    Given I am signed in as "Alan Doe"
     When I send a "POST" request to "/api/v1/flight/23952e79-6b38-49ed-a1db-bd4d9b3cedab/cancel" with body:
       """json
       { "reason": "change_of_plans" }

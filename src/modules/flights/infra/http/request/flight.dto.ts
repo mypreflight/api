@@ -356,7 +356,7 @@ export class GetFlightResponse extends OmitType(FlightDto, [
     type: FlightPilotDto,
     nullable: true,
     description:
-      'Pilot checked in for the flight, or null if none has checked in yet',
+      'Captain of the flight: from release the pilot Operations assigned it to, who alone can check in. Null while it awaits a captain.',
   })
   pilot!: FlightPilotDto | null;
 
@@ -423,6 +423,16 @@ export class UpdateFlightVisibilityRequest extends PickType(FlightDto, [
 export class UpdateFlightRequest extends PartialType(
   PickType(FlightDto, ['serviceType']),
 ) {}
+
+export class CaptainAssignmentRequest {
+  @ApiProperty({
+    description:
+      'The pilot who captains the flight. Only they can check in to it. Must be a `cabin crew` account.',
+    example: 'fcf6f4bc-290d-43a9-843c-409cd47e143d',
+  })
+  @IsUUID()
+  captainId!: string;
+}
 
 export class UpdateAtcCallsignRequest {
   @ApiProperty({

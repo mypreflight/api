@@ -578,6 +578,12 @@ Feature: Check in pilot for flight
 
   Scenario: Checking in a pilot sends a briefing to their linked Discord account
     Given I clear Discord messages directory
+    And I am signed in as "operations"
+    And I send a "PUT" request to "/api/v1/flight/23952e79-6b38-49ed-a1db-bd4d9b3cedab/captain" with body:
+      """json
+      { "captainId": "629be07f-5e65-429a-9d69-d34b99185f50" }
+      """
+    And the response status should be 200
     And I am signed in as "Michael Doe"
     When I send a "POST" request to "/api/v1/flight/23952e79-6b38-49ed-a1db-bd4d9b3cedab/check-in" with body:
       """json
@@ -691,6 +697,12 @@ Feature: Check in pilot for flight
 
   Scenario: Checking in a pilot without a linked Discord account sends no briefing
     Given I clear Discord messages directory
+    And I am signed in as "operations"
+    And I send a "PUT" request to "/api/v1/flight/23952e79-6b38-49ed-a1db-bd4d9b3cedab/captain" with body:
+      """json
+      { "captainId": "725f5df2-0c78-4fe8-89a2-52566c89cf7f" }
+      """
+    And the response status should be 200
     And I am signed in as "Alan Doe"
     When I send a "POST" request to "/api/v1/flight/23952e79-6b38-49ed-a1db-bd4d9b3cedab/check-in" with body:
       """json
@@ -707,6 +719,12 @@ Feature: Check in pilot for flight
 
   Scenario: Checking in a pilot who turned briefings off sends no briefing
     Given I clear Discord messages directory
+    And I am signed in as "operations"
+    And I send a "PUT" request to "/api/v1/flight/23952e79-6b38-49ed-a1db-bd4d9b3cedab/captain" with body:
+      """json
+      { "captainId": "629be07f-5e65-429a-9d69-d34b99185f50" }
+      """
+    And the response status should be 200
     And I am signed in as "Michael Doe"
     When I send a "PATCH" request to "/api/v1/user/me/discord-settings" with body:
       """json
@@ -769,6 +787,63 @@ Feature: Check in pilot for flight
       }
       """
     And I set database to initial state
+
+  Scenario: A pilot cannot check in to a flight released to another pilot
+    Given I am signed in as "Alan Doe"
+    When I send a "POST" request to "/api/v1/flight/23952e79-6b38-49ed-a1db-bd4d9b3cedab/check-in" with body:
+      """json
+      {
+        "arrivalTime": "2026-01-01T14:03:00.000Z",
+        "onBlockTime": "2026-01-01T14:21:00.000Z",
+        "takeoffTime": "2026-01-01T13:15:00.000Z",
+        "offBlockTime": "2026-01-01T13:00:00.000Z"
+      }
+      """
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "Cannot check in for flight, because it is assigned to another captain.",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+      """
+    When I send a "GET" request to "/api/v1/flight/23952e79-6b38-49ed-a1db-bd4d9b3cedab"
+    Then the response status should be 200
+    And the response body property "status" should contain:
+      """json
+      "ready"
+      """
+    And the response body property "pilot" should contain:
+      """json
+      {
+        "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
+        "name": "Rick Doe",
+        "pilotLicenseId": "UK-31270",
+        "totalFlightTime": 1642
+      }
+      """
+
+  Scenario: No pilot can check in to a flight that awaits a captain
+    Given I am signed in as "cabin crew"
+    When I send a "POST" request to "/api/v1/flight/006f0754-1ed7-4ae1-9f91-fae2d446a6e7/check-in" with body:
+      """json
+      {
+        "arrivalTime": "2026-01-01T14:03:00.000Z",
+        "onBlockTime": "2026-01-01T14:21:00.000Z",
+        "takeoffTime": "2026-01-01T13:15:00.000Z",
+        "offBlockTime": "2026-01-01T13:00:00.000Z"
+      }
+      """
+    Then the response status should be 422
+    And the response body should contain:
+      """json
+      {
+        "message": "Cannot check in for flight, because Operations have not assigned it a captain yet.",
+        "error": "Unprocessable Content",
+        "statusCode": 422
+      }
+      """
 
   Scenario: As a cabin crew I cannot check in pilot when flight is not ready
     Given I am signed in as "cabin crew"

@@ -58,6 +58,7 @@ import { UpdateDepartureRunwayAction } from './infra/http/action/runway/update-d
 import { UpdateArrivalRunwayAction } from './infra/http/action/runway/update-arrival-runway.action';
 import { ReportFixFuelAction } from './infra/http/action/route/report-fix-fuel.action';
 import { MarkFlightAsReadyAction } from './infra/http/action/lifecycle/mark-flight-as-ready.action';
+import { AssignCaptainAction } from './infra/http/action/lifecycle/assign-captain.action';
 import { CheckInPilotAction } from './infra/http/action/lifecycle/check-in-pilot.action';
 import { StartBoardingAction } from './infra/http/action/lifecycle/start-boarding.action';
 import { ReportGroundHandlingAction } from './infra/http/action/lifecycle/report-ground-handling.action';
@@ -96,6 +97,7 @@ import { UpdateEmergencyHandler } from './application/command/emergency/update-e
 import { ResolveEmergencyHandler } from './application/command/emergency/resolve-emergency.command';
 import { ListEmergenciesHandler } from './application/query/emergency/list-emergencies.query';
 import { MarkFlightAsReadyHandler } from './application/command/mark-as-ready.command';
+import { AssignCaptainHandler } from './application/command/assign-captain.command';
 import { PinFlightCabinLayoutHandler } from './application/command/pin-flight-cabin-layout.command';
 import { GetFlightManifestContextHandler } from './application/query/get-flight-manifest-context.query';
 import { GetFlightHandler } from './application/query/get-flight.query';
@@ -222,6 +224,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     UpdateArrivalRunwayAction,
     ReportFixFuelAction,
     MarkFlightAsReadyAction,
+    AssignCaptainAction,
     CheckInPilotAction,
     StartBoardingAction,
     ReportGroundHandlingAction,
@@ -289,6 +292,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     ResolveEmergencyHandler,
     ListEmergenciesHandler,
     MarkFlightAsReadyHandler,
+    AssignCaptainHandler,
     PinFlightCabinLayoutHandler,
     GetFlightManifestContextHandler,
     GetFlightHandler,

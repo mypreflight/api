@@ -77,6 +77,12 @@ export class AttachFlightToLegHandler implements ICommandHandler<AttachFlightToL
       );
     }
 
+    if (flight.pilot && flight.pilot.id !== rotation.pilotId) {
+      throw new FlightNotAttachableError(
+        'Flight is assigned to another captain than the rotation pilot.',
+      );
+    }
+
     const attachedElsewhere = await this.repository.findLegByFlightId(flightId);
     if (attachedElsewhere) {
       throw new FlightAlreadyAttachedError();

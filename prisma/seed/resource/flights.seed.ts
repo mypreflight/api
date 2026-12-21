@@ -499,7 +499,7 @@ async function loadAAL4905(tx: Prisma.TransactionClient): Promise<void> {
 /**
  * AAL4906 | 23952e79-6b38-49ed-a1db-bd4d9b3cedab
  * Boston Logan Intl (KBOS) -> Philadelphia Intl (KPHL)
- * status: Ready
+ * status: Ready, released to Rick Doe
  */
 async function loadAAL4906(tx: Prisma.TransactionClient): Promise<void> {
   const ual4906 = {
@@ -513,6 +513,7 @@ async function loadAAL4906(tx: Prisma.TransactionClient): Promise<void> {
     atcCallsign: 'AAL06J',
     isEtops: false,
     status: FlightStatus.Ready,
+    captainId: 'fcf6f4bc-290d-43a9-843c-409cd47e143d', // Rick Doe
     tracking: FlightTracking.Public,
     aircraftId: 'a10c21e3-3ac1-4265-9d12-da9baefa2d98', // B77W
     operatorId: '1f630d38-ad24-47cc-950b-3783e71bbd10', // American Airlines
@@ -4621,7 +4622,8 @@ async function loadDLH41(tx: Prisma.TransactionClient): Promise<void> {
 /**
  * DLH42 | 006f0754-1ed7-4ae1-9f91-fae2d446a6e7
  * New York JFK (KJFK) -> Frankfurt (EDDF)
- * status: Ready
+ * status: Ready, awaiting a captain: released before Operations assigned one,
+ * so no pilot can check in until they do
  */
 async function loadDLH42(tx: Prisma.TransactionClient): Promise<void> {
   const data = {
@@ -5370,7 +5372,8 @@ async function loadDLH102(tx: Prisma.TransactionClient): Promise<void> {
 /**
  * DLH81 | 11087d20-ead0-4b7e-97ee-f1ef0ea29e4f
  * Frankfurt (EDDF) -> New York JFK (KJFK)
- * status: Ready, import from SimBrief
+ * status: Ready, import from SimBrief, released to Michael Doe, the pilot of
+ * the rotation it flies
  */
 async function loadDLH81(tx: Prisma.TransactionClient): Promise<void> {
   const data = {
@@ -5383,7 +5386,7 @@ async function loadDLH81(tx: Prisma.TransactionClient): Promise<void> {
     callsign: 'DLH81',
     atcCallsign: null,
     isEtops: true,
-    captainId: null,
+    captainId: '629be07f-5e65-429a-9d69-d34b99185f50', // Michael Doe
     status: FlightStatus.Ready,
     aircraftId: '785bdfda-291a-4c11-a5d9-b57b5c0b8e5e', // D-AIMK A339
     operatorId: '40b1b34e-aea1-4cec-acbe-f2bf97c06d7d', // Lufthansa,
@@ -6404,7 +6407,7 @@ async function loadDLH405(tx: Prisma.TransactionClient): Promise<void> {
     callsign: 'DLH405',
     atcCallsign: 'DLH4MB',
     isEtops: true,
-    captainId: null,
+    captainId: '3b56438e-b8c9-4c82-b23e-5897aab2b662', // Vera Doe
     status: FlightStatus.Ready,
     aircraftId: 'b84e4c67-7565-4846-84c4-ab8215308fbd', // D-AIMD A339
     operatorId: '40b1b34e-aea1-4cec-acbe-f2bf97c06d7d', // Lufthansa,

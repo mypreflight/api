@@ -30,6 +30,7 @@ export class FlightCacheListener {
   @OnEvent(FlightEventType.ArrivalRunwayWasChanged)
   @OnEvent(FlightEventType.AtcCallsignWasChanged)
   @OnEvent(FlightEventType.FlightWasReleased)
+  @OnEvent(FlightEventType.CaptainWasAssigned)
   @OnEvent(FlightEventType.PilotCheckedIn)
   @OnEvent(FlightEventType.BoardingWasStarted)
   @OnEvent(FlightEventType.BoardingWasFinished)

@@ -634,7 +634,11 @@ export class FlightsRepository {
     }
 
     const { count } = await this.prisma.flight.updateMany({
-      where: { id: flight.id, status: loaded.status },
+      where: {
+        id: flight.id,
+        status: loaded.status,
+        captainId: loaded.captainId,
+      },
       data: changes,
     });
 

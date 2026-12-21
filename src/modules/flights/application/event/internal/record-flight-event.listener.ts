@@ -16,6 +16,7 @@ export class RecordFlightEventListener {
   ) {}
 
   @OnEvent(FlightEventType.FlightWasReleased)
+  @OnEvent(FlightEventType.CaptainWasAssigned)
   @OnEvent(FlightEventType.PilotCheckedIn)
   @OnEvent(FlightEventType.BoardingWasStarted)
   @OnEvent(FlightEventType.BoardingWasFinished)

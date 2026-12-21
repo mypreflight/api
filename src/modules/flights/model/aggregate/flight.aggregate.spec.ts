@@ -5,6 +5,7 @@ import {
   AtcCallsignWasChangedEvent,
   BoardingWasFinishedEvent,
   BoardingWasStartedEvent,
+  CaptainWasAssignedEvent,
   DepartureParkingPositionWasChangedEvent,
   DepartureRunwayWasChangedEvent,
   FlightEventScope,
@@ -68,6 +69,11 @@ import { InvalidStatusToCancelFlightError } from '../error/cancellation.error';
 import { AbandonedFlightHasMovedOnError } from '../error/abandoned-flight.error';
 import { UnresolvedEmergencyCannotCloseFlightError } from '../error/emergency.error';
 import { FlightHasUnacceptedDelayError } from '../error/delay.error';
+import {
+  FlightAssignedToAnotherCaptainError,
+  FlightAwaitsCaptainError,
+  InvalidStatusToAssignCaptainError,
+} from '../error/captain.error';
 
 const ACTOR: FlightActor = { id: 'actor-1', scope: FlightEventScope.User };
 const AT = new Date('2025-01-01T13:00:00.000Z');
@@ -92,7 +98,7 @@ describe('Flight', () => {
       name: 'markAsReady',
       from: FlightStatus.Created,
       to: FlightStatus.Ready,
-      act: (flight: Flight) => flight.markAsReady(ACTOR, true),
+      act: (flight: Flight) => flight.markAsReady(ACTOR, true, 'captain-1'),
       error: InvalidStatusToMarkAsReadyError,
       event: FlightWasReleasedEvent,
     },
@@ -103,6 +109,7 @@ describe('Flight', () => {
       act: (flight: Flight) => flight.checkIn('captain-1', {}),
       error: InvalidStatusToCheckInError,
       event: PilotCheckedInEvent,
+      given: { captainId: 'captain-1' },
     },
     {
       name: 'startBoarding',
@@ -179,9 +186,9 @@ describe('Flight', () => {
       error: InvalidStatusToCloseFlightError,
       event: FlightWasClosedEvent,
     },
-  ])('$name', ({ from, to, act, error, event }) => {
+  ])('$name', ({ from, to, act, error, event, given = {} }) => {
     it(`moves a ${from} flight to ${to} and records the event`, () => {
-      const flight = flightIn(from);
+      const flight = flightIn(from, given);
 
       act(flight);
 
@@ -193,7 +200,7 @@ describe('Flight', () => {
     it.each(LIFECYCLE.filter((status) => status !== from))(
       'refuses a %s flight and records nothing',
       (status) => {
-        const flight = flightIn(status);
+        const flight = flightIn(status, given);
 
         expect(() => act(flight)).toThrow(error);
         expect(flight.status).toBe(status);
@@ -203,29 +210,85 @@ describe('Flight', () => {
   });
 
   describe('markAsReady', () => {
+    it('releases the flight to its captain', () => {
+      const flight = flightIn(FlightStatus.Created);
+
+      flight.markAsReady(ACTOR, true, 'captain-1');
+
+      expect(flight.captainId).toBe('captain-1');
+      expect(onlyEvent(flight).payload.payload).toEqual({
+        captainId: 'captain-1',
+      });
+    });
+
     it('refuses to release a flight without a preliminary loadsheet', () => {
       const flight = flightIn(FlightStatus.Created);
 
-      expect(() => flight.markAsReady(ACTOR, false)).toThrow(
+      expect(() => flight.markAsReady(ACTOR, false, 'captain-1')).toThrow(
         PreliminaryLoadsheetMissingError,
       );
       expect(flight.status).toBe(FlightStatus.Created);
+      expect(flight.captainId).toBeNull();
     });
 
     it('reports the wrong status before the missing loadsheet', () => {
       const flight = flightIn(FlightStatus.Ready);
 
-      expect(() => flight.markAsReady(ACTOR, false)).toThrow(
+      expect(() => flight.markAsReady(ACTOR, false, 'captain-1')).toThrow(
         InvalidStatusToMarkAsReadyError,
       );
     });
   });
 
+  describe('assignCaptain', () => {
+    it('gives a ready flight to another captain', () => {
+      const flight = flightIn(FlightStatus.Ready, { captainId: 'captain-1' });
+
+      flight.assignCaptain(ACTOR, 'captain-2');
+
+      expect(flight.captainId).toBe('captain-2');
+      expect(flight.status).toBe(FlightStatus.Ready);
+      const event = onlyEvent(flight);
+      expect(event).toBeInstanceOf(CaptainWasAssignedEvent);
+      expect(event.payload.payload).toEqual({ captainId: 'captain-2' });
+    });
+
+    it('gives a captain to a ready flight that awaits one', () => {
+      const flight = flightIn(FlightStatus.Ready);
+
+      flight.assignCaptain(ACTOR, 'captain-1');
+
+      expect(flight.captainId).toBe('captain-1');
+      expect(onlyEvent(flight)).toBeInstanceOf(CaptainWasAssignedEvent);
+    });
+
+    it('records nothing when the captain stays the same', () => {
+      const flight = flightIn(FlightStatus.Ready, { captainId: 'captain-1' });
+
+      flight.assignCaptain(ACTOR, 'captain-1');
+
+      expect(flight.getUncommittedEvents()).toHaveLength(0);
+    });
+
+    it.each(LIFECYCLE.filter((status) => status !== FlightStatus.Ready))(
+      'refuses a %s flight',
+      (status) => {
+        const flight = flightIn(status, { captainId: 'captain-1' });
+
+        expect(() => flight.assignCaptain(ACTOR, 'captain-2')).toThrow(
+          InvalidStatusToAssignCaptainError,
+        );
+        expect(flight.captainId).toBe('captain-1');
+      },
+    );
+  });
+
   describe('checkIn', () => {
-    it('assigns the captain, keeps estimates the pilot left out and names every airport', () => {
+    it('keeps the captain, keeps estimates the pilot left out and names every airport', () => {
       const offBlockTime = new Date('2025-01-01T12:50:00.000Z');
       const onBlockTime = new Date('2025-01-01T16:20:00.000Z');
       const flight = flightIn(FlightStatus.Ready, {
+        captainId: 'captain-1',
         timesheet: {
           ...flightSnapshot().timesheet,
           estimated: {
@@ -255,6 +318,25 @@ describe('Flight', () => {
         aircraftId: FIXTURE_AIRCRAFT_ID,
         airportIds: [FIXTURE_DEPARTURE_ID, FIXTURE_DESTINATION_ID],
       });
+    });
+
+    it('refuses a pilot the flight is not assigned to', () => {
+      const flight = flightIn(FlightStatus.Ready, { captainId: 'captain-1' });
+
+      expect(() => flight.checkIn('captain-2', {})).toThrow(
+        FlightAssignedToAnotherCaptainError,
+      );
+      expect(flight.status).toBe(FlightStatus.Ready);
+      expect(flight.getUncommittedEvents()).toHaveLength(0);
+    });
+
+    it('refuses every pilot while the flight awaits a captain', () => {
+      const flight = flightIn(FlightStatus.Ready);
+
+      expect(() => flight.checkIn('captain-1', {})).toThrow(
+        FlightAwaitsCaptainError,
+      );
+      expect(flight.captainId).toBeNull();
     });
   });
 

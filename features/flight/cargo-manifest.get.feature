@@ -18,7 +18,10 @@ Feature: Read the cargo manifest of a flight
       }
       """
     Then the response status should be 204
-    When I send a "POST" request to "/api/v1/flight/3d8b6e1c-4f90-4a73-9c25-7e0a1b3d4f86/mark-as-ready"
+    When I send a "POST" request to "/api/v1/flight/3d8b6e1c-4f90-4a73-9c25-7e0a1b3d4f86/mark-as-ready" with body:
+      """json
+      { "captainId": "fcf6f4bc-290d-43a9-843c-409cd47e143d" }
+      """
     Then the response status should be 204
     When I send a "GET" request to "/api/v1/flight/3d8b6e1c-4f90-4a73-9c25-7e0a1b3d4f86/cargo-manifest"
     Then the response status should be 200
@@ -106,7 +109,10 @@ Feature: Read the cargo manifest of a flight
       }
       """
     Then the response status should be 204
-    When I send a "POST" request to "/api/v1/flight/3d8b6e1c-4f90-4a73-9c25-7e0a1b3d4f86/mark-as-ready"
+    When I send a "POST" request to "/api/v1/flight/3d8b6e1c-4f90-4a73-9c25-7e0a1b3d4f86/mark-as-ready" with body:
+      """json
+      { "captainId": "fcf6f4bc-290d-43a9-843c-409cd47e143d" }
+      """
     Then the response status should be 204
     Given I am signed in as "cabin crew"
     When I send a "POST" request to "/api/v1/flight/3d8b6e1c-4f90-4a73-9c25-7e0a1b3d4f86/check-in" with body:
@@ -163,7 +169,10 @@ Feature: Read the cargo manifest of a flight
       }
       """
     Then the response status should be 204
-    When I send a "POST" request to "/api/v1/flight/3d8b6e1c-4f90-4a73-9c25-7e0a1b3d4f86/mark-as-ready"
+    When I send a "POST" request to "/api/v1/flight/3d8b6e1c-4f90-4a73-9c25-7e0a1b3d4f86/mark-as-ready" with body:
+      """json
+      { "captainId": "fcf6f4bc-290d-43a9-843c-409cd47e143d" }
+      """
     Then the response status should be 204
     When I send a "GET" request to "/api/v1/flight/3d8b6e1c-4f90-4a73-9c25-7e0a1b3d4f86/cargo-manifest?status=loaded"
     Then the response status should be 200
@@ -209,7 +218,10 @@ Feature: Read the cargo manifest of a flight
       }
       """
     Then the response status should be 204
-    When I send a "POST" request to "/api/v1/flight/3d8b6e1c-4f90-4a73-9c25-7e0a1b3d4f86/mark-as-ready"
+    When I send a "POST" request to "/api/v1/flight/3d8b6e1c-4f90-4a73-9c25-7e0a1b3d4f86/mark-as-ready" with body:
+      """json
+      { "captainId": "fcf6f4bc-290d-43a9-843c-409cd47e143d" }
+      """
     Then the response status should be 204
     When I send a "GET" request to "/api/v1/flight/3d8b6e1c-4f90-4a73-9c25-7e0a1b3d4f86/cargo-manifest?status=offloaded"
     Then the response status should be 200
@@ -762,7 +774,10 @@ Feature: Read the cargo manifest of a flight
       }
       """
     Then the response status should be 204
-    When I send a "POST" request to "/api/v1/flight/1b6f4c9a-2d78-4e51-9a03-7c8e5f1b2d64/mark-as-ready"
+    When I send a "POST" request to "/api/v1/flight/1b6f4c9a-2d78-4e51-9a03-7c8e5f1b2d64/mark-as-ready" with body:
+      """json
+      { "captainId": "fcf6f4bc-290d-43a9-843c-409cd47e143d" }
+      """
     Then the response status should be 204
     When I send a "GET" request to "/api/v1/flight/1b6f4c9a-2d78-4e51-9a03-7c8e5f1b2d64/cargo-manifest"
     Then the response status should be 200

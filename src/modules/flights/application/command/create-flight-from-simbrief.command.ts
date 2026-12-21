@@ -254,7 +254,7 @@ export class CreateFlightFromSimbriefHandler implements ICommandHandler<CreateFl
 
     if (checkInInitiator) {
       await this.commandBus.execute(
-        new MarkAsReadyCommand(flightId, initiatorId),
+        new MarkAsReadyCommand(flightId, initiatorId, initiatorId),
       );
       await this.commandBus.execute(
         new CheckInPilotCommand(flightId, initiatorId, estimatedSchedule(ofp)),
