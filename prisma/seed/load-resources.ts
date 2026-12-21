@@ -30,6 +30,7 @@ import { loadGates } from './resource/gates.seed';
 import { loadRunways } from './resource/runways.seed';
 import { loadDelay } from './resource/delay.seed';
 import { loadGroundHandling } from './resource/ground-handling.seed';
+import { loadFlightProfiles } from './resource/flight-profiles.seed';
 import { loadUserTravel } from './resource/user-travel.seed';
 import { loadUserAircraft } from './resource/user-aircraft.seed';
 import { loadAircraftReposition } from './resource/aircraft-reposition.seed';
@@ -79,6 +80,7 @@ export async function loadResources() {
         await loadRotations(tx);
         await loadDelay(tx);
         await loadGroundHandling(tx);
+        await loadFlightProfiles(tx);
         await loadUserTravel(tx);
         await loadUserAircraft(tx);
         await loadAircraftReposition(tx);
