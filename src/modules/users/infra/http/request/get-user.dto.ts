@@ -1,9 +1,20 @@
 import { ApiProperty, OmitType, PartialType, PickType } from '@nestjs/swagger';
+import { IsEmail, IsOptional } from 'class-validator';
 import { User } from '../../../model/user.model';
 
 export class ListUsersFilters extends PartialType(
   PickType(User, ['pilotLicenseId']),
-) {}
+) {
+  @ApiProperty({
+    description:
+      'Email address the account signs in with, matched whatever its case',
+    example: 'cabin-crew@example.com',
+    required: false,
+  })
+  @IsOptional()
+  @IsEmail()
+  email?: string;
+}
 
 export class GetUserDto extends OmitType(User, [
   'password',

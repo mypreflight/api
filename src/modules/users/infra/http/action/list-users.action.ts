@@ -4,7 +4,6 @@ import {
   ApiForbiddenResponse,
   ApiOkResponse,
   ApiOperation,
-  ApiParam,
   ApiTags,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
@@ -27,14 +26,9 @@ export class ListUsersAction {
     summary: 'Retrieve all users',
     description:
       '**NOTE:** This endpoint is only available for users with `admin` role,' +
-      ' but users with `operations` role can retrieve users by pilot license' +
-      ' ID.',
-  })
-  @ApiParam({
-    name: 'pilotLicenseId',
-    required: false,
-    description: 'Pilot license ID',
-    type: 'string',
+      ' but users with `operations` role can find a pilot by pilot license' +
+      ' ID or by email address. Operations only ever get `cabin crew`' +
+      ' accounts.',
   })
   @ApiBearerAuth('jwt')
   @ApiOkResponse({
@@ -56,15 +50,13 @@ export class ListUsersAction {
     @Query() filters: ListUsersFilters,
     @Req() req: AuthorizedRequest,
   ): Promise<GetUserDto[]> {
-    if (
-      req.user.role === UserRole.Operations.toLowerCase() &&
-      !filters.pilotLicenseId
-    ) {
-      // operations can only retrieve users by pilot license ID
+    const isOperations = req.user.role === UserRole.Operations.toLowerCase();
+
+    if (isOperations && !filters.pilotLicenseId && !filters.email) {
       throw new ListUsersForbiddenError();
     }
 
-    const query = new ListUsersQuery(filters);
+    const query = new ListUsersQuery(filters, isOperations);
     return this.queryBus.execute(query);
   }
 }

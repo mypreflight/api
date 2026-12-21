@@ -368,7 +368,7 @@ Feature: Follow a flight's SimBrief plan until it leaves the stand
           "id": "@uuid",
           "scope": "user",
           "type": "flight.released",
-          "payload": {},
+          "payload": { "captainId": "{{pilotId}}" },
           "actor": { "id": "{{pilotId}}", "name": "Nina Doe" },
           "createdAt": "@date('within 1 minute from now')"
         },

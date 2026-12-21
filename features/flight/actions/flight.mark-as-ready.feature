@@ -2,7 +2,10 @@ Feature: Mark flight as ready
 
   Scenario: As an admin I cannot mark flight as ready
     Given I am signed in as "admin"
-    When I send a "POST" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/mark-as-ready"
+    When I send a "POST" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/mark-as-ready" with body:
+      """json
+      { "captainId": "fcf6f4bc-290d-43a9-843c-409cd47e143d" }
+      """
     Then the response status should be 403
     And the response body should contain:
       """json
@@ -13,12 +16,15 @@ Feature: Mark flight as ready
       }
       """
 
-  Scenario: As operations I can mark flight as ready
+  Scenario: As operations I can mark flight as ready, releasing it to its captain
     Given I open a WebSocket connection as "cabin crew"
     When I subscribe to flight events for "e91e13a9-09d8-48bf-8453-283cef467b88"
     Then I should receive flight event history within 2000ms
     Given I am signed in as "operations"
-    When I send a "POST" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/mark-as-ready"
+    When I send a "POST" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/mark-as-ready" with body:
+      """json
+      { "captainId": "fcf6f4bc-290d-43a9-843c-409cd47e143d" }
+      """
     Then the response status should be 204
     When I send a "GET" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88"
     Then the response status should be 200
@@ -158,7 +164,12 @@ Feature: Mark flight as ready
         "tracking": "public",
         "serviceType": "passenger",
         "createdAt": "2026-01-01T00:00:00.000Z",
-        "pilot": null
+        "pilot": {
+          "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
+          "name": "Rick Doe",
+          "pilotLicenseId": "UK-31270",
+          "totalFlightTime": 1642
+        }
       }
       """
     When I send a "GET" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/events"
@@ -181,7 +192,7 @@ Feature: Mark flight as ready
           "id": "@uuid",
           "scope": "user",
           "type": "flight.released",
-          "payload": {},
+          "payload": { "captainId": "fcf6f4bc-290d-43a9-843c-409cd47e143d" },
           "actor": {
             "id": "721ab705-8608-4386-86b4-2f391a3655a7",
             "name": "Alice Doe"
@@ -195,7 +206,10 @@ Feature: Mark flight as ready
 
   Scenario: As a cabin crew I cannot mark flight as ready
     Given I am signed in as "cabin crew"
-    When I send a "POST" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/mark-as-ready"
+    When I send a "POST" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/mark-as-ready" with body:
+      """json
+      { "captainId": "fcf6f4bc-290d-43a9-843c-409cd47e143d" }
+      """
     Then the response status should be 403
     And the response body should contain:
       """json
@@ -208,9 +222,15 @@ Feature: Mark flight as ready
 
   Scenario: As operations I cannot mark flight as ready twice
     Given I am signed in as "operations"
-    When I send a "POST" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/mark-as-ready"
+    When I send a "POST" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/mark-as-ready" with body:
+      """json
+      { "captainId": "fcf6f4bc-290d-43a9-843c-409cd47e143d" }
+      """
     Then the response status should be 204
-    When I send a "POST" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/mark-as-ready"
+    When I send a "POST" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/mark-as-ready" with body:
+      """json
+      { "captainId": "fcf6f4bc-290d-43a9-843c-409cd47e143d" }
+      """
     Then the response status should be 422
     And the response body should contain:
       """json
@@ -220,10 +240,68 @@ Feature: Mark flight as ready
         "statusCode": 422
       }
       """
+    And I set database to initial state
+
+  Scenario: As operations I cannot mark flight as ready without a captain
+    Given I am signed in as "operations"
+    When I send a "POST" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/mark-as-ready"
+    Then the response status should be 400
+    And the response body should contain:
+      """json
+      {
+        "message": "Request validation failed.",
+        "error": "Bad Request",
+        "statusCode": 400,
+        "violations": {
+          "captainId": ["captainId must be a UUID"]
+        }
+      }
+      """
+
+  Scenario: As operations I cannot release a flight to a user that does not exist
+    Given I am signed in as "operations"
+    When I send a "POST" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/mark-as-ready" with body:
+      """json
+      { "captainId": "6a0f4c1e-2b7d-4e95-8c3a-1f9d7b2e5a40" }
+      """
+    Then the response status should be 404
+    And the response body should contain:
+      """json
+      {
+        "message": "User with given id does not exist.",
+        "error": "Not Found",
+        "statusCode": 404
+      }
+      """
+
+  Scenario: As operations I cannot release a flight to anyone but a pilot
+    Given I am signed in as "operations"
+    When I send a "POST" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/mark-as-ready" with body:
+      """json
+      { "captainId": "381334df-1e3c-41f5-8513-0e2de3c1662f" }
+      """
+    Then the response status should be 422
+    And the response body should contain:
+      """json
+      {
+        "message": "Only a pilot can be the captain of a flight.",
+        "error": "Unprocessable Content",
+        "statusCode": 422
+      }
+      """
+    When I send a "GET" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88"
+    Then the response status should be 200
+    And the response body property "status" should contain:
+      """json
+      "created"
+      """
 
   Scenario: As operations I cannot mark flight without loadsheet as ready
     Given I am signed in as "operations"
-    When I send a "POST" request to "/api/v1/flight/3c8ba7a7-1085-423c-8cc3-d51f5ab0cd05/mark-as-ready"
+    When I send a "POST" request to "/api/v1/flight/3c8ba7a7-1085-423c-8cc3-d51f5ab0cd05/mark-as-ready" with body:
+      """json
+      { "captainId": "fcf6f4bc-290d-43a9-843c-409cd47e143d" }
+      """
     Then the response status should be 422
     And the response body should contain:
       """json
@@ -236,7 +314,10 @@ Feature: Mark flight as ready
 
   Scenario: As operations I cannot mark as ready flight that does not exist
     Given I am signed in as "operations"
-    When I send a "POST" request to "/api/v1/flight/141a2f56-708d-4cc9-b967-64dc0c2b20c4/mark-as-ready"
+    When I send a "POST" request to "/api/v1/flight/141a2f56-708d-4cc9-b967-64dc0c2b20c4/mark-as-ready" with body:
+      """json
+      { "captainId": "fcf6f4bc-290d-43a9-843c-409cd47e143d" }
+      """
     Then the response status should be 404
     And the response body should contain:
       """json
@@ -249,7 +330,10 @@ Feature: Mark flight as ready
 
   Scenario: As operations I cannot mark as ready flight with incorrect uuid
     Given I am signed in as "operations"
-    When I send a "POST" request to "/api/v1/flight/incorrect-uuid/mark-as-ready"
+    When I send a "POST" request to "/api/v1/flight/incorrect-uuid/mark-as-ready" with body:
+      """json
+      { "captainId": "fcf6f4bc-290d-43a9-843c-409cd47e143d" }
+      """
     Then the response status should be 400
     And the response body should contain:
       """json
@@ -261,7 +345,10 @@ Feature: Mark flight as ready
       """
 
   Scenario: As an unauthorized user I cannot mark flight as ready
-    When I send a "POST" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/mark-as-ready"
+    When I send a "POST" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88/mark-as-ready" with body:
+      """json
+      { "captainId": "fcf6f4bc-290d-43a9-843c-409cd47e143d" }
+      """
     Then the response status should be 401
     And the response body should contain:
       """json

@@ -143,6 +143,25 @@ Feature: Attach a flight to a rotation leg
       """
     And I set database to initial state
 
+  Scenario: A flight released to another pilot than the rotation's cannot be attached
+    Given I am signed in as "operations"
+    When I send a "PUT" request to "/api/v1/flight/006f0754-1ed7-4ae1-9f91-fae2d446a6e7/captain" with body:
+      """json
+      { "captainId": "fcf6f4bc-290d-43a9-843c-409cd47e143d" }
+      """
+    Then the response status should be 200
+    When I send a "PUT" request to "/api/v1/rotation/2f4ac9bd-14ac-4af0-96a9-ec7666a3c808/leg/1ccf9810-e3cc-4dca-90d8-323351c4fe64/flight/006f0754-1ed7-4ae1-9f91-fae2d446a6e7"
+    Then the response status should be 422
+    And the response body should contain:
+      """json
+      {
+        "message": "Flight is assigned to another captain than the rotation pilot.",
+        "error": "Unprocessable Content",
+        "statusCode": 422
+      }
+      """
+    And I set database to initial state
+
   Scenario: As operations I attach a flight to a leg of a draft rotation
     Given I am signed in as "operations"
     When I send a "PUT" request to "/api/v1/rotation/3e12423f-3add-4c0a-b594-07e0b32413e0/leg/916e6138-b189-4bb5-b23f-3f649e203bea/flight/e8e17e59-67d7-4a6c-a0bd-425ffa6bed66"

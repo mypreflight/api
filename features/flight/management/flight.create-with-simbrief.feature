@@ -768,7 +768,7 @@ Feature: Create a flight with Simbrief
           "id": "@uuid",
           "scope": "user",
           "type": "flight.released",
-          "payload": {},
+          "payload": { "captainId": "@uuid" },
           "actor": {
             "id": "@uuid",
             "name": "Nina Doe"

@@ -18,10 +18,14 @@ import { OutlinePoint } from '../../../model/path-outline.model';
 
 const PILOT: FlightActor = { id: 'pilot-1', scope: FlightEventScope.User };
 const DETECTOR: FlightActor = { id: null, scope: FlightEventScope.User };
+const OPERATIONS: FlightActor = {
+  id: 'operations-1',
+  scope: FlightEventScope.Operations,
+};
 const PILOT_TIME = new Date('2025-01-01T13:02:00.000Z');
 const DETECTED_TIME = new Date('2025-01-01T13:03:00.000Z');
 
-type Where = { id: string; status?: string };
+type Where = { id: string; status?: string; captainId?: string | null };
 
 type FindUniqueArgs = { where: Where };
 
@@ -40,7 +44,11 @@ function databaseHolding(stored: FlightAggregateRow) {
         where.id === row.id ? { ...row, airports: [...row.airports] } : null,
       ),
       updateMany: jest.fn(async ({ where, data }: UpdateManyArgs) => {
-        if (where.id !== row.id || where.status !== row.status) {
+        if (
+          where.id !== row.id ||
+          where.status !== row.status ||
+          where.captainId !== row.captainId
+        ) {
           return { count: 0 };
         }
 
@@ -102,10 +110,31 @@ describe('FlightsRepository', () => {
       expect(database.row.status).toBe(FlightStatus.InCruise);
       expect(database.row.atcCallsign).toBeNull();
     });
+
+    it('refuses a check-in when Operations gave the flight to another captain first', async () => {
+      const database = databaseHolding(
+        flightAggregateRow({
+          status: FlightStatus.Ready,
+          captainId: 'pilot-1',
+        }),
+      );
+      const repository = new FlightsRepository(database as never);
+      const pilot = await repository.load(FIXTURE_FLIGHT_ID);
+      const operations = await repository.load(FIXTURE_FLIGHT_ID);
+
+      operations.assignCaptain(OPERATIONS, 'pilot-2');
+      pilot.checkIn('pilot-1', {});
+      await repository.save(operations);
+      const error = await conflictOf(repository.save(pilot));
+
+      expect(error).toBeInstanceOf(FlightChangedConcurrentlyError);
+      expect(database.row.status).toBe(FlightStatus.Ready);
+      expect(database.row.captainId).toBe('pilot-2');
+    });
   });
 
   describe('save', () => {
-    it('writes only the changed columns, conditioned on the status it loaded', async () => {
+    it('writes only the changed columns, conditioned on the status and captain it loaded', async () => {
       const database = databaseHolding(
         flightAggregateRow({ status: FlightStatus.BoardingFinished }),
       );
@@ -116,7 +145,11 @@ describe('FlightsRepository', () => {
       await repository.save(flight);
 
       expect(database.flight.updateMany).toHaveBeenCalledWith({
-        where: { id: FIXTURE_FLIGHT_ID, status: FlightStatus.BoardingFinished },
+        where: {
+          id: FIXTURE_FLIGHT_ID,
+          status: FlightStatus.BoardingFinished,
+          captainId: null,
+        },
         data: {
           status: FlightStatus.TaxiingOut,
           actualOffBlockTime: PILOT_TIME,
@@ -140,6 +173,7 @@ describe('FlightsRepository', () => {
       expect(second[0].where).toEqual({
         id: FIXTURE_FLIGHT_ID,
         status: FlightStatus.TaxiingOut,
+        captainId: null,
       });
       expect(database.row.status).toBe(FlightStatus.InCruise);
     });

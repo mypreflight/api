@@ -6,7 +6,10 @@ import {
 import { UsersRepository } from '../../infra/database/repository/users.repository';
 
 export class ListUsersQuery extends Query<GetUserDto[]> {
-  constructor(public readonly filters: ListUsersFilters) {
+  constructor(
+    public readonly filters: ListUsersFilters,
+    public readonly pilotsOnly: boolean,
+  ) {
     super();
   }
 }
@@ -16,6 +19,6 @@ export class ListUsersHandler implements IQueryHandler<ListUsersQuery> {
   constructor(private readonly repository: UsersRepository) {}
 
   async execute(query: ListUsersQuery): Promise<GetUserDto[]> {
-    return this.repository.findAll(query.filters);
+    return this.repository.findAll(query.filters, query.pilotsOnly);
   }
 }

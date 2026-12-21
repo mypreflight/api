@@ -6,6 +6,7 @@ import {
   AtcCallsignWasChangedEvent,
   BoardingWasFinishedEvent,
   BoardingWasStartedEvent,
+  CaptainWasAssignedEvent,
   DepartureParkingPositionWasChangedEvent,
   DepartureRunwayWasChangedEvent,
   FlightEventPayload,
@@ -73,6 +74,10 @@ import {
   assertCanReschedule,
 } from '../policy/timesheet.policy';
 import { assertCanCancelFlight } from '../policy/cancellation.policy';
+import {
+  assertCanAssignCaptain,
+  assertMayCheckIn,
+} from '../policy/captain.policy';
 import { assertCanUpdateFlightPlan } from '../policy/flight-plan-revision.policy';
 import {
   assertCanCloseAutomatically,
@@ -120,7 +125,11 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
     return structuredClone(this.state);
   }
 
-  markAsReady(actor: FlightActor, hasPreliminaryLoadsheet: boolean): void {
+  markAsReady(
+    actor: FlightActor,
+    hasPreliminaryLoadsheet: boolean,
+    captainId: string,
+  ): void {
     this.expectStatus(FlightStatus.Created, InvalidStatusToMarkAsReadyError);
 
     if (!hasPreliminaryLoadsheet) {
@@ -128,18 +137,40 @@ export class Flight extends AggregateRoot<FlightLifecycleEvent> {
     }
 
     this.state.status = FlightStatus.Ready;
-    this.apply(new FlightWasReleasedEvent(this.eventFor(actor)));
+    this.state.captainId = captainId;
+    this.apply(
+      new FlightWasReleasedEvent({
+        ...this.eventFor(actor),
+        payload: { captainId },
+      }),
+    );
   }
 
-  checkIn(captainId: string, estimated: SchedulePatch): void {
+  assignCaptain(actor: FlightActor, captainId: string): void {
+    assertCanAssignCaptain(this.state.status);
+
+    if (this.state.captainId === captainId) {
+      return;
+    }
+
+    this.state.captainId = captainId;
+    this.apply(
+      new CaptainWasAssignedEvent({
+        ...this.eventFor(actor),
+        payload: { captainId },
+      }),
+    );
+  }
+
+  checkIn(pilotId: string, estimated: SchedulePatch): void {
     this.expectStatus(FlightStatus.Ready, InvalidStatusToCheckInError);
+    assertMayCheckIn(this.state.captainId, pilotId);
 
     this.state.status = FlightStatus.CheckedIn;
-    this.state.captainId = captainId;
     this.patchTimes('estimated', estimated);
     this.apply(
       new PilotCheckedInEvent({
-        ...this.eventFor({ id: captainId, scope: FlightEventScope.User }),
+        ...this.eventFor({ id: pilotId, scope: FlightEventScope.User }),
         aircraftId: this.state.aircraftId,
         airportIds: this.airportIds(),
       }),

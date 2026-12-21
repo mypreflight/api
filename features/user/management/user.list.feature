@@ -190,6 +190,73 @@ Feature: List users
       ]
       """
 
+  Scenario: As operations I can find a pilot by email address, whatever its case
+    Given I am signed in as "operations"
+    When I send a "GET" request to "/api/v1/user?email=Cabin-Crew@Example.com"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      [
+        {
+          "id": "fcf6f4bc-290d-43a9-843c-409cd47e143d",
+          "name": "Rick Doe",
+          "email": "cabin-crew@example.com",
+          "role": "CabinCrew",
+          "pilotLicenseId": "UK-31270",
+          "currentFlightId": "b3899775-278e-4496-add1-21385a13d93e",
+          "homeAirportId": "3c721cc6-c653-4fad-be43-dc9d6a149383",
+          "lastAirportId": "3c721cc6-c653-4fad-be43-dc9d6a149383",
+          "lastAirportUpdatedAt": null
+        }
+      ]
+      """
+
+  Scenario: As operations I find only pilots by email address
+    Given I am signed in as "operations"
+    When I send a "GET" request to "/api/v1/user?email=abby.doe@example.com"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      []
+      """
+
+  Scenario: As operations I get 400 for an email address that is not one
+    Given I am signed in as "operations"
+    When I send a "GET" request to "/api/v1/user?email=cabin-crew"
+    Then the response status should be 400
+    And the response body should contain:
+      """json
+      {
+        "message": "Request validation failed.",
+        "error": "Bad Request",
+        "statusCode": 400,
+        "violations": {
+          "email": ["email must be an email"]
+        }
+      }
+      """
+
+  Scenario: As an admin I can find any user by email address
+    Given I am signed in as "admin"
+    When I send a "GET" request to "/api/v1/user?email=abby.doe@example.com"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      [
+        {
+          "id": "381334df-1e3c-41f5-8513-0e2de3c1662f",
+          "name": "Abby Doe",
+          "email": "abby.doe@example.com",
+          "role": "Operations",
+          "pilotLicenseId": null,
+          "currentFlightId": null,
+          "homeAirportId": null,
+          "lastAirportId": null,
+          "lastAirportUpdatedAt": null
+        }
+      ]
+      """
+
   Scenario: As a cabin crew I cannot list all users
     Given I am signed in as "cabin crew"
     When I send a "GET" request to "/api/v1/user"

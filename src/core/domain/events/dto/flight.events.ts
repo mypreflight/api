@@ -49,6 +49,7 @@ export enum FlightEventType {
   ArrivalRunwayWasChanged = 'flight.arrival-runway-changed',
   AtcCallsignWasChanged = 'flight.atc-callsign-changed',
   FlightWasReleased = 'flight.released',
+  CaptainWasAssigned = 'flight.captain-assigned',
   PilotCheckedIn = 'flight.pilot-checked-in',
   BoardingWasStarted = 'flight.boarding-started',
   BoardingWasFinished = 'flight.boarding-finished',
@@ -100,6 +101,10 @@ export type FlightClosedEventPayload = AircraftFlightEventPayload & {
     landingAirportId: string;
     airportIds: string[];
   };
+};
+
+export type CaptainEventPayload = FlightEventPayload & {
+  payload: { captainId: string };
 };
 
 export type PilotCheckedInEventPayload = AircraftFlightEventPayload & {
@@ -221,8 +226,12 @@ export class AtcCallsignWasChangedEvent extends FlightLifecycleEvent {
   static readonly name = FlightEventType.AtcCallsignWasChanged;
 }
 
-export class FlightWasReleasedEvent extends FlightLifecycleEvent {
+export class FlightWasReleasedEvent extends FlightLifecycleEvent<CaptainEventPayload> {
   static readonly name = FlightEventType.FlightWasReleased;
+}
+
+export class CaptainWasAssignedEvent extends FlightLifecycleEvent<CaptainEventPayload> {
+  static readonly name = FlightEventType.CaptainWasAssigned;
 }
 
 export class PilotCheckedInEvent extends FlightLifecycleEvent<PilotCheckedInEventPayload> {
