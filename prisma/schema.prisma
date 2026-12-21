@@ -364,6 +364,7 @@ model Flight {
   notocs                   FlightNotoc[]
   loadsheets               FlightLoadsheet[]
   groundHandling           FlightGroundHandling[]
+  profileChunks            FlightProfileChunk[]
   cancellation             FlightCancellation?    @relation("FlightCancellation")
   replacedCancellation     FlightCancellation?    @relation("FlightCancellationReplacement")
   pinnedCabinVersion       CabinLayoutVersion?    @relation(fields: [cabinLayout, cabinLayoutRevision], references: [layoutId, revision])
@@ -1723,6 +1724,23 @@ model FlightGroundHandling {
 
   @@unique([flightId, service])
   @@map("flight_ground_handling")
+}
+
+model FlightProfileChunk {
+  id                 String   @id @default(uuid()) @db.Uuid
+  flightId           String   @db.Uuid
+  startedAt          DateTime
+  receivedAt         DateTime @default(now())
+  transponderVersion String   @db.VarChar(32)
+  simulator          String   @db.VarChar(64)
+  sampleCount        Int
+  samples            Json
+  touchdowns         Json     @default("[]")
+
+  flight Flight @relation(fields: [flightId], references: [id], onDelete: Cascade)
+
+  @@unique([flightId, startedAt])
+  @@map("flight_profile_chunk")
 }
 
 enum GroundHandlingService {

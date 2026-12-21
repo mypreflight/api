@@ -297,6 +297,13 @@ Then(
 );
 
 Then(
+  'the response body list {string} should have {int} entries',
+  (listProperty: string, count: number) => {
+    expect(itemsOf(listProperty)).toHaveLength(count);
+  },
+);
+
+Then(
   'the response body list {string} should have distinct {string} values',
   (listProperty: string, itemProperty: string) => {
     const items = itemsOf(listProperty);
