@@ -24,15 +24,21 @@ const CHUNK_SPAN_MS = 30_000;
 const CHUNK_MAX_SAMPLES = 300;
 const DELIVERY_DELAY_MS = 1_200;
 
+function isRolling(state: ProfileState): boolean {
+  return state.onGround && state.groundSpeed > FAST_ABOVE_KT;
+}
+
 function isRecorded(state: ProfileState): boolean {
   return (
-    state.onRunway || (!state.onGround && state.height < RECORDING_CEILING_FT)
+    state.onRunway ||
+    isRolling(state) ||
+    (!state.onGround && state.height < RECORDING_CEILING_FT)
   );
 }
 
 function intervalMs(state: ProfileState): number {
   const low = !state.onGround && state.height < FAST_BELOW_FT;
-  const fast = state.onRunway && state.groundSpeed > FAST_ABOVE_KT;
+  const fast = isRolling(state);
 
   return low || fast ? FAST_INTERVAL_MS : SLOW_INTERVAL_MS;
 }

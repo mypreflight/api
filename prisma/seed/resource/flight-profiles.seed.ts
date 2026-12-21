@@ -1,7 +1,10 @@
 import { Prisma } from '../../client/client';
 import { flyLanding, flyTakeoff } from './flight-profile/profile-flight';
 import { GeoPoint, RunwayEnds } from './flight-profile/runway-frame';
-import { recordAsTransponder } from './flight-profile/transponder-recording';
+import {
+  recordAsTransponder,
+  RecordedChunk,
+} from './flight-profile/transponder-recording';
 
 type RecordedFlight = {
   flightId: string;
@@ -45,16 +48,36 @@ async function runwayEnds(
   };
 }
 
+// Flying a profile takes a moment, and the functional suite reseeds many
+// times in one run; the runways it is flown on are seeded constants.
+const recorded = new Map<string, RecordedChunk[]>();
+
+async function recordFlight(
+  tx: Prisma.TransactionClient,
+  flight: RecordedFlight,
+): Promise<RecordedChunk[]> {
+  const kept = recorded.get(flight.flightId);
+
+  if (kept !== undefined) {
+    return kept;
+  }
+
+  const departure = await runwayEnds(tx, ...flight.departure);
+  const arrival = await runwayEnds(tx, ...flight.arrival);
+  const chunks = [
+    ...recordAsTransponder(flyTakeoff(departure, flight.liftoffAt)),
+    ...recordAsTransponder(flyLanding(arrival, flight.touchdownAt)),
+  ];
+  recorded.set(flight.flightId, chunks);
+
+  return chunks;
+}
+
 export async function loadFlightProfiles(
   tx: Prisma.TransactionClient,
 ): Promise<void> {
   for (const flight of RECORDED_FLIGHTS) {
-    const departure = await runwayEnds(tx, ...flight.departure);
-    const arrival = await runwayEnds(tx, ...flight.arrival);
-    const chunks = [
-      ...recordAsTransponder(flyTakeoff(departure, flight.liftoffAt)),
-      ...recordAsTransponder(flyLanding(arrival, flight.touchdownAt)),
-    ];
+    const chunks = await recordFlight(tx, flight);
 
     await tx.flightProfileChunk.createMany({
       data: chunks.map((chunk) => ({
