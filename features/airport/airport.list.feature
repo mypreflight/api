@@ -26,7 +26,7 @@ Feature: List airports
             "longitude": 8.57397
           },
           "continent": "europe",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -50,7 +50,7 @@ Feature: List airports
             "longitude": 20.967123
           },
           "continent": "europe",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -74,7 +74,7 @@ Feature: List airports
             "longitude": -73.7781
           },
           "continent": "north_america",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -98,7 +98,7 @@ Feature: List airports
             "longitude": 2.55412
           },
           "continent": "europe",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -122,7 +122,7 @@ Feature: List airports
             "longitude": -60.409444
           },
           "continent": "north_america",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -146,7 +146,7 @@ Feature: List airports
             "longitude": -22.6056
           },
           "continent": "europe",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -170,7 +170,7 @@ Feature: List airports
             "longitude": -52.751945
           },
           "continent": "north_america",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -194,7 +194,7 @@ Feature: List airports
             "longitude": -75.24349
           },
           "continent": "north_america",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -218,7 +218,7 @@ Feature: List airports
             "longitude": -71.01663
           },
           "continent": "north_america",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -388,7 +388,7 @@ Feature: List airports
             "longitude": 8.57397
           },
           "continent": "europe",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -412,7 +412,7 @@ Feature: List airports
             "longitude": 20.967123
           },
           "continent": "europe",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -436,7 +436,7 @@ Feature: List airports
             "longitude": 2.55412
           },
           "continent": "europe",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -460,7 +460,7 @@ Feature: List airports
             "longitude": -22.6056
           },
           "continent": "europe",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -593,12 +593,12 @@ Feature: List airports
     When I send a "PATCH" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a" with body:
       """json
       {
-        "dataQuality": "flagship"
+        "dataQuality": "high"
       }
       """
     Then the response status should be 200
     Given I am signed in as "cabin crew"
-    When I send a "GET" request to "/api/v1/airport?dataQuality=flagship"
+    When I send a "GET" request to "/api/v1/airport?dataQuality=high"
     Then the response status should be 200
     And the response body should contain:
       """json
@@ -618,7 +618,7 @@ Feature: List airports
           },
           "timezone": "Europe/Berlin",
           "continent": "europe",
-          "dataQuality": "flagship",
+          "dataQuality": "high",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "location": {
@@ -633,7 +633,7 @@ Feature: List airports
 
   Scenario: As a cabin crew I see no airports when none has the requested data quality
     Given I am signed in as "cabin crew"
-    When I send a "GET" request to "/api/v1/airport?dataQuality=flagship"
+    When I send a "GET" request to "/api/v1/airport?dataQuality=high"
     Then the response status should be 200
     And the response body should contain:
       """json

@@ -146,7 +146,7 @@ Feature: Report a flight diversion
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 42.36454,
               "longitude": -71.01663
@@ -169,7 +169,7 @@ Feature: Report a flight diversion
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 39.87113,
               "longitude": -75.24349
@@ -192,7 +192,7 @@ Feature: Report a flight diversion
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 40.6413,
               "longitude": -73.7781
@@ -255,7 +255,7 @@ Feature: Report a flight diversion
           },
           "timezone": "Europe/Berlin",
           "continent": "europe",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "location": {
             "longitude": 8.57397,
             "latitude": 50.04693
@@ -472,7 +472,7 @@ Feature: Report a flight diversion
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 42.36454,
               "longitude": -71.01663
@@ -495,7 +495,7 @@ Feature: Report a flight diversion
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 39.87113,
               "longitude": -75.24349
@@ -518,7 +518,7 @@ Feature: Report a flight diversion
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 40.6413,
               "longitude": -73.7781
@@ -581,7 +581,7 @@ Feature: Report a flight diversion
           },
           "timezone": "Europe/Berlin",
           "continent": "europe",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "location": {
             "longitude": 8.57397,
             "latitude": 50.04693

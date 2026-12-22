@@ -12,15 +12,15 @@ Feature: Get runway
         "designator": "11",
         "length": 2800,
         "width": 50,
-        "displace": null,
-        "trueHeading": 111,
-        "magneticHeading": 107,
+        "displace": 0,
+        "trueHeading": 115,
+        "magneticHeading": 108,
         "elevation": 110,
         "surfaceType": "asphalt",
         "lightingType": "HIRL",
         "coordinates": {
-          "latitude": 52.1715,
-          "longitude": 20.9467
+          "latitude": 52.1714546,
+          "longitude": 20.9467203
         }
       }
       """
@@ -37,15 +37,15 @@ Feature: Get runway
         "designator": "11",
         "length": 2800,
         "width": 50,
-        "displace": null,
-        "trueHeading": 111,
-        "magneticHeading": 107,
+        "displace": 0,
+        "trueHeading": 115,
+        "magneticHeading": 108,
         "elevation": 110,
         "surfaceType": "asphalt",
         "lightingType": "HIRL",
         "coordinates": {
-          "latitude": 52.1715,
-          "longitude": 20.9467
+          "latitude": 52.1714546,
+          "longitude": 20.9467203
         }
       }
       """
@@ -62,15 +62,15 @@ Feature: Get runway
         "designator": "11",
         "length": 2800,
         "width": 50,
-        "displace": null,
-        "trueHeading": 111,
-        "magneticHeading": 107,
+        "displace": 0,
+        "trueHeading": 115,
+        "magneticHeading": 108,
         "elevation": 110,
         "surfaceType": "asphalt",
         "lightingType": "HIRL",
         "coordinates": {
-          "latitude": 52.1715,
-          "longitude": 20.9467
+          "latitude": 52.1714546,
+          "longitude": 20.9467203
         }
       }
       """

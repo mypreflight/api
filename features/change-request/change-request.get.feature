@@ -208,8 +208,8 @@ Feature: Retrieve one change request
           },
           {
             "field": "terminalId",
-            "current": "d7fd7a84-1589-4a4f-9072-a9773f66e2b5",
-            "currentLabel": "T1",
+            "current": "5e997211-2029-40d0-95d9-a16ca274a5e7",
+            "currentLabel": "205",
             "proposed": "26106c8a-aaee-4b84-bb6c-b5af3389e22f",
             "proposedLabel": "T2"
           }
@@ -335,7 +335,7 @@ Feature: Retrieve one change request
         "fields": [
           {
             "field": "lightingType",
-            "current": "HIRL",
+            "current": "unknown",
             "proposed": "ALS"
           }
         ]

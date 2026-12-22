@@ -116,7 +116,7 @@ Feature: Update flight predicted timesheet
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -71.01663,
               "latitude": 42.36454
@@ -140,7 +140,7 @@ Feature: Update flight predicted timesheet
             "timezone": "America/New_York",
             "type": "destination",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -75.24349,
               "latitude": 39.87113
@@ -162,7 +162,7 @@ Feature: Update flight predicted timesheet
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -73.7781,
               "latitude": 40.6413
@@ -304,7 +304,7 @@ Feature: Update flight predicted timesheet
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -71.01663,
               "latitude": 42.36454
@@ -328,7 +328,7 @@ Feature: Update flight predicted timesheet
             "timezone": "America/New_York",
             "type": "destination",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -75.24349,
               "latitude": 39.87113
@@ -350,7 +350,7 @@ Feature: Update flight predicted timesheet
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -73.7781,
               "latitude": 40.6413
@@ -503,7 +503,7 @@ Feature: Update flight predicted timesheet
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -71.01663,
               "latitude": 42.36454
@@ -527,7 +527,7 @@ Feature: Update flight predicted timesheet
             "timezone": "America/New_York",
             "type": "destination",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -75.24349,
               "latitude": 39.87113
@@ -549,7 +549,7 @@ Feature: Update flight predicted timesheet
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -73.7781,
               "latitude": 40.6413

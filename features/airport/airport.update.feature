@@ -44,7 +44,7 @@ Feature: Update airport
         },
         "timezone": "Europe/Berlin",
         "continent": "europe",
-        "dataQuality": "low",
+        "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "location": {
@@ -82,7 +82,7 @@ Feature: Update airport
         },
         "timezone": "Europe/Berlin",
         "continent": "europe",
-        "dataQuality": "low",
+        "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "location": {
@@ -120,7 +120,7 @@ Feature: Update airport
         },
         "timezone": "Europe/Paris",
         "continent": "europe",
-        "dataQuality": "low",
+        "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "location": {
@@ -247,7 +247,7 @@ Feature: Update airport
 
   Scenario: As operations I can raise the data quality of an airport
     Given I am signed in as "operations"
-    When I send a "PATCH" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a" with body:
+    When I send a "PATCH" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf" with body:
       """json
       {
         "dataQuality": "high"
@@ -257,14 +257,14 @@ Feature: Update airport
     And the response body should contain:
       """json
       {
-        "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
-        "icaoCode": "EDDF",
-        "iataCode": "FRA",
+        "id": "5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf",
+        "icaoCode": "EDDW",
+        "iataCode": "BRE",
         "city": {
-          "id": "e8e8d77d-4b22-42cb-b163-13d54eec3597",
-          "name": "Frankfurt"
+          "id": "11fe7e0d-ef97-4a1d-9a87-8ad9da64fd91",
+          "name": "Bremen"
         },
-        "name": "Frankfurt Rhein/Main",
+        "name": "Bremen",
         "country": {
           "code": "DE",
           "name": "Germany"
@@ -275,8 +275,8 @@ Feature: Update airport
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "location": {
-          "longitude": 8.57397,
-          "latitude": 50.04693
+          "longitude": 8.786667,
+          "latitude": 53.0475
         },
         "shape": "@coordinates"
       }

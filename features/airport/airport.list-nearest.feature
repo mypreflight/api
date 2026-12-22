@@ -26,7 +26,7 @@ Feature: List the airports nearest to a point
             "longitude": -73.7781
           },
           "continent": "north_america",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates",
@@ -262,16 +262,16 @@ Feature: List the airports nearest to a point
           "airportId": "3c721cc6-c653-4fad-be43-dc9d6a149383",
           "designator": "04L",
           "length": 3682,
-          "width": 45,
+          "width": 61,
           "displace": null,
-          "trueHeading": 32,
-          "magneticHeading": 45,
+          "trueHeading": 31,
+          "magneticHeading": 40,
           "elevation": 4,
-          "surfaceType": "asphalt",
-          "lightingType": "HIRL",
+          "surfaceType": "concrete",
+          "lightingType": "unknown",
           "coordinates": {
-            "latitude": 40.622,
-            "longitude": -73.7856
+            "latitude": 40.6220346,
+            "longitude": -73.7855848
           }
         },
         {
@@ -281,14 +281,14 @@ Feature: List the airports nearest to a point
           "length": 2560,
           "width": 61,
           "displace": null,
-          "trueHeading": 32,
-          "magneticHeading": 45,
+          "trueHeading": 31,
+          "magneticHeading": 40,
           "elevation": 4,
-          "surfaceType": "concrete",
-          "lightingType": "HIRL",
+          "surfaceType": "asphalt",
+          "lightingType": "unknown",
           "coordinates": {
-            "latitude": 40.6254,
-            "longitude": -73.7703
+            "latitude": 40.6254357,
+            "longitude": -73.7703494
           }
         },
         {
@@ -298,14 +298,14 @@ Feature: List the airports nearest to a point
           "length": 3048,
           "width": 61,
           "displace": null,
-          "trueHeading": 122,
-          "magneticHeading": 135,
+          "trueHeading": 121,
+          "magneticHeading": 130,
           "elevation": 4,
           "surfaceType": "asphalt",
-          "lightingType": "HIRL",
+          "lightingType": "unknown",
           "coordinates": {
-            "latitude": 40.6578,
-            "longitude": -73.7902
+            "latitude": 40.6577735,
+            "longitude": -73.7902373
           }
         },
         {
@@ -315,14 +315,14 @@ Feature: List the airports nearest to a point
           "length": 4423,
           "width": 61,
           "displace": null,
-          "trueHeading": 122,
-          "magneticHeading": 135,
+          "trueHeading": 121,
+          "magneticHeading": 130,
           "elevation": 4,
-          "surfaceType": "asphalt",
-          "lightingType": "HIRL",
+          "surfaceType": "concrete",
+          "lightingType": "unknown",
           "coordinates": {
-            "latitude": 40.6484,
-            "longitude": -73.8167
+            "latitude": 40.6483674,
+            "longitude": -73.816711
           }
         },
         {
@@ -332,14 +332,14 @@ Feature: List the airports nearest to a point
           "length": 2560,
           "width": 61,
           "displace": null,
-          "trueHeading": 212,
-          "magneticHeading": 225,
+          "trueHeading": 211,
+          "magneticHeading": 220,
           "elevation": 4,
-          "surfaceType": "concrete",
-          "lightingType": "HIRL",
+          "surfaceType": "asphalt",
+          "lightingType": "unknown",
           "coordinates": {
-            "latitude": 40.6452,
-            "longitude": -73.7549
+            "latitude": 40.6452432,
+            "longitude": -73.7548683
           }
         },
         {
@@ -347,16 +347,16 @@ Feature: List the airports nearest to a point
           "airportId": "3c721cc6-c653-4fad-be43-dc9d6a149383",
           "designator": "22R",
           "length": 3682,
-          "width": 45,
+          "width": 61,
           "displace": null,
-          "trueHeading": 212,
-          "magneticHeading": 225,
+          "trueHeading": 211,
+          "magneticHeading": 220,
           "elevation": 4,
-          "surfaceType": "asphalt",
-          "lightingType": "HIRL",
+          "surfaceType": "concrete",
+          "lightingType": "unknown",
           "coordinates": {
-            "latitude": 40.6488,
-            "longitude": -73.7647
+            "latitude": 40.6505148,
+            "longitude": -73.7633228
           }
         },
         {
@@ -366,14 +366,14 @@ Feature: List the airports nearest to a point
           "length": 4423,
           "width": 61,
           "displace": null,
-          "trueHeading": 302,
-          "magneticHeading": 315,
+          "trueHeading": 301,
+          "magneticHeading": 310,
           "elevation": 4,
-          "surfaceType": "asphalt",
-          "lightingType": "HIRL",
+          "surfaceType": "concrete",
+          "lightingType": "unknown",
           "coordinates": {
-            "latitude": 40.6279,
-            "longitude": -73.7716
+            "latitude": 40.6280016,
+            "longitude": -73.7717843
           }
         },
         {
@@ -383,14 +383,14 @@ Feature: List the airports nearest to a point
           "length": 3048,
           "width": 61,
           "displace": null,
-          "trueHeading": 302,
-          "magneticHeading": 315,
+          "trueHeading": 301,
+          "magneticHeading": 310,
           "elevation": 4,
           "surfaceType": "asphalt",
-          "lightingType": "HIRL",
+          "lightingType": "unknown",
           "coordinates": {
-            "latitude": 40.6437,
-            "longitude": -73.7593
+            "latitude": 40.6451746,
+            "longitude": -73.7624633
           }
         }
       ]

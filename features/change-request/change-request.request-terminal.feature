@@ -42,12 +42,12 @@ Feature: Propose a change to a terminal
         "fields": [
           {
             "field": "averageTaxiTime",
-            "current": 14,
+            "current": 20,
             "proposed": 16
           },
           {
             "field": "operatorCodes",
-            "current": ["BAW", "AFR"],
+            "current": [],
             "proposed": ["BAW", "AFR", "UAE"]
           }
         ]
@@ -62,21 +62,10 @@ Feature: Propose a change to a terminal
         "airportId": "f35c094a-bec5-4803-be32-bd80a14b441a",
         "shortName": "T2",
         "fullName": "Terminal 2",
-        "averageTaxiTime": 14,
-        "operatorCodes": ["BAW", "AFR"],
+        "averageTaxiTime": 20,
+        "operatorCodes": [],
         "text": null,
-        "shape": [
-          { "latitude": 50.051548, "longitude": 8.584653 },
-          { "latitude": 50.05067, "longitude": 8.585164 },
-          { "latitude": 50.050541, "longitude": 8.585736 },
-          { "latitude": 50.051337, "longitude": 8.589068 },
-          { "latitude": 50.051416, "longitude": 8.589282 },
-          { "latitude": 50.051756, "longitude": 8.589721 },
-          { "latitude": 50.052342, "longitude": 8.589382 },
-          { "latitude": 50.052621, "longitude": 8.58913 },
-          { "latitude": 50.052563, "longitude": 8.587294 },
-          { "latitude": 50.052301, "longitude": 8.586179 }
-        ]
+        "shape": null
       }
       """
     And I set database to initial state
@@ -129,18 +118,7 @@ Feature: Propose a change to a terminal
         "fields": [
           {
             "field": "shape",
-            "current": [
-              { "latitude": 50.051548, "longitude": 8.584653 },
-              { "latitude": 50.05067, "longitude": 8.585164 },
-              { "latitude": 50.050541, "longitude": 8.585736 },
-              { "latitude": 50.051337, "longitude": 8.589068 },
-              { "latitude": 50.051416, "longitude": 8.589282 },
-              { "latitude": 50.051756, "longitude": 8.589721 },
-              { "latitude": 50.052342, "longitude": 8.589382 },
-              { "latitude": 50.052621, "longitude": 8.58913 },
-              { "latitude": 50.052563, "longitude": 8.587294 },
-              { "latitude": 50.052301, "longitude": 8.586179 }
-            ],
+            "current": null,
             "proposed": [
               { "latitude": 50.0515, "longitude": 8.5846 },
               { "latitude": 50.0526, "longitude": 8.5891 },
@@ -272,22 +250,29 @@ Feature: Propose a change to a terminal
 
   Scenario: As a cabin crew I cannot propose terminal values equal to the current ones
     Given I am signed in as "cabin crew"
-    When I send a "POST" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a/terminal/26106c8a-aaee-4b84-bb6c-b5af3389e22f/request-data-change" with body:
+    When I send a "POST" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/terminal/2b70a9cc-5c9e-4239-90d6-de30e60e2b27/request-data-change" with body:
       """json
       {
-        "averageTaxiTime": 14,
+        "averageTaxiTime": 5,
         "text": null,
         "shape": [
-          { "latitude": 50.051548, "longitude": 8.584653 },
-          { "latitude": 50.05067, "longitude": 8.585164 },
-          { "latitude": 50.050541, "longitude": 8.585736 },
-          { "latitude": 50.051337, "longitude": 8.589068 },
-          { "latitude": 50.051416, "longitude": 8.589282 },
-          { "latitude": 50.051756, "longitude": 8.589721 },
-          { "latitude": 50.052342, "longitude": 8.589382 },
-          { "latitude": 50.052621, "longitude": 8.58913 },
-          { "latitude": 50.052563, "longitude": 8.587294 },
-          { "latitude": 50.052301, "longitude": 8.586179 }
+          { "latitude": 53.052941, "longitude": 8.784266 },
+          { "latitude": 53.053218, "longitude": 8.784531 },
+          { "latitude": 53.052637, "longitude": 8.786129 },
+          { "latitude": 53.051886, "longitude": 8.78735 },
+          { "latitude": 53.051249, "longitude": 8.786482 },
+          { "latitude": 53.05148, "longitude": 8.786529 },
+          { "latitude": 53.051791, "longitude": 8.786045 },
+          { "latitude": 53.051628, "longitude": 8.785897 },
+          { "latitude": 53.051809, "longitude": 8.786017 },
+          { "latitude": 53.05212, "longitude": 8.785516 },
+          { "latitude": 53.051984, "longitude": 8.785332 },
+          { "latitude": 53.052178, "longitude": 8.785394 },
+          { "latitude": 53.052447, "longitude": 8.784634 },
+          { "latitude": 53.052266, "longitude": 8.784574 },
+          { "latitude": 53.052459, "longitude": 8.784599 },
+          { "latitude": 53.052644, "longitude": 8.784062 },
+          { "latitude": 53.052504, "longitude": 8.783885 }
         ]
       }
       """

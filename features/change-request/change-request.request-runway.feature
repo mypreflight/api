@@ -42,12 +42,12 @@ Feature: Propose a change to a runway
         "fields": [
           {
             "field": "magneticHeading",
-            "current": 72,
+            "current": 70,
             "proposed": 73
           },
           {
             "field": "lightingType",
-            "current": "HIRL",
+            "current": "unknown",
             "proposed": "ALS"
           }
         ]
@@ -65,13 +65,13 @@ Feature: Propose a change to a runway
         "width": 60,
         "displace": null,
         "trueHeading": 70,
-        "magneticHeading": 72,
-        "elevation": 111,
+        "magneticHeading": 70,
+        "elevation": 100,
         "surfaceType": "asphalt",
-        "lightingType": "HIRL",
+        "lightingType": "unknown",
         "coordinates": {
-          "latitude": 50.0326,
-          "longitude": 8.53463
+          "latitude": 50.0326125,
+          "longitude": 8.5346331
         }
       }
       """
@@ -225,11 +225,11 @@ Feature: Propose a change to a runway
     When I send a "POST" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a/runway/32121288-2550-4b81-a558-9a7193ef6c97/request-data-change" with body:
       """json
       {
-        "lightingType": "HIRL",
+        "lightingType": "unknown",
         "displace": null,
         "coordinates": {
-          "latitude": 50.0326,
-          "longitude": 8.53463
+          "latitude": 50.0326125,
+          "longitude": 8.5346331
         }
       }
       """

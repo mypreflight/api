@@ -103,7 +103,7 @@ Feature: Resolve a flight emergency
             },
             "timezone": "Europe/Berlin",
             "continent": "europe",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": { "longitude": 8.57397, "latitude": 50.04693 },
             "type": "departure",
             "shape": "@coordinates"
@@ -123,7 +123,7 @@ Feature: Resolve a flight emergency
             },
             "timezone": "Europe/Paris",
             "continent": "europe",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": { "longitude": 2.55412, "latitude": 49.00896 },
             "type": "destination",
             "shape": "@coordinates"
@@ -266,7 +266,7 @@ Feature: Resolve a flight emergency
             },
             "timezone": "Europe/Berlin",
             "continent": "europe",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": { "longitude": 8.57397, "latitude": 50.04693 },
             "type": "departure",
             "shape": "@coordinates"
@@ -286,7 +286,7 @@ Feature: Resolve a flight emergency
             },
             "timezone": "Europe/Paris",
             "continent": "europe",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": { "longitude": 2.55412, "latitude": 49.00896 },
             "type": "destination",
             "shape": "@coordinates"
