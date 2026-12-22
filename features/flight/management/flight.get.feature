@@ -71,7 +71,7 @@ Feature: Get flight
             "timezone": "Europe/Berlin",
             "type": "departure",
             "continent": "europe",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": 8.57397,
               "latitude": 50.04693
@@ -94,7 +94,7 @@ Feature: Get flight
             "timezone": "America/New_York",
             "type": "destination",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -73.7781,
               "latitude": 40.6413
@@ -117,7 +117,7 @@ Feature: Get flight
             "timezone": "America/New_York",
             "type": "destination_alternate",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -71.01663,
               "latitude": 42.36454
@@ -140,7 +140,7 @@ Feature: Get flight
             "timezone": "America/New_York",
             "type": "destination_alternate",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -75.24349,
               "latitude": 39.87113
@@ -162,7 +162,7 @@ Feature: Get flight
             },
             "timezone": "America/St_Johns",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "type": "etops_entry",
             "location": {
               "longitude": -52.751945,
@@ -305,7 +305,7 @@ Feature: Get flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -71.01663,
               "latitude": 42.36454
@@ -329,7 +329,7 @@ Feature: Get flight
             "timezone": "America/New_York",
             "type": "destination",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -75.24349,
               "latitude": 39.87113
@@ -351,7 +351,7 @@ Feature: Get flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -73.7781,
               "latitude": 40.6413
@@ -512,7 +512,7 @@ Feature: Get flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 42.36454,
               "longitude": -71.01663
@@ -535,7 +535,7 @@ Feature: Get flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 39.87113,
               "longitude": -75.24349
@@ -558,7 +558,7 @@ Feature: Get flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 40.6413,
               "longitude": -73.7781

@@ -89,7 +89,7 @@ Feature: Update flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 42.36454,
               "longitude": -71.01663
@@ -112,7 +112,7 @@ Feature: Update flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 39.87113,
               "longitude": -75.24349
@@ -135,7 +135,7 @@ Feature: Update flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 40.6413,
               "longitude": -73.7781
@@ -251,7 +251,7 @@ Feature: Update flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 42.36454,
               "longitude": -71.01663
@@ -274,7 +274,7 @@ Feature: Update flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 39.87113,
               "longitude": -75.24349
@@ -297,7 +297,7 @@ Feature: Update flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 40.6413,
               "longitude": -73.7781

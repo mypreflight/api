@@ -74,7 +74,7 @@ Feature: Update a flight diversion
           },
           "timezone": "Europe/Berlin",
           "continent": "europe",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "location": {
             "longitude": 8.57397,
             "latitude": 50.04693
@@ -236,7 +236,7 @@ Feature: Update a flight diversion
           },
           "timezone": "Europe/Berlin",
           "continent": "europe",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "location": {
             "longitude": 8.57397,
             "latitude": 50.04693
@@ -292,7 +292,7 @@ Feature: Update a flight diversion
           },
           "timezone": "America/New_York",
           "continent": "north_america",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "location": {
             "latitude": 40.6413,
             "longitude": -73.7781

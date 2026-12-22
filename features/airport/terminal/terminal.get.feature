@@ -2,17 +2,17 @@ Feature: Get terminal
 
   Scenario: As an admin I can get one terminal
     Given I am signed in as "admin"
-    When I send a "GET" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a/terminal/d7fd7a84-1589-4a4f-9072-a9773f66e2b5"
+    When I send a "GET" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/terminal/2b70a9cc-5c9e-4239-90d6-de30e60e2b27"
     Then the response status should be 200
     And the response body should contain:
       """json
       {
-        "id": "d7fd7a84-1589-4a4f-9072-a9773f66e2b5",
-        "airportId": "f35c094a-bec5-4803-be32-bd80a14b441a",
-        "shortName": "T1",
-        "fullName": "Terminal 1",
-        "averageTaxiTime": 12,
-        "operatorCodes": ["DLH", "LOT"],
+        "id": "2b70a9cc-5c9e-4239-90d6-de30e60e2b27",
+        "airportId": "5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf",
+        "shortName": "HT",
+        "fullName": "Bremen Hauptterminal",
+        "averageTaxiTime": 5,
+        "operatorCodes": ["DLH", "RYR"],
         "text": null,
         "shape": "@coordinates"
       }
@@ -68,17 +68,17 @@ Feature: Get terminal
       """
 
   Scenario: As an unauthorized user I can get one terminal
-    When I send a "GET" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a/terminal/d7fd7a84-1589-4a4f-9072-a9773f66e2b5"
+    When I send a "GET" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/terminal/2b70a9cc-5c9e-4239-90d6-de30e60e2b27"
     Then the response status should be 200
     And the response body should contain:
       """json
       {
-        "id": "d7fd7a84-1589-4a4f-9072-a9773f66e2b5",
-        "airportId": "f35c094a-bec5-4803-be32-bd80a14b441a",
-        "shortName": "T1",
-        "fullName": "Terminal 1",
-        "averageTaxiTime": 12,
-        "operatorCodes": ["DLH", "LOT"],
+        "id": "2b70a9cc-5c9e-4239-90d6-de30e60e2b27",
+        "airportId": "5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf",
+        "shortName": "HT",
+        "fullName": "Bremen Hauptterminal",
+        "averageTaxiTime": 5,
+        "operatorCodes": ["DLH", "RYR"],
         "text": null,
         "shape": "@coordinates"
       }

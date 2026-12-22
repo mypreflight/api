@@ -99,7 +99,7 @@ Feature: Report the stand GSX has the aircraft parked at
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 42.36454,
               "longitude": -71.01663
@@ -122,7 +122,7 @@ Feature: Report the stand GSX has the aircraft parked at
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 39.87113,
               "longitude": -75.24349
@@ -145,7 +145,7 @@ Feature: Report the stand GSX has the aircraft parked at
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 40.6413,
               "longitude": -73.7781
@@ -355,7 +355,7 @@ Feature: Report the stand GSX has the aircraft parked at
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 42.36454,
               "longitude": -71.01663
@@ -378,7 +378,7 @@ Feature: Report the stand GSX has the aircraft parked at
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 39.87113,
               "longitude": -75.24349
@@ -401,7 +401,7 @@ Feature: Report the stand GSX has the aircraft parked at
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 40.6413,
               "longitude": -73.7781
@@ -622,6 +622,8 @@ Feature: Report the stand GSX has the aircraft parked at
             }
           },
           "changes": {
+            "bridge": "yes",
+            "fuelingOptions": "hydrant",
             "maxWingspan": 65,
             "coordinates": {
               "latitude": 42.369,
@@ -983,7 +985,7 @@ Feature: Report the stand GSX has the aircraft parked at
             },
             "timezone": "Europe/Berlin",
             "continent": "europe",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 50.04693,
               "longitude": 8.57397
@@ -1006,7 +1008,7 @@ Feature: Report the stand GSX has the aircraft parked at
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 40.6413,
               "longitude": -73.7781
@@ -1029,7 +1031,7 @@ Feature: Report the stand GSX has the aircraft parked at
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 39.87113,
               "longitude": -75.24349
@@ -1094,7 +1096,7 @@ Feature: Report the stand GSX has the aircraft parked at
 
     Examples:
       | case                                            | flight                               | airport | parking                          |
-      | it names no stand the airport has               | b3899775-278e-4496-add1-21385a13d93e | KBOS    | Terminal C\|Gate C12             |
+      | it names no stand the airport has               | b3899775-278e-4496-add1-21385a13d93e | KBOS    | Terminal C\|Gate C13             |
       | an area is named rather than a stand            | b3899775-278e-4496-add1-21385a13d93e | KBOS    | Ramp C11                         |
       | the aircraft is at another airport              | b3899775-278e-4496-add1-21385a13d93e | EGLL    | Terminal 5C (551-596)\|Stand 564 |
       | it names the destination before the flight left | b3899775-278e-4496-add1-21385a13d93e | KPHL    | Concourse B\|Gate B15            |

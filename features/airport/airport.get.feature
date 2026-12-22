@@ -21,7 +21,7 @@ Feature: Get airport
         },
         "timezone": "Europe/Berlin",
         "continent": "europe",
-        "dataQuality": "low",
+        "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "location": {
@@ -53,7 +53,7 @@ Feature: Get airport
         },
         "timezone": "Europe/Berlin",
         "continent": "europe",
-        "dataQuality": "low",
+        "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "location": {
@@ -85,7 +85,7 @@ Feature: Get airport
         },
         "timezone": "Europe/Berlin",
         "continent": "europe",
-        "dataQuality": "low",
+        "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "location": {
@@ -175,7 +175,7 @@ Feature: Get airport
         },
         "timezone": "Europe/Paris",
         "continent": "europe",
-        "dataQuality": "low",
+        "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "location": {

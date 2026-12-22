@@ -126,7 +126,7 @@ Feature: Close flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -71.01663,
               "latitude": 42.36454
@@ -150,7 +150,7 @@ Feature: Close flight
             "timezone": "America/New_York",
             "type": "destination",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -75.24349,
               "latitude": 39.87113
@@ -172,7 +172,7 @@ Feature: Close flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "longitude": -73.7781,
               "latitude": 40.6413
@@ -624,7 +624,7 @@ Feature: Close flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": { "longitude": -71.01663, "latitude": 42.36454 },
             "type": "departure",
             "shape": "@coordinates"
@@ -645,7 +645,7 @@ Feature: Close flight
             "timezone": "America/New_York",
             "type": "destination",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": { "longitude": -75.24349, "latitude": 39.87113 },
             "shape": "@coordinates"
           },
@@ -664,7 +664,7 @@ Feature: Close flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": { "longitude": -73.7781, "latitude": 40.6413 },
             "type": "destination_alternate",
             "shape": "@coordinates"
@@ -815,7 +815,7 @@ Feature: Close flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": { "longitude": -71.01663, "latitude": 42.36454 },
             "type": "departure",
             "shape": "@coordinates"
@@ -836,7 +836,7 @@ Feature: Close flight
             "timezone": "America/New_York",
             "type": "destination",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": { "longitude": -75.24349, "latitude": 39.87113 },
             "shape": "@coordinates"
           },
@@ -855,7 +855,7 @@ Feature: Close flight
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": { "longitude": -73.7781, "latitude": 40.6413 },
             "type": "destination_alternate",
             "shape": "@coordinates"

@@ -87,7 +87,7 @@ Feature: Reject a change request
           "longitude": 20.967123
         },
         "continent": "europe",
-        "dataQuality": "low",
+        "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "shape": "@coordinates"

@@ -405,7 +405,7 @@ Feature: List the change request review queue
           "resource": "terminal",
           "targetId": "104014ec-110e-483d-9f3c-8f6909fe4823",
           "target": {
-            "label": "TA",
+            "label": "T1",
             "airport": {
               "id": "616cbdd7-ccfc-4687-8cf6-1e7236435046",
               "icaoCode": "EPWA",
@@ -793,7 +793,7 @@ Feature: List the change request review queue
           "resource": "terminal",
           "targetId": "104014ec-110e-483d-9f3c-8f6909fe4823",
           "target": {
-            "label": "TA",
+            "label": "T1",
             "airport": {
               "id": "616cbdd7-ccfc-4687-8cf6-1e7236435046",
               "icaoCode": "EPWA",
@@ -1368,7 +1368,7 @@ Feature: List the change request review queue
           "resource": "terminal",
           "targetId": "104014ec-110e-483d-9f3c-8f6909fe4823",
           "target": {
-            "label": "TA",
+            "label": "T1",
             "airport": {
               "id": "616cbdd7-ccfc-4687-8cf6-1e7236435046",
               "icaoCode": "EPWA",
@@ -1787,7 +1787,7 @@ Feature: List the change request review queue
           "resource": "terminal",
           "targetId": "104014ec-110e-483d-9f3c-8f6909fe4823",
           "target": {
-            "label": "TA",
+            "label": "T1",
             "airport": {
               "id": "616cbdd7-ccfc-4687-8cf6-1e7236435046",
               "icaoCode": "EPWA",

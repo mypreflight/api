@@ -48,7 +48,7 @@ Feature: Get a flight diversion
           },
           "timezone": "America/New_York",
           "continent": "north_america",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "location": {
             "latitude": 40.6413,
             "longitude": -73.7781
@@ -96,7 +96,7 @@ Feature: Get a flight diversion
             "longitude": -73.7781
           },
           "continent": "north_america",
-          "dataQuality": "low"
+          "dataQuality": "flagship"
         }
       }
       """

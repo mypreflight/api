@@ -318,7 +318,7 @@ Feature: Accept a change request
           "longitude": 20.9671
         },
         "continent": "europe",
-        "dataQuality": "low",
+        "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "shape": "@coordinates"
@@ -470,25 +470,25 @@ Feature: Accept a change request
         "airportId": "f35c094a-bec5-4803-be32-bd80a14b441a",
         "terminalId": "26106c8a-aaee-4b84-bb6c-b5af3389e22f",
         "name": "B42",
-        "bridge": "yes",
+        "bridge": "no",
         "stairs": "no",
-        "deicing": "possible",
+        "deicing": "no",
         "deicingDescription": null,
-        "gpu": "bridge",
-        "pca": "bridge",
+        "gpu": "no",
+        "pca": "no",
         "type": "straight-in",
-        "spotType": "passenger",
-        "assistance": "vdgs",
+        "spotType": "other",
+        "assistance": "none",
         "location": "gate",
         "noiseSensitivity": "no",
         "noiseSensitivityText": null,
         "noiseSensitivityStartTime": null,
         "noiseSensitivityEndTime": null,
-        "fuelingOptions": "hydrant",
+        "fuelingOptions": "none",
         "maxWingspan": null,
         "coordinates": {
-          "latitude": 50.047131,
-          "longitude": 8.574266
+          "latitude": 50.0477467,
+          "longitude": 8.5749297
         }
       }
       """
@@ -754,8 +754,8 @@ Feature: Accept a change request
         "fields": [
           {
             "field": "terminalId",
-            "current": "d7fd7a84-1589-4a4f-9072-a9773f66e2b5",
-            "currentLabel": "T1",
+            "current": "e226ca1e-a580-4d45-a2c1-a3492887a495",
+            "currentLabel": "T1FA",
             "proposed": "26106c8a-aaee-4b84-bb6c-b5af3389e22f",
             "proposedLabel": null
           }
@@ -769,13 +769,13 @@ Feature: Accept a change request
       {
         "id": "4c2d3df4-3b5a-4f3c-9a21-7f1e9cbd2102",
         "airportId": "f35c094a-bec5-4803-be32-bd80a14b441a",
-        "terminalId": "d7fd7a84-1589-4a4f-9072-a9773f66e2b5",
+        "terminalId": "e226ca1e-a580-4d45-a2c1-a3492887a495",
         "name": "A11",
-        "category": "schengen",
+        "category": "international",
         "parkingPositionId": "ae098e8f-b088-41a6-a566-880c7dd5e931",
         "coordinates": {
-          "latitude": 50.048797,
-          "longitude": 8.569462
+          "latitude": 50.0487969,
+          "longitude": 8.5694621
         }
       }
       """
@@ -792,7 +792,7 @@ Feature: Accept a change request
         "resource": "terminal",
         "targetId": "104014ec-110e-483d-9f3c-8f6909fe4823",
         "target": {
-          "label": "TA",
+          "label": "T1",
           "airport": {
             "id": "616cbdd7-ccfc-4687-8cf6-1e7236435046",
             "icaoCode": "EPWA",
@@ -832,32 +832,59 @@ Feature: Accept a change request
       {
         "id": "104014ec-110e-483d-9f3c-8f6909fe4823",
         "airportId": "616cbdd7-ccfc-4687-8cf6-1e7236435046",
-        "shortName": "TA",
-        "fullName": "Terminal A",
+        "shortName": "T1",
+        "fullName": "Terminal A - sectors A,B",
         "averageTaxiTime": 11,
-        "operatorCodes": ["LOT"],
+        "operatorCodes": ["LOT", "BAW", "DLH"],
         "text": null,
         "shape": [
-          { "latitude": 52.174117, "longitude": 20.968171 },
-          { "latitude": 52.174661, "longitude": 20.968454 },
-          { "latitude": 52.174471, "longitude": 20.969416 },
-          { "latitude": 52.174285, "longitude": 20.968993 },
-          { "latitude": 52.174073, "longitude": 20.969785 },
-          { "latitude": 52.173697, "longitude": 20.969503 },
-          { "latitude": 52.173771, "longitude": 20.970048 },
-          { "latitude": 52.173374, "longitude": 20.969782 },
-          { "latitude": 52.173447, "longitude": 20.970336 },
-          { "latitude": 52.173031, "longitude": 20.970079 },
-          { "latitude": 52.173107, "longitude": 20.970639 },
-          { "latitude": 52.172979, "longitude": 20.970124 },
-          { "latitude": 52.172837, "longitude": 20.970864 },
-          { "latitude": 52.172392, "longitude": 20.970633 },
-          { "latitude": 52.172859, "longitude": 20.972046 },
-          { "latitude": 52.171834, "longitude": 20.97294 },
-          { "latitude": 52.171234, "longitude": 20.970438 },
-          { "latitude": 52.171346, "longitude": 20.970923 },
-          { "latitude": 52.171744, "longitude": 20.969994 },
-          { "latitude": 52.171857, "longitude": 20.970476 }
+          { "latitude": 52.1708161, "longitude": 20.9713548 },
+          { "latitude": 52.1708243, "longitude": 20.9713798 },
+          { "latitude": 52.17051, "longitude": 20.971653 },
+          { "latitude": 52.1703973, "longitude": 20.9717535 },
+          { "latitude": 52.1703824, "longitude": 20.9717061 },
+          { "latitude": 52.1703483, "longitude": 20.9716049 },
+          { "latitude": 52.1703214, "longitude": 20.9712597 },
+          { "latitude": 52.1703019, "longitude": 20.9712643 },
+          { "latitude": 52.1702819, "longitude": 20.9712691 },
+          { "latitude": 52.1702979, "longitude": 20.9715182 },
+          { "latitude": 52.1702658, "longitude": 20.9715461 },
+          { "latitude": 52.1703313, "longitude": 20.9717506 },
+          { "latitude": 52.1703454, "longitude": 20.9717989 },
+          { "latitude": 52.1703332, "longitude": 20.9718096 },
+          { "latitude": 52.1699557, "longitude": 20.9721401 },
+          { "latitude": 52.1699424, "longitude": 20.9720963 },
+          { "latitude": 52.1699072, "longitude": 20.971989 },
+          { "latitude": 52.1698838, "longitude": 20.9716432 },
+          { "latitude": 52.1698634, "longitude": 20.9716469 },
+          { "latitude": 52.1698425, "longitude": 20.9716507 },
+          { "latitude": 52.1698593, "longitude": 20.9718982 },
+          { "latitude": 52.1698242, "longitude": 20.9719289 },
+          { "latitude": 52.1698917, "longitude": 20.9721408 },
+          { "latitude": 52.1699048, "longitude": 20.9721846 },
+          { "latitude": 52.169734, "longitude": 20.9723342 },
+          { "latitude": 52.1698685, "longitude": 20.9727543 },
+          { "latitude": 52.169883, "longitude": 20.9727981 },
+          { "latitude": 52.1699681, "longitude": 20.9730553 },
+          { "latitude": 52.1702552, "longitude": 20.9728077 },
+          { "latitude": 52.1703293, "longitude": 20.972844 },
+          { "latitude": 52.1703379, "longitude": 20.9728482 },
+          { "latitude": 52.1708184, "longitude": 20.9730833 },
+          { "latitude": 52.1709037, "longitude": 20.9731244 },
+          { "latitude": 52.1709913, "longitude": 20.9731669 },
+          { "latitude": 52.1710837, "longitude": 20.9732135 },
+          { "latitude": 52.1711484, "longitude": 20.9732444 },
+          { "latitude": 52.1712978, "longitude": 20.9733174 },
+          { "latitude": 52.1718121, "longitude": 20.9728743 },
+          { "latitude": 52.1712087, "longitude": 20.9710433 },
+          { "latitude": 52.1708751, "longitude": 20.9713353 },
+          { "latitude": 52.170867, "longitude": 20.9713104 },
+          { "latitude": 52.170827, "longitude": 20.9711881 },
+          { "latitude": 52.1708034, "longitude": 20.9708413 },
+          { "latitude": 52.1707622, "longitude": 20.9708487 },
+          { "latitude": 52.1707791, "longitude": 20.9710975 },
+          { "latitude": 52.1707427, "longitude": 20.9711308 },
+          { "latitude": 52.1708161, "longitude": 20.9713548 }
         ]
       }
       """
@@ -919,13 +946,13 @@ Feature: Accept a change request
         "width": 60,
         "displace": null,
         "trueHeading": 70,
-        "magneticHeading": 72,
-        "elevation": 111,
+        "magneticHeading": 70,
+        "elevation": 100,
         "surfaceType": "asphalt",
         "lightingType": "ALS",
         "coordinates": {
-          "latitude": 50.0326,
-          "longitude": 8.53463
+          "latitude": 50.0326125,
+          "longitude": 8.5346331
         }
       }
       """

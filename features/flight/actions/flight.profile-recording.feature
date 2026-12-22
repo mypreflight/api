@@ -197,9 +197,9 @@ Feature: Record the takeoff and landing profile from the Transponder
           "verticalSpeed": -168.4,
           "pitch": 5.02,
           "bank": 0.41,
-          "heading": 301.14,
-          "latitude": 40.630048,
-          "longitude": -73.776309
+          "heading": 301.07,
+          "latitude": 40.630145,
+          "longitude": -73.776497
         }
       ]
       """

@@ -88,7 +88,7 @@ Feature: Propose a change to an airport
           "longitude": 20.967123
         },
         "continent": "europe",
-        "dataQuality": "low",
+        "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "shape": "@coordinates"
@@ -263,7 +263,7 @@ Feature: Propose a change to an airport
 
   Scenario: As a cabin crew I can propose removing an airport shape
     Given I am signed in as "cabin crew"
-    When I send a "POST" request to "/api/v1/airport/6cf1fcd8-d072-46b5-8132-bd885b43dd97/request-data-change" with body:
+    When I send a "POST" request to "/api/v1/airport/8b47e2d1-3f96-4c58-b0a7-6d2e9f1c4a83/request-data-change" with body:
       """json
       {
         "shape": null
@@ -275,14 +275,14 @@ Feature: Propose a change to an airport
       {
         "id": "@uuid",
         "resource": "airport",
-        "targetId": "6cf1fcd8-d072-46b5-8132-bd885b43dd97",
+        "targetId": "8b47e2d1-3f96-4c58-b0a7-6d2e9f1c4a83",
         "target": {
-          "label": "St. Johns Intl",
+          "label": "Gander Intl",
           "airport": {
-            "id": "6cf1fcd8-d072-46b5-8132-bd885b43dd97",
-            "icaoCode": "CYYT",
-            "iataCode": "YYT",
-            "name": "St. Johns Intl"
+            "id": "8b47e2d1-3f96-4c58-b0a7-6d2e9f1c4a83",
+            "icaoCode": "CYQX",
+            "iataCode": "YQX",
+            "name": "Gander Intl"
           }
         },
         "changes": {
@@ -302,42 +302,49 @@ Feature: Propose a change to an airport
           {
             "field": "shape",
             "current": [
-              { "latitude": 47.620606, "longitude": -52.779227 },
-              { "latitude": 47.622187, "longitude": -52.779477 },
-              { "latitude": 47.626312, "longitude": -52.771574 },
-              { "latitude": 47.626607, "longitude": -52.7648 },
-              { "latitude": 47.628939, "longitude": -52.758845 },
-              { "latitude": 47.630924, "longitude": -52.755441 },
-              { "latitude": 47.628507, "longitude": -52.746031 },
-              { "latitude": 47.627425, "longitude": -52.740925 },
-              { "latitude": 47.627728, "longitude": -52.740124 },
-              { "latitude": 47.627973, "longitude": -52.737993 },
-              { "latitude": 47.628387, "longitude": -52.738049 },
-              { "latitude": 47.62848, "longitude": -52.736842 },
-              { "latitude": 47.627197, "longitude": -52.736796 },
-              { "latitude": 47.627846, "longitude": -52.724076 },
-              { "latitude": 47.62468, "longitude": -52.724025 },
-              { "latitude": 47.620856, "longitude": -52.72355 },
-              { "latitude": 47.617539, "longitude": -52.732557 },
-              { "latitude": 47.615522, "longitude": -52.733603 },
-              { "latitude": 47.609632, "longitude": -52.72905 },
-              { "latitude": 47.608912, "longitude": -52.731284 },
-              { "latitude": 47.607847, "longitude": -52.732529 },
-              { "latitude": 47.609109, "longitude": -52.733756 },
-              { "latitude": 47.607745, "longitude": -52.739871 },
-              { "latitude": 47.608726, "longitude": -52.741591 },
-              { "latitude": 47.60965, "longitude": -52.741695 },
-              { "latitude": 47.60929, "longitude": -52.742508 },
-              { "latitude": 47.612637, "longitude": -52.748901 },
-              { "latitude": 47.612632, "longitude": -52.749379 },
-              { "latitude": 47.612029, "longitude": -52.749646 },
-              { "latitude": 47.612121, "longitude": -52.749889 },
-              { "latitude": 47.612597, "longitude": -52.750194 },
-              { "latitude": 47.61486, "longitude": -52.753552 },
-              { "latitude": 47.613637, "longitude": -52.756212 },
-              { "latitude": 47.614889, "longitude": -52.757625 },
-              { "latitude": 47.615796, "longitude": -52.756218 },
-              { "latitude": 47.621206, "longitude": -52.766021 }
+              { "latitude": 48.955165, "longitude": -54.586204 },
+              { "latitude": 48.954039, "longitude": -54.58097 },
+              { "latitude": 48.953959, "longitude": -54.578232 },
+              { "latitude": 48.952953, "longitude": -54.575145 },
+              { "latitude": 48.9522, "longitude": -54.571709 },
+              { "latitude": 48.952254, "longitude": -54.566964 },
+              { "latitude": 48.952078, "longitude": -54.564723 },
+              { "latitude": 48.950749, "longitude": -54.560869 },
+              { "latitude": 48.950258, "longitude": -54.557827 },
+              { "latitude": 48.946096, "longitude": -54.546406 },
+              { "latitude": 48.945346, "longitude": -54.546218 },
+              { "latitude": 48.94399, "longitude": -54.546933 },
+              { "latitude": 48.943542, "longitude": -54.547644 },
+              { "latitude": 48.943463, "longitude": -54.548404 },
+              { "latitude": 48.944167, "longitude": -54.551896 },
+              { "latitude": 48.944096, "longitude": -54.552506 },
+              { "latitude": 48.943552, "longitude": -54.55349 },
+              { "latitude": 48.937686, "longitude": -54.554161 },
+              { "latitude": 48.936625, "longitude": -54.554738 },
+              { "latitude": 48.936087, "longitude": -54.555443 },
+              { "latitude": 48.935047, "longitude": -54.558271 },
+              { "latitude": 48.934791, "longitude": -54.558519 },
+              { "latitude": 48.916561, "longitude": -54.563986 },
+              { "latitude": 48.919502, "longitude": -54.570861 },
+              { "latitude": 48.921576, "longitude": -54.574953 },
+              { "latitude": 48.92259, "longitude": -54.575981 },
+              { "latitude": 48.926689, "longitude": -54.578641 },
+              { "latitude": 48.927925, "longitude": -54.579833 },
+              { "latitude": 48.935259, "longitude": -54.591636 },
+              { "latitude": 48.937805, "longitude": -54.584459 },
+              { "latitude": 48.941696, "longitude": -54.582297 },
+              { "latitude": 48.942899, "longitude": -54.578399 },
+              { "latitude": 48.941929, "longitude": -54.577401 },
+              { "latitude": 48.94282, "longitude": -54.573897 },
+              { "latitude": 48.944035, "longitude": -54.57464 },
+              { "latitude": 48.944108, "longitude": -54.57555 },
+              { "latitude": 48.945081, "longitude": -54.577669 },
+              { "latitude": 48.945312, "longitude": -54.58074 },
+              { "latitude": 48.946442, "longitude": -54.58016 },
+              { "latitude": 48.946891, "longitude": -54.582027 },
+              { "latitude": 48.949829, "longitude": -54.589998 },
+              { "latitude": 48.954818, "longitude": -54.587544 },
+              { "latitude": 48.955106, "longitude": -54.586601 }
             ],
             "proposed": null
           }

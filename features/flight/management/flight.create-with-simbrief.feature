@@ -83,7 +83,7 @@ Feature: Create a flight with Simbrief
             },
             "timezone": "Europe/Berlin",
             "continent": "europe",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 50.04693,
               "longitude": 8.57397
@@ -106,7 +106,7 @@ Feature: Create a flight with Simbrief
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 40.6413,
               "longitude": -73.7781
@@ -129,7 +129,7 @@ Feature: Create a flight with Simbrief
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 42.36454,
               "longitude": -71.01663
@@ -152,7 +152,7 @@ Feature: Create a flight with Simbrief
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 39.87113,
               "longitude": -75.24349
@@ -175,7 +175,7 @@ Feature: Create a flight with Simbrief
             },
             "timezone": "America/Goose_Bay",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 53.319168,
               "longitude": -60.409444
@@ -198,7 +198,7 @@ Feature: Create a flight with Simbrief
             },
             "timezone": "Atlantic/Reykjavik",
             "continent": "europe",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 63.985,
               "longitude": -22.6056
@@ -221,7 +221,7 @@ Feature: Create a flight with Simbrief
             },
             "timezone": "America/St_Johns",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 47.61861,
               "longitude": -52.751945
@@ -565,7 +565,7 @@ Feature: Create a flight with Simbrief
             },
             "timezone": "Europe/Berlin",
             "continent": "europe",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 50.04693,
               "longitude": 8.57397
@@ -588,7 +588,7 @@ Feature: Create a flight with Simbrief
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 40.6413,
               "longitude": -73.7781
@@ -611,7 +611,7 @@ Feature: Create a flight with Simbrief
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 42.36454,
               "longitude": -71.01663
@@ -634,7 +634,7 @@ Feature: Create a flight with Simbrief
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 39.87113,
               "longitude": -75.24349
@@ -657,7 +657,7 @@ Feature: Create a flight with Simbrief
             },
             "timezone": "America/Goose_Bay",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 53.319168,
               "longitude": -60.409444
@@ -978,7 +978,7 @@ Feature: Create a flight with Simbrief
             },
             "timezone": "Europe/Berlin",
             "continent": "europe",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 50.04693,
               "longitude": 8.57397
@@ -1001,7 +1001,7 @@ Feature: Create a flight with Simbrief
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 40.6413,
               "longitude": -73.7781
@@ -1024,7 +1024,7 @@ Feature: Create a flight with Simbrief
             },
             "timezone": "America/New_York",
             "continent": "north_america",
-            "dataQuality": "low",
+            "dataQuality": "flagship",
             "location": {
               "latitude": 42.36454,
               "longitude": -71.01663
@@ -1098,7 +1098,7 @@ Feature: Create a flight with Simbrief
             "longitude": 8.57397
           },
           "continent": "europe",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -1122,7 +1122,7 @@ Feature: Create a flight with Simbrief
             "longitude": 20.967123
           },
           "continent": "europe",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -1146,7 +1146,7 @@ Feature: Create a flight with Simbrief
             "longitude": -73.7781
           },
           "continent": "north_america",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -1170,7 +1170,7 @@ Feature: Create a flight with Simbrief
             "longitude": 2.55412
           },
           "continent": "europe",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -1194,7 +1194,7 @@ Feature: Create a flight with Simbrief
             "longitude": -60.409444
           },
           "continent": "north_america",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -1218,7 +1218,7 @@ Feature: Create a flight with Simbrief
             "longitude": -22.6056
           },
           "continent": "europe",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -1242,7 +1242,7 @@ Feature: Create a flight with Simbrief
             "longitude": -52.751945
           },
           "continent": "north_america",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -1266,7 +1266,7 @@ Feature: Create a flight with Simbrief
             "longitude": -75.24349
           },
           "continent": "north_america",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
@@ -1290,7 +1290,7 @@ Feature: Create a flight with Simbrief
             "longitude": -71.01663
           },
           "continent": "north_america",
-          "dataQuality": "low",
+          "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "shape": "@coordinates"
