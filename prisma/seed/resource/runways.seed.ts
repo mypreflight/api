@@ -10,7 +10,7 @@ export const RUNWAY_IDS = {
 // Production's runways for the airports in `PRODUCTION_AIRPORT_IDS` (see
 // `airport-data/`). Production holds none for Philadelphia, because nobody has
 // tagged their length on OpenStreetMap, so they are written here from the
-// centrelines mapped there. Bremen's stay as the OpenStreetMap upgrade
+// centrelines mapped there; 08/26 has no width there either, and none here. Bremen's stay as the OpenStreetMap upgrade
 // scenarios need them.
 export async function loadRunways(tx: Prisma.TransactionClient): Promise<void> {
   const runways: Prisma.RunwayCreateManyInput[] = [
@@ -26,7 +26,7 @@ export async function loadRunways(tx: Prisma.TransactionClient): Promise<void> {
       airportId: AIRPORT_IDS.philadelphia,
       designator: '08',
       length: 1520,
-      width: 46,
+      width: null,
       displace: null,
       trueHeading: 75,
       magneticHeading: 87,
@@ -98,7 +98,7 @@ export async function loadRunways(tx: Prisma.TransactionClient): Promise<void> {
       airportId: AIRPORT_IDS.philadelphia,
       designator: '26',
       length: 1520,
-      width: 46,
+      width: null,
       displace: null,
       trueHeading: 255,
       magneticHeading: 267,
