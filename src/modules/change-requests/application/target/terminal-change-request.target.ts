@@ -20,6 +20,7 @@ import {
 import { FieldReferences } from '../../model/change-request.model';
 import { ChangeRequestTargetNotFoundError } from '../../model/error/change-request.error';
 import { nullWhenNotFound, summarizeTarget } from './target-summary';
+import { DataChangeOrigin } from '../../../airports/model/airport-data-change.model';
 
 type TerminalResource = typeof ChangeRequestResource.terminal;
 
@@ -71,6 +72,7 @@ export class TerminalChangeRequestTarget implements ChangeRequestTarget<Terminal
   async apply(
     targetId: string,
     changes: ChangeRequestChanges<TerminalResource>,
+    origin: DataChangeOrigin,
   ): Promise<void> {
     const terminal = await this.find(targetId);
 
@@ -78,6 +80,7 @@ export class TerminalChangeRequestTarget implements ChangeRequestTarget<Terminal
       terminal.airportId,
       targetId,
       changes,
+      origin,
     );
     await this.commandBus.execute(command);
   }

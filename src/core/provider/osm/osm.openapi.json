@@ -336,7 +336,6 @@
         "required": [
           "designator",
           "length",
-          "width",
           "magneticHeading",
           "trueHeading",
           "surfaceType",
@@ -350,11 +349,15 @@
           },
           "length": {
             "type": "integer",
-            "description": "Metres, from the OSM `length` tag."
+            "description": "Metres, from the OSM `length` tag, or measured from one end of the pavement to the other when untagged."
+          },
+          "isLengthMeasured": {
+            "type": "boolean",
+            "description": "True when nobody tagged the length and it was measured. Absent otherwise."
           },
           "width": {
             "type": "integer",
-            "description": "Metres, from the OSM `width` tag."
+            "description": "Metres, from the OSM `width` tag. Absent when untagged."
           },
           "magneticHeading": {
             "type": "integer",
@@ -586,6 +589,7 @@
           "icaoCode",
           "name",
           "source",
+          "readerVersion",
           "runways",
           "terminals",
           "parkingPositions",
@@ -604,6 +608,11 @@
             "type": "string",
             "description": "Provenance of every value in this payload.",
             "examples": ["OpenStreetMap via Overpass"]
+          },
+          "readerVersion": {
+            "type": "string",
+            "description": "Version of this function that read the airport. The API keeps it with every import, so a gap in the data can be traced to the release that read it.",
+            "examples": ["2.2.0"]
           },
           "location": {
             "allOf": [
@@ -631,7 +640,7 @@
             "items": {
               "$ref": "#/components/schemas/Terminal"
             },
-            "description": "Only terminals hosting at least one stand or gate. A single `MAIN` terminal is invented when an airport has stands but no mapped terminal."
+            "description": "Every terminal a stand or gate belongs to, and every other terminal building with a name of its own. One without either is in `buildings` as `terminal`. A single `MAIN` terminal is invented when an airport has stands but no mapped terminal."
           },
           "parkingPositions": {
             "type": "array",
@@ -931,8 +940,8 @@
           },
           "type": {
             "type": "string",
-            "enum": ["hangar", "cargo", "fire-station", "other"],
-            "description": "`cargo` is an OSM warehouse."
+            "enum": ["hangar", "cargo", "fire-station", "terminal", "other"],
+            "description": "`cargo` is an OSM warehouse. `terminal` is a terminal building that is not in `terminals`, because it has no name and no stand or gate belongs to it."
           },
           "outlines": {
             "type": "array",
@@ -1079,8 +1088,8 @@
             "examples": ["29"]
           },
           "width": {
-            "type": "integer",
-            "description": "Metres, from the OSM `width` tag and never wider than the runway. The runway's own width when untagged."
+            "type": ["integer", "null"],
+            "description": "Metres, from the OSM `width` tag and never wider than the runway. The runway's own width when untagged, and null when neither has one."
           },
           "path": {
             "type": "array",

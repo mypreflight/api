@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, UseInterceptors } from '@nestjs/common';
 import {
   ApiNotFoundResponse,
   ApiOkResponse,
@@ -9,6 +9,7 @@ import {
 } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
 import { UuidParam } from '../../../../../../core/validation/uuid.param';
+import { EdgeCacheInterceptor } from '../../../../../../core/cache/edge-cache.interceptor';
 import { SkipAuth } from '../../../../../../core/http/auth/decorator/skip-auth.decorator';
 import { GenericNotFoundResponse } from '../../../../../../core/http/response/not-found.response';
 import { UnauthorizedResponse } from '../../../../../../core/http/response/unauthorized.response';
@@ -26,6 +27,7 @@ export class ListParkingPositionsAction {
   @ApiUnauthorizedResponse({ type: UnauthorizedResponse })
   @ApiNotFoundResponse({ type: GenericNotFoundResponse })
   @SkipAuth()
+  @UseInterceptors(EdgeCacheInterceptor)
   @Get()
   async run(
     @UuidParam('airportId') airportId: string,

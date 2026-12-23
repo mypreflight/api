@@ -83,7 +83,12 @@ export type OsmTaxiwayColor = 'blue' | 'orange' | 'green';
 
 export type OsmHoldingPointType = 'runway' | 'ils' | 'intermediate';
 
-export type OsmBuildingType = 'hangar' | 'cargo' | 'fire-station' | 'other';
+export type OsmBuildingType =
+  | 'hangar'
+  | 'cargo'
+  | 'fire-station'
+  | 'terminal'
+  | 'other';
 
 export type OsmApproachLightColor = 'white' | 'red';
 
@@ -109,7 +114,8 @@ export interface OsmDisplacedThreshold {
 export interface OsmRunway {
   designator: string;
   length: number;
-  width: number;
+  isLengthMeasured?: boolean;
+  width?: number;
   magneticHeading: number;
   trueHeading: number;
   elevation?: number;
@@ -215,7 +221,7 @@ export type OsmWindsock = OsmMappedPoint;
 
 export interface OsmStopway extends OsmMappedElement {
   runway: string | null;
-  width: number;
+  width: number | null;
   path: OsmCoordinates[];
 }
 
@@ -234,6 +240,7 @@ export interface OsmConstruction extends OsmMappedElement {
 }
 
 export interface OsmAirportGround {
+  readerVersion?: string;
   taxiways: OsmTaxiway[];
   holdingPoints: OsmHoldingPoint[];
   standLines: OsmStandLine[];
@@ -253,6 +260,7 @@ export interface OsmAirportData {
   icaoCode: string;
   name: string | null;
   source: string;
+  readerVersion?: string;
   location?: OsmCoordinates;
   shape?: OsmCoordinates[];
   runways: OsmRunway[];

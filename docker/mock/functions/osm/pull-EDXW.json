@@ -33,7 +33,7 @@
       {
         "designator": "14",
         "length": 2120,
-        "width": 45,
+        "isLengthMeasured": true,
         "magneticHeading": 140,
         "trueHeading": 145,
         "surfaceType": "asphalt",
@@ -46,7 +46,7 @@
       {
         "designator": "32",
         "length": 2120,
-        "width": 45,
+        "isLengthMeasured": true,
         "magneticHeading": 320,
         "trueHeading": 325,
         "surfaceType": "asphalt",

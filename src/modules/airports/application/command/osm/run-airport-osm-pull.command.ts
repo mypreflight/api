@@ -11,6 +11,12 @@ import {
   OsmPullStatus,
 } from '../../../model/osm-pull.model';
 import { mayReadAgain } from '../../../model/policy/osm-upgrade.policy';
+import { AirportDataChangesRepository } from '../../../infra/database/airport-data-changes.repository';
+import {
+  AirportDataChangeKind,
+  DataChangeOrigin,
+} from '../../../model/airport-data-change.model';
+import { replacedGroundDetail } from '../../../model/calculation/data-change.calculation';
 
 /** Production waits a minute before the second read and two before the third. */
 const DEFAULT_RETRY_DELAY_SECONDS = 60;
@@ -24,6 +30,7 @@ export class RunAirportOsmPullCommand extends Command<void> {
     public readonly icaoCode: string,
     public readonly kind: OsmPullKind,
     public readonly startedAt: Date,
+    public readonly startedById: string | null,
   ) {
     super();
   }
@@ -49,6 +56,7 @@ export class RunAirportOsmPullHandler implements ICommandHandler<RunAirportOsmPu
   constructor(
     private readonly osmAirportData: OsmAirportDataService,
     private readonly jobs: OsmPullJobsRepository,
+    private readonly dataChanges: AirportDataChangesRepository,
     config: ConfigService,
   ) {
     this.retryDelayMs =
@@ -94,7 +102,7 @@ export class RunAirportOsmPullHandler implements ICommandHandler<RunAirportOsmPu
 
     await this.osmAirportData.retain(airportId, icaoCode, {
       data: airport.answer,
-      groundDetail: ground.answer,
+      groundDetail: ground.answer?.detail ?? null,
       groundDetailFailure: ground.failure?.reason ?? null,
       pulledAt,
     });
@@ -104,13 +112,22 @@ export class RunAirportOsmPullHandler implements ICommandHandler<RunAirportOsmPu
   private async importGroundDetail(
     command: RunAirportOsmPullCommand,
   ): Promise<void> {
-    const { airportId, icaoCode, kind } = command;
+    const { airportId, icaoCode, kind, startedById } = command;
+    const origin: DataChangeOrigin = {
+      kind: AirportDataChangeKind.GroundDetailImport,
+      changedById: startedById,
+    };
 
     const ground = await this.readUntilAnswered(command, 'ground detail', () =>
       this.osmAirportData.readGroundDetail(icaoCode),
     );
 
     if (ground.failure !== null) {
+      await this.dataChanges.recordFailedImport(
+        airportId,
+        origin,
+        ground.failure.reason,
+      );
       await this.fail(command, ground.failure, ground.attempt);
 
       return;
@@ -118,8 +135,14 @@ export class RunAirportOsmPullHandler implements ICommandHandler<RunAirportOsmPu
 
     await this.osmAirportData.storeGroundDetail(
       airportId,
-      ground.answer,
+      ground.answer.detail,
       new Date(),
+    );
+    await this.dataChanges.recordImport(
+      airportId,
+      origin,
+      ground.answer.readerVersion,
+      [replacedGroundDetail()],
     );
     await this.jobs.remove(airportId, kind);
   }

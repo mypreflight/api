@@ -304,6 +304,52 @@ describe('runways', () => {
 
     expect(change(changes, 'runway:09').status).toBe(ProposedStatus.NotChanged);
   });
+
+  it('leaves a width alone when OpenStreetMap has none', () => {
+    const runway = osmRunway();
+    delete runway.width;
+
+    const changes = propose(
+      osm({ runways: [runway] }),
+      current({ runways: [existing] }),
+    );
+
+    expect(change(changes, 'runway:09').status).toBe(ProposedStatus.NotChanged);
+  });
+
+  it('proposes a width for a runway held without one', () => {
+    const changes = propose(
+      osm({ runways: [osmRunway()] }),
+      current({ runways: [{ ...existing, width: null }] }),
+    );
+
+    expect(change(changes, 'runway:09').fields).toEqual([
+      { field: 'width', current: null, proposed: 45 },
+    ]);
+  });
+
+  it('adds a runway OpenStreetMap has no width for, without one', () => {
+    const runway = osmRunway();
+    delete runway.width;
+
+    const changes = propose(osm({ runways: [runway] }), current());
+
+    expect(change(changes, 'runway:09').status).toBe(ProposedStatus.Added);
+    expect(change(changes, 'runway:09').fields).toContainEqual({
+      field: 'width',
+      current: null,
+      proposed: null,
+    });
+  });
+
+  it('never puts a measured length over the one the airport holds', () => {
+    const changes = propose(
+      osm({ runways: [osmRunway({ length: 1987, isLengthMeasured: true })] }),
+      current({ runways: [existing] }),
+    );
+
+    expect(change(changes, 'runway:09').status).toBe(ProposedStatus.NotChanged);
+  });
 });
 
 describe('displaced thresholds', () => {

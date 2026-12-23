@@ -69,12 +69,18 @@ export class Runway {
   length!: number;
 
   @ApiProperty({
-    description: 'Runway width in meters',
+    description:
+      'Runway width in meters. Null when nobody knows it: OpenStreetMap holds many runways without one.',
     example: 60,
+    required: false,
+    nullable: true,
+    default: null,
+    type: Number,
   })
+  @IsOptional()
   @IsInt()
   @Min(1)
-  width!: number;
+  width?: number | null;
 
   @ApiProperty({
     description: 'Displaced threshold in meters',

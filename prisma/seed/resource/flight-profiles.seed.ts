@@ -54,6 +54,13 @@ async function runwayEnds(
   const far = await tx.runway.findFirstOrThrow({
     where: { designator: opposite, airport: { icaoCode } },
   });
+
+  if (threshold.width === null) {
+    throw new Error(
+      `Runway ${designator} at ${icaoCode} is seeded without a width.`,
+    );
+  }
+
   return {
     threshold: threshold.coordinates as GeoPoint,
     opposite: far.coordinates as GeoPoint,

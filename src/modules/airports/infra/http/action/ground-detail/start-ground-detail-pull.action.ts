@@ -1,4 +1,4 @@
-import { Controller, HttpCode, Post } from '@nestjs/common';
+import { Controller, HttpCode, Post, Req } from '@nestjs/common';
 import {
   ApiAcceptedResponse,
   ApiBadRequestResponse,
@@ -22,6 +22,7 @@ import { StartAirportOsmPullCommand } from '../../../../application/command/osm/
 import { GetGroundDetailPullQuery } from '../../../../application/query/osm/get-ground-detail-pull.query';
 import { OsmPullKind } from '../../../../model/osm-pull.model';
 import { GetGroundDetailPullResponse } from '../../request/ground-detail.dto';
+import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
 
 @ApiTags('airport ground detail')
 @Controller('api/v1/airport/:airportId/ground-detail/pull')
@@ -61,11 +62,13 @@ export class StartGroundDetailPullAction {
   @HttpCode(202)
   @Role(UserRole.Operations)
   async run(
+    @Req() request: AuthorizedRequest,
     @UuidParam('airportId') airportId: string,
   ): Promise<GetGroundDetailPullResponse> {
     const command = new StartAirportOsmPullCommand(
       airportId,
       OsmPullKind.GroundDetail,
+      request.user.sub,
     );
     await this.commandBus.execute(command);
 

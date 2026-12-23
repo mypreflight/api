@@ -1,4 +1,4 @@
-import { Controller, Delete, HttpCode, HttpStatus } from '@nestjs/common';
+import { Controller, Delete, HttpCode, HttpStatus, Req } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
@@ -19,6 +19,8 @@ import { GenericNotFoundResponse } from '../../../../../../core/http/response/no
 import { ForbiddenResponse } from '../../../../../../core/http/response/forbidden.response';
 import { UnauthorizedResponse } from '../../../../../../core/http/response/unauthorized.response';
 import { RemoveTerminalCommand } from '../../../../application/command/terminals/remove-terminal.command';
+import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
+import { editedBy } from '../../../../model/mapper/data-change-origin.mapper';
 
 @ApiTags('airport terminal')
 @Controller('api/v1/airport/:airportId/terminal')
@@ -42,10 +44,15 @@ export class DeleteTerminalAction {
   @HttpCode(HttpStatus.NO_CONTENT)
   @Role(UserRole.Operations)
   async run(
+    @Req() request: AuthorizedRequest,
     @UuidParam('airportId') airportId: string,
     @UuidParam('terminalId') terminalId: string,
   ): Promise<void> {
-    const command = new RemoveTerminalCommand(airportId, terminalId);
+    const command = new RemoveTerminalCommand(
+      airportId,
+      terminalId,
+      editedBy(request.user.sub),
+    );
     await this.commandBus.execute(command);
   }
 }

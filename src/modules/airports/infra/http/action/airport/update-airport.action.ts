@@ -1,4 +1,4 @@
-import { Body, Controller, Patch } from '@nestjs/common';
+import { Body, Controller, Patch, Req } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
@@ -26,6 +26,8 @@ import {
 } from '../../request/airport.dto';
 import { UpdateAirportCommand } from '../../../../application/command/update-airport.command';
 import { GetAirportByIdQuery } from '../../../../application/query/get-airport-by-id.query';
+import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
+import { editedBy } from '../../../../model/mapper/data-change-origin.mapper';
 
 @ApiTags('airport')
 @Controller('api/v1/airport')
@@ -56,10 +58,15 @@ export class UpdateAirportAction {
   @Patch(':id')
   @Role(UserRole.Operations)
   async run(
+    @Req() request: AuthorizedRequest,
     @UuidParam('id') id: string,
     @Body() body: UpdateAirportResponse,
   ): Promise<GetAirportResponse> {
-    const command = new UpdateAirportCommand(id, body);
+    const command = new UpdateAirportCommand(
+      id,
+      body,
+      editedBy(request.user.sub),
+    );
     await this.commandBus.execute(command);
 
     const query = new GetAirportByIdQuery(id);

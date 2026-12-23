@@ -28,6 +28,17 @@ export function importedLines(
   return 'outlines' in element ? element.outlines : element.paths;
 }
 
+/** Null for an element without a name, and for one no longer imported. */
+export function elementName(
+  detail: GroundDetail,
+  section: GroundSection,
+  elementId: string,
+): string | null {
+  const element = detail[section].find(({ id }) => id === elementId);
+
+  return element !== undefined && 'name' in element ? element.name : null;
+}
+
 export function correctionStatus(
   linesWhenCorrected: GroundPosition[][],
   linesNow: GroundPosition[][] | null,

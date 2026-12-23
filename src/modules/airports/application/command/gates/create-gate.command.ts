@@ -7,12 +7,17 @@ import { ParkingPositionsRepository } from '../../../infra/database/parking-posi
 import { AirportNotFoundError } from '../../../model/error/airport.error';
 import { TerminalNotFoundError } from '../../../model/error/terminal.error';
 import { ParkingPositionNotFoundError } from '../../../model/error/parking-position.error';
+import { AirportDataChangesRepository } from '../../../infra/database/airport-data-changes.repository';
+import { DataChangeOrigin } from '../../../model/airport-data-change.model';
+import { addedRecord } from '../../../model/calculation/data-change.calculation';
+import { ProposedResource } from '../../../model/osm-upgrade.model';
 
 export class CreateGateCommand {
   constructor(
     public readonly airportId: string,
     public readonly gateId: string,
     public readonly data: CreateGateRequest,
+    public readonly origin: DataChangeOrigin,
   ) {}
 }
 
@@ -23,10 +28,11 @@ export class CreateGateHandler implements ICommandHandler<CreateGateCommand> {
     private readonly terminalsRepository: TerminalsRepository,
     private readonly airportsRepository: AirportsRepository,
     private readonly parkingPositionsRepository: ParkingPositionsRepository,
+    private readonly dataChanges: AirportDataChangesRepository,
   ) {}
 
   async execute(command: CreateGateCommand): Promise<void> {
-    const { airportId, gateId, data } = command;
+    const { airportId, gateId, data, origin } = command;
 
     if (!(await this.airportsRepository.exists(airportId))) {
       throw new AirportNotFoundError();
@@ -47,5 +53,8 @@ export class CreateGateHandler implements ICommandHandler<CreateGateCommand> {
     }
 
     await this.gatesRepository.create(airportId, gateId, data);
+    await this.dataChanges.recordEdit(airportId, origin, [
+      addedRecord(ProposedResource.Gate, data.name),
+    ]);
   }
 }

@@ -6,11 +6,18 @@ import { AirportSnapshot } from '../../../infra/service/osm-airport-data.service
 import { DataQuality } from '../../../model/airport.model';
 import { EMPTY_GROUND_DETAIL } from '../../../model/ground-detail.model';
 import { CurrentAirportData } from '../../../model/osm-upgrade.model';
-import { PushOutcome } from '../../../model/osm-upgrade.model';
+import {
+  ProposedResource,
+  PushOutcome,
+} from '../../../model/osm-upgrade.model';
 import {
   PushAirportOsmDataCommand,
   PushAirportOsmDataHandler,
 } from './push-airport-osm-data.command';
+import {
+  AirportDataChangeKind,
+  DataRecordOutcome,
+} from '../../../model/airport-data-change.model';
 
 const AIRPORT_ID = '5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf';
 const LOCATION = { longitude: 8.786667, latitude: 53.0475 };
@@ -79,6 +86,8 @@ const CURRENT: CurrentAirportData = {
   groundDetail: null,
 };
 
+const REVIEWER_ID = '721ab705-8608-4386-86b4-2f391a3655a7';
+
 describe('PushAirportOsmDataHandler', () => {
   let airportsRepository: {
     findById: jest.Mock;
@@ -91,6 +100,7 @@ describe('PushAirportOsmDataHandler', () => {
     snapshot: jest.Mock;
     storeGroundDetail: jest.Mock;
   };
+  let dataChanges: { recordImport: jest.Mock };
   let handler: PushAirportOsmDataHandler;
 
   beforeEach(() => {
@@ -130,6 +140,7 @@ describe('PushAirportOsmDataHandler', () => {
       snapshot: jest.fn().mockResolvedValue(snapshot),
       storeGroundDetail: jest.fn().mockResolvedValue(undefined),
     };
+    dataChanges = { recordImport: jest.fn().mockResolvedValue(undefined) };
 
     handler = new PushAirportOsmDataHandler(
       airportsRepository as never,
@@ -138,12 +149,13 @@ describe('PushAirportOsmDataHandler', () => {
       {} as never,
       runwaysRepository as never,
       osmAirportData as never,
+      dataChanges as never,
     );
   });
 
   it('grades the airport flagship when a change lands', async () => {
     const result = await handler.execute(
-      new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:27']),
+      new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:27'], REVIEWER_ID),
     );
 
     expect(result.totals.updated).toBe(1);
@@ -155,7 +167,7 @@ describe('PushAirportOsmDataHandler', () => {
 
   it('settles the background import when a reviewed change lands', async () => {
     await handler.execute(
-      new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:27']),
+      new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:27'], REVIEWER_ID),
     );
 
     expect(airportsRepository.finishOsmUpdate).toHaveBeenCalledWith(AIRPORT_ID);
@@ -163,13 +175,60 @@ describe('PushAirportOsmDataHandler', () => {
 
   it('leaves the grade alone when nobody reviewed the changes it lands', async () => {
     const result = await handler.execute(
-      new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:27'], false),
+      new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:27'], null),
     );
 
     expect(result.totals.updated).toBe(1);
     expect(runwaysRepository.update).toHaveBeenCalledTimes(1);
     expect(airportsRepository.update).not.toHaveBeenCalled();
     expect(airportsRepository.finishOsmUpdate).not.toHaveBeenCalled();
+  });
+
+  it('records what a review wrote, who applied it and which reader read it', async () => {
+    osmAirportData.retained.mockResolvedValue({
+      data: { ...OSM_DATA, readerVersion: '2.2.0' },
+      groundDetail: null,
+      groundDetailFailure: null,
+      pulledAt: '2026-08-30T10:00:00.000Z',
+    });
+
+    await handler.execute(
+      new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:27'], REVIEWER_ID),
+    );
+
+    expect(dataChanges.recordImport).toHaveBeenCalledWith(
+      AIRPORT_ID,
+      { kind: AirportDataChangeKind.OsmReview, changedById: REVIEWER_ID },
+      '2.2.0',
+      [
+        expect.objectContaining({
+          resource: ProposedResource.Runway,
+          label: '27',
+          outcome: DataRecordOutcome.Updated,
+        }),
+        expect.objectContaining({
+          resource: ProposedResource.Airport,
+          fields: [
+            {
+              field: 'dataQuality',
+              before: DataQuality.Low,
+              after: DataQuality.Flagship,
+            },
+          ],
+        }),
+      ],
+    );
+  });
+
+  it('records an unreviewed import without an author, and no version from a reader that gave none', async () => {
+    await handler.execute(new PushAirportOsmDataCommand(AIRPORT_ID, [], null));
+
+    expect(dataChanges.recordImport).toHaveBeenCalledWith(
+      AIRPORT_ID,
+      { kind: AirportDataChangeKind.OsmImport, changedById: null },
+      null,
+      [],
+    );
   });
 
   it('writes only what OpenStreetMap changed on a stand, so its curated max wingspan stays', async () => {
@@ -231,10 +290,15 @@ describe('PushAirportOsmDataHandler', () => {
       {} as never,
       runwaysRepository as never,
       osmAirportData as never,
+      dataChanges as never,
     );
 
     const result = await handler.execute(
-      new PushAirportOsmDataCommand(AIRPORT_ID, ['parkingPosition:06']),
+      new PushAirportOsmDataCommand(
+        AIRPORT_ID,
+        ['parkingPosition:06'],
+        REVIEWER_ID,
+      ),
     );
 
     expect(result.totals.updated).toBe(1);
@@ -245,7 +309,7 @@ describe('PushAirportOsmDataHandler', () => {
 
   it('leaves the grade alone when every change is skipped', async () => {
     const result = await handler.execute(
-      new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:09']),
+      new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:09'], REVIEWER_ID),
     );
 
     expect(result.totals).toEqual({
@@ -260,7 +324,7 @@ describe('PushAirportOsmDataHandler', () => {
 
   it('leaves the grade alone when every change fails', async () => {
     const result = await handler.execute(
-      new PushAirportOsmDataCommand(AIRPORT_ID, ['gate:6']),
+      new PushAirportOsmDataCommand(AIRPORT_ID, ['gate:6'], REVIEWER_ID),
     );
 
     expect(result.changes).toEqual([
@@ -295,7 +359,7 @@ describe('PushAirportOsmDataHandler', () => {
     });
 
     await handler.execute(
-      new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:33']),
+      new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:33'], REVIEWER_ID),
     );
 
     expect(runwaysRepository.create).toHaveBeenCalledWith(
@@ -322,7 +386,11 @@ describe('PushAirportOsmDataHandler', () => {
 
     it('stores what was reviewed, dated when it was read', async () => {
       const result = await handler.execute(
-        new PushAirportOsmDataCommand(AIRPORT_ID, ['groundDetail:all']),
+        new PushAirportOsmDataCommand(
+          AIRPORT_ID,
+          ['groundDetail:all'],
+          REVIEWER_ID,
+        ),
       );
 
       expect(result.changes).toEqual([
@@ -337,7 +405,11 @@ describe('PushAirportOsmDataHandler', () => {
 
     it('neither grades the airport nor settles its import on its own', async () => {
       await handler.execute(
-        new PushAirportOsmDataCommand(AIRPORT_ID, ['groundDetail:all']),
+        new PushAirportOsmDataCommand(
+          AIRPORT_ID,
+          ['groundDetail:all'],
+          REVIEWER_ID,
+        ),
       );
 
       expect(airportsRepository.update).not.toHaveBeenCalled();
@@ -346,7 +418,7 @@ describe('PushAirportOsmDataHandler', () => {
 
     it('leaves it alone when it was not selected', async () => {
       await handler.execute(
-        new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:27']),
+        new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:27'], REVIEWER_ID),
       );
 
       expect(osmAirportData.storeGroundDetail).not.toHaveBeenCalled();

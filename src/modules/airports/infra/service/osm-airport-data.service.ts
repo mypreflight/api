@@ -26,6 +26,11 @@ export interface RetainedPull {
   pulledAt: string;
 }
 
+export interface GroundDetailRead {
+  detail: GroundDetail;
+  readerVersion: string | null;
+}
+
 /** Values by reference name for the diff, ids by reference name for the write. */
 export interface AirportSnapshot {
   current: CurrentAirportData;
@@ -61,8 +66,13 @@ export class OsmAirportDataService {
     return this.osm.pullAirport(icaoCode);
   }
 
-  async readGroundDetail(icaoCode: string): Promise<GroundDetail> {
-    return toGroundDetail(await this.osm.pullGround(icaoCode));
+  async readGroundDetail(icaoCode: string): Promise<GroundDetailRead> {
+    const ground = await this.osm.pullGround(icaoCode);
+
+    return {
+      detail: toGroundDetail(ground),
+      readerVersion: ground.readerVersion ?? null,
+    };
   }
 
   /** Reads the airport without its ground detail, for whoever cannot wait. */

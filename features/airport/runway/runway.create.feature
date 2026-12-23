@@ -34,7 +34,6 @@ Feature: Create runway
       {
         "designator": "05",
         "length": 2000,
-        "width": 45,
         "magneticHeading": 47,
         "surfaceType": "asphalt",
         "lightingType": "MIRL",
@@ -52,7 +51,7 @@ Feature: Create runway
         "airportId": "616cbdd7-ccfc-4687-8cf6-1e7236435046",
         "designator": "05",
         "length": 2000,
-        "width": 45,
+        "width": null,
         "displace": null,
         "trueHeading": null,
         "magneticHeading": 47,
