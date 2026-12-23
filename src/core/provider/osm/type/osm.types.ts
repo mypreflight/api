@@ -83,7 +83,12 @@ export type OsmTaxiwayColor = 'blue' | 'orange' | 'green';
 
 export type OsmHoldingPointType = 'runway' | 'ils' | 'intermediate';
 
-export type OsmBuildingType = 'hangar' | 'cargo' | 'fire-station' | 'other';
+export type OsmBuildingType =
+  | 'hangar'
+  | 'cargo'
+  | 'fire-station'
+  | 'terminal'
+  | 'other';
 
 export type OsmApproachLightColor = 'white' | 'red';
 

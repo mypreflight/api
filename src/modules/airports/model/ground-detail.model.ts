@@ -49,6 +49,7 @@ const BUILDING_TYPES: OsmBuildingType[] = [
   'hangar',
   'cargo',
   'fire-station',
+  'terminal',
   'other',
 ];
 
