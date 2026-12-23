@@ -1457,7 +1457,7 @@ Feature: Create a flight with Simbrief
           "dataQuality": "low",
           "awaitsOsmUpdate": true,
           "osmUpdateFailure": null,
-          "lastDataUpdate": null,
+          "lastDataUpdate": "@date('within 1 minute from now')",
           "shape": null
         }
       ]
