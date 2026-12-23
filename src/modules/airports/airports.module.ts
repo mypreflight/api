@@ -126,6 +126,13 @@ import { AirportGroundDetailsRepository } from './infra/database/airport-ground-
 import { GetGroundDetailPullHandler } from './application/query/osm/get-ground-detail-pull.query';
 import { StartGroundDetailPullAction } from './infra/http/action/ground-detail/start-ground-detail-pull.action';
 import { GetGroundDetailPullAction } from './infra/http/action/ground-detail/get-ground-detail-pull.action';
+import { AirportGroundCorrectionsRepository } from './infra/database/airport-ground-corrections.repository';
+import { GetGroundDetailHandler } from './application/query/ground-detail/get-ground-detail.query';
+import { CorrectGroundElementHandler } from './application/command/ground-detail/correct-ground-element.command';
+import { RemoveGroundCorrectionHandler } from './application/command/ground-detail/remove-ground-correction.command';
+import { GetGroundDetailAction } from './infra/http/action/ground-detail/get-ground-detail.action';
+import { CorrectGroundElementAction } from './infra/http/action/ground-detail/correct-ground-element.action';
+import { RemoveGroundCorrectionAction } from './infra/http/action/ground-detail/remove-ground-correction.action';
 
 @Module({
   imports: [
@@ -178,6 +185,9 @@ import { GetGroundDetailPullAction } from './infra/http/action/ground-detail/get
     GetOsmPullAction,
     StartGroundDetailPullAction,
     GetGroundDetailPullAction,
+    GetGroundDetailAction,
+    CorrectGroundElementAction,
+    RemoveGroundCorrectionAction,
   ],
   providers: [
     AirportsRepository,
@@ -187,6 +197,7 @@ import { GetGroundDetailPullAction } from './infra/http/action/ground-detail/get
     ParkingPositionsRepository,
     RunwaysRepository,
     AirportGroundDetailsRepository,
+    AirportGroundCorrectionsRepository,
     CreateAirportHandler,
     ImportAirportByIcaoHandler,
     CreateAirportFromIataHandler,
@@ -256,6 +267,9 @@ import { GetGroundDetailPullAction } from './infra/http/action/ground-detail/get
     RunAirportOsmUpdateHandler,
     GetAirportOsmPullHandler,
     GetGroundDetailPullHandler,
+    GetGroundDetailHandler,
+    CorrectGroundElementHandler,
+    RemoveGroundCorrectionHandler,
     OsmPullJobsRepository,
     OsmPullListener,
     OsmUpdateListener,
