@@ -6,10 +6,25 @@ import { Prisma } from '../../client/client';
 
 /**
  * OpenStreetMap's own data, as the reader answered it on 23 December 2026.
- * Every other airport is seeded without its ground detail, as most airports are
- * until Operations import it.
+ * Bremen has none, because the import scenarios start from an airport without
+ * it, and neither has Knock, whose import gave up.
  */
 const PULLED_AT = new Date('2026-12-23T12:32:00.000Z');
+
+const AIRPORTS_WITH_GROUND_DETAIL = [
+  'BIKF',
+  'CYQX',
+  'CYYR',
+  'CYYT',
+  'EDDF',
+  'EINN',
+  'EPWA',
+  'KBOS',
+  'KJFK',
+  'KPHL',
+  'LFPG',
+  'LFPO',
+];
 
 function readGroundDetail(icaoCode: string): GroundDetail {
   const file = join(
@@ -26,7 +41,7 @@ export async function loadAirportGroundDetails(
   tx: Prisma.TransactionClient,
 ): Promise<void> {
   const airports = await tx.airport.findMany({
-    where: { icaoCode: { in: ['EDDF', 'EPWA'] } },
+    where: { icaoCode: { in: AIRPORTS_WITH_GROUND_DETAIL } },
     select: { id: true, icaoCode: true },
   });
 
