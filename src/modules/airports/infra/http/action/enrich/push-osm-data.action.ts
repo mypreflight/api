@@ -37,14 +37,15 @@ export class PushOsmDataAction {
       'Applies the proposed changes named in `items`, and only those. Keys come from `GET` on this path, which has to ' +
       'have been called first — the values written are the ones that pull retained, not values taken from this ' +
       'request.\n\n' +
-      'Records are never removed: a runway the airport holds and OpenStreetMap does not is left alone. A change ' +
+      'Pushing a change proposed as removed deletes that record. A change ' +
       'the airport has caught up with since the review is reported as skipped rather than written twice, and one ' +
       'change failing does not abort the others — every key is answered for in the response.\n\n' +
       'Stands need their terminal and gates need both; push a dependency alongside the change that needs it, or ' +
       'that change is reported as failed. The proposal names them in `requires`.\n\n' +
+      '`groundDetail:all` replaces the whole ground detail imported before. What Operations moved by hand stays.\n\n' +
       'A push that applies at least one change grades the airport `flagship`, whatever grade it held before: it ' +
       'has been reconciled against OpenStreetMap. A push that writes nothing — every selected change skipped or ' +
-      'failed — leaves the grade as it was, and the grade can still be changed by hand afterwards.\n\n' +
+      'failed — or only the ground detail leaves the grade as it was, and the grade can still be changed by hand afterwards.\n\n' +
       '**NOTE:** This endpoint is only available for users with `operations` role.',
   })
   @ApiBearerAuth('jwt')

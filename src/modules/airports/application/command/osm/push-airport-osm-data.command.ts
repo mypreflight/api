@@ -24,6 +24,7 @@ import {
   OsmAirportDataService,
 } from '../../../infra/service/osm-airport-data.service';
 import { Coordinates, DataQuality } from '../../../model/airport.model';
+import { GroundDetail } from '../../../model/ground-detail.model';
 import {
   AirportOsmPullRequiredError,
   UnknownProposedChangesError,
@@ -77,6 +78,8 @@ class UnresolvedReferenceError extends Error {
 interface PushContext {
   airportId: string;
   osm: OsmAirportData;
+  groundDetail: GroundDetail | null;
+  pulledAt: Date;
   snapshot: AirportSnapshot;
 }
 
@@ -128,7 +131,7 @@ export class PushAirportOsmDataHandler implements ICommandHandler<
     }
 
     const snapshot = await this.osmAirportData.snapshot(airportId);
-    const changes = buildProposal(retained.data, {
+    const changes = buildProposal(retained.data, retained.groundDetail, {
       ...snapshot.current,
       location: airport.location as unknown as Coordinates,
       shape: airport.shape as unknown as Coordinates[] | null,
@@ -142,7 +145,13 @@ export class PushAirportOsmDataHandler implements ICommandHandler<
     }
 
     const selected = inApplyOrder(keys.map((key) => byKey.get(key)!));
-    const context: PushContext = { airportId, osm: retained.data, snapshot };
+    const context: PushContext = {
+      airportId,
+      osm: retained.data,
+      groundDetail: retained.groundDetail,
+      pulledAt: new Date(retained.pulledAt),
+      snapshot,
+    };
     const applied: PushedChange[] = [];
 
     for (const change of selected) {
@@ -152,8 +161,15 @@ export class PushAirportOsmDataHandler implements ICommandHandler<
     const totals = this.tally(applied);
 
     // A person applying OpenStreetMap data settles the background import: it
-    // would otherwise apply what they chose to leave out.
-    if (reviewed && totals.added + totals.updated + totals.removed > 0) {
+    // would otherwise apply what they chose to leave out. The ground detail alone
+    // says nothing about the airport's own records, so it does neither.
+    const records = this.tally(
+      applied.filter(
+        ({ key }) => byKey.get(key)?.resource !== ProposedResource.GroundDetail,
+      ),
+    );
+
+    if (reviewed && records.added + records.updated + records.removed > 0) {
       await this.airportsRepository.update(airportId, {
         dataQuality: DataQuality.Flagship,
       });
@@ -192,6 +208,8 @@ export class PushAirportOsmDataHandler implements ICommandHandler<
           return await this.applyGate(change, context);
         case ProposedResource.Runway:
           return await this.applyRunway(change, context);
+        case ProposedResource.GroundDetail:
+          return await this.applyGroundDetail(change, context);
       }
     } catch (error) {
       const reason = getErrorMessage(error);
@@ -204,6 +222,28 @@ export class PushAirportOsmDataHandler implements ICommandHandler<
 
       return outcome(change, PushOutcome.Failed, reason);
     }
+  }
+
+  private async applyGroundDetail(
+    change: ProposedChange,
+    { airportId, groundDetail, pulledAt }: PushContext,
+  ): Promise<PushedChange> {
+    if (groundDetail === null) {
+      throw new UnresolvedReferenceError('the ground detail');
+    }
+
+    await this.osmAirportData.storeGroundDetail(
+      airportId,
+      groundDetail,
+      pulledAt,
+    );
+
+    return outcome(
+      change,
+      change.status === ProposedStatus.Added
+        ? PushOutcome.Added
+        : PushOutcome.Updated,
+    );
   }
 
   private async applyAirportField(

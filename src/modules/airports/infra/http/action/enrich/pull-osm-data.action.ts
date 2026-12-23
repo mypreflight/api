@@ -36,6 +36,8 @@ export class PullOsmDataAction {
       'Reads the boundary, runways, terminals, parking positions and gates OpenStreetMap holds for this ' +
       'airport and reports how each differs from the airport model. **Nothing is written.** Every difference ' +
       'carries a key to quote back to `POST` on this path once it has been reviewed.\n\n' +
+      'A pull read in the background, started with `POST` on `enrich/pull`, holds the ground detail too, ' +
+      'compared as one change. A pull this endpoint reads itself leaves it out, because it takes too long to wait for.\n\n' +
       'The pull is retained for an hour so a reviewer can come back to it, and so the push applies the very ' +
       'values that were reviewed. A repeat call reuses it rather than querying Overpass again — pass ' +
       '`refresh=true` to insist on fresh data.\n\n' +

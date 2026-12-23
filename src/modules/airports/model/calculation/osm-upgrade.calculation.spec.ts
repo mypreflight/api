@@ -13,6 +13,11 @@ import {
 } from './osm-upgrade.calculation';
 import { CurrentAirportData } from '../osm-upgrade.model';
 import {
+  EMPTY_GROUND_DETAIL,
+  GroundDetail,
+  GroundTaxiway,
+} from '../ground-detail.model';
+import {
   ProposedStatus,
   ProposedChange,
   ProposedResource,
@@ -107,8 +112,17 @@ function current(
     terminals: [],
     parkingPositions: [],
     gates: [],
+    groundDetail: null,
     ...overrides,
   };
+}
+
+function propose(
+  airport: OsmAirportData,
+  held: CurrentAirportData,
+  groundDetail: GroundDetail | null = null,
+): ProposedChange[] {
+  return buildProposal(airport, groundDetail, held);
 }
 
 function change(changes: ProposedChange[], key: string): ProposedChange {
@@ -127,7 +141,7 @@ function fields(changes: ProposedChange[], key: string): string[] {
 
 describe('the airport itself', () => {
   it('reports a location OpenStreetMap agrees with as unchanged', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ location: at(8.78, 53.04) }),
       current({ location: at(8.78, 53.04) }),
     );
@@ -138,7 +152,7 @@ describe('the airport itself', () => {
   });
 
   it('reports a location that moved as an update, with both values', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ location: at(8.79, 53.04) }),
       current({ location: at(8.78, 53.04) }),
     );
@@ -156,7 +170,7 @@ describe('the airport itself', () => {
   });
 
   it('proposes a boundary the airport has never had', () => {
-    const changes = buildProposal(osm({ shape: RING }), current());
+    const changes = propose(osm({ shape: RING }), current());
 
     expect(change(changes, 'airport:shape')).toMatchObject({
       status: ProposedStatus.Updated,
@@ -165,7 +179,7 @@ describe('the airport itself', () => {
   });
 
   it('ignores a boundary wound the other way round', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ shape: [...RING].reverse() }),
       current({ shape: RING }),
     );
@@ -176,7 +190,7 @@ describe('the airport itself', () => {
   });
 
   it('spots a boundary that gained a point', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ shape: [...RING, at(0.5, 0.5)] }),
       current({ shape: RING }),
     );
@@ -200,7 +214,7 @@ describe('runways', () => {
   };
 
   it('proposes a runway the airport does not have, with every field it would write', () => {
-    const changes = buildProposal(osm({ runways: [osmRunway()] }), current());
+    const changes = propose(osm({ runways: [osmRunway()] }), current());
 
     expect(change(changes, 'runway:09').status).toBe(ProposedStatus.Added);
     expect(fields(changes, 'runway:09')).toEqual([
@@ -218,7 +232,7 @@ describe('runways', () => {
   });
 
   it('reports a runway it agrees with as unchanged', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ runways: [osmRunway()] }),
       current({ runways: [existing] }),
     );
@@ -233,7 +247,7 @@ describe('runways', () => {
     ['elevation', { elevation: 7 }],
     ['coordinates', { coordinates: at(8.78, 53.04) }],
   ])('proposes only the changed %s', (field, override) => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ runways: [osmRunway(override)] }),
       current({ runways: [existing] }),
     );
@@ -244,7 +258,7 @@ describe('runways', () => {
   it('never proposes a magnetic heading, which the provider derives from the designator', () => {
     // 09 always yields 90, so patching it would replace a surveyed value with
     // a rounded one.
-    const changes = buildProposal(
+    const changes = propose(
       osm({ runways: [osmRunway({ magneticHeading: 90 })] }),
       current({ runways: [existing] }),
     );
@@ -253,7 +267,7 @@ describe('runways', () => {
   });
 
   it('never proposes lighting, which OpenStreetMap does not hold', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ runways: [osmRunway({ lightingType: 'unknown' })] }),
       current({ runways: [existing] }),
     );
@@ -262,7 +276,7 @@ describe('runways', () => {
   });
 
   it('does not overwrite a known surface with an unsurveyed one', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ runways: [osmRunway({ surfaceType: 'unknown' })] }),
       current({ runways: [existing] }),
     );
@@ -271,7 +285,7 @@ describe('runways', () => {
   });
 
   it('does propose a surface OpenStreetMap has surveyed', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ runways: [osmRunway({ surfaceType: 'concrete' })] }),
       current({ runways: [existing] }),
     );
@@ -283,7 +297,7 @@ describe('runways', () => {
     const runway = osmRunway();
     delete runway.elevation;
 
-    const changes = buildProposal(
+    const changes = propose(
       osm({ runways: [runway] }),
       current({ runways: [existing] }),
     );
@@ -318,14 +332,14 @@ describe('displaced thresholds', () => {
   }
 
   it('adds a runway from the start of its pavement, with the distance to the threshold', () => {
-    const changes = buildProposal(osm({ runways: [reported] }), current());
+    const changes = propose(osm({ runways: [reported] }), current());
 
     expect(proposed(changes, 'coordinates')).toEqual(pavement);
     expect(proposed(changes, 'displace')).toBe(657);
   });
 
   it('proposes both on a runway held from its landing threshold', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ runways: [reported] }),
       current({ runways: [{ ...held, displace: 0, coordinates: threshold }] }),
     );
@@ -336,7 +350,7 @@ describe('displaced thresholds', () => {
   });
 
   it('agrees with a runway held from the start of its pavement', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ runways: [reported] }),
       current({ runways: [held] }),
     );
@@ -345,7 +359,7 @@ describe('displaced thresholds', () => {
   });
 
   it('leaves the one the airport holds alone when OpenStreetMap maps none', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ runways: [{ ...reported, displacedThreshold: undefined }] }),
       current({ runways: [held] }),
     );
@@ -356,10 +370,7 @@ describe('displaced thresholds', () => {
 
 describe('terminals', () => {
   it('proposes a terminal the airport does not have', () => {
-    const changes = buildProposal(
-      osm({ terminals: [osmTerminal()] }),
-      current(),
-    );
+    const changes = propose(osm({ terminals: [osmTerminal()] }), current());
 
     expect(change(changes, 'terminal:HT').status).toBe(ProposedStatus.Added);
     expect(fields(changes, 'terminal:HT')).toEqual([
@@ -373,7 +384,7 @@ describe('terminals', () => {
   });
 
   it('proposes only the footprint for a terminal that exists', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({
         terminals: [osmTerminal({ shape: [at(2, 2), at(3, 2), at(3, 3)] })],
       }),
@@ -384,7 +395,7 @@ describe('terminals', () => {
   });
 
   it('never proposes a curated name, taxi time or operator list', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({
         terminals: [
           osmTerminal({
@@ -413,7 +424,7 @@ describe('parking positions', () => {
   };
 
   it('needs its terminal when the airport has none by that name', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ terminals: [osmTerminal()], parkingPositions: [osmStand()] }),
       current(),
     );
@@ -425,7 +436,7 @@ describe('parking positions', () => {
   });
 
   it('needs nothing when its terminal is already there', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ parkingPositions: [osmStand()] }),
       current({ terminals: [{ shortName: 'HT', shape: null }] }),
     );
@@ -434,7 +445,7 @@ describe('parking positions', () => {
   });
 
   it('proposes moving a stand to another terminal', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ parkingPositions: [osmStand({ terminal: 'NT' })] }),
       current({
         terminals: [
@@ -452,7 +463,7 @@ describe('parking positions', () => {
   });
 
   it('promotes a remote stand once a gate boards onto it', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ parkingPositions: [osmStand({ location: 'gate' })] }),
       current({
         terminals: [{ shortName: 'HT', shape: null }],
@@ -466,7 +477,7 @@ describe('parking positions', () => {
   it('never demotes a stand back to remote', () => {
     // OpenStreetMap saying `remote` means it mapped no gate within reach, which
     // is silence rather than evidence the jet bridge went away.
-    const changes = buildProposal(
+    const changes = propose(
       osm({ parkingPositions: [osmStand({ location: 'remote' })] }),
       current({
         terminals: [{ shortName: 'HT', shape: null }],
@@ -489,7 +500,7 @@ describe('gates', () => {
   };
 
   it('needs both its terminal and its stand when neither is there', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({
         terminals: [osmTerminal()],
         parkingPositions: [osmStand()],
@@ -505,7 +516,7 @@ describe('gates', () => {
   });
 
   it('needs only what is missing', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ parkingPositions: [osmStand()], gates: [osmGate()] }),
       current({ terminals: [{ shortName: 'HT', shape: null }] }),
     );
@@ -514,7 +525,7 @@ describe('gates', () => {
   });
 
   it('proposes a stand link the gate does not have yet', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ gates: [osmGate({ parkingPosition: '06' })] }),
       current({
         terminals: [{ shortName: 'HT', shape: null }],
@@ -532,7 +543,7 @@ describe('gates', () => {
   });
 
   it('never unlinks a gate OpenStreetMap found no stand for', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ gates: [osmGate({ parkingPosition: null })] }),
       current({
         terminals: [{ shortName: 'HT', shape: null }],
@@ -557,7 +568,7 @@ describe('records OpenStreetMap no longer reports', () => {
   };
 
   it('reports a runway as removed, with nothing to write', () => {
-    const changes = buildProposal(osm(), current({ runways: [runway] }));
+    const changes = propose(osm(), current({ runways: [runway] }));
 
     expect(change(changes, 'runway:18')).toMatchObject({
       status: ProposedStatus.Removed,
@@ -567,7 +578,7 @@ describe('records OpenStreetMap no longer reports', () => {
   });
 
   it('reports a boundary the airport has but OpenStreetMap does not', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ location: at(0, 0) }),
       current({ location: at(0, 0), shape: RING }),
     );
@@ -578,13 +589,13 @@ describe('records OpenStreetMap no longer reports', () => {
   });
 
   it('never reports a location as removed, since the airport must have one', () => {
-    const changes = buildProposal(osm(), current({ location: at(0, 0) }));
+    const changes = propose(osm(), current({ location: at(0, 0) }));
 
     expect(changes).toEqual([]);
   });
 
   it('reports a terminal as removed, naming what has to go first', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm(),
       current({
         terminals: [{ shortName: 'X', shape: null }],
@@ -609,7 +620,7 @@ describe('records OpenStreetMap no longer reports', () => {
   });
 
   it('reports a stand as removed, naming the gates boarding onto it', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ terminals: [osmTerminal({ shortName: 'X', shape: undefined })] }),
       current({
         terminals: [{ shortName: 'X', shape: null }],
@@ -634,7 +645,7 @@ describe('records OpenStreetMap no longer reports', () => {
   });
 
   it('reports a gate as removed with nothing depending on it', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm(),
       current({
         gates: [
@@ -655,13 +666,13 @@ describe('records OpenStreetMap no longer reports', () => {
   });
 
   it('says nothing at all when the airport and OpenStreetMap are both empty', () => {
-    expect(buildProposal(osm(), current())).toEqual([]);
+    expect(propose(osm(), current())).toEqual([]);
   });
 });
 
 describe('summarize', () => {
   it('counts each action', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({
         location: at(0, 0),
         shape: RING,
@@ -696,7 +707,7 @@ describe('summarize', () => {
 
 describe('inApplyOrder', () => {
   it('empties a terminal before removing it, and removes before it writes', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm(),
       current({
         terminals: [{ shortName: 'X', shape: null }],
@@ -735,7 +746,7 @@ describe('inApplyOrder', () => {
   });
 
   it('runs every removal before any write', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ terminals: [osmTerminal()] }),
       current({
         gates: [
@@ -756,7 +767,7 @@ describe('inApplyOrder', () => {
   });
 
   it('puts terminals before the stands that hang off them, and stands before their gates', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({
         location: at(0, 0),
         runways: [osmRunway()],
@@ -777,7 +788,7 @@ describe('inApplyOrder', () => {
   });
 
   it('leaves the proposal it was given untouched', () => {
-    const changes = buildProposal(
+    const changes = propose(
       osm({ location: at(0, 0), terminals: [osmTerminal()] }),
       current(),
     );
@@ -786,5 +797,92 @@ describe('inApplyOrder', () => {
     inApplyOrder(changes);
 
     expect(changes.map((entry) => entry.key)).toEqual(before);
+  });
+});
+
+describe('the ground detail', () => {
+  const taxiway = (id: string, name: string): GroundTaxiway => ({
+    id,
+    name,
+    inUse: true,
+    oneWay: false,
+    maxWingspan: null,
+    color: null,
+    path: [
+      [8.78, 53.04],
+      [8.79, 53.05],
+    ],
+  });
+  const detail = (...taxiways: GroundTaxiway[]): GroundDetail => ({
+    ...EMPTY_GROUND_DETAIL,
+    taxiways,
+  });
+  const A = taxiway('way/1', 'A');
+  const B = taxiway('way/2', 'B');
+
+  it('says nothing about it when the pull did not read it', () => {
+    const changes = propose(osm(), current({ groundDetail: detail(A) }));
+
+    expect(changes).toEqual([]);
+  });
+
+  it('is added whole to an airport that holds none, counting what it brings', () => {
+    const changes = propose(osm(), current(), detail(A, B));
+
+    expect(change(changes, 'groundDetail:all')).toEqual({
+      key: 'groundDetail:all',
+      resource: ProposedResource.GroundDetail,
+      label: 'all',
+      status: ProposedStatus.Added,
+      fields: [{ field: 'taxiways', current: null, proposed: 2 }],
+      requires: [],
+    });
+  });
+
+  it('is unchanged when OpenStreetMap lists the same elements in another order', () => {
+    const changes = propose(
+      osm(),
+      current({ groundDetail: detail(A, B) }),
+      detail(B, A),
+    );
+
+    expect(change(changes, 'groundDetail:all').status).toBe(
+      ProposedStatus.NotChanged,
+    );
+  });
+
+  it('is unchanged when neither side has any', () => {
+    const changes = propose(osm(), current(), detail());
+
+    expect(change(changes, 'groundDetail:all').status).toBe(
+      ProposedStatus.NotChanged,
+    );
+  });
+
+  it('is updated when an element was redrawn, though none came or went', () => {
+    const redrawn = { ...B, name: 'C' };
+    const changes = propose(
+      osm(),
+      current({ groundDetail: detail(A, B) }),
+      detail(A, redrawn),
+    );
+
+    expect(change(changes, 'groundDetail:all')).toMatchObject({
+      status: ProposedStatus.Updated,
+      fields: [{ field: 'taxiways', current: 2, proposed: 2 }],
+    });
+  });
+
+  it('is updated, never removed, when OpenStreetMap no longer maps any', () => {
+    const changes = propose(
+      osm(),
+      current({ groundDetail: detail(A) }),
+      detail(),
+    );
+
+    expect(change(changes, 'groundDetail:all')).toMatchObject({
+      status: ProposedStatus.Updated,
+      fields: [{ field: 'taxiways', current: 1, proposed: 0 }],
+    });
   });
 });

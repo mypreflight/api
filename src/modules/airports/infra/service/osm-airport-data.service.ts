@@ -8,7 +8,9 @@ import {
 import { OsmClient } from '../../../../core/provider/osm/client/osm.client';
 import { OsmAirportData } from '../../../../core/provider/osm/type/osm.types';
 import { Coordinates } from '../../model/airport.model';
+import { GroundDetail } from '../../model/ground-detail.model';
 import { toGroundDetail } from '../../model/mapper/ground-detail.mapper';
+import { OsmPullFailureReason } from '../../model/osm-pull.model';
 import { CurrentAirportData } from '../../model/osm-upgrade.model';
 import { AirportGroundDetailsRepository } from '../database/airport-ground-details.repository';
 import { GatesRepository } from '../database/gates.repository';
@@ -18,6 +20,9 @@ import { TerminalsRepository } from '../database/terminals.repository';
 
 export interface RetainedPull {
   data: OsmAirportData;
+  /** Null when the pull was made without it, or its read failed. */
+  groundDetail: GroundDetail | null;
+  groundDetailFailure: OsmPullFailureReason | null;
   pulledAt: string;
 }
 
@@ -52,13 +57,37 @@ export class OsmAirportDataService {
     return retained ?? null;
   }
 
+  readAirport(icaoCode: string): Promise<OsmAirportData> {
+    return this.osm.pullAirport(icaoCode);
+  }
+
+  async readGroundDetail(icaoCode: string): Promise<GroundDetail> {
+    return toGroundDetail(await this.osm.pullGround(icaoCode));
+  }
+
+  /** Reads the airport without its ground detail, for whoever cannot wait. */
   async pull(
     airportId: string,
     icaoCode: string,
     pulledAt: string,
   ): Promise<RetainedPull> {
-    const data = await this.osm.pullAirport(icaoCode);
-    const pull: RetainedPull = { data, pulledAt };
+    const pull: RetainedPull = {
+      data: await this.readAirport(icaoCode),
+      groundDetail: null,
+      groundDetailFailure: null,
+      pulledAt,
+    };
+    await this.retain(airportId, icaoCode, pull);
+
+    return pull;
+  }
+
+  async retain(
+    airportId: string,
+    icaoCode: string,
+    pull: RetainedPull,
+  ): Promise<void> {
+    const { data, groundDetail } = pull;
 
     await this.cacheManager.set(
       airportOsmPullCacheKey(airportId),
@@ -69,37 +98,35 @@ export class OsmAirportDataService {
     this.logger.log(
       `Retained an OpenStreetMap pull of ${icaoCode}: ` +
         `${data.runways.length} runways, ${data.terminals.length} terminals, ` +
-        `${data.parkingPositions.length} parking positions, ${data.gates.length} gates.`,
+        `${data.parkingPositions.length} parking positions, ${data.gates.length} gates, ` +
+        `${groundDetail === null ? 'without' : 'with'} the ground detail.`,
     );
-
-    return pull;
   }
 
-  /** Nobody reviews the ground detail, so what OpenStreetMap answers is stored. */
-  async importGroundDetail(
+  /** Replaces the import whole. What Operations moved by hand is kept apart. */
+  async storeGroundDetail(
     airportId: string,
-    icaoCode: string,
+    detail: GroundDetail,
     pulledAt: Date,
   ): Promise<void> {
-    const ground = await this.osm.pullGround(icaoCode);
-    const detail = toGroundDetail(ground);
-
     await this.groundDetails.replace(airportId, detail, pulledAt);
 
     this.logger.log(
-      `Stored the ground detail of ${icaoCode}: ` +
+      `Stored the ground detail of airport ${airportId}: ` +
         `${detail.taxiways.length} taxiways, ${detail.holdingPoints.length} holding points, ` +
         `${detail.aprons.length} aprons, ${detail.buildings.length} buildings.`,
     );
   }
 
   async snapshot(airportId: string): Promise<AirportSnapshot> {
-    const [terminals, parkingPositions, gates, runways] = await Promise.all([
-      this.terminals.findAll(airportId),
-      this.parkingPositions.findAll(airportId),
-      this.gates.findAll(airportId),
-      this.runways.findAll(airportId),
-    ]);
+    const [terminals, parkingPositions, gates, runways, groundDetail] =
+      await Promise.all([
+        this.terminals.findAll(airportId),
+        this.parkingPositions.findAll(airportId),
+        this.gates.findAll(airportId),
+        this.runways.findAll(airportId),
+        this.groundDetails.findById(airportId),
+      ]);
 
     const terminalNameById = new Map(
       terminals.map((terminal) => [terminal.id, terminal.shortName]),
@@ -140,6 +167,7 @@ export class OsmAirportDataService {
           : null,
         coordinates: gate.coordinates as unknown as Coordinates | null,
       })),
+      groundDetail: groundDetail?.detail ?? null,
     };
 
     return {
