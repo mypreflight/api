@@ -5,6 +5,7 @@ import {
 import {
   OSM_PULL_ATTEMPTS,
   OsmPullFailureReason,
+  OsmPullKind,
   OsmPullStatus,
 } from '../../../model/osm-pull.model';
 import {
@@ -16,7 +17,7 @@ const AIRPORT_ID = '5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf';
 const STARTED_AT = new Date('2026-12-17T12:15:00Z');
 
 describe('RunAirportOsmPullHandler', () => {
-  let osmAirportData: { pull: jest.Mock };
+  let osmAirportData: { pull: jest.Mock; importGroundDetail: jest.Mock };
   let jobs: { save: jest.Mock; remove: jest.Mock };
 
   function handler(retryDelaySeconds: string): RunAirportOsmPullHandler {
@@ -29,10 +30,15 @@ describe('RunAirportOsmPullHandler', () => {
     );
   }
 
-  const command = new RunAirportOsmPullCommand(AIRPORT_ID, 'EDDW', STARTED_AT);
+  const command = new RunAirportOsmPullCommand(
+    AIRPORT_ID,
+    'EDDW',
+    OsmPullKind.Infrastructure,
+    STARTED_AT,
+  );
 
   beforeEach(() => {
-    osmAirportData = { pull: jest.fn() };
+    osmAirportData = { pull: jest.fn(), importGroundDetail: jest.fn() };
     jobs = { save: jest.fn(), remove: jest.fn() };
   });
 
@@ -44,7 +50,10 @@ describe('RunAirportOsmPullHandler', () => {
     await handler('0').execute(command);
 
     expect(osmAirportData.pull).toHaveBeenCalledTimes(1);
-    expect(jobs.remove).toHaveBeenCalledWith(AIRPORT_ID);
+    expect(jobs.remove).toHaveBeenCalledWith(
+      AIRPORT_ID,
+      OsmPullKind.Infrastructure,
+    );
     expect(jobs.save).not.toHaveBeenCalled();
   });
 
@@ -63,6 +72,7 @@ describe('RunAirportOsmPullHandler', () => {
     ]);
     expect(jobs.save.mock.lastCall?.[0]).toEqual({
       airportId: AIRPORT_ID,
+      kind: OsmPullKind.Infrastructure,
       status: OsmPullStatus.Failed,
       startedAt: STARTED_AT,
       attempt: 3,
@@ -82,7 +92,10 @@ describe('RunAirportOsmPullHandler', () => {
     await handler('0').execute(command);
 
     expect(osmAirportData.pull).toHaveBeenCalledTimes(2);
-    expect(jobs.remove).toHaveBeenCalledWith(AIRPORT_ID);
+    expect(jobs.remove).toHaveBeenCalledWith(
+      AIRPORT_ID,
+      OsmPullKind.Infrastructure,
+    );
   });
 
   it('fails at once when OpenStreetMap holds no such aerodrome', async () => {
@@ -99,6 +112,36 @@ describe('RunAirportOsmPullHandler', () => {
           reason: OsmPullFailureReason.AerodromeNotFound,
         }),
       }),
+    );
+  });
+
+  it('stores the ground detail when that is what the pull reads', async () => {
+    osmAirportData.importGroundDetail
+      .mockRejectedValueOnce(new OsmProviderUnavailableError())
+      .mockResolvedValueOnce(undefined);
+
+    await handler('0').execute(
+      new RunAirportOsmPullCommand(
+        AIRPORT_ID,
+        'EDDW',
+        OsmPullKind.GroundDetail,
+        STARTED_AT,
+      ),
+    );
+
+    expect(osmAirportData.importGroundDetail).toHaveBeenCalledTimes(2);
+    expect(osmAirportData.importGroundDetail).toHaveBeenCalledWith(
+      AIRPORT_ID,
+      'EDDW',
+      expect.any(Date),
+    );
+    expect(osmAirportData.pull).not.toHaveBeenCalled();
+    expect(jobs.save).toHaveBeenCalledWith(
+      expect.objectContaining({ kind: OsmPullKind.GroundDetail, attempt: 2 }),
+    );
+    expect(jobs.remove).toHaveBeenCalledWith(
+      AIRPORT_ID,
+      OsmPullKind.GroundDetail,
     );
   });
 

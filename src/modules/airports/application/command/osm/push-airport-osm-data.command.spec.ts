@@ -56,6 +56,7 @@ const CURRENT: CurrentAirportData = {
       length: 2000,
       width: 45,
       trueHeading: 88,
+      displace: null,
       elevation: 4,
       surfaceType: 'asphalt',
       coordinates: LOCATION,
@@ -65,6 +66,7 @@ const CURRENT: CurrentAirportData = {
       length: 2000,
       width: 45,
       trueHeading: 88,
+      displace: null,
       elevation: 4,
       surfaceType: 'asphalt',
       coordinates: LOCATION,
@@ -259,5 +261,34 @@ describe('PushAirportOsmDataHandler', () => {
       },
     ]);
     expect(airportsRepository.update).not.toHaveBeenCalled();
+  });
+
+  it('creates a runway from the start of its pavement, displaced threshold included', async () => {
+    const pavement = { longitude: 20.9814133, latitude: 52.149373 };
+    const runway: OsmRunway = {
+      designator: '33',
+      length: 3690,
+      width: 60,
+      magneticHeading: 330,
+      trueHeading: 332,
+      surfaceType: 'asphalt',
+      lightingType: 'unknown',
+      coordinates: { longitude: 20.9768601, latitude: 52.1545836 },
+      displacedThreshold: { length: 657, runwayStart: pavement },
+    };
+    osmAirportData.retained.mockResolvedValue({
+      data: { ...OSM_DATA, runways: [runway] },
+      pulledAt: '2026-12-23T10:00:00.000Z',
+    });
+
+    await handler.execute(
+      new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:33']),
+    );
+
+    expect(runwaysRepository.create).toHaveBeenCalledWith(
+      AIRPORT_ID,
+      expect.any(String),
+      expect.objectContaining({ displace: 657, coordinates: pavement }),
+    );
   });
 });

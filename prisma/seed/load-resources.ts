@@ -7,6 +7,7 @@ import { loadCities } from './resource/cities.seed';
 import { loadPostcards } from './resource/postcards.seed';
 import { loadPostcardAwards } from './resource/postcard-awards.seed';
 import { loadAirports } from './resource/airports.seed';
+import { loadAirportGroundDetails } from './resource/airport-ground-details.seed';
 import { loadFlights } from './resource/flights.seed';
 import { loadPlannedRoutes } from './resource/planned-routes.seed';
 import { loadFlightPlans } from './resource/flight-plans.seed';
@@ -50,6 +51,7 @@ export async function loadResources() {
         await loadCities(tx);
         await loadPostcards(tx);
         await loadAirports(tx);
+        await loadAirportGroundDetails(tx);
         await loadNotams(tx);
         await loadTerminals(tx);
         await loadParkingPositions(tx);

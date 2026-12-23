@@ -31,6 +31,7 @@ import {
 import {
   buildProposal,
   inApplyOrder,
+  pavementStart,
 } from '../../../model/calculation/osm-upgrade.calculation';
 import {
   AirportOsmPushResult,
@@ -490,10 +491,11 @@ export class PushAirportOsmDataHandler implements ICommandHandler<
       width: runway.width,
       magneticHeading: runway.magneticHeading,
       trueHeading: runway.trueHeading,
+      displace: runway.displacedThreshold?.length ?? null,
       elevation: runway.elevation ?? null,
       surfaceType: runway.surfaceType as SurfaceType,
       lightingType: runway.lightingType as LightingType,
-      coordinates: runway.coordinates,
+      coordinates: pavementStart(runway),
     };
   }
 

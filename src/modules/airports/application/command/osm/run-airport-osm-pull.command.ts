@@ -5,7 +5,7 @@ import { getErrorMessage } from '../../../../../core/utils/error-message';
 import { OsmPullJobsRepository } from '../../../infra/cache/osm-pull-jobs.repository';
 import { OsmAirportDataService } from '../../../infra/service/osm-airport-data.service';
 import { toOsmPullFailure } from '../../../model/mapper/osm-pull.mapper';
-import { OsmPullStatus } from '../../../model/osm-pull.model';
+import { OsmPullKind, OsmPullStatus } from '../../../model/osm-pull.model';
 import { mayReadAgain } from '../../../model/policy/osm-upgrade.policy';
 
 /** Production waits a minute before the second read and two before the third. */
@@ -18,6 +18,7 @@ export class RunAirportOsmPullCommand extends Command<void> {
   constructor(
     public readonly airportId: string,
     public readonly icaoCode: string,
+    public readonly kind: OsmPullKind,
     public readonly startedAt: Date,
   ) {
     super();
@@ -26,9 +27,9 @@ export class RunAirportOsmPullCommand extends Command<void> {
 
 /**
  * Reads OpenStreetMap until it answers or the pull runs out of reads, keeping
- * the job's state current for whoever is waiting on it. The pull it retains is
- * written only when a read succeeds, so a failed refresh leaves the one held
- * before it.
+ * the job's state current for whoever is waiting on it. What it reads, the pull
+ * retained for review or the stored ground detail, is written only when a read
+ * succeeds, so a failed refresh leaves the one before it.
  */
 @CommandHandler(RunAirportOsmPullCommand)
 export class RunAirportOsmPullHandler implements ICommandHandler<RunAirportOsmPullCommand> {
@@ -50,16 +51,12 @@ export class RunAirportOsmPullHandler implements ICommandHandler<RunAirportOsmPu
   }
 
   async execute(command: RunAirportOsmPullCommand): Promise<void> {
-    const { airportId, icaoCode, startedAt } = command;
+    const { airportId, icaoCode, kind, startedAt } = command;
 
     for (let attempt = 1; ; attempt++) {
       try {
-        await this.osmAirportData.pull(
-          airportId,
-          icaoCode,
-          new Date().toISOString(),
-        );
-        await this.jobs.remove(airportId);
+        await this.read(airportId, icaoCode, kind);
+        await this.jobs.remove(airportId, kind);
 
         return;
       } catch (error) {
@@ -67,13 +64,14 @@ export class RunAirportOsmPullHandler implements ICommandHandler<RunAirportOsmPu
         const again = mayReadAgain(failure, attempt);
 
         this.logger.warn(
-          `Read ${attempt} of OpenStreetMap for ${icaoCode} failed` +
+          `Read ${attempt} of the ${kind} OpenStreetMap holds for ${icaoCode} failed` +
             `${again ? ', reading again' : ''}: ${getErrorMessage(error)}`,
         );
 
         if (!again) {
           await this.jobs.save({
             airportId,
+            kind,
             status: OsmPullStatus.Failed,
             startedAt,
             attempt,
@@ -85,6 +83,7 @@ export class RunAirportOsmPullHandler implements ICommandHandler<RunAirportOsmPu
 
         await this.jobs.save({
           airportId,
+          kind,
           status: OsmPullStatus.Pulling,
           startedAt,
           attempt: attempt + 1,
@@ -92,6 +91,20 @@ export class RunAirportOsmPullHandler implements ICommandHandler<RunAirportOsmPu
         });
         await delay(this.retryDelayMs * 2 ** (attempt - 1));
       }
+    }
+  }
+
+  private async read(
+    airportId: string,
+    icaoCode: string,
+    kind: OsmPullKind,
+  ): Promise<void> {
+    const now = new Date();
+
+    if (kind === OsmPullKind.GroundDetail) {
+      await this.osmAirportData.importGroundDetail(airportId, icaoCode, now);
+    } else {
+      await this.osmAirportData.pull(airportId, icaoCode, now.toISOString());
     }
   }
 }

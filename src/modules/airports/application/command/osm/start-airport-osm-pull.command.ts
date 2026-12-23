@@ -3,10 +3,13 @@ import { DomainEventEmitter } from '../../../../../core/domain/events/domain-eve
 import { OsmPullWasStartedEvent } from '../../../../../core/domain/events/dto/airport.event';
 import { AirportsRepository } from '../../../infra/database/airports.repository';
 import { OsmPullJobsRepository } from '../../../infra/cache/osm-pull-jobs.repository';
-import { OsmPullStatus } from '../../../model/osm-pull.model';
+import { OsmPullKind, OsmPullStatus } from '../../../model/osm-pull.model';
 
 export class StartAirportOsmPullCommand extends Command<void> {
-  constructor(public readonly airportId: string) {
+  constructor(
+    public readonly airportId: string,
+    public readonly kind: OsmPullKind,
+  ) {
     super();
   }
 }
@@ -20,10 +23,10 @@ export class StartAirportOsmPullHandler implements ICommandHandler<StartAirportO
   ) {}
 
   async execute(command: StartAirportOsmPullCommand): Promise<void> {
-    const { airportId } = command;
+    const { airportId, kind } = command;
 
     const airport = await this.airportsRepository.findById(airportId);
-    const running = await this.jobs.find(airportId);
+    const running = await this.jobs.find(airportId, kind);
 
     if (running?.status === OsmPullStatus.Pulling) {
       return;
@@ -32,6 +35,7 @@ export class StartAirportOsmPullHandler implements ICommandHandler<StartAirportO
     const startedAt = new Date();
     await this.jobs.save({
       airportId,
+      kind,
       status: OsmPullStatus.Pulling,
       startedAt,
       attempt: 1,
@@ -41,6 +45,7 @@ export class StartAirportOsmPullHandler implements ICommandHandler<StartAirportO
     const event = new OsmPullWasStartedEvent({
       airportId,
       icaoCode: airport.icaoCode,
+      kind,
       startedAt,
     });
     this.eventEmitter.emit(event);

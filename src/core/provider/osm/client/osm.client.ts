@@ -1,7 +1,10 @@
 import { ConfigService } from '@nestjs/config';
 import { Injectable, Logger } from '@nestjs/common';
 import {
+  OSM_GROUND_SECTIONS,
   OsmAirportData,
+  OsmAirportGround,
+  OsmAirportGroundResponse,
   OsmAirportResponse,
   OsmErrorBody,
   OsmErrorCode,
@@ -14,11 +17,18 @@ import {
 } from '../error/osm.error';
 import { DomainError } from '../../../errors/domain-error';
 import { getErrorMessage } from '../../../utils/error-message';
-import { fetchWithRetry } from '../../http/fetch-with-retry';
+import {
+  fetchWithRetry,
+  FetchWithRetryOptions,
+} from '../../http/fetch-with-retry';
 
 // The function may spend most of a minute on a slow Overpass mirror, and
 // Cloudflare closes a proxied request at 100 seconds.
 const FETCH_OPTIONS = { timeoutMs: 90000, retries: 0 };
+
+// The ground detail takes a second Overpass query, up to twice as long, and is
+// only ever read in the background, so it waits as long as the function runs.
+const GROUND_FETCH_OPTIONS = { timeoutMs: 300000, retries: 0 };
 
 const ICAO_ERRORS: Partial<
   Record<OsmErrorCode, new (icaoCode: string) => DomainError>
@@ -47,7 +57,27 @@ export class OsmClient {
       params.include = sections.join(',');
     }
 
-    const body = await this.invoke<OsmAirportResponse>('pull', params, icao);
+    const body = await this.invoke<OsmAirportResponse>(
+      'pull',
+      params,
+      icao,
+      FETCH_OPTIONS,
+    );
+
+    return body.airport;
+  }
+
+  /** Taxiways, holding points, aprons and the rest a chart draws on the ground. */
+  async pullGround(icaoCode: string): Promise<OsmAirportGround> {
+    const icao = icaoCode.toUpperCase();
+    const params = { icao, include: OSM_GROUND_SECTIONS.join(',') };
+
+    const body = await this.invoke<OsmAirportGroundResponse>(
+      'pull',
+      params,
+      icao,
+      GROUND_FETCH_OPTIONS,
+    );
 
     return body.airport;
   }
@@ -56,6 +86,7 @@ export class OsmClient {
     operation: string,
     params: Record<string, string>,
     icaoCode: string,
+    fetchOptions: FetchWithRetryOptions,
   ): Promise<T> {
     const query = new URLSearchParams(params).toString();
     const url = `${this.baseUrl}/${operation}${query ? `?${query}` : ''}`;
@@ -71,7 +102,7 @@ export class OsmClient {
             Authorization: `Bearer ${this.functionSecret}`,
           },
         },
-        FETCH_OPTIONS,
+        fetchOptions,
       );
     } catch (error) {
       this.logger.error(

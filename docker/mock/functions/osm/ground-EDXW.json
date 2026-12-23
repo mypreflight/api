@@ -1,0 +1,3411 @@
+{
+  "airport": {
+    "icaoCode": "EDXW",
+    "name": "Sylt",
+    "source": "OpenStreetMap via Overpass",
+    "taxiways": [
+      {
+        "id": "way/44395025",
+        "name": "B",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3429323,
+            "latitude": 54.9025206
+          },
+          {
+            "longitude": 8.3435906,
+            "latitude": 54.9027045
+          },
+          {
+            "longitude": 8.343991,
+            "latitude": 54.9028168
+          },
+          {
+            "longitude": 8.3444403,
+            "latitude": 54.9029853
+          },
+          {
+            "longitude": 8.3448603,
+            "latitude": 54.903165
+          },
+          {
+            "longitude": 8.3451728,
+            "latitude": 54.9033335
+          },
+          {
+            "longitude": 8.3466601,
+            "latitude": 54.9042545
+          },
+          {
+            "longitude": 8.3483976,
+            "latitude": 54.9053479
+          },
+          {
+            "longitude": 8.3494369,
+            "latitude": 54.9059947
+          }
+        ]
+      },
+      {
+        "id": "way/44395028",
+        "name": "F",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3357018,
+            "latitude": 54.9185897
+          },
+          {
+            "longitude": 8.3354598,
+            "latitude": 54.9188374
+          },
+          {
+            "longitude": 8.335406,
+            "latitude": 54.9189513
+          },
+          {
+            "longitude": 8.3353935,
+            "latitude": 54.9190824
+          },
+          {
+            "longitude": 8.3354404,
+            "latitude": 54.9192306
+          },
+          {
+            "longitude": 8.335534,
+            "latitude": 54.919345
+          },
+          {
+            "longitude": 8.3356438,
+            "latitude": 54.9194356
+          },
+          {
+            "longitude": 8.3358014,
+            "latitude": 54.9195259
+          },
+          {
+            "longitude": 8.3360988,
+            "latitude": 54.9196308
+          }
+        ]
+      },
+      {
+        "id": "way/44395029",
+        "name": "L",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3330961,
+            "latitude": 54.9191758
+          },
+          {
+            "longitude": 8.333105,
+            "latitude": 54.9191805
+          },
+          {
+            "longitude": 8.3334788,
+            "latitude": 54.9193786
+          },
+          {
+            "longitude": 8.3335562,
+            "latitude": 54.9194243
+          },
+          {
+            "longitude": 8.333667,
+            "latitude": 54.9194735
+          },
+          {
+            "longitude": 8.3337616,
+            "latitude": 54.9195015
+          },
+          {
+            "longitude": 8.3338777,
+            "latitude": 54.919524
+          },
+          {
+            "longitude": 8.3340262,
+            "latitude": 54.91953
+          },
+          {
+            "longitude": 8.334476,
+            "latitude": 54.9195512
+          },
+          {
+            "longitude": 8.3355548,
+            "latitude": 54.919593
+          },
+          {
+            "longitude": 8.3360988,
+            "latitude": 54.9196308
+          }
+        ]
+      },
+      {
+        "id": "way/82284958",
+        "name": "A",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3305153,
+            "latitude": 54.9098666
+          },
+          {
+            "longitude": 8.3307072,
+            "latitude": 54.9097474
+          },
+          {
+            "longitude": 8.3308205,
+            "latitude": 54.9096706
+          },
+          {
+            "longitude": 8.3310729,
+            "latitude": 54.9094787
+          },
+          {
+            "longitude": 8.3312775,
+            "latitude": 54.9092915
+          },
+          {
+            "longitude": 8.331417,
+            "latitude": 54.9091506
+          },
+          {
+            "longitude": 8.3316632,
+            "latitude": 54.9088801
+          },
+          {
+            "longitude": 8.3319054,
+            "latitude": 54.9085298
+          },
+          {
+            "longitude": 8.3320539,
+            "latitude": 54.9082153
+          },
+          {
+            "longitude": 8.3321611,
+            "latitude": 54.9078626
+          },
+          {
+            "longitude": 8.3323733,
+            "latitude": 54.9063334
+          },
+          {
+            "longitude": 8.3324445,
+            "latitude": 54.9057582
+          },
+          {
+            "longitude": 8.3325965,
+            "latitude": 54.9053094
+          },
+          {
+            "longitude": 8.3327493,
+            "latitude": 54.9049271
+          },
+          {
+            "longitude": 8.3330071,
+            "latitude": 54.9045363
+          },
+          {
+            "longitude": 8.3334028,
+            "latitude": 54.904101
+          },
+          {
+            "longitude": 8.3340698,
+            "latitude": 54.9036333
+          },
+          {
+            "longitude": 8.3348169,
+            "latitude": 54.903235
+          },
+          {
+            "longitude": 8.3356403,
+            "latitude": 54.9029505
+          },
+          {
+            "longitude": 8.3363831,
+            "latitude": 54.9027472
+          },
+          {
+            "longitude": 8.3370077,
+            "latitude": 54.9026315
+          },
+          {
+            "longitude": 8.3376249,
+            "latitude": 54.9025551
+          },
+          {
+            "longitude": 8.3388701,
+            "latitude": 54.9024553
+          },
+          {
+            "longitude": 8.3401018,
+            "latitude": 54.9023754
+          },
+          {
+            "longitude": 8.3410629,
+            "latitude": 54.902353
+          },
+          {
+            "longitude": 8.341938,
+            "latitude": 54.9024069
+          },
+          {
+            "longitude": 8.3425392,
+            "latitude": 54.9024691
+          },
+          {
+            "longitude": 8.3429323,
+            "latitude": 54.9025206
+          }
+        ]
+      },
+      {
+        "id": "way/82284960",
+        "name": "F",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3518871,
+            "latitude": 54.9170807
+          },
+          {
+            "longitude": 8.351348,
+            "latitude": 54.9176275
+          },
+          {
+            "longitude": 8.3511345,
+            "latitude": 54.9177459
+          },
+          {
+            "longitude": 8.3509539,
+            "latitude": 54.9178037
+          },
+          {
+            "longitude": 8.3507564,
+            "latitude": 54.9178357
+          },
+          {
+            "longitude": 8.3504607,
+            "latitude": 54.9178271
+          },
+          {
+            "longitude": 8.3500212,
+            "latitude": 54.9177878
+          },
+          {
+            "longitude": 8.3492317,
+            "latitude": 54.9176926
+          }
+        ]
+      },
+      {
+        "id": "way/82284961",
+        "name": "G",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3519777,
+            "latitude": 54.9039448
+          },
+          {
+            "longitude": 8.3525157,
+            "latitude": 54.9042151
+          },
+          {
+            "longitude": 8.3527504,
+            "latitude": 54.9043517
+          },
+          {
+            "longitude": 8.3529083,
+            "latitude": 54.9044846
+          },
+          {
+            "longitude": 8.3530238,
+            "latitude": 54.9046212
+          },
+          {
+            "longitude": 8.3531073,
+            "latitude": 54.9047683
+          },
+          {
+            "longitude": 8.3535376,
+            "latitude": 54.9056016
+          },
+          {
+            "longitude": 8.3543708,
+            "latitude": 54.9072426
+          }
+        ]
+      },
+      {
+        "id": "way/93535157",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3342071,
+            "latitude": 54.9183026
+          },
+          {
+            "longitude": 8.3336424,
+            "latitude": 54.9187573
+          },
+          {
+            "longitude": 8.3334755,
+            "latitude": 54.9188916
+          },
+          {
+            "longitude": 8.3334047,
+            "latitude": 54.9189574
+          },
+          {
+            "longitude": 8.3333799,
+            "latitude": 54.9190007
+          },
+          {
+            "longitude": 8.333344,
+            "latitude": 54.9190636
+          },
+          {
+            "longitude": 8.3333414,
+            "latitude": 54.9191407
+          },
+          {
+            "longitude": 8.3333555,
+            "latitude": 54.9192277
+          },
+          {
+            "longitude": 8.3334045,
+            "latitude": 54.919306
+          },
+          {
+            "longitude": 8.3334788,
+            "latitude": 54.9193786
+          }
+        ]
+      },
+      {
+        "id": "way/93535158",
+        "name": "I",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.326703,
+            "latitude": 54.911715
+          },
+          {
+            "longitude": 8.326862,
+            "latitude": 54.9117212
+          },
+          {
+            "longitude": 8.3270227,
+            "latitude": 54.9117486
+          },
+          {
+            "longitude": 8.330347,
+            "latitude": 54.9125444
+          },
+          {
+            "longitude": 8.3305202,
+            "latitude": 54.9125714
+          },
+          {
+            "longitude": 8.330703,
+            "latitude": 54.9125752
+          },
+          {
+            "longitude": 8.3309334,
+            "latitude": 54.9125637
+          }
+        ]
+      },
+      {
+        "id": "way/93535168",
+        "name": "P",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3245339,
+            "latitude": 54.9162041
+          },
+          {
+            "longitude": 8.3245183,
+            "latitude": 54.9159256
+          },
+          {
+            "longitude": 8.3245886,
+            "latitude": 54.915472
+          },
+          {
+            "longitude": 8.3246823,
+            "latitude": 54.9150768
+          },
+          {
+            "longitude": 8.3247683,
+            "latitude": 54.9146591
+          },
+          {
+            "longitude": 8.324847,
+            "latitude": 54.9143153
+          },
+          {
+            "longitude": 8.3248933,
+            "latitude": 54.913972
+          },
+          {
+            "longitude": 8.3249402,
+            "latitude": 54.9137923
+          },
+          {
+            "longitude": 8.3250496,
+            "latitude": 54.9135183
+          },
+          {
+            "longitude": 8.3252371,
+            "latitude": 54.9131455
+          },
+          {
+            "longitude": 8.3254715,
+            "latitude": 54.9128132
+          },
+          {
+            "longitude": 8.3258466,
+            "latitude": 54.9123865
+          },
+          {
+            "longitude": 8.325992,
+            "latitude": 54.9122637
+          },
+          {
+            "longitude": 8.3261513,
+            "latitude": 54.9121529
+          },
+          {
+            "longitude": 8.3266826,
+            "latitude": 54.9118116
+          },
+          {
+            "longitude": 8.326862,
+            "latitude": 54.9117212
+          },
+          {
+            "longitude": 8.3277999,
+            "latitude": 54.9112492
+          },
+          {
+            "longitude": 8.328549,
+            "latitude": 54.9108654
+          },
+          {
+            "longitude": 8.3298278,
+            "latitude": 54.9102304
+          }
+        ]
+      },
+      {
+        "id": "way/93535172",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3402035,
+            "latitude": 54.9200788
+          },
+          {
+            "longitude": 8.3406295,
+            "latitude": 54.9198479
+          }
+        ]
+      },
+      {
+        "id": "way/93535191",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3324659,
+            "latitude": 54.9188108
+          },
+          {
+            "longitude": 8.3325739,
+            "latitude": 54.9188495
+          },
+          {
+            "longitude": 8.3327008,
+            "latitude": 54.9188912
+          },
+          {
+            "longitude": 8.3328159,
+            "latitude": 54.9189083
+          },
+          {
+            "longitude": 8.3329173,
+            "latitude": 54.9189168
+          },
+          {
+            "longitude": 8.3330853,
+            "latitude": 54.9189191
+          },
+          {
+            "longitude": 8.333259,
+            "latitude": 54.9188959
+          },
+          {
+            "longitude": 8.3333909,
+            "latitude": 54.9188627
+          },
+          {
+            "longitude": 8.3334977,
+            "latitude": 54.9188207
+          },
+          {
+            "longitude": 8.3335699,
+            "latitude": 54.9187821
+          },
+          {
+            "longitude": 8.3336219,
+            "latitude": 54.9187462
+          },
+          {
+            "longitude": 8.3341806,
+            "latitude": 54.9182963
+          }
+        ]
+      },
+      {
+        "id": "way/93535193",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3246823,
+            "latitude": 54.9150768
+          },
+          {
+            "longitude": 8.323776,
+            "latitude": 54.9150049
+          }
+        ]
+      },
+      {
+        "id": "way/93535203",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3491858,
+            "latitude": 54.9179619
+          },
+          {
+            "longitude": 8.3492317,
+            "latitude": 54.9176926
+          }
+        ]
+      },
+      {
+        "id": "way/93535217",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3545664,
+            "latitude": 54.9072464
+          },
+          {
+            "longitude": 8.3550188,
+            "latitude": 54.9072514
+          },
+          {
+            "longitude": 8.355626,
+            "latitude": 54.9072166
+          },
+          {
+            "longitude": 8.356063,
+            "latitude": 54.9071687
+          },
+          {
+            "longitude": 8.3564129,
+            "latitude": 54.9071298
+          },
+          {
+            "longitude": 8.3567662,
+            "latitude": 54.9070845
+          },
+          {
+            "longitude": 8.3570604,
+            "latitude": 54.9070307
+          },
+          {
+            "longitude": 8.3571784,
+            "latitude": 54.9070092
+          },
+          {
+            "longitude": 8.3575458,
+            "latitude": 54.9069321
+          }
+        ]
+      },
+      {
+        "id": "way/93535245",
+        "name": "M",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3261307,
+            "latitude": 54.9117399
+          },
+          {
+            "longitude": 8.3263135,
+            "latitude": 54.9116216
+          },
+          {
+            "longitude": 8.3263861,
+            "latitude": 54.9115766
+          },
+          {
+            "longitude": 8.3264533,
+            "latitude": 54.9115291
+          },
+          {
+            "longitude": 8.3265144,
+            "latitude": 54.9114746
+          },
+          {
+            "longitude": 8.3265624,
+            "latitude": 54.9114196
+          },
+          {
+            "longitude": 8.3266829,
+            "latitude": 54.9112753
+          },
+          {
+            "longitude": 8.3268366,
+            "latitude": 54.9111229
+          },
+          {
+            "longitude": 8.3269501,
+            "latitude": 54.9110314
+          },
+          {
+            "longitude": 8.3270274,
+            "latitude": 54.9109722
+          },
+          {
+            "longitude": 8.3270952,
+            "latitude": 54.9109364
+          },
+          {
+            "longitude": 8.3271724,
+            "latitude": 54.9109032
+          },
+          {
+            "longitude": 8.3272578,
+            "latitude": 54.9108835
+          },
+          {
+            "longitude": 8.3273665,
+            "latitude": 54.9108713
+          },
+          {
+            "longitude": 8.3277507,
+            "latitude": 54.9108165
+          },
+          {
+            "longitude": 8.3280867,
+            "latitude": 54.9107556
+          },
+          {
+            "longitude": 8.3283447,
+            "latitude": 54.9107025
+          },
+          {
+            "longitude": 8.328587,
+            "latitude": 54.910644
+          },
+          {
+            "longitude": 8.3289495,
+            "latitude": 54.9105494
+          },
+          {
+            "longitude": 8.3293592,
+            "latitude": 54.9104144
+          },
+          {
+            "longitude": 8.3298278,
+            "latitude": 54.9102304
+          }
+        ]
+      },
+      {
+        "id": "way/93535252",
+        "name": "M",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3298278,
+            "latitude": 54.9102304
+          },
+          {
+            "longitude": 8.3299648,
+            "latitude": 54.9101593
+          },
+          {
+            "longitude": 8.3303426,
+            "latitude": 54.9099619
+          },
+          {
+            "longitude": 8.3305153,
+            "latitude": 54.9098666
+          }
+        ]
+      },
+      {
+        "id": "way/93535269",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3247683,
+            "latitude": 54.9146591
+          },
+          {
+            "longitude": 8.3238619,
+            "latitude": 54.9145917
+          }
+        ]
+      },
+      {
+        "id": "way/93535286",
+        "name": "C",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3317824,
+            "latitude": 54.9178053
+          },
+          {
+            "longitude": 8.3317933,
+            "latitude": 54.917771
+          },
+          {
+            "longitude": 8.3318172,
+            "latitude": 54.9177496
+          },
+          {
+            "longitude": 8.3318577,
+            "latitude": 54.917724
+          },
+          {
+            "longitude": 8.3319201,
+            "latitude": 54.9177007
+          },
+          {
+            "longitude": 8.3322462,
+            "latitude": 54.9176171
+          },
+          {
+            "longitude": 8.3337482,
+            "latitude": 54.9172486
+          },
+          {
+            "longitude": 8.3343077,
+            "latitude": 54.9171114
+          },
+          {
+            "longitude": 8.3356517,
+            "latitude": 54.9167809
+          },
+          {
+            "longitude": 8.3359651,
+            "latitude": 54.9167021
+          },
+          {
+            "longitude": 8.3361155,
+            "latitude": 54.9166504
+          },
+          {
+            "longitude": 8.3362429,
+            "latitude": 54.9166029
+          },
+          {
+            "longitude": 8.3363288,
+            "latitude": 54.9165567
+          },
+          {
+            "longitude": 8.3364289,
+            "latitude": 54.9164942
+          }
+        ]
+      },
+      {
+        "id": "way/93535290",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3360988,
+            "latitude": 54.9196308
+          },
+          {
+            "longitude": 8.3365543,
+            "latitude": 54.9197531
+          },
+          {
+            "longitude": 8.3373206,
+            "latitude": 54.919962
+          }
+        ]
+      },
+      {
+        "id": "way/93535305",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3245886,
+            "latitude": 54.915472
+          },
+          {
+            "longitude": 8.3236744,
+            "latitude": 54.9154091
+          }
+        ]
+      },
+      {
+        "id": "way/93535306",
+        "name": "E",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3492317,
+            "latitude": 54.9176926
+          },
+          {
+            "longitude": 8.3493574,
+            "latitude": 54.916982
+          },
+          {
+            "longitude": 8.3494707,
+            "latitude": 54.9162655
+          }
+        ]
+      },
+      {
+        "id": "way/93535310",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3239538,
+            "latitude": 54.9162948
+          },
+          {
+            "longitude": 8.3238138,
+            "latitude": 54.9161217
+          },
+          {
+            "longitude": 8.3237056,
+            "latitude": 54.9159795
+          },
+          {
+            "longitude": 8.3236588,
+            "latitude": 54.9158223
+          },
+          {
+            "longitude": 8.3236353,
+            "latitude": 54.9156561
+          },
+          {
+            "longitude": 8.3236744,
+            "latitude": 54.9154091
+          },
+          {
+            "longitude": 8.323776,
+            "latitude": 54.9150049
+          },
+          {
+            "longitude": 8.3238619,
+            "latitude": 54.9145917
+          },
+          {
+            "longitude": 8.3239558,
+            "latitude": 54.9142499
+          },
+          {
+            "longitude": 8.3240573,
+            "latitude": 54.9139136
+          },
+          {
+            "longitude": 8.324112,
+            "latitude": 54.9137654
+          },
+          {
+            "longitude": 8.3242526,
+            "latitude": 54.913406
+          },
+          {
+            "longitude": 8.3244714,
+            "latitude": 54.9130108
+          },
+          {
+            "longitude": 8.3247683,
+            "latitude": 54.9126245
+          },
+          {
+            "longitude": 8.3251613,
+            "latitude": 54.9121947
+          },
+          {
+            "longitude": 8.3253501,
+            "latitude": 54.912031
+          },
+          {
+            "longitude": 8.325513,
+            "latitude": 54.9118996
+          },
+          {
+            "longitude": 8.3256007,
+            "latitude": 54.9118484
+          },
+          {
+            "longitude": 8.325719,
+            "latitude": 54.9118105
+          },
+          {
+            "longitude": 8.3258122,
+            "latitude": 54.9117939
+          },
+          {
+            "longitude": 8.3259034,
+            "latitude": 54.9117847
+          },
+          {
+            "longitude": 8.3259754,
+            "latitude": 54.9117844
+          },
+          {
+            "longitude": 8.3260227,
+            "latitude": 54.9117784
+          },
+          {
+            "longitude": 8.3260746,
+            "latitude": 54.9117675
+          },
+          {
+            "longitude": 8.3261307,
+            "latitude": 54.9117399
+          }
+        ]
+      },
+      {
+        "id": "way/93624761",
+        "name": "D",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3317972,
+            "latitude": 54.9107302
+          },
+          {
+            "longitude": 8.3317851,
+            "latitude": 54.9113616
+          },
+          {
+            "longitude": 8.3317916,
+            "latitude": 54.9124736
+          },
+          {
+            "longitude": 8.3317948,
+            "latitude": 54.9126281
+          },
+          {
+            "longitude": 8.3318141,
+            "latitude": 54.9126798
+          },
+          {
+            "longitude": 8.3318558,
+            "latitude": 54.9127353
+          },
+          {
+            "longitude": 8.3319024,
+            "latitude": 54.9127874
+          },
+          {
+            "longitude": 8.3320328,
+            "latitude": 54.9129308
+          },
+          {
+            "longitude": 8.3322623,
+            "latitude": 54.9131625
+          },
+          {
+            "longitude": 8.3323181,
+            "latitude": 54.9132145
+          },
+          {
+            "longitude": 8.3323945,
+            "latitude": 54.9132982
+          },
+          {
+            "longitude": 8.3324353,
+            "latitude": 54.9133441
+          },
+          {
+            "longitude": 8.3324689,
+            "latitude": 54.9134032
+          },
+          {
+            "longitude": 8.3324825,
+            "latitude": 54.913456
+          },
+          {
+            "longitude": 8.3324945,
+            "latitude": 54.9136345
+          },
+          {
+            "longitude": 8.3324953,
+            "latitude": 54.9137515
+          },
+          {
+            "longitude": 8.332497,
+            "latitude": 54.9140285
+          },
+          {
+            "longitude": 8.3324831,
+            "latitude": 54.9140811
+          },
+          {
+            "longitude": 8.3324485,
+            "latitude": 54.9141339
+          },
+          {
+            "longitude": 8.3323586,
+            "latitude": 54.9142219
+          },
+          {
+            "longitude": 8.3318281,
+            "latitude": 54.9147389
+          },
+          {
+            "longitude": 8.3317886,
+            "latitude": 54.9147844
+          },
+          {
+            "longitude": 8.3317668,
+            "latitude": 54.9148569
+          }
+        ]
+      },
+      {
+        "id": "way/93624763",
+        "name": "F",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3492317,
+            "latitude": 54.9176926
+          },
+          {
+            "longitude": 8.3479432,
+            "latitude": 54.917488
+          },
+          {
+            "longitude": 8.3449127,
+            "latitude": 54.9169572
+          },
+          {
+            "longitude": 8.3431207,
+            "latitude": 54.9166523
+          },
+          {
+            "longitude": 8.3425742,
+            "latitude": 54.91659
+          },
+          {
+            "longitude": 8.3420585,
+            "latitude": 54.9165675
+          },
+          {
+            "longitude": 8.3415037,
+            "latitude": 54.9165855
+          },
+          {
+            "longitude": 8.3409513,
+            "latitude": 54.9166449
+          },
+          {
+            "longitude": 8.340527,
+            "latitude": 54.9167202
+          },
+          {
+            "longitude": 8.3399488,
+            "latitude": 54.9168684
+          },
+          {
+            "longitude": 8.3393494,
+            "latitude": 54.9170857
+          },
+          {
+            "longitude": 8.3357018,
+            "latitude": 54.9185897
+          }
+        ]
+      },
+      {
+        "id": "way/93624766",
+        "name": "D",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3317668,
+            "latitude": 54.9148569
+          },
+          {
+            "longitude": 8.3317692,
+            "latitude": 54.9174875
+          },
+          {
+            "longitude": 8.3317783,
+            "latitude": 54.9176937
+          },
+          {
+            "longitude": 8.3317824,
+            "latitude": 54.9178053
+          }
+        ]
+      },
+      {
+        "id": "way/93624769",
+        "name": "L",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3360988,
+            "latitude": 54.9196308
+          },
+          {
+            "longitude": 8.3374938,
+            "latitude": 54.9196953
+          },
+          {
+            "longitude": 8.3387931,
+            "latitude": 54.9197595
+          },
+          {
+            "longitude": 8.3406295,
+            "latitude": 54.9198479
+          },
+          {
+            "longitude": 8.3408132,
+            "latitude": 54.9198604
+          }
+        ]
+      },
+      {
+        "id": "way/93624775",
+        "name": "A",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3429323,
+            "latitude": 54.9025206
+          },
+          {
+            "longitude": 8.3437371,
+            "latitude": 54.9025978
+          },
+          {
+            "longitude": 8.3446747,
+            "latitude": 54.902682
+          },
+          {
+            "longitude": 8.3464057,
+            "latitude": 54.9028586
+          },
+          {
+            "longitude": 8.3493046,
+            "latitude": 54.9031606
+          },
+          {
+            "longitude": 8.3504084,
+            "latitude": 54.9032862
+          },
+          {
+            "longitude": 8.3505667,
+            "latitude": 54.9033257
+          },
+          {
+            "longitude": 8.3507981,
+            "latitude": 54.9034153
+          },
+          {
+            "longitude": 8.3514502,
+            "latitude": 54.903689
+          },
+          {
+            "longitude": 8.3519777,
+            "latitude": 54.9039448
+          }
+        ]
+      },
+      {
+        "id": "way/93624783",
+        "name": "D",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3317824,
+            "latitude": 54.9178053
+          },
+          {
+            "longitude": 8.3317903,
+            "latitude": 54.9178649
+          },
+          {
+            "longitude": 8.3318078,
+            "latitude": 54.9179277
+          },
+          {
+            "longitude": 8.3318405,
+            "latitude": 54.9179896
+          },
+          {
+            "longitude": 8.3320881,
+            "latitude": 54.9183836
+          },
+          {
+            "longitude": 8.3322499,
+            "latitude": 54.9186347
+          },
+          {
+            "longitude": 8.3323232,
+            "latitude": 54.9187174
+          },
+          {
+            "longitude": 8.3324659,
+            "latitude": 54.9188108
+          },
+          {
+            "longitude": 8.3327477,
+            "latitude": 54.918973
+          },
+          {
+            "longitude": 8.3330961,
+            "latitude": 54.9191758
+          }
+        ]
+      },
+      {
+        "id": "way/113751272",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3407428,
+            "latitude": 54.9130086
+          },
+          {
+            "longitude": 8.3406746,
+            "latitude": 54.9130487
+          },
+          {
+            "longitude": 8.3406187,
+            "latitude": 54.9130747
+          },
+          {
+            "longitude": 8.3405492,
+            "latitude": 54.9130931
+          },
+          {
+            "longitude": 8.3404687,
+            "latitude": 54.9131061
+          },
+          {
+            "longitude": 8.3403705,
+            "latitude": 54.9131058
+          },
+          {
+            "longitude": 8.3402719,
+            "latitude": 54.9131033
+          },
+          {
+            "longitude": 8.3401556,
+            "latitude": 54.9130942
+          },
+          {
+            "longitude": 8.340007,
+            "latitude": 54.9130702
+          }
+        ]
+      },
+      {
+        "id": "way/113751276",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3402191,
+            "latitude": 54.9134311
+          },
+          {
+            "longitude": 8.3402743,
+            "latitude": 54.9133538
+          },
+          {
+            "longitude": 8.3402797,
+            "latitude": 54.9132992
+          },
+          {
+            "longitude": 8.3402614,
+            "latitude": 54.913254
+          },
+          {
+            "longitude": 8.3402347,
+            "latitude": 54.9132175
+          },
+          {
+            "longitude": 8.3402081,
+            "latitude": 54.9131892
+          },
+          {
+            "longitude": 8.3401753,
+            "latitude": 54.913161
+          },
+          {
+            "longitude": 8.3401221,
+            "latitude": 54.913128
+          },
+          {
+            "longitude": 8.340007,
+            "latitude": 54.9130702
+          }
+        ]
+      },
+      {
+        "id": "way/113751283",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3317972,
+            "latitude": 54.9107302
+          },
+          {
+            "longitude": 8.3318206,
+            "latitude": 54.9106871
+          },
+          {
+            "longitude": 8.3318643,
+            "latitude": 54.9106296
+          },
+          {
+            "longitude": 8.3319373,
+            "latitude": 54.9105805
+          },
+          {
+            "longitude": 8.3320157,
+            "latitude": 54.910544
+          },
+          {
+            "longitude": 8.3321277,
+            "latitude": 54.9105147
+          },
+          {
+            "longitude": 8.3322474,
+            "latitude": 54.9105002
+          },
+          {
+            "longitude": 8.3323498,
+            "latitude": 54.9105049
+          },
+          {
+            "longitude": 8.3324559,
+            "latitude": 54.9105235
+          }
+        ]
+      },
+      {
+        "id": "way/143768976",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3543708,
+            "latitude": 54.9072426
+          },
+          {
+            "longitude": 8.3545664,
+            "latitude": 54.9072464
+          }
+        ]
+      },
+      {
+        "id": "way/300806061",
+        "name": "I",
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3309334,
+            "latitude": 54.9125637
+          },
+          {
+            "longitude": 8.3317916,
+            "latitude": 54.9124736
+          }
+        ]
+      },
+      {
+        "id": "way/301800264",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3317692,
+            "latitude": 54.9174875
+          },
+          {
+            "longitude": 8.3317965,
+            "latitude": 54.9175437
+          },
+          {
+            "longitude": 8.3318549,
+            "latitude": 54.9175816
+          },
+          {
+            "longitude": 8.3319249,
+            "latitude": 54.9176055
+          },
+          {
+            "longitude": 8.3320329,
+            "latitude": 54.917627
+          },
+          {
+            "longitude": 8.3321265,
+            "latitude": 54.9176269
+          },
+          {
+            "longitude": 8.3322462,
+            "latitude": 54.9176171
+          }
+        ]
+      },
+      {
+        "id": "way/967278799",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3261307,
+            "latitude": 54.9117399
+          },
+          {
+            "longitude": 8.3260919,
+            "latitude": 54.9117719
+          },
+          {
+            "longitude": 8.326072,
+            "latitude": 54.9117986
+          },
+          {
+            "longitude": 8.3260688,
+            "latitude": 54.9118248
+          },
+          {
+            "longitude": 8.3260912,
+            "latitude": 54.9119978
+          },
+          {
+            "longitude": 8.3260923,
+            "latitude": 54.9120307
+          },
+          {
+            "longitude": 8.3260872,
+            "latitude": 54.9120624
+          },
+          {
+            "longitude": 8.3260766,
+            "latitude": 54.9120929
+          },
+          {
+            "longitude": 8.3260661,
+            "latitude": 54.9121264
+          }
+        ]
+      },
+      {
+        "id": "way/967278800",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3261481,
+            "latitude": 54.9120792
+          },
+          {
+            "longitude": 8.3264965,
+            "latitude": 54.9118452
+          },
+          {
+            "longitude": 8.3265668,
+            "latitude": 54.9118098
+          },
+          {
+            "longitude": 8.3266444,
+            "latitude": 54.9117785
+          },
+          {
+            "longitude": 8.3267362,
+            "latitude": 54.9117496
+          },
+          {
+            "longitude": 8.3267924,
+            "latitude": 54.9117339
+          }
+        ]
+      },
+      {
+        "id": "way/1596621099",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3303426,
+            "latitude": 54.9099619
+          },
+          {
+            "longitude": 8.3304266,
+            "latitude": 54.909941
+          },
+          {
+            "longitude": 8.3305588,
+            "latitude": 54.9099287
+          },
+          {
+            "longitude": 8.3306892,
+            "latitude": 54.9099374
+          },
+          {
+            "longitude": 8.3307948,
+            "latitude": 54.909962
+          }
+        ]
+      },
+      {
+        "id": "way/1596621100",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3317972,
+            "latitude": 54.9107302
+          },
+          {
+            "longitude": 8.3317903,
+            "latitude": 54.9106828
+          },
+          {
+            "longitude": 8.3317983,
+            "latitude": 54.910642
+          },
+          {
+            "longitude": 8.3318258,
+            "latitude": 54.9105966
+          },
+          {
+            "longitude": 8.3318542,
+            "latitude": 54.9105604
+          },
+          {
+            "longitude": 8.3318701,
+            "latitude": 54.9105196
+          },
+          {
+            "longitude": 8.3318692,
+            "latitude": 54.910461
+          },
+          {
+            "longitude": 8.3318462,
+            "latitude": 54.9103906
+          },
+          {
+            "longitude": 8.3318018,
+            "latitude": 54.9103345
+          },
+          {
+            "longitude": 8.3317078,
+            "latitude": 54.910273
+          }
+        ]
+      },
+      {
+        "id": "way/1596621101",
+        "name": null,
+        "inUse": true,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3308205,
+            "latitude": 54.9096706
+          },
+          {
+            "longitude": 8.3307813,
+            "latitude": 54.9097287
+          },
+          {
+            "longitude": 8.3307714,
+            "latitude": 54.9097877
+          },
+          {
+            "longitude": 8.3307842,
+            "latitude": 54.9098647
+          },
+          {
+            "longitude": 8.3308298,
+            "latitude": 54.9099344
+          },
+          {
+            "longitude": 8.3308925,
+            "latitude": 54.9099835
+          },
+          {
+            "longitude": 8.3309725,
+            "latitude": 54.9100227
+          }
+        ]
+      },
+      {
+        "id": "way/82284959",
+        "name": null,
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3494369,
+            "latitude": 54.9059947
+          },
+          {
+            "longitude": 8.3496664,
+            "latitude": 54.9061391
+          }
+        ]
+      },
+      {
+        "id": "way/93535154",
+        "name": null,
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3462127,
+            "latitude": 54.9100165
+          },
+          {
+            "longitude": 8.3475021,
+            "latitude": 54.910443
+          },
+          {
+            "longitude": 8.3476901,
+            "latitude": 54.9104683
+          },
+          {
+            "longitude": 8.3478941,
+            "latitude": 54.9104421
+          },
+          {
+            "longitude": 8.3480442,
+            "latitude": 54.9103734
+          },
+          {
+            "longitude": 8.3481143,
+            "latitude": 54.910307
+          },
+          {
+            "longitude": 8.3481328,
+            "latitude": 54.9102179
+          },
+          {
+            "longitude": 8.3480952,
+            "latitude": 54.910146
+          },
+          {
+            "longitude": 8.348014,
+            "latitude": 54.9100742
+          },
+          {
+            "longitude": 8.3478452,
+            "latitude": 54.9100095
+          },
+          {
+            "longitude": 8.3475847,
+            "latitude": 54.9099239
+          },
+          {
+            "longitude": 8.34744,
+            "latitude": 54.9098753
+          },
+          {
+            "longitude": 8.3472146,
+            "latitude": 54.9098275
+          },
+          {
+            "longitude": 8.3456524,
+            "latitude": 54.9093649
+          }
+        ]
+      },
+      {
+        "id": "way/93535159",
+        "name": null,
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3494707,
+            "latitude": 54.9162655
+          },
+          {
+            "longitude": 8.3495164,
+            "latitude": 54.9160237
+          },
+          {
+            "longitude": 8.349584,
+            "latitude": 54.9156272
+          },
+          {
+            "longitude": 8.3497773,
+            "latitude": 54.9144937
+          },
+          {
+            "longitude": 8.3499509,
+            "latitude": 54.913476
+          }
+        ]
+      },
+      {
+        "id": "way/93535164",
+        "name": null,
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3445253,
+            "latitude": 54.9102976
+          },
+          {
+            "longitude": 8.344964,
+            "latitude": 54.9106468
+          },
+          {
+            "longitude": 8.3481138,
+            "latitude": 54.9133066
+          },
+          {
+            "longitude": 8.3484069,
+            "latitude": 54.9134469
+          },
+          {
+            "longitude": 8.3486663,
+            "latitude": 54.9135493
+          },
+          {
+            "longitude": 8.3490417,
+            "latitude": 54.9136294
+          },
+          {
+            "longitude": 8.349408,
+            "latitude": 54.9136294
+          },
+          {
+            "longitude": 8.3497742,
+            "latitude": 54.9135522
+          },
+          {
+            "longitude": 8.3499509,
+            "latitude": 54.913476
+          },
+          {
+            "longitude": 8.3501405,
+            "latitude": 54.9133347
+          },
+          {
+            "longitude": 8.3503238,
+            "latitude": 54.9131428
+          }
+        ]
+      },
+      {
+        "id": "way/93535169",
+        "name": null,
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3288291,
+            "latitude": 54.9184769
+          },
+          {
+            "longitude": 8.3315271,
+            "latitude": 54.9177994
+          }
+        ]
+      },
+      {
+        "id": "way/93535173",
+        "name": null,
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3542422,
+            "latitude": 54.9072399
+          },
+          {
+            "longitude": 8.3543708,
+            "latitude": 54.9072426
+          }
+        ]
+      },
+      {
+        "id": "way/93535190",
+        "name": null,
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3505788,
+            "latitude": 54.9130803
+          },
+          {
+            "longitude": 8.354312,
+            "latitude": 54.9121649
+          },
+          {
+            "longitude": 8.3544533,
+            "latitude": 54.9121303
+          }
+        ]
+      },
+      {
+        "id": "way/93535207",
+        "name": null,
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3315958,
+            "latitude": 54.9097944
+          },
+          {
+            "longitude": 8.3324104,
+            "latitude": 54.9096564
+          },
+          {
+            "longitude": 8.3356016,
+            "latitude": 54.9089755
+          },
+          {
+            "longitude": 8.3386086,
+            "latitude": 54.9083332
+          },
+          {
+            "longitude": 8.3401503,
+            "latitude": 54.9080007
+          },
+          {
+            "longitude": 8.3408968,
+            "latitude": 54.9078647
+          },
+          {
+            "longitude": 8.3413426,
+            "latitude": 54.9078254
+          },
+          {
+            "longitude": 8.3417923,
+            "latitude": 54.9078207
+          },
+          {
+            "longitude": 8.3422584,
+            "latitude": 54.9078594
+          },
+          {
+            "longitude": 8.3427297,
+            "latitude": 54.9079432
+          },
+          {
+            "longitude": 8.3431478,
+            "latitude": 54.9080518
+          },
+          {
+            "longitude": 8.3434651,
+            "latitude": 54.9081702
+          },
+          {
+            "longitude": 8.3438761,
+            "latitude": 54.9083824
+          },
+          {
+            "longitude": 8.3442442,
+            "latitude": 54.9086188
+          },
+          {
+            "longitude": 8.3450317,
+            "latitude": 54.9091708
+          }
+        ]
+      },
+      {
+        "id": "way/93535219",
+        "name": null,
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3456524,
+            "latitude": 54.9093649
+          },
+          {
+            "longitude": 8.3453642,
+            "latitude": 54.9092803
+          }
+        ]
+      },
+      {
+        "id": "way/93535239",
+        "name": null,
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3443151,
+            "latitude": 54.9101266
+          },
+          {
+            "longitude": 8.3445253,
+            "latitude": 54.9102976
+          }
+        ]
+      },
+      {
+        "id": "way/93535260",
+        "name": null,
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.345273,
+            "latitude": 54.9093538
+          },
+          {
+            "longitude": 8.3454803,
+            "latitude": 54.9095025
+          },
+          {
+            "longitude": 8.3462127,
+            "latitude": 54.9100165
+          },
+          {
+            "longitude": 8.3505788,
+            "latitude": 54.9130803
+          }
+        ]
+      },
+      {
+        "id": "way/93535267",
+        "name": null,
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3336424,
+            "latitude": 54.9187573
+          },
+          {
+            "longitude": 8.3336125,
+            "latitude": 54.9188054
+          },
+          {
+            "longitude": 8.333604,
+            "latitude": 54.9188453
+          },
+          {
+            "longitude": 8.3336263,
+            "latitude": 54.9189017
+          },
+          {
+            "longitude": 8.3336568,
+            "latitude": 54.9189327
+          },
+          {
+            "longitude": 8.3336981,
+            "latitude": 54.9189605
+          },
+          {
+            "longitude": 8.333784,
+            "latitude": 54.9189855
+          },
+          {
+            "longitude": 8.3338839,
+            "latitude": 54.9189949
+          }
+        ]
+      },
+      {
+        "id": "way/93535281",
+        "name": null,
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3450317,
+            "latitude": 54.9091708
+          },
+          {
+            "longitude": 8.345273,
+            "latitude": 54.9093538
+          }
+        ]
+      },
+      {
+        "id": "way/93535294",
+        "name": null,
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3496664,
+            "latitude": 54.9061391
+          },
+          {
+            "longitude": 8.3503403,
+            "latitude": 54.9064505
+          },
+          {
+            "longitude": 8.3511437,
+            "latitude": 54.9067328
+          },
+          {
+            "longitude": 8.3518144,
+            "latitude": 54.9069273
+          },
+          {
+            "longitude": 8.3525176,
+            "latitude": 54.9070733
+          },
+          {
+            "longitude": 8.3531326,
+            "latitude": 54.9071601
+          },
+          {
+            "longitude": 8.3537873,
+            "latitude": 54.9072193
+          },
+          {
+            "longitude": 8.3542422,
+            "latitude": 54.9072399
+          }
+        ]
+      },
+      {
+        "id": "way/93624767",
+        "name": "G",
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3543708,
+            "latitude": 54.9072426
+          },
+          {
+            "longitude": 8.3544061,
+            "latitude": 54.9073247
+          }
+        ]
+      },
+      {
+        "id": "way/93624770",
+        "name": "G",
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3544533,
+            "latitude": 54.9121303
+          },
+          {
+            "longitude": 8.3544479,
+            "latitude": 54.9126994
+          },
+          {
+            "longitude": 8.354178,
+            "latitude": 54.9133223
+          },
+          {
+            "longitude": 8.353741,
+            "latitude": 54.9143573
+          },
+          {
+            "longitude": 8.3530016,
+            "latitude": 54.9158359
+          },
+          {
+            "longitude": 8.3525866,
+            "latitude": 54.916374
+          },
+          {
+            "longitude": 8.3520813,
+            "latitude": 54.9168845
+          }
+        ]
+      },
+      {
+        "id": "way/113990869",
+        "name": "G",
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3520813,
+            "latitude": 54.9168845
+          },
+          {
+            "longitude": 8.3518871,
+            "latitude": 54.9170807
+          }
+        ]
+      },
+      {
+        "id": "way/113990914",
+        "name": "G",
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3544061,
+            "latitude": 54.9073247
+          },
+          {
+            "longitude": 8.3544592,
+            "latitude": 54.9074484
+          },
+          {
+            "longitude": 8.3544449,
+            "latitude": 54.9098393
+          },
+          {
+            "longitude": 8.3544533,
+            "latitude": 54.9121303
+          }
+        ]
+      },
+      {
+        "id": "way/300813349",
+        "name": "F",
+        "inUse": false,
+        "oneWay": false,
+        "maxWingspan": null,
+        "color": null,
+        "path": [
+          {
+            "longitude": 8.3357018,
+            "latitude": 54.9185897
+          },
+          {
+            "longitude": 8.3354904,
+            "latitude": 54.9186474
+          },
+          {
+            "longitude": 8.3345996,
+            "latitude": 54.9188581
+          },
+          {
+            "longitude": 8.3340642,
+            "latitude": 54.9189715
+          },
+          {
+            "longitude": 8.3338839,
+            "latitude": 54.9189949
+          },
+          {
+            "longitude": 8.3336789,
+            "latitude": 54.9190058
+          },
+          {
+            "longitude": 8.3334867,
+            "latitude": 54.9190045
+          },
+          {
+            "longitude": 8.3333799,
+            "latitude": 54.9190007
+          },
+          {
+            "longitude": 8.3333296,
+            "latitude": 54.918999
+          },
+          {
+            "longitude": 8.3333159,
+            "latitude": 54.9189985
+          },
+          {
+            "longitude": 8.333115,
+            "latitude": 54.9189794
+          },
+          {
+            "longitude": 8.332951,
+            "latitude": 54.9189545
+          },
+          {
+            "longitude": 8.3328003,
+            "latitude": 54.91892
+          },
+          {
+            "longitude": 8.3327008,
+            "latitude": 54.9188912
+          }
+        ]
+      }
+    ],
+    "holdingPoints": [
+      {
+        "id": "node/564286985",
+        "type": "intermediate",
+        "name": null,
+        "taxiway": "A",
+        "bearing": 331.7,
+        "coordinates": {
+          "longitude": 8.331417,
+          "latitude": 54.9091506
+        }
+      },
+      {
+        "id": "node/564287080",
+        "type": "intermediate",
+        "name": null,
+        "taxiway": "L",
+        "bearing": 265.2,
+        "coordinates": {
+          "longitude": 8.3374938,
+          "latitude": 54.9196953
+        }
+      },
+      {
+        "id": "node/564287084",
+        "type": "intermediate",
+        "name": null,
+        "taxiway": "L",
+        "bearing": 265.9,
+        "coordinates": {
+          "longitude": 8.334476,
+          "latitude": 54.9195512
+        }
+      },
+      {
+        "id": "node/564287104",
+        "type": "runway",
+        "name": null,
+        "taxiway": "G",
+        "bearing": 196.4,
+        "coordinates": {
+          "longitude": 8.3535376,
+          "latitude": 54.9056016
+        }
+      },
+      {
+        "id": "node/1084436097",
+        "type": "intermediate",
+        "name": null,
+        "taxiway": null,
+        "bearing": 244.6,
+        "coordinates": {
+          "longitude": 8.3373206,
+          "latitude": 54.919962
+        }
+      },
+      {
+        "id": "node/1084436120",
+        "type": "intermediate",
+        "name": null,
+        "taxiway": "M",
+        "bearing": 105.6,
+        "coordinates": {
+          "longitude": 8.3277507,
+          "latitude": 54.9108165
+        }
+      },
+      {
+        "id": "node/1084436486",
+        "type": "intermediate",
+        "name": null,
+        "taxiway": "D",
+        "bearing": 20,
+        "coordinates": {
+          "longitude": 8.3320881,
+          "latitude": 54.9183836
+        }
+      },
+      {
+        "id": "node/1084436837",
+        "type": "intermediate",
+        "name": null,
+        "taxiway": "F",
+        "bearing": 127.9,
+        "coordinates": {
+          "longitude": 8.3511345,
+          "latitude": 54.9177459
+        }
+      },
+      {
+        "id": "node/1289503156",
+        "type": "intermediate",
+        "name": null,
+        "taxiway": "D",
+        "bearing": 179.9,
+        "coordinates": {
+          "longitude": 8.3317851,
+          "latitude": 54.9113616
+        }
+      },
+      {
+        "id": "node/1289503181",
+        "type": "intermediate",
+        "name": null,
+        "taxiway": "P",
+        "bearing": 131.2,
+        "coordinates": {
+          "longitude": 8.328549,
+          "latitude": 54.9108654
+        }
+      },
+      {
+        "id": "node/1289503432",
+        "type": "intermediate",
+        "name": null,
+        "taxiway": "E",
+        "bearing": 174.5,
+        "coordinates": {
+          "longitude": 8.3493574,
+          "latitude": 54.916982
+        }
+      },
+      {
+        "id": "node/1289503526",
+        "type": "runway",
+        "name": null,
+        "taxiway": "B",
+        "bearing": 42.5,
+        "coordinates": {
+          "longitude": 8.3483976,
+          "latitude": 54.9053479
+        }
+      },
+      {
+        "id": "node/1289503562",
+        "type": "runway",
+        "name": null,
+        "taxiway": "A",
+        "bearing": 54.4,
+        "coordinates": {
+          "longitude": 8.3507981,
+          "latitude": 54.9034153
+        }
+      },
+      {
+        "id": "node/3059402912",
+        "type": "intermediate",
+        "name": null,
+        "taxiway": "C",
+        "bearing": 113.1,
+        "coordinates": {
+          "longitude": 8.3343077,
+          "latitude": 54.9171114
+        }
+      },
+      {
+        "id": "node/8948863800",
+        "type": "runway",
+        "name": null,
+        "taxiway": "C",
+        "bearing": 113.1,
+        "coordinates": {
+          "longitude": 8.3337482,
+          "latitude": 54.9172486
+        }
+      }
+    ],
+    "standLines": [],
+    "aprons": [
+      {
+        "id": "way/44395026",
+        "name": "Vorfeld 2",
+        "isDeicingPad": false,
+        "outlines": [
+          [
+            {
+              "longitude": 8.3249945,
+              "latitude": 54.9143262
+            },
+            {
+              "longitude": 8.3251438,
+              "latitude": 54.9136661
+            },
+            {
+              "longitude": 8.325249,
+              "latitude": 54.9134707
+            },
+            {
+              "longitude": 8.3252922,
+              "latitude": 54.9133905
+            },
+            {
+              "longitude": 8.3253038,
+              "latitude": 54.9133694
+            },
+            {
+              "longitude": 8.3255276,
+              "latitude": 54.9129625
+            },
+            {
+              "longitude": 8.3260041,
+              "latitude": 54.912424
+            },
+            {
+              "longitude": 8.326284,
+              "latitude": 54.9121995
+            },
+            {
+              "longitude": 8.3267222,
+              "latitude": 54.9119084
+            },
+            {
+              "longitude": 8.3271309,
+              "latitude": 54.9116675
+            },
+            {
+              "longitude": 8.3278698,
+              "latitude": 54.9112897
+            },
+            {
+              "longitude": 8.3277999,
+              "latitude": 54.9112492
+            },
+            {
+              "longitude": 8.3277107,
+              "latitude": 54.9111914
+            },
+            {
+              "longitude": 8.3273311,
+              "latitude": 54.9109698
+            },
+            {
+              "longitude": 8.3272276,
+              "latitude": 54.9108682
+            },
+            {
+              "longitude": 8.3270903,
+              "latitude": 54.9108278
+            },
+            {
+              "longitude": 8.3269293,
+              "latitude": 54.9108526
+            },
+            {
+              "longitude": 8.3268183,
+              "latitude": 54.910778
+            },
+            {
+              "longitude": 8.3266764,
+              "latitude": 54.910659
+            },
+            {
+              "longitude": 8.3266724,
+              "latitude": 54.9106142
+            },
+            {
+              "longitude": 8.3265825,
+              "latitude": 54.9105243
+            },
+            {
+              "longitude": 8.3264279,
+              "latitude": 54.9105982
+            },
+            {
+              "longitude": 8.3265893,
+              "latitude": 54.9107112
+            },
+            {
+              "longitude": 8.326715,
+              "latitude": 54.9108249
+            },
+            {
+              "longitude": 8.3262609,
+              "latitude": 54.9110189
+            },
+            {
+              "longitude": 8.3254966,
+              "latitude": 54.9115286
+            },
+            {
+              "longitude": 8.3249771,
+              "latitude": 54.9121203
+            },
+            {
+              "longitude": 8.3245093,
+              "latitude": 54.9126315
+            },
+            {
+              "longitude": 8.3242749,
+              "latitude": 54.9129897
+            },
+            {
+              "longitude": 8.3240665,
+              "latitude": 54.9134093
+            },
+            {
+              "longitude": 8.3239699,
+              "latitude": 54.9138177
+            },
+            {
+              "longitude": 8.323873,
+              "latitude": 54.9142439
+            },
+            {
+              "longitude": 8.3239558,
+              "latitude": 54.9142499
+            },
+            {
+              "longitude": 8.324847,
+              "latitude": 54.9143153
+            },
+            {
+              "longitude": 8.3249945,
+              "latitude": 54.9143262
+            }
+          ]
+        ]
+      },
+      {
+        "id": "way/93535150",
+        "name": "Apron 1",
+        "isDeicingPad": false,
+        "outlines": [
+          [
+            {
+              "longitude": 8.3314809,
+              "latitude": 54.9140554
+            },
+            {
+              "longitude": 8.3315508,
+              "latitude": 54.9140737
+            },
+            {
+              "longitude": 8.3315848,
+              "latitude": 54.9141001
+            },
+            {
+              "longitude": 8.3316007,
+              "latitude": 54.9141178
+            },
+            {
+              "longitude": 8.3316137,
+              "latitude": 54.9141481
+            },
+            {
+              "longitude": 8.3316278,
+              "latitude": 54.9141648
+            },
+            {
+              "longitude": 8.3316295,
+              "latitude": 54.9144518
+            },
+            {
+              "longitude": 8.3320091,
+              "latitude": 54.9140696
+            },
+            {
+              "longitude": 8.3320445,
+              "latitude": 54.9140296
+            },
+            {
+              "longitude": 8.3320587,
+              "latitude": 54.9139883
+            },
+            {
+              "longitude": 8.3320615,
+              "latitude": 54.9135465
+            },
+            {
+              "longitude": 8.332058,
+              "latitude": 54.9134951
+            },
+            {
+              "longitude": 8.3320427,
+              "latitude": 54.9134542
+            },
+            {
+              "longitude": 8.3319929,
+              "latitude": 54.9133876
+            },
+            {
+              "longitude": 8.3318134,
+              "latitude": 54.9132048
+            },
+            {
+              "longitude": 8.3315359,
+              "latitude": 54.9129221
+            },
+            {
+              "longitude": 8.3308899,
+              "latitude": 54.9129192
+            },
+            {
+              "longitude": 8.3307337,
+              "latitude": 54.9130752
+            },
+            {
+              "longitude": 8.3307321,
+              "latitude": 54.9131623
+            },
+            {
+              "longitude": 8.3309624,
+              "latitude": 54.9133077
+            },
+            {
+              "longitude": 8.3309597,
+              "latitude": 54.9138237
+            },
+            {
+              "longitude": 8.3309583,
+              "latitude": 54.9140028
+            },
+            {
+              "longitude": 8.3309009,
+              "latitude": 54.9140608
+            },
+            {
+              "longitude": 8.3309969,
+              "latitude": 54.9140611
+            },
+            {
+              "longitude": 8.3314809,
+              "latitude": 54.9140554
+            }
+          ]
+        ]
+      },
+      {
+        "id": "way/93535227",
+        "name": "Vorfeld 3",
+        "isDeicingPad": false,
+        "outlines": [
+          [
+            {
+              "longitude": 8.3376263,
+              "latitude": 54.9199614
+            },
+            {
+              "longitude": 8.3373842,
+              "latitude": 54.9198904
+            },
+            {
+              "longitude": 8.3373206,
+              "latitude": 54.919962
+            },
+            {
+              "longitude": 8.3372672,
+              "latitude": 54.9200221
+            },
+            {
+              "longitude": 8.3371649,
+              "latitude": 54.9207637
+            },
+            {
+              "longitude": 8.3366816,
+              "latitude": 54.9207416
+            },
+            {
+              "longitude": 8.3366478,
+              "latitude": 54.9209872
+            },
+            {
+              "longitude": 8.3366435,
+              "latitude": 54.921018
+            },
+            {
+              "longitude": 8.3375852,
+              "latitude": 54.9210609
+            },
+            {
+              "longitude": 8.3376518,
+              "latitude": 54.921064
+            },
+            {
+              "longitude": 8.3395682,
+              "latitude": 54.9211513
+            },
+            {
+              "longitude": 8.3397266,
+              "latitude": 54.9211585
+            },
+            {
+              "longitude": 8.3402156,
+              "latitude": 54.9211808
+            },
+            {
+              "longitude": 8.3403666,
+              "latitude": 54.9200862
+            },
+            {
+              "longitude": 8.3402035,
+              "latitude": 54.9200788
+            },
+            {
+              "longitude": 8.3400601,
+              "latitude": 54.9200723
+            },
+            {
+              "longitude": 8.3376263,
+              "latitude": 54.9199614
+            }
+          ]
+        ]
+      }
+    ],
+    "buildings": [
+      {
+        "id": "way/93535201",
+        "name": "General Aviation Terminal",
+        "type": "other",
+        "outlines": [
+          [
+            {
+              "longitude": 8.3261142,
+              "latitude": 54.9109054
+            },
+            {
+              "longitude": 8.3262609,
+              "latitude": 54.9110189
+            },
+            {
+              "longitude": 8.326715,
+              "latitude": 54.9108249
+            },
+            {
+              "longitude": 8.3265779,
+              "latitude": 54.9107188
+            },
+            {
+              "longitude": 8.3263737,
+              "latitude": 54.910806
+            },
+            {
+              "longitude": 8.326343,
+              "latitude": 54.9107823
+            },
+            {
+              "longitude": 8.3262443,
+              "latitude": 54.9108244
+            },
+            {
+              "longitude": 8.3262656,
+              "latitude": 54.9108408
+            },
+            {
+              "longitude": 8.3261142,
+              "latitude": 54.9109054
+            }
+          ]
+        ]
+      },
+      {
+        "id": "way/93535278",
+        "name": null,
+        "type": "other",
+        "outlines": [
+          [
+            {
+              "longitude": 8.3262758,
+              "latitude": 54.91066
+            },
+            {
+              "longitude": 8.3264053,
+              "latitude": 54.9107541
+            },
+            {
+              "longitude": 8.3265358,
+              "latitude": 54.9106946
+            },
+            {
+              "longitude": 8.3264063,
+              "latitude": 54.9106006
+            },
+            {
+              "longitude": 8.3262758,
+              "latitude": 54.91066
+            }
+          ]
+        ]
+      },
+      {
+        "id": "way/93535288",
+        "name": null,
+        "type": "other",
+        "outlines": [
+          [
+            {
+              "longitude": 8.3295274,
+              "latitude": 54.9133577
+            },
+            {
+              "longitude": 8.3297754,
+              "latitude": 54.9133595
+            },
+            {
+              "longitude": 8.3297819,
+              "latitude": 54.9130684
+            },
+            {
+              "longitude": 8.3297206,
+              "latitude": 54.913068
+            },
+            {
+              "longitude": 8.3297237,
+              "latitude": 54.9129258
+            },
+            {
+              "longitude": 8.3295369,
+              "latitude": 54.9129244
+            },
+            {
+              "longitude": 8.3295274,
+              "latitude": 54.9133577
+            }
+          ]
+        ]
+      },
+      {
+        "id": "way/93535296",
+        "name": "Flugwerft Sylt",
+        "type": "hangar",
+        "outlines": [
+          [
+            {
+              "longitude": 8.3375866,
+              "latitude": 54.9215351
+            },
+            {
+              "longitude": 8.339503,
+              "latitude": 54.9216226
+            },
+            {
+              "longitude": 8.3395047,
+              "latitude": 54.9216106
+            },
+            {
+              "longitude": 8.3395644,
+              "latitude": 54.9211788
+            },
+            {
+              "longitude": 8.3395682,
+              "latitude": 54.9211513
+            },
+            {
+              "longitude": 8.3376518,
+              "latitude": 54.921064
+            },
+            {
+              "longitude": 8.3375866,
+              "latitude": 54.9215351
+            }
+          ]
+        ]
+      },
+      {
+        "id": "way/93624781",
+        "name": null,
+        "type": "other",
+        "outlines": [
+          [
+            {
+              "longitude": 8.3561675,
+              "latitude": 54.9071091
+            },
+            {
+              "longitude": 8.3562232,
+              "latitude": 54.9072379
+            },
+            {
+              "longitude": 8.35628,
+              "latitude": 54.9072298
+            },
+            {
+              "longitude": 8.356292,
+              "latitude": 54.9072575
+            },
+            {
+              "longitude": 8.3566929,
+              "latitude": 54.9072003
+            },
+            {
+              "longitude": 8.356676,
+              "latitude": 54.9071611
+            },
+            {
+              "longitude": 8.356906,
+              "latitude": 54.9071282
+            },
+            {
+              "longitude": 8.3568553,
+              "latitude": 54.9070108
+            },
+            {
+              "longitude": 8.3561675,
+              "latitude": 54.9071091
+            }
+          ]
+        ]
+      },
+      {
+        "id": "way/93624784",
+        "name": null,
+        "type": "other",
+        "outlines": [
+          [
+            {
+              "longitude": 8.3575848,
+              "latitude": 54.906984
+            },
+            {
+              "longitude": 8.3577348,
+              "latitude": 54.9069552
+            },
+            {
+              "longitude": 8.3576364,
+              "latitude": 54.9067854
+            },
+            {
+              "longitude": 8.3574864,
+              "latitude": 54.9068142
+            },
+            {
+              "longitude": 8.3575848,
+              "latitude": 54.906984
+            }
+          ]
+        ]
+      },
+      {
+        "id": "way/113751284",
+        "name": null,
+        "type": "other",
+        "outlines": [
+          [
+            {
+              "longitude": 8.3303467,
+              "latitude": 54.9064784
+            },
+            {
+              "longitude": 8.3304088,
+              "latitude": 54.9065835
+            },
+            {
+              "longitude": 8.3306668,
+              "latitude": 54.9065331
+            },
+            {
+              "longitude": 8.3306259,
+              "latitude": 54.9064638
+            },
+            {
+              "longitude": 8.3304725,
+              "latitude": 54.9064938
+            },
+            {
+              "longitude": 8.3304513,
+              "latitude": 54.9064579
+            },
+            {
+              "longitude": 8.3303467,
+              "latitude": 54.9064784
+            }
+          ]
+        ]
+      },
+      {
+        "id": "way/113990778",
+        "name": null,
+        "type": "other",
+        "outlines": [
+          [
+            {
+              "longitude": 8.3395047,
+              "latitude": 54.9216106
+            },
+            {
+              "longitude": 8.3395644,
+              "latitude": 54.9211788
+            },
+            {
+              "longitude": 8.3396682,
+              "latitude": 54.9211836
+            },
+            {
+              "longitude": 8.3396085,
+              "latitude": 54.9216154
+            },
+            {
+              "longitude": 8.3395047,
+              "latitude": 54.9216106
+            }
+          ]
+        ]
+      },
+      {
+        "id": "way/525452626",
+        "name": null,
+        "type": "other",
+        "outlines": [
+          [
+            {
+              "longitude": 8.3383242,
+              "latitude": 54.905309
+            },
+            {
+              "longitude": 8.3383874,
+              "latitude": 54.9052544
+            },
+            {
+              "longitude": 8.3385476,
+              "latitude": 54.9053112
+            },
+            {
+              "longitude": 8.3386741,
+              "latitude": 54.9051976
+            },
+            {
+              "longitude": 8.3388204,
+              "latitude": 54.9052476
+            },
+            {
+              "longitude": 8.3384942,
+              "latitude": 54.9055409
+            },
+            {
+              "longitude": 8.3383479,
+              "latitude": 54.9054886
+            },
+            {
+              "longitude": 8.3384843,
+              "latitude": 54.9053669
+            },
+            {
+              "longitude": 8.3383242,
+              "latitude": 54.905309
+            }
+          ]
+        ]
+      },
+      {
+        "id": "way/1455861124",
+        "name": null,
+        "type": "other",
+        "outlines": [
+          [
+            {
+              "longitude": 8.3305711,
+              "latitude": 54.913644
+            },
+            {
+              "longitude": 8.330811,
+              "latitude": 54.9136457
+            },
+            {
+              "longitude": 8.3308147,
+              "latitude": 54.913468
+            },
+            {
+              "longitude": 8.3305747,
+              "latitude": 54.9134664
+            },
+            {
+              "longitude": 8.3305711,
+              "latitude": 54.913644
+            }
+          ]
+        ]
+      }
+    ],
+    "jetBridges": [],
+    "controlTowers": [
+      {
+        "id": "way/947226898",
+        "name": null,
+        "coordinates": {
+          "longitude": 8.3305198875,
+          "latitude": 54.9138549875
+        }
+      }
+    ],
+    "approachLights": [],
+    "papis": [
+      {
+        "id": "node/1289503355",
+        "coordinates": {
+          "longitude": 8.3364125,
+          "latitude": 54.9174883
+        },
+        "runway": "14"
+      },
+      {
+        "id": "node/1289503451",
+        "coordinates": {
+          "longitude": 8.3500033,
+          "latitude": 54.9061075
+        },
+        "runway": "32"
+      },
+      {
+        "id": "node/3059402894",
+        "coordinates": {
+          "longitude": 8.3501181,
+          "latitude": 54.9061543
+        },
+        "runway": "32"
+      },
+      {
+        "id": "node/3059402895",
+        "coordinates": {
+          "longitude": 8.3502328,
+          "latitude": 54.906201
+        },
+        "runway": "32"
+      },
+      {
+        "id": "node/3059402896",
+        "coordinates": {
+          "longitude": 8.3503476,
+          "latitude": 54.9062477
+        },
+        "runway": "32"
+      },
+      {
+        "id": "node/3059402913",
+        "coordinates": {
+          "longitude": 8.3360694,
+          "latitude": 54.9173462
+        },
+        "runway": "14"
+      },
+      {
+        "id": "node/3059402914",
+        "coordinates": {
+          "longitude": 8.3361838,
+          "latitude": 54.9173936
+        },
+        "runway": "14"
+      },
+      {
+        "id": "node/3059402915",
+        "coordinates": {
+          "longitude": 8.3362981,
+          "latitude": 54.9174409
+        },
+        "runway": "14"
+      }
+    ],
+    "windsocks": [
+      {
+        "id": "node/3059469037",
+        "coordinates": {
+          "longitude": 8.3412691,
+          "latitude": 54.9162995
+        }
+      }
+    ],
+    "stopways": [
+      {
+        "id": "way/5971267",
+        "runway": "32",
+        "width": 45,
+        "path": [
+          {
+            "longitude": 8.3328934,
+            "latitude": 54.9193515
+          },
+          {
+            "longitude": 8.3326222,
+            "latitude": 54.9195725
+          }
+        ]
+      },
+      {
+        "id": "way/113751279",
+        "runway": "14",
+        "width": 45,
+        "path": [
+          {
+            "longitude": 8.3520942,
+            "latitude": 54.9038508
+          },
+          {
+            "longitude": 8.352388,
+            "latitude": 54.9036138
+          }
+        ]
+      }
+    ],
+    "navaids": [],
+    "construction": []
+  }
+}

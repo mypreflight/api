@@ -3,6 +3,12 @@ import { ApiProperty } from '@nestjs/swagger';
 /** Reads of OpenStreetMap one background pull makes at most before it fails. */
 export const OSM_PULL_ATTEMPTS = 3;
 
+/** What a background pull reads: the reviewed records, or the ground detail. */
+export enum OsmPullKind {
+  Infrastructure = 'infrastructure',
+  GroundDetail = 'ground-detail',
+}
+
 export enum OsmPullStatus {
   Idle = 'idle',
   Pulling = 'pulling',
@@ -31,7 +37,7 @@ export class AirportOsmPullFailure {
   message!: string;
 }
 
-export class AirportOsmPullState {
+export class OsmPullProgress {
   @ApiProperty({
     description: 'Airport unique identifier',
     example: '5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf',
@@ -45,13 +51,6 @@ export class AirportOsmPullState {
     example: OsmPullStatus.Pulling,
   })
   status!: OsmPullStatus;
-
-  @ApiProperty({
-    description:
-      'Whether a pull is held for this airport, so `GET` on `enrich` answers the proposal from it without reading OpenStreetMap. A pull is held for an hour after it was read, and a read that fails leaves the one held before it.',
-    example: false,
-  })
-  held!: boolean;
 
   @ApiProperty({
     description:
@@ -79,9 +78,19 @@ export class AirportOsmPullState {
   failure!: AirportOsmPullFailure | null;
 }
 
+export class AirportOsmPullState extends OsmPullProgress {
+  @ApiProperty({
+    description:
+      'Whether a pull is held for this airport, so `GET` on `enrich` answers the proposal from it without reading OpenStreetMap. A pull is held for an hour after it was read, and a read that fails leaves the one held before it.',
+    example: false,
+  })
+  held!: boolean;
+}
+
 /** A background pull, kept while it runs and after it fails. */
 export interface OsmPullJob {
   airportId: string;
+  kind: OsmPullKind;
   status: OsmPullStatus.Pulling | OsmPullStatus.Failed;
   startedAt: Date;
   attempt: number;

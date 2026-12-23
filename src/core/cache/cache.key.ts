@@ -99,6 +99,9 @@ export function airportOsmPullCacheKey(airportId: string): string {
   return `airport:${airportId}:osm-pull`;
 }
 
-export function airportOsmPullJobCacheKey(airportId: string): string {
-  return `airport:${airportId}:osm-pull-job`;
+export function airportOsmPullJobCacheKey(
+  airportId: string,
+  kind: string,
+): string {
+  return `airport:${airportId}:osm-pull-job:${kind}`;
 }

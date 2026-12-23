@@ -163,12 +163,21 @@ function airportChanges(
   return changes;
 }
 
+/** The provider's `coordinates` are the landing threshold, displaced or not. */
+export function pavementStart(runway: OsmRunway): OsmCoordinates {
+  return runway.displacedThreshold?.runwayStart ?? runway.coordinates;
+}
+
 /**
  * `magneticHeading` and `lightingType` are written when a runway is created and
  * never diffed afterwards. OpenStreetMap does not hold either: the provider
  * derives the magnetic heading from the designator (its number times ten), which
  * is coarser than a curated value, and it reports lighting as `unknown` always.
  * Patching them would replace real data with a placeholder.
+ *
+ * `coordinates` is where the pavement starts and `displace` how far the landing
+ * threshold lies from there, so the two are read together. A runway OpenStreetMap
+ * maps no displaced threshold for says nothing about one the airport holds.
  */
 function runwayChanges(
   osm: OsmRunway[],
@@ -189,10 +198,11 @@ function runwayChanges(
         width: runway.width,
         magneticHeading: runway.magneticHeading,
         trueHeading: runway.trueHeading,
+        displace: runway.displacedThreshold?.length ?? null,
         elevation: runway.elevation ?? null,
         surfaceType: runway.surfaceType,
         lightingType: runway.lightingType,
-        coordinates: runway.coordinates,
+        coordinates: pavementStart(runway),
       });
     }
 
@@ -208,9 +218,21 @@ function runwayChanges(
       runway.surfaceType === 'unknown'
         ? null
         : changed('surfaceType', existing.surfaceType, runway.surfaceType),
-      changed('coordinates', existing.coordinates, runway.coordinates, (a, b) =>
-        coordinatesEqual(a as Coordinates, b as Coordinates),
-      ),
+      runway.displacedThreshold === undefined
+        ? null
+        : changed(
+            'displace',
+            existing.displace,
+            runway.displacedThreshold.length,
+          ),
+      runway.displacedThreshold === undefined && existing.displace
+        ? null
+        : changed(
+            'coordinates',
+            existing.coordinates,
+            pavementStart(runway),
+            (a, b) => coordinatesEqual(a as Coordinates, b as Coordinates),
+          ),
     ]);
   });
 

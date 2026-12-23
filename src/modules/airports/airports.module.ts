@@ -122,6 +122,10 @@ import { GetAirportOsmPullHandler } from './application/query/osm/get-airport-os
 import { OsmPullJobsRepository } from './infra/cache/osm-pull-jobs.repository';
 import { OsmPullListener } from './application/event/internal/osm-pull.listener';
 import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module';
+import { AirportGroundDetailsRepository } from './infra/database/airport-ground-details.repository';
+import { GetGroundDetailPullHandler } from './application/query/osm/get-ground-detail-pull.query';
+import { StartGroundDetailPullAction } from './infra/http/action/ground-detail/start-ground-detail-pull.action';
+import { GetGroundDetailPullAction } from './infra/http/action/ground-detail/get-ground-detail-pull.action';
 
 @Module({
   imports: [
@@ -172,6 +176,8 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     PushOsmDataAction,
     StartOsmPullAction,
     GetOsmPullAction,
+    StartGroundDetailPullAction,
+    GetGroundDetailPullAction,
   ],
   providers: [
     AirportsRepository,
@@ -180,6 +186,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     GatesRepository,
     ParkingPositionsRepository,
     RunwaysRepository,
+    AirportGroundDetailsRepository,
     CreateAirportHandler,
     ImportAirportByIcaoHandler,
     CreateAirportFromIataHandler,
@@ -248,6 +255,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     RunAirportOsmPullHandler,
     RunAirportOsmUpdateHandler,
     GetAirportOsmPullHandler,
+    GetGroundDetailPullHandler,
     OsmPullJobsRepository,
     OsmPullListener,
     OsmUpdateListener,
