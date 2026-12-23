@@ -141,7 +141,8 @@ export class Runway {
   lightingType!: LightingType;
 
   @ApiProperty({
-    description: 'Coordinates of the runway threshold for this designator',
+    description:
+      'Where the runway pavement starts for this designator. The landing threshold lies `displace` meters further on.',
     type: Coordinates,
   })
   @Type(() => Coordinates)

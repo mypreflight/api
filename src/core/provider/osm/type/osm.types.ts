@@ -7,13 +7,32 @@ export type OsmErrorCode =
   | 'RESULT_TOO_LARGE'
   | 'INTERNAL_ERROR';
 
+export const OSM_GROUND_SECTIONS = [
+  'taxiways',
+  'holdingPoints',
+  'standLines',
+  'aprons',
+  'buildings',
+  'jetBridges',
+  'controlTowers',
+  'approachLights',
+  'papis',
+  'windsocks',
+  'stopways',
+  'navaids',
+  'construction',
+] as const;
+
+export type OsmGroundSection = (typeof OSM_GROUND_SECTIONS)[number];
+
 export type OsmSection =
   | 'location'
   | 'shape'
   | 'runways'
   | 'terminals'
   | 'parkingPositions'
-  | 'gates';
+  | 'gates'
+  | OsmGroundSection;
 
 export type OsmSurfaceType =
   | 'asphalt'
@@ -60,9 +79,31 @@ export type OsmGateCategory =
 
 export type OsmFuelingOption = 'none' | 'truck' | 'hydrant';
 
+export type OsmTaxiwayColor = 'blue' | 'orange' | 'green';
+
+export type OsmHoldingPointType = 'runway' | 'ils' | 'intermediate';
+
+export type OsmBuildingType = 'hangar' | 'cargo' | 'fire-station' | 'other';
+
+export type OsmApproachLightColor = 'white' | 'red';
+
+export type OsmNavaidType =
+  | 'localizer'
+  | 'glideslope'
+  | 'vor'
+  | 'vor-dme'
+  | 'vortac';
+
+export type OsmConstructionType = 'area' | 'building' | 'taxiway';
+
 export interface OsmCoordinates {
   longitude: number;
   latitude: number;
+}
+
+export interface OsmDisplacedThreshold {
+  length: number;
+  runwayStart: OsmCoordinates;
 }
 
 export interface OsmRunway {
@@ -75,6 +116,7 @@ export interface OsmRunway {
   surfaceType: OsmSurfaceType;
   lightingType: OsmLightingType;
   coordinates: OsmCoordinates;
+  displacedThreshold?: OsmDisplacedThreshold;
 }
 
 export interface OsmTerminal {
@@ -111,6 +153,102 @@ export interface OsmGate {
   coordinates: OsmCoordinates;
 }
 
+export interface OsmMappedElement {
+  id: string;
+}
+
+export interface OsmMappedPoint extends OsmMappedElement {
+  coordinates: OsmCoordinates;
+}
+
+export interface OsmTaxiway extends OsmMappedElement {
+  name: string | null;
+  inUse: boolean;
+  oneWay: boolean;
+  maxWingspan: number | null;
+  color: OsmTaxiwayColor | null;
+  path: OsmCoordinates[];
+}
+
+export interface OsmHoldingPoint extends OsmMappedPoint {
+  type: OsmHoldingPointType;
+  name: string | null;
+  taxiway: string | null;
+  bearing: number;
+}
+
+export interface OsmStandLine extends OsmMappedElement {
+  name: string | null;
+  path: OsmCoordinates[];
+}
+
+export interface OsmApron extends OsmMappedElement {
+  name: string | null;
+  isDeicingPad: boolean;
+  outlines: OsmCoordinates[][];
+}
+
+export interface OsmBuilding extends OsmMappedElement {
+  name: string | null;
+  type: OsmBuildingType;
+  outlines: OsmCoordinates[][];
+}
+
+export interface OsmJetBridge extends OsmMappedElement {
+  isMovable: boolean;
+  path: OsmCoordinates[];
+}
+
+export interface OsmControlTower extends OsmMappedPoint {
+  name: string | null;
+}
+
+export interface OsmApproachLight extends OsmMappedPoint {
+  color: OsmApproachLightColor;
+}
+
+export interface OsmPapi extends OsmMappedPoint {
+  runway: string;
+}
+
+export type OsmWindsock = OsmMappedPoint;
+
+export interface OsmStopway extends OsmMappedElement {
+  runway: string | null;
+  width: number;
+  path: OsmCoordinates[];
+}
+
+export interface OsmNavaid extends OsmMappedPoint {
+  type: OsmNavaidType;
+  name: string | null;
+  code: string | null;
+  frequency: string | null;
+  runway: string | null;
+}
+
+export interface OsmConstruction extends OsmMappedElement {
+  type: OsmConstructionType;
+  name: string | null;
+  paths: OsmCoordinates[][];
+}
+
+export interface OsmAirportGround {
+  taxiways: OsmTaxiway[];
+  holdingPoints: OsmHoldingPoint[];
+  standLines: OsmStandLine[];
+  aprons: OsmApron[];
+  buildings: OsmBuilding[];
+  jetBridges: OsmJetBridge[];
+  controlTowers: OsmControlTower[];
+  approachLights: OsmApproachLight[];
+  papis: OsmPapi[];
+  windsocks: OsmWindsock[];
+  stopways: OsmStopway[];
+  navaids: OsmNavaid[];
+  construction: OsmConstruction[];
+}
+
 export interface OsmAirportData {
   icaoCode: string;
   name: string | null;
@@ -125,6 +263,10 @@ export interface OsmAirportData {
 
 export interface OsmAirportResponse {
   airport: OsmAirportData;
+}
+
+export interface OsmAirportGroundResponse {
+  airport: OsmAirportGround;
 }
 
 export interface OsmErrorBody {

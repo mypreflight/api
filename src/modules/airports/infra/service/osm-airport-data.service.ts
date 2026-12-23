@@ -8,7 +8,9 @@ import {
 import { OsmClient } from '../../../../core/provider/osm/client/osm.client';
 import { OsmAirportData } from '../../../../core/provider/osm/type/osm.types';
 import { Coordinates } from '../../model/airport.model';
+import { toGroundDetail } from '../../model/mapper/ground-detail.mapper';
 import { CurrentAirportData } from '../../model/osm-upgrade.model';
+import { AirportGroundDetailsRepository } from '../database/airport-ground-details.repository';
 import { GatesRepository } from '../database/gates.repository';
 import { ParkingPositionsRepository } from '../database/parking-positions.repository';
 import { RunwaysRepository } from '../database/runways.repository';
@@ -38,6 +40,7 @@ export class OsmAirportDataService {
     private readonly parkingPositions: ParkingPositionsRepository,
     private readonly gates: GatesRepository,
     private readonly runways: RunwaysRepository,
+    private readonly groundDetails: AirportGroundDetailsRepository,
     @Inject(CACHE_MANAGER) private readonly cacheManager: Cache,
   ) {}
 
@@ -72,6 +75,24 @@ export class OsmAirportDataService {
     return pull;
   }
 
+  /** Nobody reviews the ground detail, so what OpenStreetMap answers is stored. */
+  async importGroundDetail(
+    airportId: string,
+    icaoCode: string,
+    pulledAt: Date,
+  ): Promise<void> {
+    const ground = await this.osm.pullGround(icaoCode);
+    const detail = toGroundDetail(ground);
+
+    await this.groundDetails.replace(airportId, detail, pulledAt);
+
+    this.logger.log(
+      `Stored the ground detail of ${icaoCode}: ` +
+        `${detail.taxiways.length} taxiways, ${detail.holdingPoints.length} holding points, ` +
+        `${detail.aprons.length} aprons, ${detail.buildings.length} buildings.`,
+    );
+  }
+
   async snapshot(airportId: string): Promise<AirportSnapshot> {
     const [terminals, parkingPositions, gates, runways] = await Promise.all([
       this.terminals.findAll(airportId),
@@ -96,6 +117,7 @@ export class OsmAirportDataService {
         length: runway.length,
         width: runway.width,
         trueHeading: runway.trueHeading,
+        displace: runway.displace,
         elevation: runway.elevation,
         surfaceType: runway.surfaceType,
         coordinates: runway.coordinates as unknown as Coordinates,

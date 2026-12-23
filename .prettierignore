@@ -1,2 +1,3 @@
 docker/mock/simbrief/*.js
 docker/mock/atis-guru/*.html
+prisma/seed/resource/airport-data/ground-detail/*.json

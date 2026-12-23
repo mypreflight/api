@@ -252,6 +252,7 @@ export interface CurrentRunway {
   length: number;
   width: number;
   trueHeading: number | null;
+  displace: number | null;
   elevation: number | null;
   surfaceType: string;
   coordinates: Coordinates;

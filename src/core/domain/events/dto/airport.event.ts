@@ -1,3 +1,4 @@
+import { OsmPullKind } from '../../../../modules/airports/model/osm-pull.model';
 import { DomainEvent } from './event';
 
 export enum AirportEventType {
@@ -9,6 +10,7 @@ export enum AirportEventType {
 type OsmPullWasStartedPayload = {
   airportId: string;
   icaoCode: string;
+  kind: OsmPullKind;
   startedAt: Date;
 };
 

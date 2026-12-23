@@ -3,7 +3,10 @@ import { AirportsRepository } from '../../../infra/database/airports.repository'
 import { OsmPullJobsRepository } from '../../../infra/cache/osm-pull-jobs.repository';
 import { OsmAirportDataService } from '../../../infra/service/osm-airport-data.service';
 import { toAirportOsmPullState } from '../../../model/mapper/osm-pull.mapper';
-import { AirportOsmPullState } from '../../../model/osm-pull.model';
+import {
+  AirportOsmPullState,
+  OsmPullKind,
+} from '../../../model/osm-pull.model';
 
 export class GetAirportOsmPullQuery extends Query<AirportOsmPullState> {
   constructor(public readonly airportId: string) {
@@ -25,7 +28,7 @@ export class GetAirportOsmPullHandler implements IQueryHandler<GetAirportOsmPull
     await this.airportsRepository.findById(airportId);
 
     const [job, retained] = await Promise.all([
-      this.jobs.find(airportId),
+      this.jobs.find(airportId, OsmPullKind.Infrastructure),
       this.osmAirportData.retained(airportId),
     ]);
 

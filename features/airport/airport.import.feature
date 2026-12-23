@@ -81,6 +81,26 @@ Feature: Create an airport from its IATA code
       """json
       "32"
       """
+    When I send a "GET" request to "/api/v1/airport/{{airportId}}/ground-detail/pull" until the response body property "stored" is no longer "null"
+    Then the response status should be 200
+    And the response body property "stored.counts" should contain:
+      """json
+      {
+        "taxiways": 58,
+        "holdingPoints": 15,
+        "standLines": 0,
+        "aprons": 3,
+        "buildings": 10,
+        "jetBridges": 0,
+        "controlTowers": 1,
+        "approachLights": 0,
+        "papis": 8,
+        "windsocks": 1,
+        "stopways": 2,
+        "navaids": 0,
+        "construction": 0
+      }
+      """
     And I set database to initial state
 
   Scenario: As operations I see the airport keep waiting when OpenStreetMap cannot be reached

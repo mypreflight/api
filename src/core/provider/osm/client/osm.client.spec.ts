@@ -83,6 +83,32 @@ describe('OsmClient', () => {
     expect(fetchMock.mock.calls[0][0]).not.toContain('include');
   });
 
+  it('asks for every ground section by name, since none comes without being named', async () => {
+    const ground = { taxiways: [], holdingPoints: [] };
+    fetchMock = jest
+      .spyOn(global, 'fetch')
+      .mockResolvedValue(jsonResponse(200, { airport: ground }));
+
+    expect(await client.pullGround('eddw')).toEqual(ground);
+
+    const url = new URL(fetchMock.mock.calls[0][0]);
+    expect(url.searchParams.get('icao')).toBe('EDDW');
+    expect(url.searchParams.get('include')).toBe(
+      'taxiways,holdingPoints,standLines,aprons,buildings,jetBridges,' +
+        'controlTowers,approachLights,papis,windsocks,stopways,navaids,construction',
+    );
+  });
+
+  it('counts a function that knows no ground sections yet as unavailable', async () => {
+    fetchMock = jest
+      .spyOn(global, 'fetch')
+      .mockResolvedValue(jsonResponse(400, { error: { code: 'BAD_REQUEST' } }));
+
+    await expect(client.pullGround('EDDW')).rejects.toBeInstanceOf(
+      OsmProviderUnavailableError,
+    );
+  });
+
   it('translates a 404 into a missing aerodrome, naming the code asked for', async () => {
     fetchMock = jest
       .spyOn(global, 'fetch')

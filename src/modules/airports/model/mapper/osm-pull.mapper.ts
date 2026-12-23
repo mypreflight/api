@@ -4,10 +4,16 @@ import {
   OsmProviderUnavailableError,
 } from '../../../../core/provider/osm/error/osm.error';
 import {
+  GroundDetailPullState,
+  StoredGroundDetail,
+} from '../ground-detail.model';
+import { toGroundDetailSummary } from './ground-detail.mapper';
+import {
   AirportOsmPullFailure,
   AirportOsmPullState,
   OsmPullFailureReason,
   OsmPullJob,
+  OsmPullProgress,
   OsmPullStatus,
 } from '../osm-pull.model';
 
@@ -39,11 +45,30 @@ export function toAirportOsmPullState(
   held: boolean,
   now: Date,
 ): AirportOsmPullState {
+  return { ...toProgress(airportId, job, now), held };
+}
+
+export function toGroundDetailPullState(
+  airportId: string,
+  job: OsmPullJob | null,
+  stored: StoredGroundDetail | null,
+  now: Date,
+): GroundDetailPullState {
+  return {
+    ...toProgress(airportId, job, now),
+    stored: stored === null ? null : toGroundDetailSummary(stored),
+  };
+}
+
+function toProgress(
+  airportId: string,
+  job: OsmPullJob | null,
+  now: Date,
+): OsmPullProgress {
   if (job === null) {
     return {
       airportId,
       status: OsmPullStatus.Idle,
-      held,
       elapsedSeconds: null,
       attempt: null,
       failure: null,
@@ -61,7 +86,6 @@ export function toAirportOsmPullState(
   return {
     airportId,
     status: job.status,
-    held,
     elapsedSeconds,
     attempt: job.attempt,
     failure: job.failure,

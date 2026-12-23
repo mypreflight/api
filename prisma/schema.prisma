@@ -81,6 +81,7 @@ model Airport {
   alternateLegs             FlightAlternateLeg[]          @relation("AlternateLegAirport")
   weather                   AirportWeather[]
   notams                    AirportNotam[]
+  groundDetail              AirportGroundDetail?
   diversion                 Diversion[]
   terminals                 Terminal[]
   runways                   Runway[]
@@ -154,6 +155,16 @@ model AirportNotam {
   @@unique([airportId, notamId])
   @@index([airportId, dateExpire])
   @@map("airport_notam")
+}
+
+model AirportGroundDetail {
+  airportId String   @id @db.Uuid
+  pulledAt  DateTime
+  detail    Bytes
+
+  airport Airport @relation(fields: [airportId], references: [id], onDelete: Cascade)
+
+  @@map("airport_ground_detail")
 }
 
 model Runway {

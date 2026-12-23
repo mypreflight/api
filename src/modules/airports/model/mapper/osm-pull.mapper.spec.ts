@@ -6,6 +6,7 @@ import {
 import {
   OsmPullFailureReason,
   OsmPullJob,
+  OsmPullKind,
   OsmPullStatus,
 } from '../osm-pull.model';
 import { toAirportOsmPullState, toOsmPullFailure } from './osm-pull.mapper';
@@ -21,6 +22,7 @@ const UNAVAILABLE = {
 function job(overrides: Partial<OsmPullJob> = {}): OsmPullJob {
   return {
     airportId: AIRPORT_ID,
+    kind: OsmPullKind.Infrastructure,
     status: OsmPullStatus.Pulling,
     startedAt: STARTED_AT,
     attempt: 1,

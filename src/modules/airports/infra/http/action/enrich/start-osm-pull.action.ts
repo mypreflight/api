@@ -20,6 +20,7 @@ import { UuidParam } from '../../../../../../core/validation/uuid.param';
 import { UserRole } from '../../../../../users/model/user-role.model';
 import { StartAirportOsmPullCommand } from '../../../../application/command/osm/start-airport-osm-pull.command';
 import { GetAirportOsmPullQuery } from '../../../../application/query/osm/get-airport-osm-pull.query';
+import { OsmPullKind } from '../../../../model/osm-pull.model';
 import { GetAirportOsmPullResponse } from '../../request/osm-pull.dto';
 
 @ApiTags('airport data enrichment')
@@ -58,7 +59,10 @@ export class StartOsmPullAction {
   async run(
     @UuidParam('airportId') airportId: string,
   ): Promise<GetAirportOsmPullResponse> {
-    const command = new StartAirportOsmPullCommand(airportId);
+    const command = new StartAirportOsmPullCommand(
+      airportId,
+      OsmPullKind.Infrastructure,
+    );
     await this.commandBus.execute(command);
 
     const query = new GetAirportOsmPullQuery(airportId);

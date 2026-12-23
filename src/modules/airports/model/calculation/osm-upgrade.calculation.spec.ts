@@ -193,6 +193,7 @@ describe('runways', () => {
     length: 2000,
     width: 45,
     trueHeading: 88,
+    displace: null,
     elevation: 4,
     surfaceType: 'asphalt',
     coordinates: at(8.77, 53.04),
@@ -205,6 +206,7 @@ describe('runways', () => {
     expect(fields(changes, 'runway:09')).toEqual([
       'coordinates',
       'designator',
+      'displace',
       'elevation',
       'length',
       'lightingType',
@@ -287,6 +289,68 @@ describe('runways', () => {
     );
 
     expect(change(changes, 'runway:09').status).toBe(ProposedStatus.NotChanged);
+  });
+});
+
+describe('displaced thresholds', () => {
+  const threshold = at(20.9768601, 52.1545836);
+  const pavement = at(20.9814133, 52.149373);
+  const reported = osmRunway({
+    designator: '33',
+    coordinates: threshold,
+    displacedThreshold: { length: 657, runwayStart: pavement },
+  });
+  const held = {
+    designator: '33',
+    length: 2000,
+    width: 45,
+    trueHeading: 88,
+    displace: 657,
+    elevation: 4,
+    surfaceType: 'asphalt',
+    coordinates: pavement,
+  };
+
+  function proposed(changes: ProposedChange[], field: string): unknown {
+    return change(changes, 'runway:33').fields.find(
+      (entry) => entry.field === field,
+    )?.proposed;
+  }
+
+  it('adds a runway from the start of its pavement, with the distance to the threshold', () => {
+    const changes = buildProposal(osm({ runways: [reported] }), current());
+
+    expect(proposed(changes, 'coordinates')).toEqual(pavement);
+    expect(proposed(changes, 'displace')).toBe(657);
+  });
+
+  it('proposes both on a runway held from its landing threshold', () => {
+    const changes = buildProposal(
+      osm({ runways: [reported] }),
+      current({ runways: [{ ...held, displace: 0, coordinates: threshold }] }),
+    );
+
+    expect(fields(changes, 'runway:33')).toEqual(['coordinates', 'displace']);
+    expect(proposed(changes, 'coordinates')).toEqual(pavement);
+    expect(proposed(changes, 'displace')).toBe(657);
+  });
+
+  it('agrees with a runway held from the start of its pavement', () => {
+    const changes = buildProposal(
+      osm({ runways: [reported] }),
+      current({ runways: [held] }),
+    );
+
+    expect(change(changes, 'runway:33').status).toBe(ProposedStatus.NotChanged);
+  });
+
+  it('leaves the one the airport holds alone when OpenStreetMap maps none', () => {
+    const changes = buildProposal(
+      osm({ runways: [{ ...reported, displacedThreshold: undefined }] }),
+      current({ runways: [held] }),
+    );
+
+    expect(change(changes, 'runway:33').status).toBe(ProposedStatus.NotChanged);
   });
 });
 
@@ -486,6 +550,7 @@ describe('records OpenStreetMap no longer reports', () => {
     length: 1,
     width: 1,
     trueHeading: null,
+    displace: null,
     elevation: null,
     surfaceType: 'asphalt',
     coordinates: at(0, 0),
@@ -611,6 +676,7 @@ describe('summarize', () => {
             length: 2000,
             width: 45,
             trueHeading: 88,
+            displace: null,
             elevation: 4,
             surfaceType: 'asphalt',
             coordinates: at(8.77, 53.04),
@@ -651,6 +717,7 @@ describe('inApplyOrder', () => {
             length: 1,
             width: 1,
             trueHeading: null,
+            displace: null,
             elevation: null,
             surfaceType: 'asphalt',
             coordinates: at(0, 0),
