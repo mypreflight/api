@@ -109,7 +109,8 @@ export interface OsmDisplacedThreshold {
 export interface OsmRunway {
   designator: string;
   length: number;
-  width: number;
+  isLengthMeasured?: boolean;
+  width?: number;
   magneticHeading: number;
   trueHeading: number;
   elevation?: number;
@@ -215,7 +216,7 @@ export type OsmWindsock = OsmMappedPoint;
 
 export interface OsmStopway extends OsmMappedElement {
   runway: string | null;
-  width: number;
+  width: number | null;
   path: OsmCoordinates[];
 }
 

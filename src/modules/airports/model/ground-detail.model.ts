@@ -278,10 +278,13 @@ export class GroundStopway extends GroundElement {
   runway!: string | null;
 
   @ApiProperty({
-    description: 'Its width in meters',
+    description:
+      'Its width in meters, null when OpenStreetMap has none for it or its runway',
     example: 50,
+    nullable: true,
+    type: Number,
   })
-  width!: number;
+  width!: number | null;
 
   @ApiProperty({
     description: 'The line it is drawn along',

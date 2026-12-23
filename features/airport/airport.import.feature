@@ -69,9 +69,22 @@ Feature: Create an airport from its IATA code
       """json
       "06"
       """
-    And the response body property "1.designator" should contain:
+    And the response body property "1" should contain:
       """json
-      "14"
+      {
+        "id": "@uuid",
+        "airportId": "{{airportId}}",
+        "designator": "14",
+        "length": 2120,
+        "width": null,
+        "displace": null,
+        "trueHeading": 145,
+        "magneticHeading": 140,
+        "elevation": null,
+        "surfaceType": "asphalt",
+        "lightingType": "unknown",
+        "coordinates": "@coordinates"
+      }
       """
     And the response body property "2.designator" should contain:
       """json
