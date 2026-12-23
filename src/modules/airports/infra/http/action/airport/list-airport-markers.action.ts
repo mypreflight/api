@@ -1,6 +1,7 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, UseInterceptors } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
+import { EdgeCacheInterceptor } from '../../../../../../core/cache/edge-cache.interceptor';
 import { SkipAuth } from '../../../../../../core/http/auth/decorator/skip-auth.decorator';
 import { AirportMarker } from '../../../../model/airport-marker.model';
 import { ListAirportMarkersQuery } from '../../../../application/query/list-airport-markers.query';
@@ -18,6 +19,7 @@ export class ListAirportMarkersAction {
   @ApiOkResponse({ type: AirportMarker, isArray: true })
   @Get('marker')
   @SkipAuth()
+  @UseInterceptors(EdgeCacheInterceptor)
   async run(): Promise<AirportMarker[]> {
     return this.queryBus.execute(new ListAirportMarkersQuery());
   }
