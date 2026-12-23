@@ -4,6 +4,7 @@ import {
 } from '../../../../../core/provider/osm/type/osm.types';
 import { AirportSnapshot } from '../../../infra/service/osm-airport-data.service';
 import { DataQuality } from '../../../model/airport.model';
+import { EMPTY_GROUND_DETAIL } from '../../../model/ground-detail.model';
 import { CurrentAirportData } from '../../../model/osm-upgrade.model';
 import { PushOutcome } from '../../../model/osm-upgrade.model';
 import {
@@ -75,6 +76,7 @@ const CURRENT: CurrentAirportData = {
   terminals: [],
   parkingPositions: [],
   gates: [],
+  groundDetail: null,
 };
 
 describe('PushAirportOsmDataHandler', () => {
@@ -84,7 +86,11 @@ describe('PushAirportOsmDataHandler', () => {
     finishOsmUpdate: jest.Mock;
   };
   let runwaysRepository: { update: jest.Mock; create: jest.Mock };
-  let osmAirportData: { retained: jest.Mock; snapshot: jest.Mock };
+  let osmAirportData: {
+    retained: jest.Mock;
+    snapshot: jest.Mock;
+    storeGroundDetail: jest.Mock;
+  };
   let handler: PushAirportOsmDataHandler;
 
   beforeEach(() => {
@@ -117,9 +123,12 @@ describe('PushAirportOsmDataHandler', () => {
     osmAirportData = {
       retained: jest.fn().mockResolvedValue({
         data: OSM_DATA,
+        groundDetail: null,
+        groundDetailFailure: null,
         pulledAt: '2026-08-30T10:00:00.000Z',
       }),
       snapshot: jest.fn().mockResolvedValue(snapshot),
+      storeGroundDetail: jest.fn().mockResolvedValue(undefined),
     };
 
     handler = new PushAirportOsmDataHandler(
@@ -191,6 +200,8 @@ describe('PushAirportOsmDataHandler', () => {
           },
         ],
       },
+      groundDetail: null,
+      groundDetailFailure: null,
       pulledAt: '2026-08-30T10:00:00.000Z',
     });
     osmAirportData.snapshot.mockResolvedValue({
@@ -278,6 +289,8 @@ describe('PushAirportOsmDataHandler', () => {
     };
     osmAirportData.retained.mockResolvedValue({
       data: { ...OSM_DATA, runways: [runway] },
+      groundDetail: null,
+      groundDetailFailure: null,
       pulledAt: '2026-12-23T10:00:00.000Z',
     });
 
@@ -290,5 +303,53 @@ describe('PushAirportOsmDataHandler', () => {
       expect.any(String),
       expect.objectContaining({ displace: 657, coordinates: pavement }),
     );
+  });
+
+  describe('with the ground detail in the pull', () => {
+    const groundDetail = {
+      ...EMPTY_GROUND_DETAIL,
+      windsocks: [{ id: 'node/1', position: [8.78, 53.04] }],
+    };
+
+    beforeEach(() =>
+      osmAirportData.retained.mockResolvedValue({
+        data: OSM_DATA,
+        groundDetail,
+        groundDetailFailure: null,
+        pulledAt: '2026-12-23T10:00:00.000Z',
+      }),
+    );
+
+    it('stores what was reviewed, dated when it was read', async () => {
+      const result = await handler.execute(
+        new PushAirportOsmDataCommand(AIRPORT_ID, ['groundDetail:all']),
+      );
+
+      expect(result.changes).toEqual([
+        { key: 'groundDetail:all', outcome: PushOutcome.Added, reason: null },
+      ]);
+      expect(osmAirportData.storeGroundDetail).toHaveBeenCalledWith(
+        AIRPORT_ID,
+        groundDetail,
+        new Date('2026-12-23T10:00:00.000Z'),
+      );
+    });
+
+    it('neither grades the airport nor settles its import on its own', async () => {
+      await handler.execute(
+        new PushAirportOsmDataCommand(AIRPORT_ID, ['groundDetail:all']),
+      );
+
+      expect(airportsRepository.update).not.toHaveBeenCalled();
+      expect(airportsRepository.finishOsmUpdate).not.toHaveBeenCalled();
+    });
+
+    it('leaves it alone when it was not selected', async () => {
+      await handler.execute(
+        new PushAirportOsmDataCommand(AIRPORT_ID, ['runway:27']),
+      );
+
+      expect(osmAirportData.storeGroundDetail).not.toHaveBeenCalled();
+    });
   });
 });

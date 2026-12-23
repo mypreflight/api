@@ -8,6 +8,12 @@ import {
 } from '../../../../core/provider/osm/type/osm.types';
 import { Coordinates } from '../airport.model';
 import {
+  EMPTY_GROUND_DETAIL,
+  GroundDetail,
+  GroundElement,
+  GroundSection,
+} from '../ground-detail.model';
+import {
   ProposalSummary,
   ProposedChange,
   ProposedFieldChange,
@@ -18,6 +24,9 @@ import {
 } from '../osm-upgrade.model';
 
 const CHANGE_KEY_SEPARATOR = ':';
+
+/** The ground detail is one document, so it is one change. */
+const WHOLE_GROUND_DETAIL = 'all';
 
 export function changeKey(resource: ProposedResource, label: string): string {
   return `${resource}${CHANGE_KEY_SEPARATOR}${label}`;
@@ -446,8 +455,65 @@ function gateChanges(
   return [...compared, ...gone];
 }
 
+/** OpenStreetMap may list the same elements in another order. */
+function elementsEqual(a: GroundElement[], b: GroundElement[]): boolean {
+  if (a.length !== b.length) {
+    return false;
+  }
+
+  const byId = new Map(
+    a.map((element) => [element.id, JSON.stringify(element)]),
+  );
+
+  return b.every((element) => byId.get(element.id) === JSON.stringify(element));
+}
+
+/**
+ * Compared kind by kind, in counts: nobody reviews hundreds of taxiways one by
+ * one, and what Operations moved by hand is kept apart from the import, so
+ * writing it whole costs them nothing.
+ */
+function groundDetailChanges(
+  osm: GroundDetail | null,
+  current: GroundDetail | null,
+): ProposedChange[] {
+  if (osm === null) {
+    return [];
+  }
+
+  const held = current ?? EMPTY_GROUND_DETAIL;
+  const differing = Object.values(GroundSection).filter(
+    (section) => !elementsEqual(held[section], osm[section]),
+  );
+
+  if (current === null && differing.length > 0) {
+    return [
+      addition(
+        ProposedResource.GroundDetail,
+        WHOLE_GROUND_DETAIL,
+        Object.fromEntries(
+          differing.map((section) => [section, osm[section].length]),
+        ),
+      ),
+    ];
+  }
+
+  return [
+    comparison(
+      ProposedResource.GroundDetail,
+      WHOLE_GROUND_DETAIL,
+      differing.map((section) => ({
+        field: section,
+        current: held[section].length,
+        proposed: osm[section].length,
+      })),
+    ),
+  ];
+}
+
 export function buildProposal(
   osm: OsmAirportData,
+  groundDetail: GroundDetail | null,
   current: CurrentAirportData,
 ): ProposedChange[] {
   return [
@@ -456,6 +522,7 @@ export function buildProposal(
     ...terminalChanges(osm.terminals, current),
     ...parkingPositionChanges(osm.parkingPositions, current),
     ...gateChanges(osm.gates, current),
+    ...groundDetailChanges(groundDetail, current.groundDetail),
   ];
 }
 
@@ -465,6 +532,7 @@ const REMOVAL_RANK: Record<ProposedResource, number> = {
   [ProposedResource.Terminal]: 2,
   [ProposedResource.Runway]: 3,
   [ProposedResource.Airport]: 4,
+  [ProposedResource.GroundDetail]: 5,
 };
 
 const WRITE_RANK: Record<ProposedResource, number> = {
@@ -473,6 +541,7 @@ const WRITE_RANK: Record<ProposedResource, number> = {
   [ProposedResource.Gate]: 2,
   [ProposedResource.Runway]: 3,
   [ProposedResource.Airport]: 4,
+  [ProposedResource.GroundDetail]: 5,
 };
 
 /**

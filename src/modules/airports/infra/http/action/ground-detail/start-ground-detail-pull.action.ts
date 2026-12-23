@@ -33,10 +33,13 @@ export class StartGroundDetailPullAction {
 
   @ApiOperation({
     summary: 'Import the airport ground detail from OpenStreetMap',
+    deprecated: true,
     description:
       'Reads the taxiways, holding points, stand lines, aprons, buildings, jet bridges, control towers, approach ' +
       'lights, PAPIs, windsocks, stopways, navaids and construction sites OpenStreetMap holds for this airport in ' +
       'the background, and answers at once with the state of the read. Follow it with `GET` on this path.\n\n' +
+      '**Deprecated**: `POST` on `enrich/pull` reads the ground detail with the rest of the airport, for one ' +
+      'review.\n\n' +
       '**Nothing is reviewed**: a read that succeeds replaces the whole detail stored for the airport, and one ' +
       'that fails leaves it. Runways, terminals, parking positions and gates are not touched; `enrich` proposes ' +
       'those. An airport imported from OpenStreetMap gets its ground detail without this.\n\n' +

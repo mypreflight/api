@@ -48,7 +48,7 @@ export class PullAirportOsmDataHandler implements IQueryHandler<PullAirportOsmDa
       shape: airport.shape as unknown as Coordinates[] | null,
     };
 
-    const changes = buildProposal(pull.data, current);
+    const changes = buildProposal(pull.data, pull.groundDetail, current);
 
     return {
       airportId,
@@ -57,6 +57,8 @@ export class PullAirportOsmDataHandler implements IQueryHandler<PullAirportOsmDa
       providerName: pull.data.name,
       pulledAt: pull.pulledAt,
       fromCache: retained !== null,
+      isGroundDetailRead: pull.groundDetail !== null,
+      groundDetailFailure: pull.groundDetailFailure,
       summary: summarize(changes),
       changes,
     };

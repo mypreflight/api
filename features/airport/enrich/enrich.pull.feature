@@ -22,6 +22,8 @@ Feature: Pull airport data from OpenStreetMap
         "providerName": "Bremen Airport",
         "pulledAt": "@date('within 1 minute from now')",
         "fromCache": false,
+        "isGroundDetailRead": false,
+        "groundDetailFailure": null,
         "summary": "@any",
         "changes": "@any"
       }

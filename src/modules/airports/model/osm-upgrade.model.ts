@@ -1,5 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Coordinates } from './airport.model';
+import { GroundDetail } from './ground-detail.model';
+import { OsmPullFailureReason } from './osm-pull.model';
 
 export enum ProposedStatus {
   Added = 'added',
@@ -14,6 +16,7 @@ export enum ProposedResource {
   Terminal = 'terminal',
   ParkingPosition = 'parkingPosition',
   Gate = 'gate',
+  GroundDetail = 'groundDetail',
 }
 
 export enum PushOutcome {
@@ -75,7 +78,7 @@ export class ProposedChange {
 
   @ApiProperty({
     description:
-      'How the record is identified within the airport — a runway designator, a terminal short name, a stand or gate name, or the airport field itself',
+      'How the record is identified within the airport — a runway designator, a terminal short name, a stand or gate name, the airport field itself, or `all` for the ground detail, which is written whole',
     example: '09',
   })
   label!: string;
@@ -90,7 +93,7 @@ export class ProposedChange {
 
   @ApiProperty({
     description:
-      'Every field this change would write, with the value held today beside the value OpenStreetMap reports. Empty for a record that is unchanged or being removed.',
+      'Every field this change would write, with the value held today beside the value OpenStreetMap reports. Empty for a record that is unchanged or being removed. The ground detail names each kind of element that differs with how many the airport holds and how many OpenStreetMap maps; the two are equal when elements were redrawn but none came or went.',
     type: [ProposedFieldChange],
   })
   fields!: ProposedFieldChange[];
@@ -167,12 +170,28 @@ export class AirportOsmProposal {
   })
   fromCache!: boolean;
 
+  @ApiProperty({
+    description:
+      'Whether this pull read the ground detail (taxiways, holding points, aprons and the rest), so `changes` compares it. False when only that read failed, which `groundDetailFailure` explains, and for a pull made without it: one `GET` on `enrich` read itself, or one left by the import of a new airport.',
+    example: true,
+  })
+  isGroundDetailRead!: boolean;
+
+  @ApiProperty({
+    description:
+      'Why the ground detail could not be read, when the rest of the airport could. Null otherwise.',
+    enum: OsmPullFailureReason,
+    nullable: true,
+    example: null,
+  })
+  groundDetailFailure!: OsmPullFailureReason | null;
+
   @ApiProperty({ type: ProposalSummary })
   summary!: ProposalSummary;
 
   @ApiProperty({
     description:
-      'Every difference between OpenStreetMap and the airport model, grouped by resource: the airport itself, then runways, terminals, parking positions and gates',
+      'Every difference between OpenStreetMap and the airport model, grouped by resource: the airport itself, then runways, terminals, parking positions, gates and the ground detail',
     type: [ProposedChange],
   })
   changes!: ProposedChange[];
@@ -286,4 +305,5 @@ export interface CurrentAirportData {
   terminals: CurrentTerminal[];
   parkingPositions: CurrentParkingPosition[];
   gates: CurrentGate[];
+  groundDetail: GroundDetail | null;
 }
