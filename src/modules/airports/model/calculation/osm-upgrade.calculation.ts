@@ -204,7 +204,7 @@ function runwayChanges(
       return addition(ProposedResource.Runway, runway.designator, {
         designator: runway.designator,
         length: runway.length,
-        width: runway.width,
+        width: runway.width ?? null,
         magneticHeading: runway.magneticHeading,
         trueHeading: runway.trueHeading,
         displace: runway.displacedThreshold?.length ?? null,
@@ -216,8 +216,13 @@ function runwayChanges(
     }
 
     return comparison(ProposedResource.Runway, runway.designator, [
-      changed('length', existing.length, runway.length),
-      changed('width', existing.width, runway.width),
+      // Measured along the map, so it must not overwrite a surveyed length.
+      runway.isLengthMeasured
+        ? null
+        : changed('length', existing.length, runway.length),
+      runway.width === undefined
+        ? null
+        : changed('width', existing.width, runway.width),
       changed('trueHeading', existing.trueHeading, runway.trueHeading),
       runway.elevation === undefined
         ? null

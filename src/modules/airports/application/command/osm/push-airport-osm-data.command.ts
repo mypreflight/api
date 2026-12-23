@@ -528,7 +528,7 @@ export class PushAirportOsmDataHandler implements ICommandHandler<
     return {
       designator: runway.designator,
       length: runway.length,
-      width: runway.width,
+      width: runway.width ?? null,
       magneticHeading: runway.magneticHeading,
       trueHeading: runway.trueHeading,
       displace: runway.displacedThreshold?.length ?? null,

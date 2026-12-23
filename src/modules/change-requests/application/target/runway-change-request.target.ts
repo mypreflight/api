@@ -46,7 +46,7 @@ export class RunwayChangeRequestTarget implements ChangeRequestTarget<RunwayReso
     return {
       designator: runway.designator,
       length: runway.length,
-      width: runway.width,
+      width: runway.width ?? null,
       displace: runway.displace ?? null,
       trueHeading: runway.trueHeading ?? null,
       magneticHeading: runway.magneticHeading,

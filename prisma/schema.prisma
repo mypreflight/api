@@ -206,7 +206,7 @@ model Runway {
   airportId       String @db.Uuid
   designator      String @db.VarChar(4)
   length          Int
-  width           Int
+  width           Int?
   displace        Int?
   trueHeading     Int?
   magneticHeading Int

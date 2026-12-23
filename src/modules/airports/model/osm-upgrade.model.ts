@@ -269,7 +269,7 @@ export class AirportOsmPushResult {
 export interface CurrentRunway {
   designator: string;
   length: number;
-  width: number;
+  width: number | null;
   trueHeading: number | null;
   displace: number | null;
   elevation: number | null;
