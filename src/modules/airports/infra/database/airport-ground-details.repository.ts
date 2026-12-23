@@ -28,9 +28,7 @@ export class AirportGroundDetailsRepository {
     });
   }
 
-  async findOneByAirportId(
-    airportId: string,
-  ): Promise<StoredGroundDetail | null> {
+  async findById(airportId: string): Promise<StoredGroundDetail | null> {
     const row = await this.prisma.airportGroundDetail.findUnique({
       where: { airportId },
       select: { detail: true, pulledAt: true },

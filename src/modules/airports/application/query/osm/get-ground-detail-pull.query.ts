@@ -30,7 +30,7 @@ export class GetGroundDetailPullHandler implements IQueryHandler<GetGroundDetail
     // The job is removed once the detail is stored, so it is read first: an
     // idle answer never misses what the pull it followed has stored.
     const job = await this.jobs.find(airportId, OsmPullKind.GroundDetail);
-    const stored = await this.groundDetails.findOneByAirportId(airportId);
+    const stored = await this.groundDetails.findById(airportId);
 
     return toGroundDetailPullState(airportId, job, stored, new Date());
   }
