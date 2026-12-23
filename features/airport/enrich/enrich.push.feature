@@ -43,6 +43,7 @@ Feature: Push reviewed OpenStreetMap data into an airport
         "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
+        "lastDataUpdate": "@date('within 1 minute from now')",
         "location": {
           "longitude": 8.786667,
           "latitude": 53.0475
@@ -166,6 +167,7 @@ Feature: Push reviewed OpenStreetMap data into an airport
         "dataQuality": "low",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
+        "lastDataUpdate": null,
         "location": {
           "longitude": 8.786667,
           "latitude": 53.0475

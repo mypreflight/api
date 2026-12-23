@@ -589,6 +589,7 @@
           "icaoCode",
           "name",
           "source",
+          "readerVersion",
           "runways",
           "terminals",
           "parkingPositions",
@@ -607,6 +608,11 @@
             "type": "string",
             "description": "Provenance of every value in this payload.",
             "examples": ["OpenStreetMap via Overpass"]
+          },
+          "readerVersion": {
+            "type": "string",
+            "description": "Version of this function that read the airport. The API keeps it with every import, so a gap in the data can be traced to the release that read it.",
+            "examples": ["2.2.0"]
           },
           "location": {
             "allOf": [

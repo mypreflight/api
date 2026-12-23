@@ -13,6 +13,10 @@ import {
 } from '../../../model/ground-detail.model';
 import { toGroundLines } from '../../../model/mapper/ground-detail.mapper';
 import { assertFitsElement } from '../../../model/policy/ground-correction.policy';
+import { AirportDataChangesRepository } from '../../../infra/database/airport-data-changes.repository';
+import { correctedElement } from '../../../model/calculation/data-change.calculation';
+import { elementName } from '../../../model/calculation/ground-lines.calculation';
+import { editedBy } from '../../../model/mapper/data-change-origin.mapper';
 
 export class CorrectGroundElementCommand extends Command<void> {
   constructor(
@@ -32,6 +36,7 @@ export class CorrectGroundElementHandler implements ICommandHandler<CorrectGroun
     private readonly airports: AirportsRepository,
     private readonly groundDetails: AirportGroundDetailsRepository,
     private readonly corrections: AirportGroundCorrectionsRepository,
+    private readonly dataChanges: AirportDataChangesRepository,
   ) {}
 
   async execute(command: CorrectGroundElementCommand): Promise<void> {
@@ -60,5 +65,8 @@ export class CorrectGroundElementHandler implements ICommandHandler<CorrectGroun
       imported,
       correctedById,
     );
+    await this.dataChanges.recordEdit(airportId, editedBy(correctedById), [
+      correctedElement(section, elementName(stored.detail, section, elementId)),
+    ]);
   }
 }

@@ -10,6 +10,9 @@ import {
   CityWasCreatedEvent,
   CityWasRenamedEvent,
 } from '../../../../core/domain/events/dto/city.event';
+import { AirportDataChangesRepository } from '../../infra/database/airport-data-changes.repository';
+import { DataChangeOrigin } from '../../model/airport-data-change.model';
+import { updatedAirport } from '../../model/calculation/data-change.calculation';
 
 type ResolvedCityChange = {
   id: string;
@@ -21,6 +24,7 @@ export class UpdateAirportCommand {
   constructor(
     public readonly airportId: string,
     public readonly data: UpdateAirportResponse,
+    public readonly origin: DataChangeOrigin,
   ) {}
 }
 
@@ -30,21 +34,34 @@ export class UpdateAirportHandler implements ICommandHandler<UpdateAirportComman
     private readonly repository: AirportsRepository,
     private readonly cities: CitiesRepository,
     private readonly eventEmitter: DomainEventEmitter,
+    private readonly dataChanges: AirportDataChangesRepository,
   ) {}
 
   async execute(command: UpdateAirportCommand): Promise<void> {
-    const { airportId, data } = command;
+    const { airportId, data, origin } = command;
+
+    const airport = await this.repository.findById(airportId);
 
     if (data.city === undefined) {
-      await this.repository.update(airportId, data);
+      const updated = await this.repository.update(airportId, data);
+      await this.dataChanges.recordEdit(
+        airportId,
+        origin,
+        updatedAirport(airport, updated),
+      );
+
       return;
     }
 
-    const airport = await this.repository.findById(airportId);
     const country = data.country ?? airport.country;
 
     const city = await this.resolveCity(airport.city.id, data.city, country);
-    await this.repository.update(airportId, data, city.id);
+    const updated = await this.repository.update(airportId, data, city.id);
+    await this.dataChanges.recordEdit(
+      airportId,
+      origin,
+      updatedAirport(airport, updated),
+    );
 
     if (city.created) {
       const event = new CityWasCreatedEvent({

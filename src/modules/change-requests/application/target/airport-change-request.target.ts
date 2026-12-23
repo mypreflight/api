@@ -20,6 +20,7 @@ import { AirportValues } from '../../model/airport-change.model';
 import { FieldReferences } from '../../model/change-request.model';
 import { ChangeRequestTargetNotFoundError } from '../../model/error/change-request.error';
 import { nullWhenNotFound } from './target-summary';
+import { DataChangeOrigin } from '../../../airports/model/airport-data-change.model';
 
 type AirportResource = typeof ChangeRequestResource.airport;
 
@@ -89,18 +90,15 @@ export class AirportChangeRequestTarget implements ChangeRequestTarget<AirportRe
   async apply(
     targetId: string,
     changes: ChangeRequestChanges<AirportResource>,
+    origin: DataChangeOrigin,
   ): Promise<void> {
     const { cityId, ...update } = changes;
 
-    if (Object.keys(update).length > 0) {
-      const command = new UpdateAirportCommand(targetId, update);
-      await this.commandBus.execute(command);
-    }
-
-    if (cityId !== undefined) {
-      const command = new ReassignAirportCityCommand(targetId, cityId);
-      await this.commandBus.execute(command);
-    }
+    const command =
+      cityId === undefined
+        ? new UpdateAirportCommand(targetId, update, origin)
+        : new ReassignAirportCityCommand(targetId, cityId, update, origin);
+    await this.commandBus.execute(command);
   }
 
   private async cityName(cityId: string): Promise<string | null> {

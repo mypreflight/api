@@ -13,11 +13,15 @@ import {
   RunAirportOsmPullCommand,
   RunAirportOsmPullHandler,
 } from './run-airport-osm-pull.command';
+import { AirportDataChangeKind } from '../../../model/airport-data-change.model';
+import { ProposedResource } from '../../../model/osm-upgrade.model';
 
 const AIRPORT_ID = '5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf';
 const STARTED_AT = new Date('2026-12-17T12:15:00Z');
 
 const AIRPORT = { icaoCode: 'EDDW' };
+const GROUND_READ = { detail: EMPTY_GROUND_DETAIL, readerVersion: '2.2.0' };
+const STARTER_ID = '721ab705-8608-4386-86b4-2f391a3655a7';
 
 describe('RunAirportOsmPullHandler', () => {
   let osmAirportData: {
@@ -27,6 +31,7 @@ describe('RunAirportOsmPullHandler', () => {
     storeGroundDetail: jest.Mock;
   };
   let jobs: { save: jest.Mock; remove: jest.Mock };
+  let dataChanges: { recordImport: jest.Mock; recordFailedImport: jest.Mock };
 
   function handler(retryDelaySeconds: string): RunAirportOsmPullHandler {
     const config = { get: jest.fn().mockReturnValue(retryDelaySeconds) };
@@ -34,6 +39,7 @@ describe('RunAirportOsmPullHandler', () => {
     return new RunAirportOsmPullHandler(
       osmAirportData as never,
       jobs as never,
+      dataChanges as never,
       config as never,
     );
   }
@@ -43,16 +49,18 @@ describe('RunAirportOsmPullHandler', () => {
     'EDDW',
     OsmPullKind.Infrastructure,
     STARTED_AT,
+    STARTER_ID,
   );
 
   beforeEach(() => {
     osmAirportData = {
       readAirport: jest.fn().mockResolvedValue(AIRPORT),
-      readGroundDetail: jest.fn().mockResolvedValue(EMPTY_GROUND_DETAIL),
+      readGroundDetail: jest.fn().mockResolvedValue(GROUND_READ),
       retain: jest.fn(),
       storeGroundDetail: jest.fn(),
     };
     jobs = { save: jest.fn(), remove: jest.fn() };
+    dataChanges = { recordImport: jest.fn(), recordFailedImport: jest.fn() };
   });
 
   afterEach(() => jest.useRealTimers());
@@ -182,7 +190,7 @@ describe('RunAirportOsmPullHandler', () => {
   it('stores the ground detail when that is what the pull reads', async () => {
     osmAirportData.readGroundDetail
       .mockRejectedValueOnce(new OsmProviderUnavailableError())
-      .mockResolvedValueOnce(EMPTY_GROUND_DETAIL);
+      .mockResolvedValueOnce(GROUND_READ);
 
     await handler('0').execute(
       new RunAirportOsmPullCommand(
@@ -190,6 +198,7 @@ describe('RunAirportOsmPullHandler', () => {
         'EDDW',
         OsmPullKind.GroundDetail,
         STARTED_AT,
+        STARTER_ID,
       ),
     );
 
@@ -207,6 +216,47 @@ describe('RunAirportOsmPullHandler', () => {
       AIRPORT_ID,
       OsmPullKind.GroundDetail,
     );
+  });
+
+  it('records the ground detail it stored, and the read that failed', async () => {
+    const origin = {
+      kind: AirportDataChangeKind.GroundDetailImport,
+      changedById: STARTER_ID,
+    };
+    const groundCommand = new RunAirportOsmPullCommand(
+      AIRPORT_ID,
+      'EDDW',
+      OsmPullKind.GroundDetail,
+      STARTED_AT,
+      STARTER_ID,
+    );
+
+    await handler('0').execute(groundCommand);
+
+    expect(dataChanges.recordImport).toHaveBeenCalledWith(
+      AIRPORT_ID,
+      origin,
+      '2.2.0',
+      [expect.objectContaining({ resource: ProposedResource.GroundDetail })],
+    );
+
+    osmAirportData.readGroundDetail.mockRejectedValue(
+      new OsmProviderUnavailableError(),
+    );
+    await handler('0').execute(groundCommand);
+
+    expect(dataChanges.recordFailedImport).toHaveBeenCalledWith(
+      AIRPORT_ID,
+      origin,
+      OsmPullFailureReason.Unavailable,
+    );
+  });
+
+  it('records nothing for a read that only waits for a review', async () => {
+    await handler('0').execute(command);
+
+    expect(dataChanges.recordImport).not.toHaveBeenCalled();
+    expect(dataChanges.recordFailedImport).not.toHaveBeenCalled();
   });
 
   it('waits a minute before the second read and two before the third', async () => {

@@ -20,6 +20,7 @@ import { FieldReferences } from '../../model/change-request.model';
 import { ChangeRequestTargetNotFoundError } from '../../model/error/change-request.error';
 import { nullWhenNotFound, summarizeTarget } from './target-summary';
 import { parkingPositionName, terminalShortName } from './reference-labels';
+import { DataChangeOrigin } from '../../../airports/model/airport-data-change.model';
 
 type GateResource = typeof ChangeRequestResource.gate;
 
@@ -90,10 +91,16 @@ export class GateChangeRequestTarget implements ChangeRequestTarget<GateResource
   async apply(
     targetId: string,
     changes: ChangeRequestChanges<GateResource>,
+    origin: DataChangeOrigin,
   ): Promise<void> {
     const gate = await this.find(targetId);
 
-    const command = new UpdateGateCommand(gate.airportId, targetId, changes);
+    const command = new UpdateGateCommand(
+      gate.airportId,
+      targetId,
+      changes,
+      origin,
+    );
     await this.commandBus.execute(command);
   }
 

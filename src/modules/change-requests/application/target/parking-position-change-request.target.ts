@@ -22,6 +22,7 @@ import { FieldReferences } from '../../model/change-request.model';
 import { ChangeRequestTargetNotFoundError } from '../../model/error/change-request.error';
 import { nullWhenNotFound, summarizeTarget } from './target-summary';
 import { terminalShortName } from './reference-labels';
+import { DataChangeOrigin } from '../../../airports/model/airport-data-change.model';
 
 type ParkingPositionResource = typeof ChangeRequestResource.parkingPosition;
 
@@ -100,6 +101,7 @@ export class ParkingPositionChangeRequestTarget implements ChangeRequestTarget<P
   async apply(
     targetId: string,
     changes: ChangeRequestChanges<ParkingPositionResource>,
+    origin: DataChangeOrigin,
   ): Promise<void> {
     const parkingPosition = await this.find(targetId);
 
@@ -107,6 +109,7 @@ export class ParkingPositionChangeRequestTarget implements ChangeRequestTarget<P
       parkingPosition.airportId,
       targetId,
       changes,
+      origin,
     );
     await this.commandBus.execute(command);
   }

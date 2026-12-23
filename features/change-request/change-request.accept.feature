@@ -81,6 +81,7 @@ Feature: Accept a change request
           "reason": "unavailable",
           "failedAt": "2026-01-03T18:52:00.000Z"
         },
+        "lastDataUpdate": "@date('within 1 minute from now')",
         "shape": "@coordinates"
       }
       """
@@ -207,6 +208,7 @@ Feature: Accept a change request
         "dataQuality": "low",
         "awaitsOsmUpdate": true,
         "osmUpdateFailure": null,
+        "lastDataUpdate": "@date('within 1 minute from now')",
         "shape": [
           {
             "latitude": 48.7389,
@@ -321,6 +323,7 @@ Feature: Accept a change request
         "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
+        "lastDataUpdate": "@date('within 1 minute from now')",
         "shape": "@coordinates"
       }
       """
@@ -404,6 +407,7 @@ Feature: Accept a change request
         "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
+        "lastDataUpdate": "@date('within 1 minute from now')",
         "shape": "@coordinates"
       }
       """

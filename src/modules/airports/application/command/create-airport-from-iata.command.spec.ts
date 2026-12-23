@@ -6,6 +6,10 @@ import {
   CreateAirportFromIataCommand,
   CreateAirportFromIataHandler,
 } from './create-airport-from-iata.command';
+import {
+  AirportDataChangeKind,
+  DataRecordOutcome,
+} from '../../model/airport-data-change.model';
 
 const AIRPORT_ID = '0b1d5d2c-9f1e-4b8e-8a43-0d7c5c1f6a11';
 const CITY_ID = '6f0c3c62-3d7b-4a8f-9d1e-2c4b5a6d7e8f';
@@ -23,11 +27,14 @@ const BREMEN: SkylinkAirportResponse = {
   timezone: 'Europe/Berlin',
 };
 
+const CREATOR_ID = '721ab705-8608-4386-86b4-2f391a3655a7';
+
 describe('CreateAirportFromIataHandler', () => {
   let repository: { findOneBy: jest.Mock; create: jest.Mock };
   let cities: { findOrCreate: jest.Mock };
   let skyLink: { getAirportByIataCode: jest.Mock };
   let eventEmitter: { emit: jest.Mock };
+  let dataChanges: { recordEdit: jest.Mock };
   let handler: CreateAirportFromIataHandler;
 
   beforeEach(() => {
@@ -42,16 +49,22 @@ describe('CreateAirportFromIataHandler', () => {
     };
     skyLink = { getAirportByIataCode: jest.fn().mockResolvedValue(BREMEN) };
     eventEmitter = { emit: jest.fn() };
+    dataChanges = { recordEdit: jest.fn() };
 
     handler = new CreateAirportFromIataHandler(
       repository as never,
       cities as never,
       skyLink as never,
       eventEmitter as never,
+      dataChanges as never,
     );
   });
 
-  const command = new CreateAirportFromIataCommand(AIRPORT_ID, 'BRE');
+  const command = new CreateAirportFromIataCommand(
+    AIRPORT_ID,
+    'BRE',
+    CREATOR_ID,
+  );
 
   it('creates the airport awaiting OpenStreetMap and starts the import', async () => {
     await handler.execute(command);
@@ -66,6 +79,19 @@ describe('CreateAirportFromIataHandler', () => {
     const [event] = eventEmitter.emit.mock.lastCall as [unknown];
     expect(event).toBeInstanceOf(OsmUpdateWasRequestedEvent);
     expect(event).toMatchObject({ payload: { airportId: AIRPORT_ID } });
+  });
+
+  it("starts the airport's history with who created it", async () => {
+    await handler.execute(command);
+
+    expect(dataChanges.recordEdit).toHaveBeenCalledWith(
+      AIRPORT_ID,
+      {
+        kind: AirportDataChangeKind.CreatedFromSkylink,
+        changedById: CREATOR_ID,
+      },
+      [expect.objectContaining({ outcome: DataRecordOutcome.Added })],
+    );
   });
 
   it('announces a city it creates, so its postcard is drawn', async () => {

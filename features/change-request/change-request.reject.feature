@@ -90,6 +90,7 @@ Feature: Reject a change request
         "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
+        "lastDataUpdate": "2026-12-23T12:50:00.000Z",
         "shape": "@coordinates"
       }
       """

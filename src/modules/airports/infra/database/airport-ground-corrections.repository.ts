@@ -66,12 +66,20 @@ export class AirportGroundCorrectionsRepository {
     return rows.map(toStoredCorrection);
   }
 
-  /** Answers whether the airport held the correction. */
-  async remove(airportId: string, id: string): Promise<boolean> {
+  /** Answers the correction it removed, null when the airport held none. */
+  async remove(
+    airportId: string,
+    id: string,
+  ): Promise<StoredGroundCorrection | null> {
+    const row = await this.prisma.airportGroundCorrection.findFirst({
+      where: { id, airportId },
+      select: selectCorrection,
+    });
+
     const { count } = await this.prisma.airportGroundCorrection.deleteMany({
       where: { id, airportId },
     });
 
-    return count > 0;
+    return row !== null && count > 0 ? toStoredCorrection(row) : null;
   }
 }

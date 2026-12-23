@@ -17,6 +17,8 @@ import {
 } from '../../../model/osm-update.model';
 import { mayReadAgain } from '../../../model/policy/osm-upgrade.policy';
 import { ImportAirportOsmDataCommand } from './import-airport-osm-data.command';
+import { AirportDataChangesRepository } from '../../../infra/database/airport-data-changes.repository';
+import { AirportDataChangeKind } from '../../../model/airport-data-change.model';
 
 /**
  * One attempt to import OpenStreetMap's data into an airport that awaits it:
@@ -42,6 +44,7 @@ export class RunAirportOsmUpdateHandler implements ICommandHandler<RunAirportOsm
     private readonly osmAirportData: OsmAirportDataService,
     private readonly commandBus: CommandBus,
     private readonly eventEmitter: DomainEventEmitter,
+    private readonly dataChanges: AirportDataChangesRepository,
   ) {}
 
   async execute(command: RunAirportOsmUpdateCommand): Promise<void> {
@@ -73,6 +76,11 @@ export class RunAirportOsmUpdateHandler implements ICommandHandler<RunAirportOsm
         airportId,
         failure.reason,
         again,
+      );
+      await this.dataChanges.recordFailedImport(
+        airportId,
+        { kind: AirportDataChangeKind.OsmImport, changedById: null },
+        failure.reason,
       );
 
       return;

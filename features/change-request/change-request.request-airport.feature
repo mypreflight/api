@@ -91,6 +91,7 @@ Feature: Propose a change to an airport
         "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
+        "lastDataUpdate": "2026-12-23T12:50:00.000Z",
         "shape": "@coordinates"
       }
       """

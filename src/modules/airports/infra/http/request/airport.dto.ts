@@ -81,6 +81,15 @@ export class GetAirportResponse extends Airport {
     nullable: true,
   })
   osmUpdateFailure!: AirportOsmUpdateFailure | null;
+
+  @ApiProperty({
+    description:
+      "When the airport's own data last changed: its record, runways, terminals, parking positions, gates or ground detail, by hand, by an accepted proposal or by an import. An import that failed or found nothing new does not move it. Null when nothing has changed since the history is kept.",
+    type: Date,
+    nullable: true,
+    example: '2026-12-23T12:32:00.000Z',
+  })
+  lastDataUpdate!: Date | null;
 }
 
 export class AirportListFilters {

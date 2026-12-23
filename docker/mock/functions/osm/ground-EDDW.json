@@ -3,6 +3,7 @@
     "icaoCode": "EDDW",
     "name": "Bremen",
     "source": "OpenStreetMap via Overpass",
+    "readerVersion": "2.2.0",
     "taxiways": [
       {
         "id": "way/4271754",

@@ -1,4 +1,4 @@
-import { Controller, HttpCode, Post } from '@nestjs/common';
+import { Controller, HttpCode, Post, Req } from '@nestjs/common';
 import {
   ApiAcceptedResponse,
   ApiBadRequestResponse,
@@ -22,6 +22,7 @@ import { StartAirportOsmPullCommand } from '../../../../application/command/osm/
 import { GetAirportOsmPullQuery } from '../../../../application/query/osm/get-airport-osm-pull.query';
 import { OsmPullKind } from '../../../../model/osm-pull.model';
 import { GetAirportOsmPullResponse } from '../../request/osm-pull.dto';
+import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
 
 @ApiTags('airport data enrichment')
 @Controller('api/v1/airport/:airportId/enrich/pull')
@@ -59,11 +60,13 @@ export class StartOsmPullAction {
   @HttpCode(202)
   @Role(UserRole.Operations)
   async run(
+    @Req() request: AuthorizedRequest,
     @UuidParam('airportId') airportId: string,
   ): Promise<GetAirportOsmPullResponse> {
     const command = new StartAirportOsmPullCommand(
       airportId,
       OsmPullKind.Infrastructure,
+      request.user.sub,
     );
     await this.commandBus.execute(command);
 

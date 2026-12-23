@@ -235,6 +235,7 @@ export interface OsmConstruction extends OsmMappedElement {
 }
 
 export interface OsmAirportGround {
+  readerVersion?: string;
   taxiways: OsmTaxiway[];
   holdingPoints: OsmHoldingPoint[];
   standLines: OsmStandLine[];
@@ -254,6 +255,7 @@ export interface OsmAirportData {
   icaoCode: string;
   name: string | null;
   source: string;
+  readerVersion?: string;
   location?: OsmCoordinates;
   shape?: OsmCoordinates[];
   runways: OsmRunway[];

@@ -10,11 +10,16 @@ import {
 import { CitiesRepository } from '../../infra/database/cities.repository';
 import { AirportAlreadyExistsError } from '../../model/error/airport.error';
 import { skylinkAirportToRequest } from '../../model/mapper/skylink-airport.mapper';
+import { AirportDataChangesRepository } from '../../infra/database/airport-data-changes.repository';
+import { AirportDataChangeKind } from '../../model/airport-data-change.model';
+import { addedRecord } from '../../model/calculation/data-change.calculation';
+import { ProposedResource } from '../../model/osm-upgrade.model';
 
 export class CreateAirportFromIataCommand {
   constructor(
     public readonly airportId: string,
     public readonly iataCode: string,
+    public readonly createdById: string,
   ) {}
 }
 
@@ -29,10 +34,11 @@ export class CreateAirportFromIataHandler implements ICommandHandler<CreateAirpo
     private readonly cities: CitiesRepository,
     private readonly skyLink: SkyLinkClient,
     private readonly eventEmitter: DomainEventEmitter,
+    private readonly dataChanges: AirportDataChangesRepository,
   ) {}
 
   async execute(command: CreateAirportFromIataCommand): Promise<void> {
-    const { airportId, iataCode } = command;
+    const { airportId, iataCode, createdById } = command;
 
     assertNotHeld(await this.repository.findOneBy({ iataCode }));
 
@@ -45,6 +51,14 @@ export class CreateAirportFromIataHandler implements ICommandHandler<CreateAirpo
 
     const city = await this.cities.findOrCreate(request.city, request.country);
     await this.repository.create(airportId, request, city.id, true);
+    await this.dataChanges.recordEdit(
+      airportId,
+      {
+        kind: AirportDataChangeKind.CreatedFromSkylink,
+        changedById: createdById,
+      },
+      [addedRecord(ProposedResource.Airport, null)],
+    );
 
     if (city.created) {
       const event = new CityWasCreatedEvent({

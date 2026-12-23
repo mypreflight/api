@@ -63,6 +63,7 @@ export async function loadAirports(
   const warsaw: Prisma.AirportCreateManyInput = {
     id: AIRPORT_IDS.warsaw,
     icaoCode: 'EPWA',
+    lastDataUpdate: new Date('2026-12-23T12:50:00.000Z'),
     iataCode: 'WAW',
     cityId: CITY_IDS.warsaw,
     name: 'Warsaw Chopin',
@@ -270,6 +271,7 @@ export async function loadAirports(
   const shannon: Prisma.AirportCreateManyInput = {
     id: AIRPORT_IDS.shannon,
     icaoCode: 'EINN',
+    lastDataUpdate: new Date('2026-01-03T18:41:00.000Z'),
     iataCode: 'SNN',
     cityId: CITY_IDS.shannon,
     name: 'Shannon Intl',
@@ -307,6 +309,7 @@ export async function loadAirports(
   const knock: Prisma.AirportCreateManyInput = {
     id: AIRPORT_IDS.knock,
     icaoCode: 'EIKN',
+    lastDataUpdate: new Date('2026-01-03T18:41:00.000Z'),
     iataCode: 'NOC',
     cityId: CITY_IDS.knock,
     name: 'Ireland West Knock',

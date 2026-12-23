@@ -3,6 +3,7 @@
     "icaoCode": "EDDW",
     "name": "Bremen Airport",
     "source": "OpenStreetMap via Overpass",
+    "readerVersion": "2.2.0",
     "location": {
       "longitude": 8.786667,
       "latitude": 53.0475

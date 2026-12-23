@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Post, Req } from '@nestjs/common';
 import {
   ApiBadGatewayResponse,
   ApiBadRequestResponse,
@@ -27,6 +27,7 @@ import {
 } from '../../request/airport.dto';
 import { CreateAirportFromIataCommand } from '../../../../application/command/create-airport-from-iata.command';
 import { GetAirportByIdQuery } from '../../../../application/query/get-airport-by-id.query';
+import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
 
 @ApiTags('airport')
 @Controller('api/v1/airport')
@@ -62,10 +63,17 @@ export class ImportAirportAction {
   })
   @Post('import')
   @Role(UserRole.Operations)
-  async run(@Body() body: ImportAirportRequest): Promise<GetAirportResponse> {
+  async run(
+    @Req() request: AuthorizedRequest,
+    @Body() body: ImportAirportRequest,
+  ): Promise<GetAirportResponse> {
     const airportId = v4();
 
-    const command = new CreateAirportFromIataCommand(airportId, body.iataCode);
+    const command = new CreateAirportFromIataCommand(
+      airportId,
+      body.iataCode,
+      request.user.sub,
+    );
     await this.commandBus.execute(command);
 
     const query = new GetAirportByIdQuery(airportId);

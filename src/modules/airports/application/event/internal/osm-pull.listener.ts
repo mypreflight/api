@@ -20,7 +20,7 @@ export class OsmPullListener {
 
   @OnEvent(AirportEventType.OsmPullWasStarted)
   async onOsmPullWasStarted(event: OsmPullWasStartedEvent): Promise<void> {
-    const { airportId, icaoCode, kind, startedAt } = event.payload;
+    const { airportId, icaoCode, kind, startedAt, startedById } = event.payload;
 
     try {
       const command = new RunAirportOsmPullCommand(
@@ -28,6 +28,7 @@ export class OsmPullListener {
         icaoCode,
         kind,
         startedAt,
+        startedById,
       );
       await this.commandBus.execute(command);
     } catch (error) {

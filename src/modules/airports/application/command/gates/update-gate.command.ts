@@ -8,12 +8,17 @@ import { AirportNotFoundError } from '../../../model/error/airport.error';
 import { TerminalNotFoundError } from '../../../model/error/terminal.error';
 import { GateNotFoundError } from '../../../model/error/gate.error';
 import { ParkingPositionNotFoundError } from '../../../model/error/parking-position.error';
+import { AirportDataChangesRepository } from '../../../infra/database/airport-data-changes.repository';
+import { DataChangeOrigin } from '../../../model/airport-data-change.model';
+import { updatedRecords } from '../../../model/calculation/data-change.calculation';
+import { ProposedResource } from '../../../model/osm-upgrade.model';
 
 export class UpdateGateCommand {
   constructor(
     public readonly airportId: string,
     public readonly gateId: string,
     public readonly data: UpdateGateRequest,
+    public readonly origin: DataChangeOrigin,
   ) {}
 }
 
@@ -24,16 +29,22 @@ export class UpdateGateHandler implements ICommandHandler<UpdateGateCommand> {
     private readonly terminalsRepository: TerminalsRepository,
     private readonly airportsRepository: AirportsRepository,
     private readonly parkingPositionsRepository: ParkingPositionsRepository,
+    private readonly dataChanges: AirportDataChangesRepository,
   ) {}
 
   async execute(command: UpdateGateCommand): Promise<void> {
-    const { airportId, gateId, data } = command;
+    const { airportId, gateId, data, origin } = command;
 
     if (!(await this.airportsRepository.exists(airportId))) {
       throw new AirportNotFoundError();
     }
 
-    if (!(await this.gatesRepository.exists(airportId, gateId))) {
+    const current = await this.gatesRepository.findOneBy({
+      id: gateId,
+      airportId,
+    });
+
+    if (!current) {
       throw new GateNotFoundError();
     }
 
@@ -55,5 +66,10 @@ export class UpdateGateHandler implements ICommandHandler<UpdateGateCommand> {
     }
 
     await this.gatesRepository.update(gateId, data);
+    await this.dataChanges.recordEdit(
+      airportId,
+      origin,
+      updatedRecords(ProposedResource.Gate, current.name, current, data),
+    );
   }
 }

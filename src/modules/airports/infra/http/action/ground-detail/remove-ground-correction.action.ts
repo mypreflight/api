@@ -1,4 +1,4 @@
-import { Controller, Delete, HttpCode, HttpStatus } from '@nestjs/common';
+import { Controller, Delete, HttpCode, HttpStatus, Req } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
@@ -19,6 +19,7 @@ import { UnauthorizedResponse } from '../../../../../../core/http/response/unaut
 import { UuidParam } from '../../../../../../core/validation/uuid.param';
 import { UserRole } from '../../../../../users/model/user-role.model';
 import { RemoveGroundCorrectionCommand } from '../../../../application/command/ground-detail/remove-ground-correction.command';
+import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
 
 @ApiTags('airport ground detail')
 @Controller('api/v1/airport/:airportId/ground-detail/correction/:correctionId')
@@ -47,10 +48,15 @@ export class RemoveGroundCorrectionAction {
   @HttpCode(HttpStatus.NO_CONTENT)
   @Role(UserRole.Operations)
   async run(
+    @Req() request: AuthorizedRequest,
     @UuidParam('airportId') airportId: string,
     @UuidParam('correctionId') correctionId: string,
   ): Promise<void> {
-    const command = new RemoveGroundCorrectionCommand(airportId, correctionId);
+    const command = new RemoveGroundCorrectionCommand(
+      airportId,
+      correctionId,
+      request.user.sub,
+    );
     await this.commandBus.execute(command);
   }
 }

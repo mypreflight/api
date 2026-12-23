@@ -9,6 +9,7 @@ import {
 } from '../../model/calculation/change-request-diff.calculation';
 import {
   ChangeRequestResource,
+  ChangeRequestSource,
   ChangeRequestStatus,
   TypedChangeRequest,
 } from '../../model/change-request.model';
@@ -17,6 +18,7 @@ import {
   ChangeRequestNotPendingError,
 } from '../../model/error/change-request.error';
 import { assertCanDecideChangeRequest } from '../../model/policy/change-request.policy';
+import { AirportDataChangeKind } from '../../../airports/model/airport-data-change.model';
 
 export class AcceptChangeRequestCommand {
   constructor(
@@ -67,7 +69,13 @@ export class AcceptChangeRequestHandler implements ICommandHandler<AcceptChangeR
       touchedFields(target.fields, request.changes),
     );
 
-    await target.apply(request.targetId, request.changes);
+    await target.apply(request.targetId, request.changes, {
+      kind:
+        request.source === ChangeRequestSource.gsx
+          ? AirportDataChangeKind.GsxProposal
+          : AirportDataChangeKind.CrewProposal,
+      changedById: decidedById,
+    });
 
     const transitioned = await this.repository.transition(request.id, {
       status: ChangeRequestStatus.accepted,

@@ -16,7 +16,11 @@ describe('OsmUpdateListener', () => {
     );
 
     expect(commandBus.execute).toHaveBeenCalledWith(
-      new StartAirportOsmPullCommand(AIRPORT_ID, OsmPullKind.GroundDetail),
+      new StartAirportOsmPullCommand(
+        AIRPORT_ID,
+        OsmPullKind.GroundDetail,
+        null,
+      ),
     );
   });
 
