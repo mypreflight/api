@@ -17,3 +17,7 @@ output "deploy_role_arns" {
 output "plan_role_arns" {
   value = { for repository, role in aws_iam_role.plan : repository => role.arn }
 }
+
+output "github_iac_role_arns" {
+  value = { for name, role in aws_iam_role.github_iac : name => role.arn }
+}
