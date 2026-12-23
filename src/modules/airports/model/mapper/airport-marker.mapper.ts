@@ -6,13 +6,20 @@ import { hasCoordinates } from '../calculation/nearest-airports.calculation';
 
 // An airport whose location can't be drawn is left off the map.
 export function toAirportMarkers(rows: AirportMarkerView[]): AirportMarker[] {
-  return rows.flatMap((row) => {
+  return rows.flatMap(({ groundDetail, ...row }) => {
     const location = row.location as unknown as Coordinates;
 
     if (!hasCoordinates(location)) {
       return [];
     }
 
-    return [{ ...row, location, country: toCountryRef(row.country) }];
+    return [
+      {
+        ...row,
+        location,
+        country: toCountryRef(row.country),
+        hasGroundDetail: groundDetail !== null,
+      },
+    ];
   });
 }

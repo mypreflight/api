@@ -11,6 +11,7 @@ function row(icaoCode: string, location: unknown): AirportMarkerView {
     country: 'DE',
     timezone: 'Europe/Berlin',
     location: location as AirportMarkerView['location'],
+    groundDetail: null,
   };
 }
 
@@ -28,7 +29,22 @@ describe('toAirportMarkers', () => {
         country: { code: 'DE', name: 'Germany' },
         timezone: 'Europe/Berlin',
         location: { latitude: 50.03, longitude: 8.57 },
+        hasGroundDetail: false,
       },
+    ]);
+  });
+
+  it('says which airports had their ground imported', () => {
+    const location = { latitude: 50.03, longitude: 8.57 };
+
+    expect(
+      toAirportMarkers([
+        { ...row('EDDF', location), groundDetail: { airportId: 'id-EDDF' } },
+        row('EDDW', location),
+      ]).map(({ icaoCode, hasGroundDetail }) => [icaoCode, hasGroundDetail]),
+    ).toEqual([
+      ['EDDF', true],
+      ['EDDW', false],
     ]);
   });
 
