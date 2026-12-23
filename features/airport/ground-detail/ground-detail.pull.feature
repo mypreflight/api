@@ -107,7 +107,7 @@ Feature: Import the ground detail of an airport from OpenStreetMap
       }
       """
 
-  Scenario: An airport OpenStreetMap has no aerodrome for is read only once
+  Scenario: An airport OpenStreetMap has no aerodrome for is read only once, and keeps the ground detail it has
     Given I am signed in as "operations"
     When I send a "POST" request to "/api/v1/airport/6cf1fcd8-d072-46b5-8132-bd885b43dd97/ground-detail/pull"
     Then the response status should be 202
@@ -124,7 +124,10 @@ Feature: Import the ground detail of an airport from OpenStreetMap
           "reason": "aerodrome_not_found",
           "message": "OpenStreetMap holds no aerodrome for ICAO code CYYT."
         },
-        "stored": null
+        "stored": {
+          "pulledAt": "2026-12-23T12:32:00.000Z",
+          "counts": "@any"
+        }
       }
       """
 
