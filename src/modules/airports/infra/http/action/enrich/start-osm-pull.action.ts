@@ -32,15 +32,17 @@ export class StartOsmPullAction {
   ) {}
 
   @ApiOperation({
-    summary: 'Start reading airport infrastructure from OpenStreetMap',
+    summary: 'Start reading an airport from OpenStreetMap',
     description:
-      'Reads the boundary, runways, terminals, parking positions and gates OpenStreetMap holds for this airport ' +
+      'Reads the boundary, runways, terminals, parking positions and gates OpenStreetMap holds for this airport, ' +
+      'then its ground detail (taxiways, holding points, aprons and the rest), ' +
       'in the background and answers at once with the state of the read. Follow it with `GET` on this path; once ' +
       'it is idle with a pull held, `GET` on `enrich` answers the proposal from that pull. **Nothing is written ' +
       'to the airport.**\n\n' +
       'Every start reads OpenStreetMap afresh, replacing the pull held for this airport once the read succeeds. ' +
       'A start while a read is already running joins it rather than reading twice. When OpenStreetMap cannot be ' +
-      'reached, the read is tried again after a minute and after two more, three reads in all.\n\n' +
+      'reached, the read is tried again after a minute and after two more, three reads in all. The ground detail ' +
+      'has three reads of its own; when they all fail, the rest is held without it and the proposal says why.\n\n' +
       '**NOTE:** This endpoint is only available for users with `operations` role.',
   })
   @ApiBearerAuth('jwt')

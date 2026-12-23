@@ -39,10 +39,77 @@ Feature: Pull airport data from OpenStreetMap in the background
         "providerName": "Bremen Airport",
         "pulledAt": "@date('within 1 minute from now')",
         "fromCache": true,
-        "summary": { "added": 5, "removed": 1, "updated": 3, "notChanged": 3 },
+        "isGroundDetailRead": true,
+        "groundDetailFailure": null,
+        "summary": { "added": 6, "removed": 1, "updated": 3, "notChanged": 3 },
         "changes": "@any"
       }
       """
+    And the response body property "changes.12" should contain:
+      """json
+      {
+        "key": "groundDetail:all",
+        "resource": "groundDetail",
+        "label": "all",
+        "status": "added",
+        "fields": "@any",
+        "requires": []
+      }
+      """
+
+  Scenario: As an operations user I apply the ground detail with the rest of the airport
+    Given I am signed in as "operations"
+    When I send a "POST" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/enrich/pull"
+    And I send a "GET" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/enrich/pull" until the response body property "status" is no longer "pulling"
+    And I send a "GET" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/ground-detail"
+    Then the response status should be 404
+    When I send a "POST" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/enrich" with body:
+      """json
+      { "items": ["runway:27", "groundDetail:all"] }
+      """
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      {
+        "airportId": "5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf",
+        "icaoCode": "EDDW",
+        "totals": { "added": 1, "removed": 0, "updated": 1, "skipped": 0, "failed": 0 },
+        "changes": [
+          { "key": "runway:27", "outcome": "updated", "reason": null },
+          { "key": "groundDetail:all", "outcome": "added", "reason": null }
+        ]
+      }
+      """
+    When I send a "GET" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/ground-detail/pull"
+    Then the response status should be 200
+    And the response body property "stored" should contain:
+      """json
+      {
+        "pulledAt": "@date('within 1 minute from now')",
+        "counts": {
+          "taxiways": 41,
+          "holdingPoints": 16,
+          "standLines": 42,
+          "aprons": 5,
+          "buildings": 11,
+          "jetBridges": 0,
+          "controlTowers": 0,
+          "approachLights": 452,
+          "papis": 2,
+          "windsocks": "@any",
+          "stopways": "@any",
+          "navaids": "@any",
+          "construction": "@any"
+        }
+      }
+      """
+    When I send a "GET" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/enrich"
+    Then the response status should be 200
+    And the response body property "changes.12.status" should contain:
+      """json
+      "not-changed"
+      """
+    And I set database to initial state
 
   Scenario: As an operations user I pull again while a pull is held, and OpenStreetMap is read afresh
     Given I am signed in as "operations"
