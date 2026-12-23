@@ -6676,13 +6676,13 @@
       "designator": "04R",
       "length": 3050,
       "width": 46,
-      "displace": null,
+      "displace": 356,
       "trueHeading": 20,
       "magneticHeading": 40,
       "elevation": null,
       "surfaceType": "asphalt",
       "lightingType": "unknown",
-      "coordinates": { "latitude": 42.3540615, "longitude": -71.0103392 }
+      "coordinates": { "latitude": 42.3510507, "longitude": -71.0117953 }
     },
     {
       "id": "39cdf097-9733-4ab1-a42b-256d24a97851",
@@ -6715,52 +6715,52 @@
       "designator": "15L",
       "length": 779,
       "width": 30,
-      "displace": null,
+      "displace": 48,
       "trueHeading": 135,
       "magneticHeading": 150,
       "elevation": null,
       "surfaceType": "asphalt",
       "lightingType": "unknown",
-      "coordinates": { "latitude": 42.3731944, "longitude": -71.0085958 }
+      "coordinates": { "latitude": 42.3734988, "longitude": -71.0090015 }
     },
     {
       "id": "ef71e294-d69e-4b34-a99d-8600dc242427",
       "designator": "15R",
       "length": 3073,
       "width": 46,
-      "displace": null,
+      "displace": 270,
       "trueHeading": 135,
       "magneticHeading": 150,
       "elevation": null,
       "surfaceType": "asphalt",
       "lightingType": "unknown",
-      "coordinates": { "latitude": 42.3725528, "longitude": -71.0155798 }
+      "coordinates": { "latitude": 42.3742782, "longitude": -71.0178919 }
     },
     {
       "id": "3d9db961-3a91-4287-9fd5-4eea336e3344",
       "designator": "22L",
       "length": 3050,
       "width": 46,
-      "displace": null,
+      "displace": 366,
       "trueHeading": 200,
       "magneticHeading": 220,
       "elevation": null,
       "surfaceType": "asphalt",
       "lightingType": "unknown",
-      "coordinates": { "latitude": 42.3737986, "longitude": -71.0007942 }
+      "coordinates": { "latitude": 42.376899, "longitude": -70.9992944 }
     },
     {
       "id": "08bbd3f0-3c9b-4032-863d-ba15c492f62b",
       "designator": "22R",
       "length": 2397,
       "width": 46,
-      "displace": null,
+      "displace": 250,
       "trueHeading": 200,
       "magneticHeading": 220,
       "elevation": null,
       "surfaceType": "asphalt",
       "lightingType": "unknown",
-      "coordinates": { "latitude": 42.3761764, "longitude": -71.0055252 }
+      "coordinates": { "latitude": 42.3782995, "longitude": -71.0045071 }
     },
     {
       "id": "a32aeb2f-5f88-4a4b-9976-3791ef481815",

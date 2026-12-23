@@ -22,7 +22,10 @@ export const AIRPORT_IDS = {
 } as const;
 
 // Airports seeded with production's outline, data quality, terminals, stands,
-// gates and runways, read from `airport-data/<icao>.json`.
+// gates and runways, read from `airport-data/<icao>.json`. Gander isn't in
+// production, so its file holds what an import from OpenStreetMap creates.
+// Orly, flagship in production, stays low here, like every airport whose
+// import nobody has reviewed.
 export const PRODUCTION_AIRPORT_IDS = {
   EDDF: AIRPORT_IDS.frankfurt,
   EPWA: AIRPORT_IDS.warsaw,
@@ -33,6 +36,9 @@ export const PRODUCTION_AIRPORT_IDS = {
   CYYT: AIRPORT_IDS.stJohns,
   KPHL: AIRPORT_IDS.philadelphia,
   KBOS: AIRPORT_IDS.boston,
+  LFPO: AIRPORT_IDS.orly,
+  EINN: AIRPORT_IDS.shannon,
+  CYQX: AIRPORT_IDS.gander,
 } as const;
 
 export async function loadAirports(
@@ -256,8 +262,9 @@ export async function loadAirports(
       longitude: 2.35944,
       latitude: 48.7233,
     },
-    // Still waiting for its first attempt to import OpenStreetMap's data.
+    // Waiting for OpenStreetMap's data to be read again, not attempted yet.
     awaitsOsmUpdate: true,
+    ...productionOutline('LFPO'),
   };
 
   const shannon: Prisma.AirportCreateManyInput = {
@@ -278,53 +285,7 @@ export async function loadAirports(
     osmUpdateAttempts: 1,
     osmUpdateAttemptedAt: new Date('2026-01-03T18:42:00.000Z'),
     osmUpdateFailure: OsmPullFailureReason.Unavailable,
-    shape: [
-      { latitude: 52.691057, longitude: -8.908737 },
-      { latitude: 52.692355, longitude: -8.903989 },
-      { latitude: 52.696208, longitude: -8.901716 },
-      { latitude: 52.69606, longitude: -8.905994 },
-      { latitude: 52.702925, longitude: -8.908088 },
-      { latitude: 52.70452, longitude: -8.906239 },
-      { latitude: 52.705258, longitude: -8.906027 },
-      { latitude: 52.705038, longitude: -8.905559 },
-      { latitude: 52.708652, longitude: -8.901412 },
-      { latitude: 52.711557, longitude: -8.900071 },
-      { latitude: 52.713952, longitude: -8.903187 },
-      { latitude: 52.713881, longitude: -8.904298 },
-      { latitude: 52.710969, longitude: -8.910523 },
-      { latitude: 52.710712, longitude: -8.912893 },
-      { latitude: 52.709927, longitude: -8.914534 },
-      { latitude: 52.710578, longitude: -8.915374 },
-      { latitude: 52.710764, longitude: -8.918078 },
-      { latitude: 52.710077, longitude: -8.920129 },
-      { latitude: 52.710138, longitude: -8.923187 },
-      { latitude: 52.708183, longitude: -8.9225 },
-      { latitude: 52.708142, longitude: -8.923638 },
-      { latitude: 52.705847, longitude: -8.921081 },
-      { latitude: 52.703787, longitude: -8.925453 },
-      { latitude: 52.704149, longitude: -8.926219 },
-      { latitude: 52.702539, longitude: -8.928079 },
-      { latitude: 52.692548, longitude: -8.948863 },
-      { latitude: 52.69102, longitude: -8.947594 },
-      { latitude: 52.690021, longitude: -8.945723 },
-      { latitude: 52.690132, longitude: -8.94426 },
-      { latitude: 52.695747, longitude: -8.933343 },
-      { latitude: 52.695981, longitude: -8.931414 },
-      { latitude: 52.696675, longitude: -8.931014 },
-      { latitude: 52.694278, longitude: -8.930381 },
-      { latitude: 52.693662, longitude: -8.926927 },
-      { latitude: 52.69238, longitude: -8.926539 },
-      { latitude: 52.691379, longitude: -8.927945 },
-      { latitude: 52.68968, longitude: -8.936924 },
-      { latitude: 52.687684, longitude: -8.935352 },
-      { latitude: 52.686074, longitude: -8.932392 },
-      { latitude: 52.688144, longitude: -8.925199 },
-      { latitude: 52.690126, longitude: -8.920716 },
-      { latitude: 52.690116, longitude: -8.917769 },
-      { latitude: 52.689212, longitude: -8.913714 },
-      { latitude: 52.689778, longitude: -8.913842 },
-      { latitude: 52.690891, longitude: -8.909341 },
-    ],
+    ...productionOutline('EINN'),
   };
 
   const gander: Prisma.AirportCreateManyInput = {
@@ -340,51 +301,7 @@ export async function loadAirports(
       longitude: -54.5681,
       latitude: 48.936901,
     },
-    shape: [
-      { latitude: 48.955165, longitude: -54.586204 },
-      { latitude: 48.954039, longitude: -54.58097 },
-      { latitude: 48.953959, longitude: -54.578232 },
-      { latitude: 48.952953, longitude: -54.575145 },
-      { latitude: 48.9522, longitude: -54.571709 },
-      { latitude: 48.952254, longitude: -54.566964 },
-      { latitude: 48.952078, longitude: -54.564723 },
-      { latitude: 48.950749, longitude: -54.560869 },
-      { latitude: 48.950258, longitude: -54.557827 },
-      { latitude: 48.946096, longitude: -54.546406 },
-      { latitude: 48.945346, longitude: -54.546218 },
-      { latitude: 48.94399, longitude: -54.546933 },
-      { latitude: 48.943542, longitude: -54.547644 },
-      { latitude: 48.943463, longitude: -54.548404 },
-      { latitude: 48.944167, longitude: -54.551896 },
-      { latitude: 48.944096, longitude: -54.552506 },
-      { latitude: 48.943552, longitude: -54.55349 },
-      { latitude: 48.937686, longitude: -54.554161 },
-      { latitude: 48.936625, longitude: -54.554738 },
-      { latitude: 48.936087, longitude: -54.555443 },
-      { latitude: 48.935047, longitude: -54.558271 },
-      { latitude: 48.934791, longitude: -54.558519 },
-      { latitude: 48.916561, longitude: -54.563986 },
-      { latitude: 48.919502, longitude: -54.570861 },
-      { latitude: 48.921576, longitude: -54.574953 },
-      { latitude: 48.92259, longitude: -54.575981 },
-      { latitude: 48.926689, longitude: -54.578641 },
-      { latitude: 48.927925, longitude: -54.579833 },
-      { latitude: 48.935259, longitude: -54.591636 },
-      { latitude: 48.937805, longitude: -54.584459 },
-      { latitude: 48.941696, longitude: -54.582297 },
-      { latitude: 48.942899, longitude: -54.578399 },
-      { latitude: 48.941929, longitude: -54.577401 },
-      { latitude: 48.94282, longitude: -54.573897 },
-      { latitude: 48.944035, longitude: -54.57464 },
-      { latitude: 48.944108, longitude: -54.57555 },
-      { latitude: 48.945081, longitude: -54.577669 },
-      { latitude: 48.945312, longitude: -54.58074 },
-      { latitude: 48.946442, longitude: -54.58016 },
-      { latitude: 48.946891, longitude: -54.582027 },
-      { latitude: 48.949829, longitude: -54.589998 },
-      { latitude: 48.954818, longitude: -54.587544 },
-      { latitude: 48.955106, longitude: -54.586601 },
-    ],
+    ...productionOutline('CYQX'),
   };
 
   const knock: Prisma.AirportCreateManyInput = {

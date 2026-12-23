@@ -47,15 +47,15 @@ Feature: List runways at an airport
           "designator": "29",
           "length": 2800,
           "width": 50,
-          "displace": 350,
+          "displace": 493,
           "trueHeading": 295,
           "magneticHeading": 288,
           "elevation": 110,
           "surfaceType": "asphalt",
           "lightingType": "HIRL",
           "coordinates": {
-            "latitude": 52.1628616,
-            "longitude": 20.9773656
+            "latitude": 52.161011,
+            "longitude": 20.9839375
           }
         },
         {
@@ -64,15 +64,15 @@ Feature: List runways at an airport
           "designator": "33",
           "length": 3690,
           "width": 60,
-          "displace": 0,
+          "displace": 657,
           "trueHeading": 332,
           "magneticHeading": 325,
           "elevation": 110,
           "surfaceType": "asphalt",
           "lightingType": "unknown",
           "coordinates": {
-            "latitude": 52.1545836,
-            "longitude": 20.9768601
+            "latitude": 52.149373,
+            "longitude": 20.9814133
           }
         }
       ]
@@ -125,15 +125,15 @@ Feature: List runways at an airport
           "designator": "29",
           "length": 2800,
           "width": 50,
-          "displace": 350,
+          "displace": 493,
           "trueHeading": 295,
           "magneticHeading": 288,
           "elevation": 110,
           "surfaceType": "asphalt",
           "lightingType": "HIRL",
           "coordinates": {
-            "latitude": 52.1628616,
-            "longitude": 20.9773656
+            "latitude": 52.161011,
+            "longitude": 20.9839375
           }
         },
         {
@@ -142,15 +142,15 @@ Feature: List runways at an airport
           "designator": "33",
           "length": 3690,
           "width": 60,
-          "displace": 0,
+          "displace": 657,
           "trueHeading": 332,
           "magneticHeading": 325,
           "elevation": 110,
           "surfaceType": "asphalt",
           "lightingType": "unknown",
           "coordinates": {
-            "latitude": 52.1545836,
-            "longitude": 20.9768601
+            "latitude": 52.149373,
+            "longitude": 20.9814133
           }
         }
       ]
@@ -203,15 +203,15 @@ Feature: List runways at an airport
           "designator": "29",
           "length": 2800,
           "width": 50,
-          "displace": 350,
+          "displace": 493,
           "trueHeading": 295,
           "magneticHeading": 288,
           "elevation": 110,
           "surfaceType": "asphalt",
           "lightingType": "HIRL",
           "coordinates": {
-            "latitude": 52.1628616,
-            "longitude": 20.9773656
+            "latitude": 52.161011,
+            "longitude": 20.9839375
           }
         },
         {
@@ -220,15 +220,15 @@ Feature: List runways at an airport
           "designator": "33",
           "length": 3690,
           "width": 60,
-          "displace": 0,
+          "displace": 657,
           "trueHeading": 332,
           "magneticHeading": 325,
           "elevation": 110,
           "surfaceType": "asphalt",
           "lightingType": "unknown",
           "coordinates": {
-            "latitude": 52.1545836,
-            "longitude": 20.9768601
+            "latitude": 52.149373,
+            "longitude": 20.9814133
           }
         }
       ]

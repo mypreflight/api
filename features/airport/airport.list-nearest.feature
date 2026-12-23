@@ -99,7 +99,7 @@ Feature: List the airports nearest to a point
           "osmUpdateFailure": "@any",
           "shape": "@any",
           "distanceNm": 954,
-          "runways": []
+          "runways": "@any"
         },
         {
           "id": "6cf1fcd8-d072-46b5-8132-bd885b43dd97",
@@ -167,7 +167,7 @@ Feature: List the airports nearest to a point
           "osmUpdateFailure": "@any",
           "shape": "@any",
           "distanceNm": 2671,
-          "runways": []
+          "runways": "@any"
         },
         {
           "id": "93a9db1c-5047-489c-a018-178c3abd8a02",
@@ -184,7 +184,7 @@ Feature: List the airports nearest to a point
           "osmUpdateFailure": "@any",
           "shape": "@any",
           "distanceNm": 3149,
-          "runways": []
+          "runways": "@any"
         }
       ]
       """
@@ -382,15 +382,15 @@ Feature: List the airports nearest to a point
           "designator": "31R",
           "length": 3048,
           "width": 61,
-          "displace": null,
+          "displace": 314,
           "trueHeading": 301,
           "magneticHeading": 310,
           "elevation": 4,
           "surfaceType": "asphalt",
           "lightingType": "unknown",
           "coordinates": {
-            "latitude": 40.6451746,
-            "longitude": -73.7624633
+            "latitude": 40.6437308,
+            "longitude": -73.7592669
           }
         }
       ]

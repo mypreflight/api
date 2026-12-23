@@ -1341,7 +1341,7 @@ Feature: Create a flight with Simbrief
           "dataQuality": "low",
           "awaitsOsmUpdate": true,
           "osmUpdateFailure": null,
-          "shape": null
+          "shape": "@coordinates"
         },
         {
           "id": "2f1c5a84-6d3b-4e77-9a12-8c5b3e9d4f60",

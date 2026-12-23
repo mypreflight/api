@@ -1986,13 +1986,13 @@
       "designator": "10",
       "length": 3065,
       "width": 60,
-      "displace": null,
+      "displace": 79,
       "trueHeading": 90,
       "magneticHeading": 100,
       "elevation": null,
       "surfaceType": "asphalt",
       "lightingType": "unknown",
-      "coordinates": { "latitude": 63.9850491, "longitude": -22.6550442 }
+      "coordinates": { "latitude": 63.9850492, "longitude": -22.6566631 }
     },
     {
       "id": "a9020c68-a41d-4d64-a16c-4502a7dd4099",
@@ -2012,13 +2012,13 @@
       "designator": "28",
       "length": 3065,
       "width": 60,
-      "displace": null,
+      "displace": 70,
       "trueHeading": 270,
       "magneticHeading": 280,
       "elevation": null,
       "surfaceType": "asphalt",
       "lightingType": "unknown",
-      "coordinates": { "latitude": 63.985048, "longitude": -22.5924701 }
+      "coordinates": { "latitude": 63.985048, "longitude": -22.5910248 }
     }
   ]
 }
