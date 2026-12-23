@@ -204,6 +204,20 @@ Feature: Record the takeoff and landing profile from the Transponder
       ]
       """
 
+  Scenario: As a cabin crew I read the takeoff alone while my flight is in cruise
+    Given I am signed in as "cabin crew"
+    When I send a "GET" request to "/api/v1/flight/b88f1c0d-3a55-4ce0-9f7b-1c2d3e4f5a6b/profile-recording"
+    Then the response status should be 200
+    And the response body list "" should have 8 entries
+    And the response body property "0.startedAt" should contain:
+      """json
+      "2026-01-01T09:54:01.700Z"
+      """
+    And the response body property "7.touchdowns" should contain:
+      """json
+      []
+      """
+
   Scenario: As a cabin crew I read an empty recording for a flight flown without one
     Given I am signed in as "cabin crew"
     When I send a "GET" request to "/api/v1/flight/d085c107-308d-48e6-9c93-beca6552a8a3/profile-recording"

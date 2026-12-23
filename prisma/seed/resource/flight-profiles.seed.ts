@@ -6,12 +6,18 @@ import {
   RecordedChunk,
 } from './flight-profile/transponder-recording';
 
+type RecordedRunway = [icaoCode: string, designator: string, opposite: string];
+
+type RecordedLanding = {
+  runway: RecordedRunway;
+  touchdownAt: Date;
+};
+
 type RecordedFlight = {
   flightId: string;
-  departure: [icaoCode: string, designator: string, opposite: string];
-  arrival: [icaoCode: string, designator: string, opposite: string];
+  departure: RecordedRunway;
   liftoffAt: Date;
-  touchdownAt: Date;
+  landing: RecordedLanding | null;
 };
 
 const FEET_PER_METRE = 3.28084;
@@ -22,10 +28,18 @@ const RECORDED_FLIGHTS: RecordedFlight[] = [
   {
     flightId: '48760636-9520-4863-b32f-f3618556feb7',
     departure: ['EDDF', '07C', '25C'],
-    arrival: ['KJFK', '31L', '13R'],
     liftoffAt: new Date('2026-01-01T18:00:00Z'),
-    touchdownAt: new Date('2026-01-02T02:30:00Z'),
-  },
+    landing: {
+      runway: ['KJFK', '31L', '13R'],
+      touchdownAt: new Date('2026-01-02T02:30:00Z'),
+    },
+  }, // LH40 Closed
+  {
+    flightId: 'b88f1c0d-3a55-4ce0-9f7b-1c2d3e4f5a6b',
+    departure: ['EDDF', '25C', '07C'],
+    liftoffAt: new Date('2026-01-01T09:55:00Z'),
+    landing: null,
+  }, // LH880 InCruise
 ];
 
 async function runwayEnds(
@@ -63,11 +77,15 @@ async function recordFlight(
   }
 
   const departure = await runwayEnds(tx, ...flight.departure);
-  const arrival = await runwayEnds(tx, ...flight.arrival);
-  const chunks = [
-    ...recordAsTransponder(flyTakeoff(departure, flight.liftoffAt)),
-    ...recordAsTransponder(flyLanding(arrival, flight.touchdownAt)),
-  ];
+  const chunks = recordAsTransponder(flyTakeoff(departure, flight.liftoffAt));
+
+  if (flight.landing !== null) {
+    const arrival = await runwayEnds(tx, ...flight.landing.runway);
+    chunks.push(
+      ...recordAsTransponder(flyLanding(arrival, flight.landing.touchdownAt)),
+    );
+  }
+
   recorded.set(flight.flightId, chunks);
 
   return chunks;
