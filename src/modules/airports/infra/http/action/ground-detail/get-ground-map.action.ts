@@ -1,4 +1,4 @@
-import { Controller, Get, Res } from '@nestjs/common';
+import { Controller, Get, Res, UseInterceptors } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiNotFoundResponse,
@@ -9,6 +9,7 @@ import {
 } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
 import type { Response } from 'express';
+import { EdgeCacheInterceptor } from '../../../../../../core/cache/edge-cache.interceptor';
 import { SkipAuth } from '../../../../../../core/http/auth/decorator/skip-auth.decorator';
 import { GenericBadRequestResponse } from '../../../../../../core/http/response/bad-request.response';
 import { GenericNotFoundResponse } from '../../../../../../core/http/response/not-found.response';
@@ -47,6 +48,7 @@ export class GetGroundMapAction {
   @ApiBadRequestResponse({ type: GenericBadRequestResponse })
   @ApiNotFoundResponse({ type: GenericNotFoundResponse })
   @SkipAuth()
+  @UseInterceptors(EdgeCacheInterceptor)
   @Get()
   async run(
     @UuidParam('airportId') airportId: string,

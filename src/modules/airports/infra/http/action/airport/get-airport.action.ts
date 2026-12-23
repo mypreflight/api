@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, UseInterceptors } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
@@ -11,6 +11,7 @@ import {
 } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
 import { UuidParam } from '../../../../../../core/validation/uuid.param';
+import { EdgeCacheInterceptor } from '../../../../../../core/cache/edge-cache.interceptor';
 import { SkipAuth } from '../../../../../../core/http/auth/decorator/skip-auth.decorator';
 import { GenericBadRequestResponse } from '../../../../../../core/http/response/bad-request.response';
 import { GenericNotFoundResponse } from '../../../../../../core/http/response/not-found.response';
@@ -34,6 +35,7 @@ export class GetAirportAction {
   @ApiNotFoundResponse({ type: GenericNotFoundResponse })
   @ApiUnauthorizedResponse({ type: UnauthorizedResponse })
   @SkipAuth()
+  @UseInterceptors(EdgeCacheInterceptor)
   @Get(':id')
   async run(@UuidParam('id') id: string): Promise<GetAirportResponse> {
     const query = new GetAirportByIdQuery(id);
