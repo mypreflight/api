@@ -82,6 +82,7 @@ model Airport {
   weather                   AirportWeather[]
   notams                    AirportNotam[]
   groundDetail              AirportGroundDetail?
+  groundCorrections         AirportGroundCorrection[]
   diversion                 Diversion[]
   terminals                 Terminal[]
   runways                   Runway[]
@@ -165,6 +166,39 @@ model AirportGroundDetail {
   airport Airport @relation(fields: [airportId], references: [id], onDelete: Cascade)
 
   @@map("airport_ground_detail")
+}
+
+enum GroundSection {
+  taxiways
+  holdingPoints
+  standLines
+  aprons
+  buildings
+  jetBridges
+  controlTowers
+  approachLights
+  papis
+  windsocks
+  stopways
+  navaids
+  construction
+}
+
+model AirportGroundCorrection {
+  id            String        @id @default(uuid()) @db.Uuid
+  airportId     String        @db.Uuid
+  section       GroundSection
+  elementId     String        @db.VarChar(32)
+  lines         Json
+  importedLines Json
+  correctedAt   DateTime
+  correctedById String?       @db.Uuid
+
+  airport     Airport @relation(fields: [airportId], references: [id], onDelete: Cascade)
+  correctedBy User?   @relation(fields: [correctedById], references: [id], onDelete: SetNull)
+
+  @@unique([airportId, section, elementId])
+  @@map("airport_ground_correction")
 }
 
 model Runway {
@@ -882,34 +916,35 @@ model User {
 
   simbriefRefusePlansAboveSeatCapacity Boolean @default(false)
 
-  homeAirport           Airport?               @relation("UserHomeAirport", fields: [homeAirportId], references: [id], onDelete: SetNull)
-  lastAirport           Airport?               @relation("UserLastAirport", fields: [lastAirportId], references: [id], onDelete: SetNull)
+  homeAirport           Airport?                  @relation("UserHomeAirport", fields: [homeAirportId], references: [id], onDelete: SetNull)
+  lastAirport           Airport?                  @relation("UserLastAirport", fields: [lastAirportId], references: [id], onDelete: SetNull)
   jwtRefreshToken       JwtRefreshToken[]
   deviceAuthorizations  DeviceAuthorization[]
-  currentFlight         Flight?                @relation("UserCurrentFlight", fields: [currentFlightId], references: [id])
+  currentFlight         Flight?                   @relation("UserCurrentFlight", fields: [currentFlightId], references: [id])
   flightEvent           FlightEvent[]
   diversion             Diversion[]
-  emergenciesReported   EmergencyDeclaration[] @relation("EmergencyReporter")
-  emergenciesResolved   EmergencyDeclaration[] @relation("EmergencyResolver")
-  allFlights            Flight[]               @relation("FlightCaptain")
-  createdFlights        Flight[]               @relation("FlightCreatedBy")
-  notocsAcknowledged    FlightNotoc[]          @relation("NotocAcknowledger")
-  loadsheetsIssued      FlightLoadsheet[]      @relation("LoadsheetIssuer")
-  planRevisionsDecided  FlightPlanRevision[]   @relation("FlightPlanRevisionDecider")
-  delayReportsReported  DelayReport[]          @relation("DelayReportReporter")
-  delayReportsDecided   DelayReport[]          @relation("DelayReportDecider")
+  emergenciesReported   EmergencyDeclaration[]    @relation("EmergencyReporter")
+  emergenciesResolved   EmergencyDeclaration[]    @relation("EmergencyResolver")
+  allFlights            Flight[]                  @relation("FlightCaptain")
+  createdFlights        Flight[]                  @relation("FlightCreatedBy")
+  notocsAcknowledged    FlightNotoc[]             @relation("NotocAcknowledger")
+  loadsheetsIssued      FlightLoadsheet[]         @relation("LoadsheetIssuer")
+  planRevisionsDecided  FlightPlanRevision[]      @relation("FlightPlanRevisionDecider")
+  delayReportsReported  DelayReport[]             @relation("DelayReportReporter")
+  delayReportsDecided   DelayReport[]             @relation("DelayReportDecider")
   flightCancellations   FlightCancellation[]
-  changeRequestsMade    ChangeRequest[]        @relation("ChangeRequestRequester")
-  changeRequestsDecided ChangeRequest[]        @relation("ChangeRequestDecider")
+  changeRequestsMade    ChangeRequest[]           @relation("ChangeRequestRequester")
+  changeRequestsDecided ChangeRequest[]           @relation("ChangeRequestDecider")
+  groundCorrections     AirportGroundCorrection[]
   travels               UserTravel[]
   userAircraft          UserAircraft[]
   countryVisits         UserCountryVisit[]
   cityVisits            UserCityVisit[]
   postcards             UserPostcard[]
-  rotations             Rotation[]             @relation("PilotRotations")
-  createdRotations      Rotation[]             @relation("RotationCreatedBy")
-  updatedRotations      Rotation[]             @relation("RotationUpdatedBy")
-  canceledRotations     Rotation[]             @relation("RotationCanceledBy")
+  rotations             Rotation[]                @relation("PilotRotations")
+  createdRotations      Rotation[]                @relation("RotationCreatedBy")
+  updatedRotations      Rotation[]                @relation("RotationUpdatedBy")
+  canceledRotations     Rotation[]                @relation("RotationCanceledBy")
   statsTotal            UserStatsTotal?
   statsByType           UserStatsByType[]
   statsByAirport        UserStatsByAirport[]

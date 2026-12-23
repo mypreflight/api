@@ -22,6 +22,13 @@ function toPosition(point: OsmCoordinates): GroundPosition {
   ];
 }
 
+/** Lines drawn by hand, to the precision the import is kept at. */
+export function toGroundLines(lines: GroundPosition[][]): GroundPosition[][] {
+  return lines.map((line) =>
+    line.map(([longitude, latitude]) => toPosition({ longitude, latitude })),
+  );
+}
+
 function toPositions(points: OsmCoordinates[]): GroundPosition[] {
   return points.map(toPosition);
 }
