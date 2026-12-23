@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Post, Req } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
@@ -26,6 +26,8 @@ import {
 } from '../../request/parking-position.dto';
 import { CreateParkingPositionCommand } from '../../../../application/command/parking-positions/create-parking-position.command';
 import { GetParkingPositionByIdQuery } from '../../../../application/query/parking-position/get-parking-position-by-id.query';
+import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
+import { editedBy } from '../../../../model/mapper/data-change-origin.mapper';
 
 @ApiTags('airport parking position')
 @Controller('api/v1/airport/:airportId/parking-position')
@@ -51,6 +53,7 @@ export class CreateParkingPositionAction {
   @Post()
   @Role(UserRole.Operations)
   async run(
+    @Req() request: AuthorizedRequest,
     @UuidParam('airportId') airportId: string,
     @Body() body: CreateParkingPositionRequest,
   ): Promise<GetParkingPositionResponse> {
@@ -60,6 +63,7 @@ export class CreateParkingPositionAction {
       airportId,
       parkingPositionId,
       body,
+      editedBy(request.user.sub),
     );
     await this.commandBus.execute(command);
 

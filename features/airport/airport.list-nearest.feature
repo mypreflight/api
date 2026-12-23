@@ -29,6 +29,7 @@ Feature: List the airports nearest to a point
           "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
+          "lastDataUpdate": null,
           "shape": "@coordinates",
           "distanceNm": 0,
           "runways": "@any"
@@ -46,6 +47,7 @@ Feature: List the airports nearest to a point
           "dataQuality": "@any",
           "awaitsOsmUpdate": "@any",
           "osmUpdateFailure": "@any",
+          "lastDataUpdate": "@any",
           "shape": "@any",
           "distanceNm": 82,
           "runways": "@any"
@@ -63,6 +65,7 @@ Feature: List the airports nearest to a point
           "dataQuality": "@any",
           "awaitsOsmUpdate": "@any",
           "osmUpdateFailure": "@any",
+          "lastDataUpdate": "@any",
           "shape": "@any",
           "distanceNm": 162,
           "runways": "@any"
@@ -80,6 +83,7 @@ Feature: List the airports nearest to a point
           "dataQuality": "@any",
           "awaitsOsmUpdate": "@any",
           "osmUpdateFailure": "@any",
+          "lastDataUpdate": "@any",
           "shape": "@any",
           "distanceNm": 934,
           "runways": "@any"
@@ -97,6 +101,7 @@ Feature: List the airports nearest to a point
           "dataQuality": "@any",
           "awaitsOsmUpdate": "@any",
           "osmUpdateFailure": "@any",
+          "lastDataUpdate": "@any",
           "shape": "@any",
           "distanceNm": 954,
           "runways": "@any"
@@ -114,6 +119,7 @@ Feature: List the airports nearest to a point
           "dataQuality": "@any",
           "awaitsOsmUpdate": "@any",
           "osmUpdateFailure": "@any",
+          "lastDataUpdate": "@any",
           "shape": "@any",
           "distanceNm": 994,
           "runways": "@any"
@@ -131,6 +137,7 @@ Feature: List the airports nearest to a point
           "dataQuality": "@any",
           "awaitsOsmUpdate": "@any",
           "osmUpdateFailure": "@any",
+          "lastDataUpdate": "@any",
           "shape": "@any",
           "distanceNm": 2248,
           "runways": "@any"
@@ -148,6 +155,7 @@ Feature: List the airports nearest to a point
           "dataQuality": "@any",
           "awaitsOsmUpdate": "@any",
           "osmUpdateFailure": "@any",
+          "lastDataUpdate": "@any",
           "shape": "@any",
           "distanceNm": 2661,
           "runways": []
@@ -165,6 +173,7 @@ Feature: List the airports nearest to a point
           "dataQuality": "@any",
           "awaitsOsmUpdate": "@any",
           "osmUpdateFailure": "@any",
+          "lastDataUpdate": "@any",
           "shape": "@any",
           "distanceNm": 2671,
           "runways": "@any"
@@ -182,6 +191,7 @@ Feature: List the airports nearest to a point
           "dataQuality": "@any",
           "awaitsOsmUpdate": "@any",
           "osmUpdateFailure": "@any",
+          "lastDataUpdate": "@any",
           "shape": "@any",
           "distanceNm": 3149,
           "runways": "@any"
@@ -209,6 +219,7 @@ Feature: List the airports nearest to a point
           "dataQuality": "@any",
           "awaitsOsmUpdate": "@any",
           "osmUpdateFailure": "@any",
+          "lastDataUpdate": "@any",
           "shape": "@any",
           "distanceNm": 0,
           "runways": "@any"
@@ -226,6 +237,7 @@ Feature: List the airports nearest to a point
           "dataQuality": "@any",
           "awaitsOsmUpdate": "@any",
           "osmUpdateFailure": "@any",
+          "lastDataUpdate": "@any",
           "shape": "@any",
           "distanceNm": 82,
           "runways": "@any"
@@ -243,6 +255,7 @@ Feature: List the airports nearest to a point
           "dataQuality": "@any",
           "awaitsOsmUpdate": "@any",
           "osmUpdateFailure": "@any",
+          "lastDataUpdate": "@any",
           "shape": "@any",
           "distanceNm": 162,
           "runways": "@any"

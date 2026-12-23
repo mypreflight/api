@@ -57,12 +57,19 @@ import {
 } from '../../../model/parking-position.model';
 import { YesOrNoString } from '../../../../../core/types/monada';
 import { LightingType, SurfaceType } from '../../../model/runway.model';
+import { AirportDataChangesRepository } from '../../../infra/database/airport-data-changes.repository';
+import { AirportDataChangeKind } from '../../../model/airport-data-change.model';
+import {
+  pushedRecords,
+  updatedRecords,
+} from '../../../model/calculation/data-change.calculation';
 
 export class PushAirportOsmDataCommand {
   constructor(
     public readonly airportId: string,
     public readonly keys: string[],
-    public readonly reviewed: boolean = true,
+    /** Null when the background import applies them unreviewed. */
+    public readonly reviewedById: string | null,
   ) {}
 }
 
@@ -115,12 +122,13 @@ export class PushAirportOsmDataHandler implements ICommandHandler<
     private readonly gatesRepository: GatesRepository,
     private readonly runwaysRepository: RunwaysRepository,
     private readonly osmAirportData: OsmAirportDataService,
+    private readonly dataChanges: AirportDataChangesRepository,
   ) {}
 
   async execute(
     command: PushAirportOsmDataCommand,
   ): Promise<AirportOsmPushResult> {
-    const { airportId, keys, reviewed } = command;
+    const { airportId, keys, reviewedById } = command;
 
     const airport = await this.airportsRepository.findById(airportId);
 
@@ -169,12 +177,37 @@ export class PushAirportOsmDataHandler implements ICommandHandler<
       ),
     );
 
-    if (reviewed && records.added + records.updated + records.removed > 0) {
+    const isGraded =
+      reviewedById !== null &&
+      records.added + records.updated + records.removed > 0;
+    const grade = isGraded
+      ? updatedRecords(
+          ProposedResource.Airport,
+          null,
+          { dataQuality: airport.dataQuality },
+          { dataQuality: DataQuality.Flagship },
+        )
+      : [];
+
+    if (isGraded) {
       await this.airportsRepository.update(airportId, {
         dataQuality: DataQuality.Flagship,
       });
       await this.airportsRepository.finishOsmUpdate(airportId);
     }
+
+    await this.dataChanges.recordImport(
+      airportId,
+      {
+        kind:
+          reviewedById === null
+            ? AirportDataChangeKind.OsmImport
+            : AirportDataChangeKind.OsmReview,
+        changedById: reviewedById,
+      },
+      retained.data.readerVersion ?? null,
+      [...pushedRecords(selected, applied), ...grade],
+    );
 
     return {
       airportId,

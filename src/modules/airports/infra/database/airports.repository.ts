@@ -43,6 +43,7 @@ const selectAirport = {
   awaitsOsmUpdate: true,
   osmUpdateAttemptedAt: true,
   osmUpdateFailure: true,
+  lastDataUpdate: true,
 } as const satisfies Prisma.AirportSelect;
 
 const selectAirportMarker = {

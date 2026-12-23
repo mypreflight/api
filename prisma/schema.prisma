@@ -73,6 +73,8 @@ model Airport {
   osmUpdateAttemptedAt DateTime?
   osmUpdateFailure     OsmUpdateFailure?
 
+  lastDataUpdate DateTime?
+
   city                      City                          @relation(fields: [cityId], references: [id])
   airportsOnFlights         AirportsOnFlights[]
   etopsPointsAsAdequate     FlightEtopsPoint[]            @relation("EtopsPointAdequateAirport")
@@ -83,6 +85,7 @@ model Airport {
   notams                    AirportNotam[]
   groundDetail              AirportGroundDetail?
   groundCorrections         AirportGroundCorrection[]
+  dataChanges               AirportDataChange[]
   diversion                 Diversion[]
   terminals                 Terminal[]
   runways                   Runway[]
@@ -199,6 +202,34 @@ model AirportGroundCorrection {
 
   @@unique([airportId, section, elementId])
   @@map("airport_ground_correction")
+}
+
+enum AirportDataChangeKind {
+  created
+  created_from_skylink
+  edited
+  crew_proposal
+  gsx_proposal
+  osm_review
+  osm_import
+  ground_detail_import
+}
+
+model AirportDataChange {
+  id            String                @id @default(uuid()) @db.Uuid
+  airportId     String                @db.Uuid
+  kind          AirportDataChangeKind
+  changedAt     DateTime              @default(now())
+  changedById   String?               @db.Uuid
+  readerVersion String?               @db.VarChar(32)
+  failure       OsmUpdateFailure?
+  records       Json
+
+  airport   Airport @relation(fields: [airportId], references: [id], onDelete: Cascade)
+  changedBy User?   @relation(fields: [changedById], references: [id], onDelete: SetNull)
+
+  @@index([airportId, changedAt(sort: Desc)])
+  @@map("airport_data_change")
 }
 
 model Runway {
@@ -936,6 +967,7 @@ model User {
   changeRequestsMade    ChangeRequest[]           @relation("ChangeRequestRequester")
   changeRequestsDecided ChangeRequest[]           @relation("ChangeRequestDecider")
   groundCorrections     AirportGroundCorrection[]
+  airportDataChanges    AirportDataChange[]
   travels               UserTravel[]
   userAircraft          UserAircraft[]
   countryVisits         UserCountryVisit[]

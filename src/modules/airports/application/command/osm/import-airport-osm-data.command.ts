@@ -44,7 +44,7 @@ export class ImportAirportOsmDataHandler implements ICommandHandler<
       .filter(mayApplyWithoutReview)
       .map((change) => change.key);
 
-    const pushCommand = new PushAirportOsmDataCommand(airportId, keys, false);
+    const pushCommand = new PushAirportOsmDataCommand(airportId, keys, null);
     const result: AirportOsmPushResult =
       await this.commandBus.execute(pushCommand);
 

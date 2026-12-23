@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Post, Req } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
@@ -23,6 +23,7 @@ import {
 import { CreateAirportCommand } from '../../../../application/command/create-airport.command';
 import { GetAirportByIdQuery } from '../../../../application/query/get-airport-by-id.query';
 import { Airport } from '../../../../model/airport.model';
+import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
 
 @ApiTags('airport')
 @Controller('api/v1/airport')
@@ -45,10 +46,13 @@ export class CreateAirportAction {
   @ApiForbiddenResponse({ type: ForbiddenResponse })
   @Post()
   @Role(UserRole.Operations)
-  async run(@Body() body: CreateAirportRequest): Promise<GetAirportResponse> {
+  async run(
+    @Req() request: AuthorizedRequest,
+    @Body() body: CreateAirportRequest,
+  ): Promise<GetAirportResponse> {
     const airportId = v4();
 
-    const command = new CreateAirportCommand(airportId, body);
+    const command = new CreateAirportCommand(airportId, body, request.user.sub);
     await this.commandBus.execute(command);
 
     const query = new GetAirportByIdQuery(airportId);

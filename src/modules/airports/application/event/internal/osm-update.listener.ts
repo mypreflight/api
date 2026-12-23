@@ -46,6 +46,7 @@ export class OsmUpdateListener {
       const command = new StartAirportOsmPullCommand(
         airportId,
         OsmPullKind.GroundDetail,
+        null,
       );
       await this.commandBus.execute(command);
     } catch (error) {

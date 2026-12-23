@@ -1,4 +1,4 @@
-import { Body, Controller, Patch } from '@nestjs/common';
+import { Body, Controller, Patch, Req } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
@@ -25,6 +25,8 @@ import {
 } from '../../request/terminal.dto';
 import { UpdateTerminalCommand } from '../../../../application/command/terminals/update-terminal.command';
 import { GetTerminalByIdQuery } from '../../../../application/query/terminal/get-terminal-by-id.query';
+import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
+import { editedBy } from '../../../../model/mapper/data-change-origin.mapper';
 
 @ApiTags('airport terminal')
 @Controller('api/v1/airport/:airportId/terminal')
@@ -51,11 +53,17 @@ export class UpdateTerminalAction {
   @Patch(':terminalId')
   @Role(UserRole.Operations)
   async run(
+    @Req() request: AuthorizedRequest,
     @UuidParam('airportId') airportId: string,
     @UuidParam('terminalId') terminalId: string,
     @Body() body: UpdateTerminalRequest,
   ): Promise<GetTerminalResponse> {
-    const command = new UpdateTerminalCommand(airportId, terminalId, body);
+    const command = new UpdateTerminalCommand(
+      airportId,
+      terminalId,
+      body,
+      editedBy(request.user.sub),
+    );
     await this.commandBus.execute(command);
 
     const query = new GetTerminalByIdQuery(airportId, terminalId);

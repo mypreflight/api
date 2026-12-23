@@ -24,6 +24,7 @@ Feature: Get airport
         "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
+        "lastDataUpdate": null,
         "location": {
           "longitude": 8.57397,
           "latitude": 50.04693
@@ -56,6 +57,7 @@ Feature: Get airport
         "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
+        "lastDataUpdate": null,
         "location": {
           "longitude": 8.57397,
           "latitude": 50.04693
@@ -88,6 +90,7 @@ Feature: Get airport
         "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
+        "lastDataUpdate": null,
         "location": {
           "longitude": 8.57397,
           "latitude": 50.04693
@@ -146,6 +149,7 @@ Feature: Get airport
         "dataQuality": "low",
         "awaitsOsmUpdate": true,
         "osmUpdateFailure": null,
+        "lastDataUpdate": null,
         "location": {
           "longitude": 2.35944,
           "latitude": 48.7233
@@ -178,6 +182,7 @@ Feature: Get airport
         "dataQuality": "flagship",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
+        "lastDataUpdate": null,
         "location": {
           "longitude": 2.55412,
           "latitude": 49.00896

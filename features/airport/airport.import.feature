@@ -30,7 +30,8 @@ Feature: Create an airport from its IATA code
         "dataQuality": "low",
         "shape": "@any",
         "awaitsOsmUpdate": "@any",
-        "osmUpdateFailure": null
+        "osmUpdateFailure": null,
+        "lastDataUpdate": "@date('within 1 minute from now')"
       }
       """
     And I remember the response body property "id" as "airportId"
@@ -60,7 +61,8 @@ Feature: Create an airport from its IATA code
         "dataQuality": "low",
         "shape": "@coordinates",
         "awaitsOsmUpdate": false,
-        "osmUpdateFailure": null
+        "osmUpdateFailure": null,
+        "lastDataUpdate": "@date('within 1 minute from now')"
       }
       """
     When I send a "GET" request to "/api/v1/airport/{{airportId}}/runway"
@@ -155,7 +157,8 @@ Feature: Create an airport from its IATA code
         "osmUpdateFailure": {
           "reason": "unavailable",
           "failedAt": "@date('within 1 minute from now')"
-        }
+        },
+        "lastDataUpdate": "@date('within 1 minute from now')"
       }
       """
     And I set database to initial state

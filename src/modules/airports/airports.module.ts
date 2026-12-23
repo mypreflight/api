@@ -127,6 +127,9 @@ import { GetGroundDetailPullHandler } from './application/query/osm/get-ground-d
 import { StartGroundDetailPullAction } from './infra/http/action/ground-detail/start-ground-detail-pull.action';
 import { GetGroundDetailPullAction } from './infra/http/action/ground-detail/get-ground-detail-pull.action';
 import { AirportGroundCorrectionsRepository } from './infra/database/airport-ground-corrections.repository';
+import { AirportDataChangesRepository } from './infra/database/airport-data-changes.repository';
+import { ListDataChangesHandler } from './application/query/data-change/list-data-changes.query';
+import { ListDataChangesAction } from './infra/http/action/data-change/list-data-changes.action';
 import { GetGroundDetailHandler } from './application/query/ground-detail/get-ground-detail.query';
 import { CorrectGroundElementHandler } from './application/command/ground-detail/correct-ground-element.command';
 import { RemoveGroundCorrectionHandler } from './application/command/ground-detail/remove-ground-correction.command';
@@ -187,6 +190,7 @@ import { RemoveGroundCorrectionAction } from './infra/http/action/ground-detail/
     GetOsmPullAction,
     StartGroundDetailPullAction,
     GetGroundDetailPullAction,
+    ListDataChangesAction,
     GetGroundDetailAction,
     GetGroundMapAction,
     CorrectGroundElementAction,
@@ -201,6 +205,7 @@ import { RemoveGroundCorrectionAction } from './infra/http/action/ground-detail/
     RunwaysRepository,
     AirportGroundDetailsRepository,
     AirportGroundCorrectionsRepository,
+    AirportDataChangesRepository,
     CreateAirportHandler,
     ImportAirportByIcaoHandler,
     CreateAirportFromIataHandler,
@@ -270,6 +275,7 @@ import { RemoveGroundCorrectionAction } from './infra/http/action/ground-detail/
     RunAirportOsmUpdateHandler,
     GetAirportOsmPullHandler,
     GetGroundDetailPullHandler,
+    ListDataChangesHandler,
     GetGroundDetailHandler,
     GetGroundMapHandler,
     CorrectGroundElementHandler,

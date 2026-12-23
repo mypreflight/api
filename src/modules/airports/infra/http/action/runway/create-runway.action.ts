@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Post, Req } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
@@ -26,6 +26,8 @@ import {
 } from '../../request/runway.dto';
 import { CreateRunwayCommand } from '../../../../application/command/runways/create-runway.command';
 import { GetRunwayByIdQuery } from '../../../../application/query/runway/get-runway-by-id.query';
+import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
+import { editedBy } from '../../../../model/mapper/data-change-origin.mapper';
 
 @ApiTags('airport runway')
 @Controller('api/v1/airport/:airportId/runway')
@@ -51,12 +53,18 @@ export class CreateRunwayAction {
   @Post()
   @Role(UserRole.Operations)
   async run(
+    @Req() request: AuthorizedRequest,
     @UuidParam('airportId') airportId: string,
     @Body() body: CreateRunwayRequest,
   ): Promise<GetRunwayResponse> {
     const runwayId = v4();
 
-    const command = new CreateRunwayCommand(airportId, runwayId, body);
+    const command = new CreateRunwayCommand(
+      airportId,
+      runwayId,
+      body,
+      editedBy(request.user.sub),
+    );
     await this.commandBus.execute(command);
 
     const query = new GetRunwayByIdQuery(airportId, runwayId);

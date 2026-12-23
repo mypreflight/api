@@ -9,6 +9,8 @@ export class StartAirportOsmPullCommand extends Command<void> {
   constructor(
     public readonly airportId: string,
     public readonly kind: OsmPullKind,
+    /** Null when the background import starts it. */
+    public readonly startedById: string | null,
   ) {
     super();
   }
@@ -23,7 +25,7 @@ export class StartAirportOsmPullHandler implements ICommandHandler<StartAirportO
   ) {}
 
   async execute(command: StartAirportOsmPullCommand): Promise<void> {
-    const { airportId, kind } = command;
+    const { airportId, kind, startedById } = command;
 
     const airport = await this.airportsRepository.findById(airportId);
     const running = await this.jobs.find(airportId, kind);
@@ -47,6 +49,7 @@ export class StartAirportOsmPullHandler implements ICommandHandler<StartAirportO
       icaoCode: airport.icaoCode,
       kind,
       startedAt,
+      startedById,
     });
     this.eventEmitter.emit(event);
   }

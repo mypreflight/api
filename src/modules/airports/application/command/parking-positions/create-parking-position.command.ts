@@ -5,12 +5,17 @@ import { TerminalsRepository } from '../../../infra/database/terminals.repositor
 import { AirportsRepository } from '../../../infra/database/airports.repository';
 import { AirportNotFoundError } from '../../../model/error/airport.error';
 import { TerminalNotFoundError } from '../../../model/error/terminal.error';
+import { AirportDataChangesRepository } from '../../../infra/database/airport-data-changes.repository';
+import { DataChangeOrigin } from '../../../model/airport-data-change.model';
+import { addedRecord } from '../../../model/calculation/data-change.calculation';
+import { ProposedResource } from '../../../model/osm-upgrade.model';
 
 export class CreateParkingPositionCommand {
   constructor(
     public readonly airportId: string,
     public readonly parkingPositionId: string,
     public readonly data: CreateParkingPositionRequest,
+    public readonly origin: DataChangeOrigin,
   ) {}
 }
 
@@ -20,10 +25,11 @@ export class CreateParkingPositionHandler implements ICommandHandler<CreateParki
     private readonly parkingPositionsRepository: ParkingPositionsRepository,
     private readonly terminalsRepository: TerminalsRepository,
     private readonly airportsRepository: AirportsRepository,
+    private readonly dataChanges: AirportDataChangesRepository,
   ) {}
 
   async execute(command: CreateParkingPositionCommand): Promise<void> {
-    const { airportId, parkingPositionId, data } = command;
+    const { airportId, parkingPositionId, data, origin } = command;
 
     if (!(await this.airportsRepository.exists(airportId))) {
       throw new AirportNotFoundError();
@@ -38,5 +44,8 @@ export class CreateParkingPositionHandler implements ICommandHandler<CreateParki
       parkingPositionId,
       data,
     );
+    await this.dataChanges.recordEdit(airportId, origin, [
+      addedRecord(ProposedResource.ParkingPosition, data.name),
+    ]);
   }
 }

@@ -12,6 +12,7 @@ type OsmPullWasStartedPayload = {
   icaoCode: string;
   kind: OsmPullKind;
   startedAt: Date;
+  startedById: string | null;
 };
 
 export class OsmPullWasStartedEvent extends DomainEvent {

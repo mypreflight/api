@@ -76,7 +76,7 @@ describe('ImportAirportOsmDataHandler', () => {
       new PushAirportOsmDataCommand(
         AIRPORT_ID,
         ['airport:shape', 'runway:09', 'runway:27'],
-        false,
+        null,
       ),
     );
     expect(result).toBe(PUSH_RESULT);

@@ -11,10 +11,13 @@ import {
 
 const AIRPORT_ID = '5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf';
 
+const STARTER_ID = '721ab705-8608-4386-86b4-2f391a3655a7';
+
 describe('StartAirportOsmPullHandler', () => {
   const command = new StartAirportOsmPullCommand(
     AIRPORT_ID,
     OsmPullKind.Infrastructure,
+    STARTER_ID,
   );
 
   let jobs: { find: jest.Mock; save: jest.Mock };
@@ -62,7 +65,11 @@ describe('StartAirportOsmPullHandler', () => {
       expect.any(OsmPullWasStartedEvent),
     );
     expect(eventEmitter.emit.mock.calls[0][0].payload).toEqual(
-      expect.objectContaining({ airportId: AIRPORT_ID, icaoCode: 'EDDW' }),
+      expect.objectContaining({
+        airportId: AIRPORT_ID,
+        icaoCode: 'EDDW',
+        startedById: STARTER_ID,
+      }),
     );
   });
 
@@ -94,7 +101,11 @@ describe('StartAirportOsmPullHandler', () => {
     );
 
     await handler.execute(
-      new StartAirportOsmPullCommand(AIRPORT_ID, OsmPullKind.GroundDetail),
+      new StartAirportOsmPullCommand(
+        AIRPORT_ID,
+        OsmPullKind.GroundDetail,
+        STARTER_ID,
+      ),
     );
 
     expect(jobs.save).toHaveBeenCalledWith(

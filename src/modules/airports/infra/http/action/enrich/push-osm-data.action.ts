@@ -1,4 +1,4 @@
-import { Body, Controller, HttpCode, Post } from '@nestjs/common';
+import { Body, Controller, HttpCode, Post, Req } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
@@ -25,6 +25,7 @@ import {
   PushAirportOsmDataRequest,
   PushAirportOsmDataResponse,
 } from '../../request/osm-upgrade.dto';
+import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
 
 @ApiTags('airport data enrichment')
 @Controller('api/v1/airport/:airportId/enrich')
@@ -66,10 +67,15 @@ export class PushOsmDataAction {
   @HttpCode(200)
   @Role(UserRole.Operations)
   async run(
+    @Req() request: AuthorizedRequest,
     @UuidParam('airportId') airportId: string,
     @Body() body: PushAirportOsmDataRequest,
   ): Promise<PushAirportOsmDataResponse> {
-    const command = new PushAirportOsmDataCommand(airportId, body.items);
+    const command = new PushAirportOsmDataCommand(
+      airportId,
+      body.items,
+      request.user.sub,
+    );
     return this.commandBus.execute(command);
   }
 }

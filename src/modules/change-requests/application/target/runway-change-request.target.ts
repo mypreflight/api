@@ -17,6 +17,7 @@ import { RUNWAY_FIELDS, RunwayValues } from '../../model/runway-change.model';
 import { FieldReferences } from '../../model/change-request.model';
 import { ChangeRequestTargetNotFoundError } from '../../model/error/change-request.error';
 import { nullWhenNotFound, summarizeTarget } from './target-summary';
+import { DataChangeOrigin } from '../../../airports/model/airport-data-change.model';
 
 type RunwayResource = typeof ChangeRequestResource.runway;
 
@@ -71,6 +72,7 @@ export class RunwayChangeRequestTarget implements ChangeRequestTarget<RunwayReso
   async apply(
     targetId: string,
     changes: ChangeRequestChanges<RunwayResource>,
+    origin: DataChangeOrigin,
   ): Promise<void> {
     const runway = await this.find(targetId);
 
@@ -78,6 +80,7 @@ export class RunwayChangeRequestTarget implements ChangeRequestTarget<RunwayReso
       runway.airportId,
       targetId,
       changes,
+      origin,
     );
     await this.commandBus.execute(command);
   }

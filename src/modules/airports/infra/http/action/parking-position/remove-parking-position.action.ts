@@ -1,4 +1,4 @@
-import { Controller, Delete, HttpCode, HttpStatus } from '@nestjs/common';
+import { Controller, Delete, HttpCode, HttpStatus, Req } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
@@ -19,6 +19,8 @@ import { GenericNotFoundResponse } from '../../../../../../core/http/response/no
 import { ForbiddenResponse } from '../../../../../../core/http/response/forbidden.response';
 import { UnauthorizedResponse } from '../../../../../../core/http/response/unauthorized.response';
 import { RemoveParkingPositionCommand } from '../../../../application/command/parking-positions/remove-parking-position.command';
+import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
+import { editedBy } from '../../../../model/mapper/data-change-origin.mapper';
 
 @ApiTags('airport parking position')
 @Controller('api/v1/airport/:airportId/parking-position')
@@ -45,12 +47,14 @@ export class RemoveParkingPositionAction {
   @HttpCode(HttpStatus.NO_CONTENT)
   @Role(UserRole.Operations)
   async run(
+    @Req() request: AuthorizedRequest,
     @UuidParam('airportId') airportId: string,
     @UuidParam('parkingPositionId') parkingPositionId: string,
   ): Promise<void> {
     const command = new RemoveParkingPositionCommand(
       airportId,
       parkingPositionId,
+      editedBy(request.user.sub),
     );
     await this.commandBus.execute(command);
   }

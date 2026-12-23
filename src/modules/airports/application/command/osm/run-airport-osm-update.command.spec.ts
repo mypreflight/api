@@ -14,6 +14,7 @@ import {
   RunAirportOsmUpdateCommand,
   RunAirportOsmUpdateHandler,
 } from './run-airport-osm-update.command';
+import { AirportDataChangeKind } from '../../../model/airport-data-change.model';
 
 const AIRPORT_ID = '5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf';
 
@@ -31,6 +32,7 @@ describe('RunAirportOsmUpdateHandler', () => {
   let osmAirportData: { pull: jest.Mock };
   let commandBus: { execute: jest.Mock };
   let eventEmitter: { emit: jest.Mock };
+  let dataChanges: { recordFailedImport: jest.Mock };
   let handler: RunAirportOsmUpdateHandler;
 
   beforeEach(() => {
@@ -43,12 +45,14 @@ describe('RunAirportOsmUpdateHandler', () => {
     osmAirportData = { pull: jest.fn().mockResolvedValue(undefined) };
     commandBus = { execute: jest.fn().mockResolvedValue(undefined) };
     eventEmitter = { emit: jest.fn() };
+    dataChanges = { recordFailedImport: jest.fn() };
 
     handler = new RunAirportOsmUpdateHandler(
       airports as never,
       osmAirportData as never,
       commandBus as never,
       eventEmitter as never,
+      dataChanges as never,
     );
   });
 
@@ -104,6 +108,11 @@ describe('RunAirportOsmUpdateHandler', () => {
     await handler.execute(new RunAirportOsmUpdateCommand(null));
 
     expect(commandBus.execute).not.toHaveBeenCalled();
+    expect(dataChanges.recordFailedImport).toHaveBeenCalledWith(
+      AIRPORT_ID,
+      { kind: AirportDataChangeKind.OsmImport, changedById: null },
+      OsmPullFailureReason.Unavailable,
+    );
     expect(airports.recordOsmUpdateFailure).toHaveBeenCalledWith(
       AIRPORT_ID,
       OsmPullFailureReason.Unavailable,

@@ -77,6 +77,7 @@ Feature: Create airport
         "dataQuality": "low",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
+        "lastDataUpdate": "@date('within 1 minute from now')",
         "shape": [
           { "latitude": 25.7933, "longitude": -80.2906 },
           { "latitude": 25.8033, "longitude": -80.2906 },
@@ -365,6 +366,7 @@ Feature: Create airport
         "dataQuality": "low",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
+        "lastDataUpdate": "@date('within 1 minute from now')",
         "location": {
           "latitude": 49.9487,
           "longitude": 7.2639
@@ -430,6 +432,7 @@ Feature: Create airport
         "dataQuality": "low",
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
+        "lastDataUpdate": "@date('within 1 minute from now')",
         "location": {
           "latitude": 49.9599,
           "longitude": 8.6413

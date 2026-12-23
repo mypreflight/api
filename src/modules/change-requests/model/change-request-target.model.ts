@@ -6,6 +6,7 @@ import {
   ChangeRequestValues,
 } from './change-request.model';
 import { FieldOf, FieldReferences } from './change-request.model';
+import { DataChangeOrigin } from '../../airports/model/airport-data-change.model';
 
 export type AirportSummaries = (
   airportId: string,
@@ -21,7 +22,11 @@ export interface ChangeRequestTarget<R extends ChangeRequestResource> {
     targetId: string,
     airports: AirportSummaries,
   ): Promise<ChangeRequestTargetSummary | null>;
-  apply(targetId: string, changes: ChangeRequestChanges<R>): Promise<void>;
+  apply(
+    targetId: string,
+    changes: ChangeRequestChanges<R>,
+    origin: DataChangeOrigin,
+  ): Promise<void>;
 }
 
 export type ChangeRequestTargetMap = {
