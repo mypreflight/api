@@ -130,6 +130,8 @@ import { AirportGroundCorrectionsRepository } from './infra/database/airport-gro
 import { GetGroundDetailHandler } from './application/query/ground-detail/get-ground-detail.query';
 import { CorrectGroundElementHandler } from './application/command/ground-detail/correct-ground-element.command';
 import { RemoveGroundCorrectionHandler } from './application/command/ground-detail/remove-ground-correction.command';
+import { GetGroundMapHandler } from './application/query/ground-detail/get-ground-map.query';
+import { GetGroundMapAction } from './infra/http/action/ground-detail/get-ground-map.action';
 import { GetGroundDetailAction } from './infra/http/action/ground-detail/get-ground-detail.action';
 import { CorrectGroundElementAction } from './infra/http/action/ground-detail/correct-ground-element.action';
 import { RemoveGroundCorrectionAction } from './infra/http/action/ground-detail/remove-ground-correction.action';
@@ -186,6 +188,7 @@ import { RemoveGroundCorrectionAction } from './infra/http/action/ground-detail/
     StartGroundDetailPullAction,
     GetGroundDetailPullAction,
     GetGroundDetailAction,
+    GetGroundMapAction,
     CorrectGroundElementAction,
     RemoveGroundCorrectionAction,
   ],
@@ -268,6 +271,7 @@ import { RemoveGroundCorrectionAction } from './infra/http/action/ground-detail/
     GetAirportOsmPullHandler,
     GetGroundDetailPullHandler,
     GetGroundDetailHandler,
+    GetGroundMapHandler,
     CorrectGroundElementHandler,
     RemoveGroundCorrectionHandler,
     OsmPullJobsRepository,

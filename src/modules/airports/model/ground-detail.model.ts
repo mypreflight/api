@@ -403,6 +403,22 @@ export class GroundDetail {
   construction!: GroundConstruction[];
 }
 
+export const EMPTY_GROUND_DETAIL: GroundDetail = {
+  taxiways: [],
+  holdingPoints: [],
+  standLines: [],
+  aprons: [],
+  buildings: [],
+  jetBridges: [],
+  controlTowers: [],
+  approachLights: [],
+  papis: [],
+  windsocks: [],
+  stopways: [],
+  navaids: [],
+  construction: [],
+};
+
 export interface StoredGroundDetail {
   detail: GroundDetail;
   pulledAt: Date;
