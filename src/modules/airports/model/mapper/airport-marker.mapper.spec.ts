@@ -1,4 +1,5 @@
 import { AirportMarkerView } from '../../infra/database/airports.repository';
+import { DataQuality } from '../airport.model';
 import { toAirportMarkers } from './airport-marker.mapper';
 
 function row(icaoCode: string, location: unknown): AirportMarkerView {
@@ -11,6 +12,7 @@ function row(icaoCode: string, location: unknown): AirportMarkerView {
     country: 'DE',
     timezone: 'Europe/Berlin',
     location: location as AirportMarkerView['location'],
+    dataQuality: DataQuality.Flagship,
   };
 }
 
@@ -28,6 +30,7 @@ describe('toAirportMarkers', () => {
         country: { code: 'DE', name: 'Germany' },
         timezone: 'Europe/Berlin',
         location: { latitude: 50.03, longitude: 8.57 },
+        dataQuality: DataQuality.Flagship,
       },
     ]);
   });
