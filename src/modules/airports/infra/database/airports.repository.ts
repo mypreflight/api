@@ -55,6 +55,7 @@ const selectAirportMarker = {
   country: true,
   timezone: true,
   location: true,
+  dataQuality: true,
 } as const satisfies Prisma.AirportSelect;
 
 export type AirportMarkerView = Prisma.AirportGetPayload<{
