@@ -13,7 +13,7 @@ export class ListAirportMarkersAction {
   @ApiOperation({
     summary: 'List every airport as a point on a map',
     description:
-      "Each airport's codes, name, city, country, time zone and location, and whether its ground was imported, by ICAO code, without its outline: `GET api/v1/airport` carries each airport's shape, about 97% of its size. An airport whose location holds no coordinates is left out.",
+      "Each airport's codes, name, city, country, time zone, location and data quality grade, by ICAO code, without its outline: `GET api/v1/airport` carries each airport's shape, about 97% of its size. An airport whose location holds no coordinates is left out.",
   })
   @ApiOkResponse({ type: AirportMarker, isArray: true })
   @Get('marker')
