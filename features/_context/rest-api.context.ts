@@ -149,6 +149,7 @@ export async function sendApiRequest(
   method: string,
   path: string,
   body?: unknown,
+  headers: Record<string, string> = {},
 ): Promise<void> {
   apiResponse = await apiClient.request({
     method: method,
@@ -156,7 +157,9 @@ export async function sendApiRequest(
     data: body,
     validateStatus: () => true,
     headers:
-      bearerToken === null ? {} : { Authorization: `Bearer ${bearerToken}` },
+      bearerToken === null
+        ? headers
+        : { ...headers, Authorization: `Bearer ${bearerToken}` },
   });
 }
 
@@ -270,6 +273,10 @@ Then(
     expect(apiResponse.headers[header.toLowerCase()]).toBe(value);
   },
 );
+
+Then('the response should not have the header {string}', (header: string) => {
+  expect(apiResponse.headers[header.toLowerCase()]).toBeUndefined();
+});
 
 Then(
   'the response body should have the property {string}',
@@ -421,6 +428,26 @@ Then(
     expect(['string', 'number']).toContain(typeof value);
 
     rememberedValues.set(name, String(value));
+  },
+);
+
+Then(
+  'I remember the response header {string} as {string}',
+  (header: string, name: string) => {
+    const value: unknown = apiResponse.headers[header.toLowerCase()];
+
+    expect(typeof value).toBe('string');
+
+    rememberedValues.set(name, String(value));
+  },
+);
+
+When(
+  'I send a {string} request to {string} with the header {string} set to {string}',
+  async (method: string, path: string, header: string, value: string) => {
+    await sendApiRequest(method, path, undefined, {
+      [header]: withRememberedValues(value),
+    });
   },
 );
 
