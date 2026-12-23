@@ -36,6 +36,12 @@ variable "repositories" {
   }
 }
 
+variable "github_iac_repository_id" {
+  description = "Repository id of github-iac, which keeps its state in this account's bucket but deploys nothing here"
+  type        = number
+  default     = 1451209349
+}
+
 variable "alert_email" {
   description = "E-mail address that receives the budget alerts"
   type        = string
