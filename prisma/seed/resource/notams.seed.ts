@@ -1,10 +1,16 @@
-import { Prisma } from '../../client/client';
+import {
+  NotamClassification,
+  NotamFeedStep,
+  NotamSource,
+  Prisma,
+} from '../../client/client';
 
 const dateImported = new Date('2026-08-01T06:00:00.000Z');
 
 const warsaw = '616cbdd7-ccfc-4687-8cf6-1e7236435046';
 const frankfurt = 'f35c094a-bec5-4803-be32-bd80a14b441a';
 const philadelphia = 'e764251b-bb25-4e8b-8cc7-11b0397b4554';
+const boston = 'c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3';
 
 export async function loadNotams(tx: Prisma.TransactionClient): Promise<void> {
   const notams: Prisma.AirportNotamCreateManyInput[] = [
@@ -118,5 +124,76 @@ export async function loadNotams(tx: Prisma.TransactionClient): Promise<void> {
     },
   ];
 
-  await tx.airportNotam.createMany({ data: notams });
+  await tx.airportNotam.createMany({ data: [...notams, ...bostonNotams()] });
+
+  /** Read just now, or Boston would count as no longer followed. */
+  const readAt = new Date();
+  await tx.notamFeedProgress.create({
+    data: {
+      step: NotamFeedStep.changes,
+      attemptedAt: readAt,
+      completedAt: readAt,
+      readUpTo: readAt,
+    },
+  });
+}
+
+/**
+ * Boston is the airport followed at the FAA: a runway closed throughout, parts
+ * of two taxiways, a taxiway closed at night, one closed to wide wings, one
+ * with hours nobody can read, and a closure in words the rules don't know. The
+ * runway's NOTAM is filed twice, as the FAA does for US airports.
+ */
+function bostonNotams(): Prisma.AirportNotamCreateManyInput[] {
+  return [
+    bostonNotam('A5501/26', 'QMRLC', 'RWY 04L/22R CLSD'),
+    {
+      ...bostonNotam('12/501', '', 'RWY 04L/22R CLSD'),
+      classification: NotamClassification.domestic,
+      raw: '!BOS 12/501 BOS RWY 04L/22R CLSD 2607010900-9903312100',
+    },
+    bostonNotam('A5502/26', 'QMXLC', 'TWY P BTN TWY E AND RWY 22L CLSD'),
+    bostonNotam('A5503/26', 'QMXLC', 'TWY D BTN RWY 22L AND TWY C CLSD'),
+    {
+      ...bostonNotam('A5504/26', 'QMXLC', 'TWY T CLSD'),
+      schedule: 'DAILY 2200-0330',
+    },
+    bostonNotam(
+      'A5505/26',
+      'QMXLC',
+      'TWY M CLSD TO ACFT WINGSPAN MORE THAN 118FT',
+    ),
+    {
+      ...bostonNotam('A5506/26', 'QMXLC', 'TWY Q CLSD'),
+      schedule: 'LAST FULL WEEK OF THE MONTH',
+      isEndEstimated: true,
+    },
+    bostonNotam('A5507/26', 'QMXLC', 'LAST SECTION OF NORTH CONNECTOR CLOSED'),
+  ];
+}
+
+function bostonNotam(
+  notamId: string,
+  qcode: string,
+  text: string,
+): Prisma.AirportNotamCreateManyInput {
+  return {
+    airportId: boston,
+    notamId,
+    dateCreated: new Date('2026-07-01T08:30:00.000Z'),
+    dateEffective: new Date('2026-07-01T09:00:00.000Z'),
+    dateExpire: new Date('2099-03-31T21:00:00.000Z'),
+    dateModified: new Date('2026-07-01T08:30:00.000Z'),
+    dateImported,
+    html: '',
+    text,
+    raw: `${notamId} NOTAMN\nQ) KZBW/${qcode}////000/999/4221N07100W005\nA) KBOS\nB) 2607010900\nC) 9903312100\nE) ${text}`,
+    nrc: 'NOTAMN',
+    qcode,
+    qcodeCategory: qcode === 'QMXLC' ? 'Airport' : 'Runway',
+    qcodeSubject: qcode === 'QMXLC' ? 'Taxiway' : 'Runway',
+    qcodeStatus: 'Closed',
+    source: NotamSource.faa,
+    classification: NotamClassification.international,
+  };
 }

@@ -283,6 +283,20 @@ describe('readAtisRunways', () => {
     });
   });
 
+  it.each([
+    'Runway 4 left, 22 right is closed.',
+    'Runway 4 left is now closed.',
+    'Runway 22 right is out of service.',
+  ])('never puts a closed runway in use: "%s"', (closure) => {
+    const atis = `ILS runway 4 right approach in use. Departing runway 33 left. ${closure}`;
+
+    expect(readAtisRunways(atis, Atis, BOSTON)).toEqual({
+      arrival: ['04R'],
+      departure: ['33L'],
+      settled: true,
+    });
+  });
+
   it('leaves a runway that the ATIS does not say the use of unsettled', () => {
     const reading = readAtisRunways(
       'RCSS INFORMATION FOR ARR AND DEP A. 0900Z. EXP ILS APCH. OPS AND INFO, RWY 10. 10007KT 9999 FEW020',

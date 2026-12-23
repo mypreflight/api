@@ -137,7 +137,32 @@ describe('GetAirportWeatherHandler', () => {
         lastFetched: new Date('2026-08-10T10:30:00.000Z'),
         arrivalRunways: ['r11', 'r29'],
         departureRunways: ['r15'],
+        closures: [],
+        hasUnreadClosures: false,
       },
     ]);
+  });
+
+  it.each<[WeatherInformationType, string[], boolean]>([
+    [WeatherInformationType.Atis, ['T'], true],
+    [WeatherInformationType.AtisArrival, ['T'], true],
+    [WeatherInformationType.AtisDeparture, ['T'], true],
+    [WeatherInformationType.Metar, [], false],
+    [WeatherInformationType.Taf, [], false],
+  ])('reads closures from %s', async (informationType, names, isUnread) => {
+    weatherRepository.findByAirportId.mockResolvedValue([
+      {
+        informationType,
+        content: 'TWY T CLSD. RUNWAY 9R HOLDING PAD CLSD.',
+        runways: [],
+      },
+    ]);
+
+    const [report] = await handler.execute(
+      new GetAirportWeatherQuery(AIRPORT_ID, WeatherSourceFilter.All),
+    );
+
+    expect(report.closures.map(({ name }) => name)).toEqual(names);
+    expect(report.hasUnreadClosures).toBe(isUnread);
   });
 });

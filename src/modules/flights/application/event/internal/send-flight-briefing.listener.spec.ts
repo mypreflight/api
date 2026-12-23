@@ -73,6 +73,8 @@ function report(
     publishedAt: null,
     arrivalRunways: [],
     departureRunways: [],
+    closures: [],
+    hasUnreadClosures: false,
   };
 }
 

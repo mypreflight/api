@@ -1,8 +1,14 @@
 import { IQueryHandler, Query, QueryHandler } from '@nestjs/cqrs';
 import { AirportNotamsRepository } from '../../../infra/database/airport-notams.repository';
 import { AirportsRepository } from '../../../infra/database/airports.repository';
+import { NotamFeedRepository } from '../../../infra/database/notam-feed.repository';
 import { GetAirportNotamResponse } from '../../../model/airport-notam.model';
+import { scheduleOf } from '../../../model/calculation/closure-times.calculation';
+import { notamsCheckedAt } from '../../../model/calculation/notam-feed.calculation';
+import { withoutTwins } from '../../../model/calculation/notam-twins.calculation';
 import { AirportNotFoundError } from '../../../model/error/airport.error';
+import { readNotamFacts } from '../../../model/mapper/notam-facts.mapper';
+import { NotamSource } from '../../../model/notam-feed.model';
 
 export class ListAirportNotamsQuery extends Query<GetAirportNotamResponse[]> {
   constructor(public readonly airportId: string) {
@@ -15,6 +21,7 @@ export class ListAirportNotamsHandler implements IQueryHandler<ListAirportNotams
   constructor(
     private readonly notamsRepository: AirportNotamsRepository,
     private readonly airportsRepository: AirportsRepository,
+    private readonly feedRepository: NotamFeedRepository,
   ) {}
 
   async execute(
@@ -24,6 +31,26 @@ export class ListAirportNotamsHandler implements IQueryHandler<ListAirportNotams
       throw new AirportNotFoundError();
     }
 
-    return this.notamsRepository.findActiveByAirportId(query.airportId);
+    const [notams, progress] = await Promise.all([
+      this.notamsRepository.findActiveByAirportId(query.airportId),
+      this.feedRepository.listProgress(),
+    ]);
+    const checkedAt = notamsCheckedAt(progress, new Date());
+
+    return withoutTwins(notams).map((notam) => ({
+      ...notam,
+      dateImported:
+        notam.source === NotamSource.Faa &&
+        checkedAt !== null &&
+        checkedAt > notam.dateImported
+          ? checkedAt
+          : notam.dateImported,
+      schedule: scheduleOf(notam),
+      ...readNotamFacts({
+        text: notam.text,
+        qcode: notam.qcode,
+        issuedAt: notam.dateCreated,
+      }),
+    }));
   }
 }

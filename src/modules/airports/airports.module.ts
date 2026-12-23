@@ -103,6 +103,14 @@ import { WeatherRefreshService } from './infra/service/weather-refresh.service';
 import { AirportNotamsRepository } from './infra/database/airport-notams.repository';
 import { ListNotamsAction } from './infra/http/action/notam/list-notams.action';
 import { ListAirportNotamsHandler } from './application/query/notam/list-airport-notams.query';
+import { NotamFeedRepository } from './infra/database/notam-feed.repository';
+import { ListClosuresAction } from './infra/http/action/notam/list-closures.action';
+import { LoadNotamsAction } from './infra/http/action/notam/load-notams.action';
+import { ListAirportClosuresHandler } from './application/query/notam/list-airport-closures.query';
+import { LoadAirportNotamsHandler } from './application/command/notam/load-airport-notams.command';
+import { RefreshNotamsHandler } from './application/command/notam/refresh-notams.command';
+import { NotamRefreshService } from './infra/service/notam-refresh.service';
+import { OceanicTracksModule } from '../../core/provider/oceanic-tracks/oceanic-tracks.module';
 import { ReplaceAirportNotamsHandler } from './application/command/notam/replace-airport-notams.command';
 import { OsmModule } from '../../core/provider/osm/osm.module';
 import { OsmAirportDataService } from './infra/service/osm-airport-data.service';
@@ -148,6 +156,7 @@ import { RemoveGroundCorrectionAction } from './infra/http/action/ground-detail/
     VatsimModule,
     OpenAiModule,
     OsmModule,
+    OceanicTracksModule,
   ],
   controllers: [
     ListCitiesAction,
@@ -181,6 +190,8 @@ import { RemoveGroundCorrectionAction } from './infra/http/action/ground-detail/
     DeleteRunwayAction,
     GetWeatherAction,
     ListNotamsAction,
+    LoadNotamsAction,
+    ListClosuresAction,
     PullOsmDataAction,
     PushOsmDataAction,
     StartOsmPullAction,
@@ -261,6 +272,11 @@ import { RemoveGroundCorrectionAction } from './infra/http/action/ground-detail/
     AirportNotamsRepository,
     ListAirportNotamsHandler,
     ReplaceAirportNotamsHandler,
+    NotamFeedRepository,
+    ListAirportClosuresHandler,
+    LoadAirportNotamsHandler,
+    RefreshNotamsHandler,
+    NotamRefreshService,
     OsmAirportDataService,
     PullAirportOsmDataHandler,
     PushAirportOsmDataHandler,

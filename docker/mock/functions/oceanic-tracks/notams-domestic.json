@@ -1,0 +1,35 @@
+{
+  "fetchedAt": "{{now}}",
+  "notams": [
+    {
+      "location": "KBOS",
+      "number": "12/406",
+      "classification": "domestic",
+      "type": "new",
+      "qcode": null,
+      "issuedAt": "2026-12-20T09:42:00.000Z",
+      "updatedAt": "2026-12-20T09:42:00.000Z",
+      "validFrom": "2026-12-20T10:00:00.000Z",
+      "validTo": "2099-03-31T21:00:00.000Z",
+      "isEndEstimated": false,
+      "schedule": null,
+      "text": "RWY 15L/33R CLSD EXC TAX 30MIN PPR 617-561-1919",
+      "message": "!BOS 12/406 BOS RWY 15L/33R CLSD EXC TAX 30MIN PPR 617-561-1919 2612201000-9903312100"
+    },
+    {
+      "location": "KBOS",
+      "number": "12/413",
+      "classification": "domestic",
+      "type": "new",
+      "qcode": null,
+      "issuedAt": "2026-12-20T09:42:00.000Z",
+      "updatedAt": "2026-12-20T09:42:00.000Z",
+      "validFrom": "2026-12-20T10:00:00.000Z",
+      "validTo": "2099-03-31T21:00:00.000Z",
+      "isEndEstimated": false,
+      "schedule": null,
+      "text": "OBST CRANE (ASN 2026-ANE-559-NRA) 422208N0710107W (0.6NM WNW BOS) 184FT (175FT AGL) FLAGGED AND LGTD",
+      "message": "!BOS 12/413 BOS OBST CRANE (ASN 2026-ANE-559-NRA) 422208N0710107W (0.6NM WNW BOS) 184FT (175FT AGL) FLAGGED AND LGTD 2612201000-9903312100"
+    }
+  ]
+}

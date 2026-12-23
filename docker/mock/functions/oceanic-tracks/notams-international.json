@@ -1,0 +1,50 @@
+{
+  "fetchedAt": "{{now}}",
+  "notams": [
+    {
+      "location": "KBOS",
+      "number": "A5465/26",
+      "classification": "international",
+      "type": "new",
+      "qcode": "QMRLC",
+      "issuedAt": "2026-12-20T09:42:00.000Z",
+      "updatedAt": "2026-12-20T09:42:00.000Z",
+      "validFrom": "2026-12-20T10:00:00.000Z",
+      "validTo": "2099-03-31T21:00:00.000Z",
+      "isEndEstimated": false,
+      "schedule": null,
+      "text": "RWY 15L/33R CLSD EXC TAX 30MIN PPR 617-561-1919",
+      "message": "A5465/26 NOTAMN\nQ) KZBW/QMRLC////000/999/4221N07100W005\nA) KBOS\nE) RWY 15L/33R CLSD EXC TAX 30MIN PPR 617-561-1919"
+    },
+    {
+      "location": "EDDF",
+      "number": "A6428/26",
+      "classification": "international",
+      "type": "new",
+      "qcode": "QMRLC",
+      "issuedAt": "2026-12-20T09:42:00.000Z",
+      "updatedAt": "2026-12-20T09:42:00.000Z",
+      "validFrom": "2026-12-20T10:00:00.000Z",
+      "validTo": "2099-03-31T21:00:00.000Z",
+      "isEndEstimated": false,
+      "schedule": "DAILY 2200-0330",
+      "text": "RWY 07L/25R CLSD.",
+      "message": "A6428/26 NOTAMN\nQ) KZBW/QMRLC////000/999/4221N07100W005\nA) EDDF\nE) RWY 07L/25R CLSD."
+    },
+    {
+      "location": "EDDF",
+      "number": "A6120/26",
+      "classification": "international",
+      "type": "new",
+      "qcode": "QMXLT",
+      "issuedAt": "2026-12-20T09:42:00.000Z",
+      "updatedAt": "2026-12-20T09:42:00.000Z",
+      "validFrom": "2026-12-20T10:00:00.000Z",
+      "validTo": "2099-03-31T21:00:00.000Z",
+      "isEndEstimated": false,
+      "schedule": null,
+      "text": "TWY S13 BTN TWY S11 AND TWY S19 NOT PERMITTED FOR ACFT TYPE A388.",
+      "message": "A6120/26 NOTAMN\nQ) KZBW/QMXLT////000/999/4221N07100W005\nA) EDDF\nE) TWY S13 BTN TWY S11 AND TWY S19 NOT PERMITTED FOR ACFT TYPE A388."
+    }
+  ]
+}

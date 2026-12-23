@@ -18,7 +18,7 @@ const RUNWAYS = {
   warsaw11: RUNWAY_IDS.warsaw11,
   warsaw15: 'caeefbc3-d620-4af1-b5c7-175485a56db1',
   boston04R: 'affab21d-be0d-4281-bb94-4944122e91e9',
-  boston09: '39cdf097-9733-4ab1-a42b-256d24a97851',
+  boston33L: '06467ecc-9a99-46d8-aa96-d9956601302f',
   frankfurt18: '2fea3a8b-3fa8-41d4-ac9b-97004ebf2509',
   frankfurt25C: '290a31a8-ba88-436c-b9ab-d8a5c57ea81f',
   frankfurt25L: '01847392-32d8-4b6b-98e7-ee7b700677c5',
@@ -33,11 +33,11 @@ const ATIS_RUNWAYS: Record<string, { arrival: string[]; departure: string[] }> =
     },
     'f6b7c755-acda-45a9-a6b6-457466aa0e08': {
       arrival: [RUNWAYS.boston04R],
-      departure: [RUNWAYS.boston09],
+      departure: [RUNWAYS.boston33L],
     },
     '5d0c8d8e-2b8f-4a55-9a51-0d3c7f1e6a21': {
       arrival: [RUNWAYS.boston04R],
-      departure: [RUNWAYS.boston09],
+      departure: [RUNWAYS.boston33L],
     },
     'a7e3c1b2-6f4d-4e8a-b1c9-3d2f5e7a9b04': {
       arrival: [RUNWAYS.frankfurt25R, RUNWAYS.frankfurt25L],
@@ -136,7 +136,7 @@ export async function loadWeather(tx: Prisma.TransactionClient): Promise<void> {
       source: WeatherSource.SayIntentions,
       informationType: WeatherInformationType.Atis,
       content:
-        'Logan airport, information Delta. 1054 Zulu. ILS runway 4 right approach in use. Departing runway 9. Wind 210 at 9. Visibility 10. Few 4000. Temperature 24, dewpoint 16. Altimeter 3000. Advise on initial contact you have information Delta.',
+        'Logan airport, information Delta. 1054 Zulu. ILS runway 4 right approach in use. Departing runway 33 left. Wind 210 at 9. Visibility 10. Few 4000. Temperature 24, dewpoint 16. Altimeter 3000. Runway 4 left, 22 right is closed. Taxiway Tango is out of service. Taxiway Papa is out of service between Echo and runway 22 left. Taxiway Delta is out of service between runway 22 left and Charlie. Advise on initial contact you have information Delta.',
       lastFetched: SAY_INTENTIONS_FETCHED_AT,
     },
     {
@@ -161,7 +161,7 @@ export async function loadWeather(tx: Prisma.TransactionClient): Promise<void> {
       source: WeatherSource.FaaDatis,
       informationType: WeatherInformationType.Atis,
       content:
-        'BOS ATIS INFO E 1154Z. 21009KT 10SM FEW040 24/16 A3000 (THREE ZERO ZERO ZERO). ILS RY 4R APCH IN USE. DEPG RY 9. ...ADVS YOU HAVE INFO E.',
+        'BOS ATIS INFO E 1154Z. 21009KT 10SM FEW040 24/16 A3000 (THREE ZERO ZERO ZERO). ILS RY 4R APCH IN USE. DEPG RY 33L. NOTAMS... RY 4L/22R CLSD, TWY T CLSD, TWY P CLSD BTN TWY E AND RY 22L, TWY D CLSD BTN RY 22L AND TWY C. ...ADVS YOU HAVE INFO E.',
       lastFetched: ATIS_FETCHED_AT,
       publishedAt: new Date('2026-07-08T11:54:00.000Z'),
     },
@@ -191,7 +191,7 @@ export async function loadWeather(tx: Prisma.TransactionClient): Promise<void> {
       source: WeatherSource.Vatsim,
       informationType: WeatherInformationType.AtisArrival,
       content:
-        'ARR-ATIS EDDF K METAR 081150\nEXPECT INDEPENDENT PARALLEL ILS APCH RWY 25R OR RWY 25L\nTRL 70\n24008KT 9999 FEW035 T22 DP12 QNH1018',
+        'ARR-ATIS EDDF K METAR 081150\nEXPECT INDEPENDENT PARALLEL ILS APCH RWY 25R OR RWY 25L\nTRL 70\n24008KT 9999 FEW035 T22 DP12 QNH1018.\nTWY L CLSD WEST OF N7. TWY N CLSD TO ACFT WINGSPAN MORE THAN 65M. RUN UP PAD 3 CLSD.',
       lastFetched: ATIS_FETCHED_AT,
       publishedAt: new Date('2026-07-08T12:04:31.000Z'),
     },

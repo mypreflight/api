@@ -1,6 +1,7 @@
 import { Query, QueryHandler, IQueryHandler, QueryBus } from '@nestjs/cqrs';
 import {
   GetAirportWeatherResponse,
+  ReportClosures,
   RunwayOperation,
   WeatherInformationType,
   WeatherSource,
@@ -8,6 +9,10 @@ import {
 import { AirportWeatherRepository } from '../../../infra/database/airport-weather.repository';
 import { AirportsRepository } from '../../../infra/database/airports.repository';
 import { AirportNotFoundError } from '../../../model/error/airport.error';
+import {
+  quoteAtisClosures,
+  readAtisClosures,
+} from '../../../model/mapper/atis-closures.mapper';
 import { WeatherSourceFilter } from '../../../infra/http/request/weather.dto';
 import { GetUserWeatherSourceQuery } from '../../../../users/application/query/get-user-weather-source.query';
 
@@ -52,6 +57,10 @@ export class GetAirportWeatherHandler implements IQueryHandler<GetAirportWeather
       departureRunways: runways
         .filter(({ operation }) => operation === RunwayOperation.Departure)
         .map(({ runwayId }) => runwayId),
+      ...closuresIn(
+        report.content,
+        report.informationType as WeatherInformationType,
+      ),
     }));
   }
 
@@ -74,4 +83,23 @@ export class GetAirportWeatherHandler implements IQueryHandler<GetAirportWeather
 
     return this.queryBus.execute(sourceQuery);
   }
+}
+
+function closuresIn(
+  content: string,
+  informationType: WeatherInformationType,
+): ReportClosures {
+  if (
+    informationType === WeatherInformationType.Metar ||
+    informationType === WeatherInformationType.Taf
+  ) {
+    return { closures: [], hasUnreadClosures: false };
+  }
+
+  const { closures, isUnderstood } = readAtisClosures(content);
+
+  return {
+    closures: quoteAtisClosures(content, closures),
+    hasUnreadClosures: !isUnderstood,
+  };
 }

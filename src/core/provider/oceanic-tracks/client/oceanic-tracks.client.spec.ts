@@ -1,6 +1,9 @@
 import { OceanicTracksClient } from './oceanic-tracks.client';
 import { OceanicTracksSet } from '../type/oceanic-tracks.types';
-import { OceanicTracksUnavailableError } from '../error/oceanic-tracks.error';
+import {
+  FaaNotamsUnavailableError,
+  OceanicTracksUnavailableError,
+} from '../error/oceanic-tracks.error';
 
 const BASE_URL = 'https://faas.example';
 
@@ -88,5 +91,46 @@ describe('OceanicTracksClient', () => {
     await expect(client.listTracks()).rejects.toBeInstanceOf(
       OceanicTracksUnavailableError,
     );
+  });
+
+  it('asks for the NOTAM changes at the airports', async () => {
+    const changes = { fetchedAt: '', readUpTo: '', notams: [], ended: [] };
+    fetchMock = jest
+      .spyOn(global, 'fetch')
+      .mockResolvedValue(jsonResponse(200, changes));
+
+    const since = new Date('2026-12-23T11:44:00.000Z');
+
+    expect(await client.listNotamChanges(since, ['EDDF', 'KBOS'])).toEqual(
+      changes,
+    );
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      `${BASE_URL}/notams/changes?since=2026-12-23T11%3A44%3A00.000Z&locations=EDDF%2CKBOS`,
+    );
+  });
+
+  it('asks for the NOTAMs once, because the FAA rations the requests', async () => {
+    fetchMock = jest
+      .spyOn(global, 'fetch')
+      .mockResolvedValue(
+        jsonResponse(502, { error: { code: 'NMS_UNAVAILABLE' } }),
+      );
+
+    await expect(client.listNotams('KBOS')).rejects.toBeInstanceOf(
+      FaaNotamsUnavailableError,
+    );
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('reports an answer it cannot read as unavailable', async () => {
+    fetchMock = jest.spyOn(global, 'fetch').mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: () => Promise.reject(new SyntaxError('Unexpected token')),
+    } as unknown as Response);
+
+    await expect(
+      client.listAllNotams('international', ['KBOS']),
+    ).rejects.toBeInstanceOf(FaaNotamsUnavailableError);
   });
 });

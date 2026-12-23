@@ -75,12 +75,384 @@
       "responseMode": null,
       "streamingMode": null,
       "streamingInterval": 0
+    },
+    {
+      "uuid": "af190891-0896-50bc-9fb9-ed5820519dea",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "notams",
+      "responses": [
+        {
+          "uuid": "67712590-de93-5b76-9fa9-15eaaecf5def",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Boston",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "oceanic-tracks/notams-kbos.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer very-secret-token",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "query",
+              "modifier": "location",
+              "value": "KBOS",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "10426a9d-c9cd-5a74-872c-acfb3b3590a9",
+          "body": "{\"error\":{\"code\":\"NMS_UNAVAILABLE\",\"message\":\"The FAA NOTAM service is unavailable.\",\"status\":502}}",
+          "latency": 0,
+          "statusCode": 502,
+          "label": "The FAA fails",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer very-secret-token",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "query",
+              "modifier": "location",
+              "value": "KPHL",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "92a1f2dc-ced8-5ed6-9a16-8f654c8e2f23",
+          "body": "{\"fetchedAt\":\"{{now}}\",\"notams\":[]}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "An airport without NOTAMs",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer very-secret-token",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "e2792083-fbd4-5e38-9119-71bff7070813",
+          "body": "{\"error\":\"Authentication is possible but has failed or not yet been provided.\"}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "Fallback",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "d802534a-89fd-504d-821e-7b3098b8f23f",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "notams/all",
+      "responses": [
+        {
+          "uuid": "5db11222-6dca-52b8-b6be-54355bea00be",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "International",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "oceanic-tracks/notams-international.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer very-secret-token",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "query",
+              "modifier": "classification",
+              "value": "international",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "a14b0bda-7ec6-5ea7-bc64-37547c332e1c",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Domestic",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "oceanic-tracks/notams-domestic.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer very-secret-token",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "query",
+              "modifier": "classification",
+              "value": "domestic",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "2999714f-3214-55bb-8b5f-2bfa5bdb6c3a",
+          "body": "{\"fetchedAt\":\"{{now}}\",\"notams\":[]}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "No FDC NOTAMs",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer very-secret-token",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "f3d3319a-5791-5c12-ba76-145f9b6aebac",
+          "body": "{\"error\":\"Authentication is possible but has failed or not yet been provided.\"}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "Fallback",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "7b064b52-c8d9-58c7-94af-a4af03f0bfad",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "notams/changes",
+      "responses": [
+        {
+          "uuid": "0a16ff53-d724-5962-b94f-7d2b3bd59d57",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Changes",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "oceanic-tracks/notam-changes.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer very-secret-token",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "8413bc91-8012-533a-a1ae-aee9d33d78a3",
+          "body": "{\"error\":\"Authentication is possible but has failed or not yet been provided.\"}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "Fallback",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
     }
   ],
   "rootChildren": [
     {
       "type": "route",
       "uuid": "d2613cc6-0aad-4542-8b2d-9b49709efe67"
+    },
+    {
+      "type": "route",
+      "uuid": "af190891-0896-50bc-9fb9-ed5820519dea"
+    },
+    {
+      "type": "route",
+      "uuid": "d802534a-89fd-504d-821e-7b3098b8f23f"
+    },
+    {
+      "type": "route",
+      "uuid": "7b064b52-c8d9-58c7-94af-a4af03f0bfad"
     }
   ],
   "proxyMode": false,

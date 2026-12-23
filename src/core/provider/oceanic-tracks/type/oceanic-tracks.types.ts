@@ -1,4 +1,5 @@
 export type OceanicTracksErrorCode =
+  | 'BAD_REQUEST'
   | 'UNAUTHORIZED'
   | 'NMS_UNAVAILABLE'
   | 'FIX_DIRECTORY_UNAVAILABLE'
@@ -35,6 +36,39 @@ export interface OceanicTracksSet {
   fetchedAt: string;
   tracks: OceanicTracksTrack[];
   unreadableMessages: string[];
+}
+
+export type FaaNotamClassification = 'international' | 'domestic' | 'fdc';
+
+export interface FaaNotam {
+  location: string;
+  number: string;
+  classification: FaaNotamClassification;
+  type: 'new' | 'replacement';
+  qcode: string | null;
+  issuedAt: string;
+  updatedAt: string;
+  validFrom: string;
+  validTo: string | null;
+  isEndEstimated: boolean;
+  schedule: string | null;
+  text: string;
+  message: string;
+}
+
+export interface FaaEndedNotam {
+  location: string;
+  number: string;
+}
+
+export interface FaaNotamSet {
+  fetchedAt: string;
+  notams: FaaNotam[];
+}
+
+export interface FaaNotamChanges extends FaaNotamSet {
+  readUpTo: string;
+  ended: FaaEndedNotam[];
 }
 
 export interface OceanicTracksErrorBody {
