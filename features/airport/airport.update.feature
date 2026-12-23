@@ -156,7 +156,7 @@ Feature: Update airport
           "longitude": 2.35944,
           "latitude": 48.7233
         },
-        "shape": null
+        "shape": "@coordinates"
       }
       """
     And I set database to initial state

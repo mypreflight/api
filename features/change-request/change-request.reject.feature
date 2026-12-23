@@ -155,7 +155,7 @@ Feature: Reject a change request
         "fields": [
           {
             "field": "shape",
-            "current": null,
+            "current": "@coordinates",
             "proposed": [
               {
                 "latitude": 48.7389,
