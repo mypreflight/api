@@ -349,15 +349,15 @@
           },
           "length": {
             "type": "integer",
-            "description": "Metres, from the OSM `length` tag, or measured from one end of the pavement to the other when untagged."
+            "description": "Metres, from the OSM `length` tag, or measured from one end of the pavement to the other when untagged, or when the pavement shows the tag can't be metres. A tag in feet is converted."
           },
           "isLengthMeasured": {
             "type": "boolean",
-            "description": "True when nobody tagged the length and it was measured. Absent otherwise."
+            "description": "True when the length was measured, because nobody tagged it or the pavement contradicts the tag. Absent otherwise."
           },
           "width": {
             "type": "integer",
-            "description": "Metres, from the OSM `width` tag. Absent when untagged."
+            "description": "Metres, from the OSM `width` tag, converted when it is in feet. Absent when untagged."
           },
           "magneticHeading": {
             "type": "integer",
@@ -540,7 +540,7 @@
                 "$ref": "#/components/schemas/Coordinates"
               }
             ],
-            "description": "Where the aircraft stops: the mapped stop point, else the end of the stand's line that joins neither a taxiway nor another line of the same stand. On a line taxied through, halfway along it."
+            "description": "Where the aircraft stops: the mapped stop point, else the end of the stand's line that joins neither a taxiway nor another line of the same stand. On a line taxied through, halfway along it. A line two stands share, such as `F04;H41`, is no stand of its own when both are mapped."
           }
         }
       },
@@ -782,7 +782,7 @@
       },
       "Taxiway": {
         "type": "object",
-        "description": "An OSM `aeroway=taxiway` or `disused:aeroway=taxiway` way. One drawn as a closed outline is left out.",
+        "description": "An OSM `aeroway=taxiway` or `aeroway=taxilane` way, or one tagged so under `disused:aeroway`. A taxilane is the taxiway between the stands, and is not told apart. One drawn as a closed outline is left out.",
         "required": [
           "id",
           "name",
