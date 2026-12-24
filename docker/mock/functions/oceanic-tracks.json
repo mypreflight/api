@@ -123,6 +123,45 @@
           "callbacks": []
         },
         {
+          "uuid": "178a303c-86f8-4d4d-aa6c-7b45c6839c7d",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Sylt",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "oceanic-tracks/notams-edxw.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer very-secret-token",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "query",
+              "modifier": "location",
+              "value": "EDXW",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
           "uuid": "10426a9d-c9cd-5a74-872c-acfb3b3590a9",
           "body": "{\"error\":{\"code\":\"NMS_UNAVAILABLE\",\"message\":\"The FAA NOTAM service is unavailable.\",\"status\":502}}",
           "latency": 0,

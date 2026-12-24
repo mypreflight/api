@@ -2,7 +2,11 @@ import { Injectable } from '@nestjs/common';
 import { Prisma } from 'prisma/client/client';
 import { PrismaService } from '../../../../core/provider/prisma/prisma.service';
 import { HOUR_MS } from '../../../../core/utils/date';
-import { AirportNotamData, StoredNotam } from '../../model/airport-notam.model';
+import {
+  AirportNotamData,
+  AirportNotamToStore,
+  StoredNotam,
+} from '../../model/airport-notam.model';
 import {
   ESTIMATED_END_GRACE_DAYS,
   NotamClassification,
@@ -39,8 +43,6 @@ export type AirportNotamsToStore = {
   airportId: string;
   notams: AirportNotamData[];
 };
-
-export type AirportNotamToStore = StoredNotam & { airportId: string };
 
 @Injectable()
 export class AirportNotamsRepository {

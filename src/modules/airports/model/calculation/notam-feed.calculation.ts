@@ -6,8 +6,8 @@ import {
   NotamPull,
 } from '../notam-feed.model';
 
-/** A minute short of two ticks, so a tick that starts early still counts. */
-const CHANGES_EVERY_MS = 9 * MINUTE_MS;
+/** Half a minute short of ten, so a tick that starts early still counts. */
+const CHANGES_EVERY_MS = 9.5 * MINUTE_MS;
 
 /** Only a full load finds a NOTAM whose end the changes missed. */
 const LOADED_FOR_MS = 24 * HOUR_MS;
@@ -32,18 +32,27 @@ const LOADS = [
 ] as const;
 
 /**
- * What the next read of the FAA is for. The FAA allows one every 3 minutes,
- * shared with the oceanic tracks, so each tick makes exactly one.
+ * What the next read of the FAA is for, or null when nothing is due. An airport
+ * that waits goes before a class last loaded a day ago, but not before the
+ * first load, which brings every airport at once.
  */
 export function nextNotamPull(
   progress: NotamFeedProgress[],
   isAirportWaiting: boolean,
   now: Date,
-): NotamPull {
+): NotamPull | null {
   const changes = progressOf(progress, NotamFeedStep.Changes);
 
   if (isOlderThan(changes?.attemptedAt ?? null, CHANGES_EVERY_MS, now)) {
     return NotamPull.Changes;
+  }
+
+  const isFirstLoadDone =
+    (progressOf(progress, NotamFeedStep.International)?.completedAt ?? null) !==
+    null;
+
+  if (isAirportWaiting && isFirstLoadDone) {
+    return NotamPull.Airport;
   }
 
   const load = LOADS.find(({ step }) => {
@@ -64,7 +73,7 @@ export function nextNotamPull(
     return load.pull;
   }
 
-  return isAirportWaiting ? NotamPull.Airport : NotamPull.Changes;
+  return isAirportWaiting ? NotamPull.Airport : null;
 }
 
 export function changesWindow(

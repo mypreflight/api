@@ -125,6 +125,10 @@ export class AtisRunwaysResolver {
     report: WeatherReport,
     designators: string[],
   ): Promise<RunwayReading> {
+    if (designators.length === 0) {
+      return { arrival: [], departure: [], resolved: false };
+    }
+
     const reading = readAtisRunways(
       report.content,
       report.informationType,

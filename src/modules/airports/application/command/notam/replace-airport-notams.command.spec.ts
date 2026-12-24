@@ -1,3 +1,4 @@
+import { NotamRefreshWasRequestedEvent } from '../../../../../core/domain/events/dto/airport.event';
 import { AirportNotamData } from '../../../model/airport-notam.model';
 import { NotamFeedStep } from '../../../model/notam-feed.model';
 import {
@@ -15,10 +16,12 @@ describe('ReplaceAirportNotamsHandler', () => {
   };
   const airports = { findIdsByIcaoCodes: jest.fn() };
   const feed = { listProgress: jest.fn() };
+  const eventEmitter = { emit: jest.fn() };
   const handler = new ReplaceAirportNotamsHandler(
     notams as never,
     airports as never,
     feed as never,
+    eventEmitter as never,
   );
   const command = new ReplaceAirportNotamsCommand([
     { icaoCode: 'EDDF', notams: NOTAMS },
@@ -40,9 +43,14 @@ describe('ReplaceAirportNotamsHandler', () => {
   afterEach(() => jest.useRealTimers());
 
   it.each([
-    ['only where the FAA is not followed', '11:50', ['frankfurt']],
-    ['everywhere once the FAA went unread', '05:50', ['frankfurt', 'boston']],
-  ])("stores a plan's NOTAMs %s", async (_, readAt, airportIds) => {
+    ['only where the FAA is not followed', '11:50', ['frankfurt'], ['boston']],
+    [
+      'everywhere once the FAA went unread',
+      '05:50',
+      ['frankfurt', 'boston'],
+      [],
+    ],
+  ])("stores a plan's NOTAMs %s", async (_, readAt, airportIds, followed) => {
     const completedAt = new Date(`2026-12-23T${readAt}:00.000Z`);
     feed.listProgress.mockResolvedValue([
       { step: NotamFeedStep.Changes, attemptedAt: completedAt, completedAt },
@@ -53,5 +61,10 @@ describe('ReplaceAirportNotamsHandler', () => {
     expect(notams.replaceForAirports).toHaveBeenCalledWith(
       airportIds.map((airportId) => ({ airportId, notams: NOTAMS })),
     );
+    expect(
+      eventEmitter.emit.mock.calls.map(
+        ([event]: [NotamRefreshWasRequestedEvent]) => event.payload.airportIds,
+      ),
+    ).toEqual(followed.length === 0 ? [] : [followed]);
   });
 });

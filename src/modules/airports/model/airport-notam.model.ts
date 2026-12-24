@@ -1,7 +1,7 @@
 import { ApiExtraModels, ApiProperty, getSchemaPath } from '@nestjs/swagger';
 import { Coordinates } from './airport.model';
 import { GroundClosure, NOTAM_FACTS, NotamFact } from './notam-fact.model';
-import { NotamClassification, NotamSource } from './notam-feed.model';
+import { NotamClassification, NotamKey, NotamSource } from './notam-feed.model';
 
 export type AirportNotamData = {
   notamId: string;
@@ -287,3 +287,5 @@ export class GetAirportClosuresResponse {
   })
   unreadNotamIds!: string[];
 }
+
+export type AirportNotamToStore = StoredNotam & Pick<NotamKey, 'airportId'>;

@@ -70,6 +70,24 @@ describe('AtisRunwaysResolver', () => {
     expect(weatherRepository.findAtisResolutions).not.toHaveBeenCalled();
   });
 
+  it('waits for the runways of an airport that has none yet', async () => {
+    runwaysRepository.findAll.mockResolvedValue([]);
+
+    const [report] = await resolver.resolve(
+      AIRPORT_ID,
+      'KBOS',
+      WeatherSource.FaaDatis,
+      [atis(UNCLEAR_ATIS)],
+    );
+
+    expect(report.runways).toEqual({
+      arrival: [],
+      departure: [],
+      resolved: false,
+    });
+    expect(openAiClient.createStructuredResponse).not.toHaveBeenCalled();
+  });
+
   it('reads a clear ATIS without asking the language model', async () => {
     const [report] = await resolver.resolve(
       AIRPORT_ID,

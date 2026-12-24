@@ -5,6 +5,8 @@ export enum AirportEventType {
   OsmPullWasStarted = 'airport.osm-pull-started',
   OsmUpdateWasRequested = 'airport.osm-update-requested',
   OsmDataWasImported = 'airport.osm-data-imported',
+  AirportWasCreated = 'airport.created',
+  NotamRefreshWasRequested = 'airport.notam-refresh-requested',
 }
 
 type OsmPullWasStartedPayload = {
@@ -41,6 +43,33 @@ export class OsmDataWasImportedEvent extends DomainEvent {
   public static readonly name = AirportEventType.OsmDataWasImported;
 
   constructor(public readonly payload: AirportOsmUpdatePayload) {
+    super();
+  }
+}
+
+type AirportWasCreatedPayload = {
+  airportId: string;
+  icaoCode: string;
+};
+
+/** An airport joined the library, by hand or with a flight plan. */
+export class AirportWasCreatedEvent extends DomainEvent {
+  public static readonly name = AirportEventType.AirportWasCreated;
+
+  constructor(public readonly payload: AirportWasCreatedPayload) {
+    super();
+  }
+}
+
+type NotamRefreshWasRequestedPayload = {
+  airportIds: string[];
+};
+
+/** A flight plan names airports whose NOTAMs come from the FAA, not from it. */
+export class NotamRefreshWasRequestedEvent extends DomainEvent {
+  public static readonly name = AirportEventType.NotamRefreshWasRequested;
+
+  constructor(public readonly payload: NotamRefreshWasRequestedPayload) {
     super();
   }
 }

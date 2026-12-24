@@ -14,6 +14,9 @@ const AVIATION_WEATHER_GOV_FETCHED_AT = new Date('2026-07-08T12:00:00.000Z');
 const SAY_INTENTIONS_FETCHED_AT = new Date('2026-07-08T11:30:00.000Z');
 const ATIS_FETCHED_AT = new Date('2026-07-08T12:05:00.000Z');
 
+/** Current, so the app colours its map; the others are too old for that. */
+const BOSTON_ATIS_FETCHED_AT = new Date();
+
 const RUNWAYS = {
   warsaw11: RUNWAY_IDS.warsaw11,
   warsaw15: 'caeefbc3-d620-4af1-b5c7-175485a56db1',
@@ -137,7 +140,7 @@ export async function loadWeather(tx: Prisma.TransactionClient): Promise<void> {
       informationType: WeatherInformationType.Atis,
       content:
         'Logan airport, information Delta. 1054 Zulu. ILS runway 4 right approach in use. Departing runway 33 left. Wind 210 at 9. Visibility 10. Few 4000. Temperature 24, dewpoint 16. Altimeter 3000. Runway 4 left, 22 right is closed. Taxiway Tango is out of service. Taxiway Papa is out of service between Echo and runway 22 left. Taxiway Delta is out of service between runway 22 left and Charlie. Advise on initial contact you have information Delta.',
-      lastFetched: SAY_INTENTIONS_FETCHED_AT,
+      lastFetched: BOSTON_ATIS_FETCHED_AT,
     },
     {
       id: 'd0045533-6800-4ef8-ac64-0f66e371f701',
@@ -162,8 +165,8 @@ export async function loadWeather(tx: Prisma.TransactionClient): Promise<void> {
       informationType: WeatherInformationType.Atis,
       content:
         'BOS ATIS INFO E 1154Z. 21009KT 10SM FEW040 24/16 A3000 (THREE ZERO ZERO ZERO). ILS RY 4R APCH IN USE. DEPG RY 33L. NOTAMS... RY 4L/22R CLSD, TWY T CLSD, TWY P CLSD BTN TWY E AND RY 22L, TWY D CLSD BTN RY 22L AND TWY C. ...ADVS YOU HAVE INFO E.',
-      lastFetched: ATIS_FETCHED_AT,
-      publishedAt: new Date('2026-07-08T11:54:00.000Z'),
+      lastFetched: BOSTON_ATIS_FETCHED_AT,
+      publishedAt: BOSTON_ATIS_FETCHED_AT,
     },
     {
       id: 'a7e3c1b2-6f4d-4e8a-b1c9-3d2f5e7a9b04',

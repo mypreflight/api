@@ -1,5 +1,8 @@
 import { CityWasCreatedEvent } from '../../../../core/domain/events/dto/city.event';
-import { OsmUpdateWasRequestedEvent } from '../../../../core/domain/events/dto/airport.event';
+import {
+  AirportWasCreatedEvent,
+  OsmUpdateWasRequestedEvent,
+} from '../../../../core/domain/events/dto/airport.event';
 import { SkylinkAirportResponse } from '../../../../core/provider/skylink/type/skylink.types';
 import { AirportAlreadyExistsError } from '../../model/error/airport.error';
 import {
@@ -75,10 +78,14 @@ describe('CreateAirportFromIataHandler', () => {
       CITY_ID,
       true,
     );
-    expect(eventEmitter.emit).toHaveBeenCalledTimes(1);
-    const [event] = eventEmitter.emit.mock.lastCall as [unknown];
-    expect(event).toBeInstanceOf(OsmUpdateWasRequestedEvent);
-    expect(event).toMatchObject({ payload: { airportId: AIRPORT_ID } });
+    const events = eventEmitter.emit.mock.calls.flat() as unknown[];
+    expect(events).toHaveLength(2);
+    expect(events[0]).toBeInstanceOf(AirportWasCreatedEvent);
+    expect(events[0]).toMatchObject({
+      payload: { airportId: AIRPORT_ID, icaoCode: 'EDDW' },
+    });
+    expect(events[1]).toBeInstanceOf(OsmUpdateWasRequestedEvent);
+    expect(events[1]).toMatchObject({ payload: { airportId: AIRPORT_ID } });
   });
 
   it("starts the airport's history with who created it", async () => {
