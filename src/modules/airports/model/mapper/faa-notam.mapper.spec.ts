@@ -43,6 +43,22 @@ describe('toStoredNotam', () => {
     });
   });
 
+  it('stores the quotes and signs the FAA escapes as they are read', () => {
+    expect(
+      toStoredNotam(
+        notam({
+          text: 'TWY &apos;C2&apos; CLSD TO ACFT WINGSPAN &gt; 36M',
+          message: 'E) TWY &apos;C2&apos; CLSD TO ACFT WINGSPAN &gt; 36M',
+        }),
+      ),
+    ).toEqual(
+      expect.objectContaining({
+        text: "TWY 'C2' CLSD TO ACFT WINGSPAN > 36M",
+        raw: "E) TWY 'C2' CLSD TO ACFT WINGSPAN > 36M",
+      }),
+    );
+  });
+
   it.each([
     ['RWY 15L/33R CLSD', 'Runway', 'Closed'],
     ['TWY A BTN TWY K AND TWY N WIP', 'Taxiway', 'Work in progress'],

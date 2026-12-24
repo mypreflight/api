@@ -1,3 +1,4 @@
+import { decodeEntities } from '../../../utils/html';
 import { AtisKind, PublishedAtis } from '../../atis/published-atis';
 
 const STREAMED_CONTENT = '<blazor-ssr>';
@@ -14,15 +15,6 @@ const KINDS: Record<string, AtisKind> = {
 };
 
 const RECEIVED_AT = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}) UTC$/;
-
-const NAMED_ENTITIES: Record<string, string> = {
-  amp: '&',
-  lt: '<',
-  gt: '>',
-  quot: '"',
-  apos: "'",
-  nbsp: ' ',
-};
 
 export class UnrecognisedAtisGuruPageError extends Error {
   constructor() {
@@ -84,20 +76,4 @@ function toReceivedAt(text: string): Date | null {
   const date = new Date(Date.UTC(year, month - 1, day, hours, minutes));
 
   return Number.isNaN(date.getTime()) ? null : date;
-}
-
-function decodeEntities(text: string): string {
-  return text.replace(
-    /&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,
-    (entity, code: string) => {
-      if (!code.startsWith('#')) {
-        return NAMED_ENTITIES[code.toLowerCase()] ?? entity;
-      }
-
-      const isHex = code[1] === 'x' || code[1] === 'X';
-      const codePoint = parseInt(code.slice(isHex ? 2 : 1), isHex ? 16 : 10);
-
-      return codePoint <= 0x10ffff ? String.fromCodePoint(codePoint) : entity;
-    },
-  );
 }

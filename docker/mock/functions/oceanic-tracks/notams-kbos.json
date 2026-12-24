@@ -43,8 +43,8 @@
       "validTo": "2099-03-31T21:00:00.000Z",
       "isEndEstimated": false,
       "schedule": "DAILY 0300-1100",
-      "text": "TWY N BTN RWY 22R AND RWY 15L CLSD",
-      "message": "A5471/26 NOTAMN\nQ) KZBW/QMXLC////000/999/4221N07100W005\nA) KBOS\nE) TWY N BTN RWY 22R AND RWY 15L CLSD"
+      "text": "TWY &apos;N&apos; BTN RWY 22R AND RWY 15L CLSD",
+      "message": "A5471/26 NOTAMN\nQ) KZBW/QMXLC////000/999/4221N07100W005\nA) KBOS\nE) TWY &apos;N&apos; BTN RWY 22R AND RWY 15L CLSD"
     },
     {
       "location": "KBOS",
@@ -60,6 +60,21 @@
       "schedule": null,
       "text": "OBST CRANE (ASN 2026-ANE-559-NRA) 422208N0710107W (0.6NM WNW BOS) 184FT (175FT AGL) FLAGGED AND LGTD",
       "message": "!BOS 12/413 BOS OBST CRANE (ASN 2026-ANE-559-NRA) 422208N0710107W (0.6NM WNW BOS) 184FT (175FT AGL) FLAGGED AND LGTD 2612201000-9903312100"
+    },
+    {
+      "location": "KBOS",
+      "number": "A0523/26",
+      "classification": "international",
+      "type": "new",
+      "qcode": "QFAAL",
+      "issuedAt": "2026-12-20T09:42:00.000Z",
+      "updatedAt": "2026-12-20T09:42:00.000Z",
+      "validFrom": "2026-12-20T10:00:00.000Z",
+      "validTo": "2099-03-31T21:00:00.000Z",
+      "isEndEstimated": false,
+      "schedule": null,
+      "text": "AD CLSD AUTOMATED TEST",
+      "message": "A0523/26 NOTAMN\nQ) KZBW/QFAAL////000/999/4221N07100W005\nA) KBOS\nE) AD CLSD AUTOMATED TEST"
     }
   ]
 }

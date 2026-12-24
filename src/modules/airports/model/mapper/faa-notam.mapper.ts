@@ -1,4 +1,5 @@
 import { FaaNotam } from '../../../../core/provider/oceanic-tracks/type/oceanic-tracks.types';
+import { decodeEntities } from '../../../../core/utils/html';
 import { NOTAM_CONDITIONS, NOTAM_SUBJECTS } from '../../data/notam-qcode.data';
 import { NotamLabels, StoredNotam } from '../airport-notam.model';
 import { NotamClassification, NotamSource } from '../notam-feed.model';
@@ -39,8 +40,8 @@ export function toStoredNotam(notam: FaaNotam): StoredNotam {
     dateExpire: notam.validTo === null ? null : new Date(notam.validTo),
     dateModified: new Date(notam.updatedAt),
     html: '',
-    text: notam.text,
-    raw: notam.message,
+    text: decodeEntities(notam.text),
+    raw: decodeEntities(notam.message),
     nrc: notam.type === 'replacement' ? 'NOTAMR' : 'NOTAMN',
     qcode: notam.qcode ?? '',
     qcodeCategory: labels.category,
