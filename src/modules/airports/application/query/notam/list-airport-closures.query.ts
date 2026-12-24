@@ -4,6 +4,7 @@ import { AirportsRepository } from '../../../infra/database/airports.repository'
 import { NotamFeedRepository } from '../../../infra/database/notam-feed.repository';
 import { GetAirportClosuresResponse } from '../../../model/airport-notam.model';
 import { notamsCheckedAt } from '../../../model/calculation/notam-feed.calculation';
+import { withoutTests } from '../../../model/calculation/notam-tests.calculation';
 import { withoutTwins } from '../../../model/calculation/notam-twins.calculation';
 import { AirportNotFoundError } from '../../../model/error/airport.error';
 import { toAirportClosures } from '../../../model/mapper/airport-closures.mapper';
@@ -45,7 +46,7 @@ export class ListAirportClosuresHandler implements IQueryHandler<ListAirportClos
       at,
       checkedAt:
         loadedAt === null ? null : notamsCheckedAt(progress, new Date()),
-      ...toAirportClosures(withoutTwins(notams), at, position),
+      ...toAirportClosures(withoutTwins(withoutTests(notams)), at, position),
     };
   }
 }

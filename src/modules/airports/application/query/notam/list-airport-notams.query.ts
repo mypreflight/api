@@ -5,6 +5,7 @@ import { NotamFeedRepository } from '../../../infra/database/notam-feed.reposito
 import { GetAirportNotamResponse } from '../../../model/airport-notam.model';
 import { scheduleOf } from '../../../model/calculation/closure-times.calculation';
 import { notamsCheckedAt } from '../../../model/calculation/notam-feed.calculation';
+import { withoutTests } from '../../../model/calculation/notam-tests.calculation';
 import { withoutTwins } from '../../../model/calculation/notam-twins.calculation';
 import { AirportNotFoundError } from '../../../model/error/airport.error';
 import { readNotamFacts } from '../../../model/mapper/notam-facts.mapper';
@@ -37,7 +38,7 @@ export class ListAirportNotamsHandler implements IQueryHandler<ListAirportNotams
     ]);
     const checkedAt = notamsCheckedAt(progress, new Date());
 
-    return withoutTwins(notams).map((notam) => ({
+    return withoutTwins(withoutTests(notams)).map((notam) => ({
       ...notam,
       dateImported:
         notam.source === NotamSource.Faa &&

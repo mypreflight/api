@@ -52,7 +52,7 @@ Feature: Load airport NOTAMs from the FAA
             "to": "15L",
             "isLimited": false,
             "maxWingspan": null,
-            "text": "TWY N BTN RWY 22R AND RWY 15L CLSD",
+            "text": "TWY 'N' BTN RWY 22R AND RWY 15L CLSD",
             "notamId": "A5471/26",
             "isClosed": false,
             "validFrom": "2026-12-20T10:00:00.000Z",
@@ -64,6 +64,9 @@ Feature: Load airport NOTAMs from the FAA
         "unreadNotamIds": []
       }
       """
+    When I send a "GET" request to "/api/v1/airport/c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3/notam"
+    Then the response status should be 200
+    And the response body list "" should have 3 entries
     And I set database to initial state
 
   Scenario: The stored NOTAMs stay when the FAA cannot be read
