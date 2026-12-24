@@ -217,6 +217,9 @@ const SIDES: Record<string, string> = {
   RIGHT: 'R',
 };
 
+/** "RUNWAY 4 LEFT IS NOW CLOSED". */
+const LINK_WORDS = new Set(['IS', 'ARE', 'NOW', 'TEMPORARILY']);
+
 const NOTAM_SECTION = /\bNOTICES? TO AIR ?MEN\b|\bNOTAMS?\b/;
 const CLAUSE_BREAK = /\.{2,}|\.(?=\s|$)|[;=]/;
 const RUNWAY_NUMBER = /^(\d{1,2})([LCR])?$/;
@@ -300,7 +303,7 @@ function clausesOf(content: string): string[] {
 
 function tokenize(clause: string): Token[] {
   const words = clause
-    .replace(/\bU\/S\b/g, ' UNSERVICEABLE ')
+    .replace(/\bU\/S\b|\bOUT OF SERVICE\b/g, ' UNSERVICEABLE ')
     .replace(/\b(RWYS?|RY|RUNWAYS?)(?=\d)/g, '$1 ')
     .split(/[^A-Z0-9]+/)
     .filter((word) => word.length > 0);
@@ -431,7 +434,10 @@ function isExcluded(
       return true;
     }
 
-    if (!EQUIPMENT_WORDS.has(tokens[k].text)) {
+    if (
+      !EQUIPMENT_WORDS.has(tokens[k].text) &&
+      !LINK_WORDS.has(tokens[k].text)
+    ) {
       break;
     }
   }

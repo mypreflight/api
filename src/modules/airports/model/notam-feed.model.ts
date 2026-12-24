@@ -1,0 +1,58 @@
+export enum NotamSource {
+  SimBrief = 'simbrief',
+  Faa = 'faa',
+}
+
+/** A US airport has most of its NOTAMs as an international and a domestic one. */
+export enum NotamClassification {
+  International = 'international',
+  Domestic = 'domestic',
+  /** Issued by the FAA's Flight Data Center: US procedures and restrictions. */
+  Fdc = 'fdc',
+}
+
+export enum NotamFeedStep {
+  Changes = 'changes',
+  International = 'international',
+  Domestic = 'domestic',
+  Fdc = 'fdc',
+}
+
+export type NotamFeedProgress = {
+  step: NotamFeedStep;
+  attemptedAt: Date;
+  completedAt: Date | null;
+  /** Changes only: the latest update read. */
+  readUpTo: Date | null;
+  /** Changes only: when some changes were last missed, so all has to be loaded again. */
+  missedAt: Date | null;
+};
+
+export type NotamChangesWindow = {
+  since: Date;
+  /** Some changes before it were never read. */
+  hasMissed: boolean;
+};
+
+/** One read of the FAA: a step of the feed, or one airport that joined since. */
+export enum NotamPull {
+  Changes = 'changes',
+  International = 'international',
+  Domestic = 'domestic',
+  Fdc = 'fdc',
+  Airport = 'airport',
+}
+
+/** An airport the FAA can be asked about; some of ours carry a local code. */
+export const ICAO_CODE = /^[A-Z]{4}$/;
+
+/**
+ * A NOTAM with an estimated end stays in force until it is cancelled. The FAA
+ * still lists some from years ago, so one is given up a week after its estimate.
+ */
+export const ESTIMATED_END_GRACE_DAYS = 7;
+
+export type NotamKey = {
+  airportId: string;
+  notamId: string;
+};

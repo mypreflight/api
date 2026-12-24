@@ -1511,7 +1511,24 @@ Feature: Create a flight with Simbrief
           "qcode": "QMXLC",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Taxiway",
-          "qcodeStatus": "Closed"
+          "qcodeStatus": "Closed",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "taxiway",
+              "name": "N16",
+              "extent": "between",
+              "from": "N15",
+              "to": "N17",
+              "isLimited": false,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         },
         {
           "notamId": "A1002/26",
@@ -1527,7 +1544,13 @@ Feature: Create a flight with Simbrief
           "qcode": "QOBCE",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Obstacle",
-          "qcodeStatus": "Erected"
+          "qcodeStatus": "Erected",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [],
+          "isUnderstood": true
         }
       ]
       """
@@ -1550,7 +1573,34 @@ Feature: Create a flight with Simbrief
           "qcode": "QMRLC",
           "qcodeCategory": "Runway",
           "qcodeSubject": "Runway",
-          "qcodeStatus": "Closed"
+          "qcodeStatus": "Closed",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "runway",
+              "name": "04L",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "runway",
+              "name": "22R",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         }
       ]
       """
@@ -1560,29 +1610,6 @@ Feature: Create a flight with Simbrief
     Given I am signed in as "operations with valid Simbrief ID"
     When I send a "POST" request to "/api/v1/flight/create-with-simbrief"
     Then the response status should be 201
-    When I send a "GET" request to "/api/v1/airport/c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3/notam"
-    Then the response status should be 200
-    And the response body should contain:
-      """json
-      [
-        {
-          "notamId": "A3001/26",
-          "dateCreated": "2026-08-03T04:30:00.000Z",
-          "dateEffective": "2026-08-03T05:00:00.000Z",
-          "dateExpire": "2099-12-31T23:59:00.000Z",
-          "dateModified": "2026-08-03T04:30:00.000Z",
-          "dateImported": "@date('within 1 minute from now')",
-          "html": "<b>ILS</b> <b>RWY 04R</b> GP UNMONITORED.",
-          "text": "ILS RWY 04R GP UNMONITORED.",
-          "raw": "A3001/26 NOTAMN\n Q) KZBW/QICAS/I /NBO/A /000/999/4222N07100W005\n A) KBOS B) 2608030500 C) 9912312359\n E) ILS RWY 04R GP UNMONITORED.",
-          "nrc": "NOTAMN",
-          "qcode": "QICAS",
-          "qcodeCategory": "Approach Procedures",
-          "qcodeSubject": "Instrument landing system",
-          "qcodeStatus": "Unserviceable"
-        }
-      ]
-      """
     When I send a "GET" request to "/api/v1/airport/fa8ee2e9-fb94-4416-9ed0-4811efd488ae/notam"
     Then the response status should be 200
     And the response body should contain:
@@ -1602,10 +1629,37 @@ Feature: Create a flight with Simbrief
           "qcode": "QMNLC",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Apron",
-          "qcodeStatus": "Closed"
+          "qcodeStatus": "Closed",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "apron",
+              "name": "I NORTH SIDE",
+              "extent": "part",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         }
       ]
       """
+    And I set database to initial state
+
+  Scenario: NOTAMs of the plan are left out at an airport followed at the FAA
+    Given I am signed in as "operations with valid Simbrief ID"
+    When I send a "POST" request to "/api/v1/flight/create-with-simbrief"
+    Then the response status should be 201
+    When I send a "GET" request to "/api/v1/airport/c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3/notam"
+    Then the response status should be 200
+    And the response body list "" should have 7 entries
+    And every "source" of the response body list "" should be one of "faa"
     And I set database to initial state
 
   Scenario: Importing a plan twice does not duplicate the airport NOTAMs
@@ -1633,7 +1687,24 @@ Feature: Create a flight with Simbrief
           "qcode": "QMXLC",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Taxiway",
-          "qcodeStatus": "Closed"
+          "qcodeStatus": "Closed",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "taxiway",
+              "name": "N16",
+              "extent": "between",
+              "from": "N15",
+              "to": "N17",
+              "isLimited": false,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         },
         {
           "notamId": "A1002/26",
@@ -1649,7 +1720,13 @@ Feature: Create a flight with Simbrief
           "qcode": "QOBCE",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Obstacle",
-          "qcodeStatus": "Erected"
+          "qcodeStatus": "Erected",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [],
+          "isUnderstood": true
         }
       ]
       """
@@ -1676,7 +1753,24 @@ Feature: Create a flight with Simbrief
           "qcode": "QMXLC",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Taxiway",
-          "qcodeStatus": "Closed"
+          "qcodeStatus": "Closed",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "taxiway",
+              "name": "E",
+              "extent": "between",
+              "from": "K",
+              "to": "L",
+              "isLimited": false,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         }
       ]
       """
@@ -1711,7 +1805,104 @@ Feature: Create a flight with Simbrief
           "qcode": "QMNLW",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Apron",
-          "qcodeStatus": "Work in progress"
+          "qcodeStatus": "Work in progress",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "301",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "302",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "303",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "304",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "305",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "306",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "307",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "308",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "309",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         },
         {
           "notamId": "A3912/26",
@@ -1727,7 +1918,24 @@ Feature: Create a flight with Simbrief
           "qcode": "QMXLC",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Taxiway",
-          "qcodeStatus": "Closed"
+          "qcodeStatus": "Closed",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "taxiway",
+              "name": "V",
+              "extent": "between",
+              "from": "S2",
+              "to": "Y",
+              "isLimited": true,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         },
         {
           "notamId": "A2204/26",
@@ -1743,7 +1951,17 @@ Feature: Create a flight with Simbrief
           "qcode": "QFAXX",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Airport",
-          "qcodeStatus": "Concentration of birds"
+          "qcodeStatus": "Concentration of birds",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "wildlife"
+            }
+          ],
+          "isUnderstood": true
         }
       ]
       """
@@ -1768,7 +1986,104 @@ Feature: Create a flight with Simbrief
           "qcode": "QMNLW",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Apron",
-          "qcodeStatus": "Work in progress"
+          "qcodeStatus": "Work in progress",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "301",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "302",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "303",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "304",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "305",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "306",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "307",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "308",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "309",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         },
         {
           "notamId": "A3912/26",
@@ -1784,7 +2099,24 @@ Feature: Create a flight with Simbrief
           "qcode": "QMXLC",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Taxiway",
-          "qcodeStatus": "Closed"
+          "qcodeStatus": "Closed",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "taxiway",
+              "name": "V",
+              "extent": "between",
+              "from": "S2",
+              "to": "Y",
+              "isLimited": true,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         },
         {
           "notamId": "A2204/26",
@@ -1800,7 +2132,17 @@ Feature: Create a flight with Simbrief
           "qcode": "QFAXX",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Airport",
-          "qcodeStatus": "Concentration of birds"
+          "qcodeStatus": "Concentration of birds",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "wildlife"
+            }
+          ],
+          "isUnderstood": true
         }
       ]
       """

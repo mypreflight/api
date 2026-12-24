@@ -21,7 +21,104 @@ Feature: List airport NOTAMs
           "qcode": "QMNLW",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Apron",
-          "qcodeStatus": "Work in progress"
+          "qcodeStatus": "Work in progress",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "301",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "302",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "303",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "304",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "305",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "306",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "307",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "308",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "309",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         },
         {
           "notamId": "A3912/26",
@@ -37,7 +134,24 @@ Feature: List airport NOTAMs
           "qcode": "QMXLC",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Taxiway",
-          "qcodeStatus": "Closed"
+          "qcodeStatus": "Closed",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "taxiway",
+              "name": "V",
+              "extent": "between",
+              "from": "S2",
+              "to": "Y",
+              "isLimited": true,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         },
         {
           "notamId": "A2204/26",
@@ -53,7 +167,17 @@ Feature: List airport NOTAMs
           "qcode": "QFAXX",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Airport",
-          "qcodeStatus": "Concentration of birds"
+          "qcodeStatus": "Concentration of birds",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "wildlife"
+            }
+          ],
+          "isUnderstood": true
         }
       ]
       """
@@ -79,7 +203,104 @@ Feature: List airport NOTAMs
           "qcode": "QMNLW",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Apron",
-          "qcodeStatus": "Work in progress"
+          "qcodeStatus": "Work in progress",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "301",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "302",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "303",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "304",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "305",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "306",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "307",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "308",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "309",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         },
         {
           "notamId": "A3912/26",
@@ -95,7 +316,24 @@ Feature: List airport NOTAMs
           "qcode": "QMXLC",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Taxiway",
-          "qcodeStatus": "Closed"
+          "qcodeStatus": "Closed",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "taxiway",
+              "name": "V",
+              "extent": "between",
+              "from": "S2",
+              "to": "Y",
+              "isLimited": true,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         },
         {
           "notamId": "A2204/26",
@@ -111,7 +349,17 @@ Feature: List airport NOTAMs
           "qcode": "QFAXX",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Airport",
-          "qcodeStatus": "Concentration of birds"
+          "qcodeStatus": "Concentration of birds",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "wildlife"
+            }
+          ],
+          "isUnderstood": true
         }
       ]
       """
@@ -137,7 +385,104 @@ Feature: List airport NOTAMs
           "qcode": "QMNLW",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Apron",
-          "qcodeStatus": "Work in progress"
+          "qcodeStatus": "Work in progress",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "301",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "302",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "303",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "304",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "305",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "306",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "307",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "308",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "309",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         },
         {
           "notamId": "A3912/26",
@@ -153,7 +498,24 @@ Feature: List airport NOTAMs
           "qcode": "QMXLC",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Taxiway",
-          "qcodeStatus": "Closed"
+          "qcodeStatus": "Closed",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "taxiway",
+              "name": "V",
+              "extent": "between",
+              "from": "S2",
+              "to": "Y",
+              "isLimited": true,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         },
         {
           "notamId": "A2204/26",
@@ -169,7 +531,17 @@ Feature: List airport NOTAMs
           "qcode": "QFAXX",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Airport",
-          "qcodeStatus": "Concentration of birds"
+          "qcodeStatus": "Concentration of birds",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "wildlife"
+            }
+          ],
+          "isUnderstood": true
         }
       ]
       """
@@ -194,7 +566,104 @@ Feature: List airport NOTAMs
           "qcode": "QMNLW",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Apron",
-          "qcodeStatus": "Work in progress"
+          "qcodeStatus": "Work in progress",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "301",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "302",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "303",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "304",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "305",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "306",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "307",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "308",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            },
+            {
+              "kind": "closure",
+              "facility": "stand",
+              "name": "309",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         },
         {
           "notamId": "A3912/26",
@@ -210,7 +679,24 @@ Feature: List airport NOTAMs
           "qcode": "QMXLC",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Taxiway",
-          "qcodeStatus": "Closed"
+          "qcodeStatus": "Closed",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "closure",
+              "facility": "taxiway",
+              "name": "V",
+              "extent": "between",
+              "from": "S2",
+              "to": "Y",
+              "isLimited": true,
+              "maxWingspan": null
+            }
+          ],
+          "isUnderstood": true
         },
         {
           "notamId": "A2204/26",
@@ -226,7 +712,17 @@ Feature: List airport NOTAMs
           "qcode": "QFAXX",
           "qcodeCategory": "Airport",
           "qcodeSubject": "Airport",
-          "qcodeStatus": "Concentration of birds"
+          "qcodeStatus": "Concentration of birds",
+          "source": "simbrief",
+          "classification": null,
+          "schedule": null,
+          "isEndEstimated": false,
+          "facts": [
+            {
+              "kind": "wildlife"
+            }
+          ],
+          "isUnderstood": true
         }
       ]
       """

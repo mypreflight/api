@@ -225,7 +225,8 @@ const POLL_INTERVAL_MS = 100;
 
 When(
   'I send a {string} request to {string} until the response body property {string} is no longer {string}',
-  async (method: string, path: string, property: string, value: string) => {
+  async (method: string, path: string, property: string, text: string) => {
+    const value = withRememberedValues(text);
     const deadline = Date.now() + POLL_TIMEOUT_MS;
 
     await sendApiRequest(method, path);

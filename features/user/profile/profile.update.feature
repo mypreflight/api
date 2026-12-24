@@ -865,7 +865,9 @@ Feature: Update own profile
           "lastFetched": "2026-07-08T11:30:00.000Z",
           "publishedAt": null,
           "arrivalRunways": ["0aaaf26f-29df-45d3-8330-f85f9838de2f"],
-          "departureRunways": ["caeefbc3-d620-4af1-b5c7-175485a56db1"]
+          "departureRunways": ["caeefbc3-d620-4af1-b5c7-175485a56db1"],
+          "closures": [],
+          "hasUnreadClosures": false
         },
         {
           "id": "029388aa-805a-4de8-89bb-a3ac4db9a88f",
@@ -875,7 +877,9 @@ Feature: Update own profile
           "lastFetched": "2026-07-08T11:30:00.000Z",
           "publishedAt": null,
           "arrivalRunways": [],
-          "departureRunways": []
+          "departureRunways": [],
+          "closures": [],
+          "hasUnreadClosures": false
         },
         {
           "id": "51f1542c-243f-4114-adf9-164e6a22b458",
@@ -885,7 +889,9 @@ Feature: Update own profile
           "lastFetched": "2026-07-08T11:30:00.000Z",
           "publishedAt": null,
           "arrivalRunways": [],
-          "departureRunways": []
+          "departureRunways": [],
+          "closures": [],
+          "hasUnreadClosures": false
         }
       ]
       """

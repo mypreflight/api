@@ -73,6 +73,9 @@ model Airport {
   osmUpdateAttemptedAt DateTime?
   osmUpdateFailure     OsmUpdateFailure?
 
+  notamsLoadedAt    DateTime?
+  notamsAttemptedAt DateTime?
+
   lastDataUpdate DateTime?
 
   city                      City                          @relation(fields: [cityId], references: [id])
@@ -154,11 +157,44 @@ model AirportNotam {
   qcodeSubject  String
   qcodeStatus   String
 
+  source         NotamSource          @default(simbrief)
+  classification NotamClassification?
+  schedule       String?
+  isEndEstimated Boolean              @default(false)
+
   airport Airport @relation(fields: [airportId], references: [id], onDelete: Cascade)
 
   @@unique([airportId, notamId])
   @@index([airportId, dateExpire])
   @@map("airport_notam")
+}
+
+model NotamFeedProgress {
+  step        NotamFeedStep @id
+  attemptedAt DateTime
+  completedAt DateTime?
+  readUpTo    DateTime?
+  missedAt    DateTime?
+
+  @@map("notam_feed_progress")
+}
+
+enum NotamSource {
+  simbrief
+  faa
+}
+
+enum NotamClassification {
+  international
+  domestic
+  fdc
+}
+
+enum NotamFeedStep {
+  changes
+  international
+  domestic
+  fdc
 }
 
 model AirportGroundDetail {

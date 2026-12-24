@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { AtisClosure } from './notam-fact.model';
 import { RunwayId } from './runway.model';
 
 export enum WeatherSource {
@@ -88,7 +89,26 @@ export class GetAirportWeatherResponse {
     isArray: true,
   })
   departureRunways!: RunwayId[];
+
+  @ApiProperty({
+    description:
+      'What the ATIS closes now, read from its text by the same rules as a NOTAM, in the names the ATIS uses. Empty for METAR and TAF.',
+    type: AtisClosure,
+    isArray: true,
+  })
+  closures!: AtisClosure[];
+
+  @ApiProperty({
+    description:
+      'True when the ATIS closes something the rules could not read in full, so its text has to be shown',
+  })
+  hasUnreadClosures!: boolean;
 }
+
+export type ReportClosures = Pick<
+  GetAirportWeatherResponse,
+  'closures' | 'hasUnreadClosures'
+>;
 
 export type AtisRunwayReading = {
   arrival: string[];

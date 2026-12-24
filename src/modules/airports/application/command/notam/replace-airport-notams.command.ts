@@ -4,6 +4,8 @@ import {
   AirportNotamsToStore,
 } from '../../../infra/database/airport-notams.repository';
 import { AirportsRepository } from '../../../infra/database/airports.repository';
+import { NotamFeedRepository } from '../../../infra/database/notam-feed.repository';
+import { notamsCheckedAt } from '../../../model/calculation/notam-feed.calculation';
 import {
   AirportNotamData,
   AirportNotams,
@@ -18,6 +20,7 @@ export class ReplaceAirportNotamsHandler implements ICommandHandler<ReplaceAirpo
   constructor(
     private readonly notamsRepository: AirportNotamsRepository,
     private readonly airportsRepository: AirportsRepository,
+    private readonly feedRepository: NotamFeedRepository,
   ) {}
 
   async execute(command: ReplaceAirportNotamsCommand): Promise<void> {
@@ -31,16 +34,26 @@ export class ReplaceAirportNotamsHandler implements ICommandHandler<ReplaceAirpo
       ...notamsByIcaoCode.keys(),
     ]);
 
+    const followed = await this.listFollowed([...airportIds.values()]);
     const entries: AirportNotamsToStore[] = [];
     for (const [icaoCode, notams] of notamsByIcaoCode) {
       const airportId = airportIds.get(icaoCode);
 
-      if (airportId) {
+      if (airportId && !followed.has(airportId)) {
         entries.push({ airportId, notams });
       }
     }
 
     await this.notamsRepository.replaceForAirports(entries);
+  }
+
+  /** The FAA's are fresher than a plan's, for as long as it is being read. */
+  private async listFollowed(airportIds: string[]): Promise<Set<string>> {
+    const progress = await this.feedRepository.listProgress();
+
+    return notamsCheckedAt(progress, new Date()) === null
+      ? new Set()
+      : this.notamsRepository.filterLoadedFromFaa(airportIds);
   }
 
   private mergeByIcaoCode(

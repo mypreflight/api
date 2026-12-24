@@ -1219,7 +1219,9 @@ Feature: Check in pilot for flight
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": null,
           "arrivalRunways": [],
-          "departureRunways": []
+          "departureRunways": [],
+          "closures": [],
+          "hasUnreadClosures": false
         },
         {
           "id": "@uuid",
@@ -1229,17 +1231,72 @@ Feature: Check in pilot for flight
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": null,
           "arrivalRunways": [],
-          "departureRunways": []
+          "departureRunways": [],
+          "closures": [],
+          "hasUnreadClosures": false
         },
         {
           "id": "@uuid",
           "source": "say_intentions",
           "informationType": "atis",
-          "content": "Logan airport, information Delta. 1054 Zulu. ILS runway 4 right approach in use. Departing runway 9. Wind 210 at 9. Visibility 10. Few 4000. Temperature 24, dewpoint 16. Altimeter 3000. Advise on initial contact you have information Delta.",
+          "content": "Logan airport, information Delta. 1054 Zulu. ILS runway 4 right approach in use. Departing runway 33 left. Wind 210 at 9. Visibility 10. Few 4000. Temperature 24, dewpoint 16. Altimeter 3000. Runway 4 left, 22 right is closed. Taxiway Tango is out of service. Taxiway Papa is out of service between Echo and runway 22 left. Taxiway Delta is out of service between runway 22 left and Charlie. Advise on initial contact you have information Delta.",
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": null,
           "arrivalRunways": ["affab21d-be0d-4281-bb94-4944122e91e9"],
-          "departureRunways": ["39cdf097-9733-4ab1-a42b-256d24a97851"]
+          "departureRunways": ["06467ecc-9a99-46d8-aa96-d9956601302f"],
+          "closures": [
+            {
+              "facility": "runway",
+              "name": "04L",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null,
+              "text": "Runway 4 left, 22 right is closed"
+            },
+            {
+              "facility": "runway",
+              "name": "22R",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null,
+              "text": "Runway 4 left, 22 right is closed"
+            },
+            {
+              "facility": "taxiway",
+              "name": "T",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null,
+              "text": "Taxiway Tango is out of service"
+            },
+            {
+              "facility": "taxiway",
+              "name": "P",
+              "extent": "between",
+              "from": "E",
+              "to": "22L",
+              "isLimited": false,
+              "maxWingspan": null,
+              "text": "Taxiway Papa is out of service between Echo and runway 22 left"
+            },
+            {
+              "facility": "taxiway",
+              "name": "D",
+              "extent": "between",
+              "from": "22L",
+              "to": "C",
+              "isLimited": false,
+              "maxWingspan": null,
+              "text": "Taxiway Delta is out of service between runway 22 left and Charlie"
+            }
+          ],
+          "hasUnreadClosures": false
         },
         {
           "id": "@uuid",
@@ -1249,7 +1306,9 @@ Feature: Check in pilot for flight
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": null,
           "arrivalRunways": [],
-          "departureRunways": []
+          "departureRunways": [],
+          "closures": [],
+          "hasUnreadClosures": false
         },
         {
           "id": "@uuid",
@@ -1259,17 +1318,72 @@ Feature: Check in pilot for flight
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": null,
           "arrivalRunways": [],
-          "departureRunways": []
+          "departureRunways": [],
+          "closures": [],
+          "hasUnreadClosures": false
         },
         {
           "id": "@uuid",
           "source": "faa_datis",
           "informationType": "atis",
-          "content": "BOS ATIS INFO C 1554Z. 32005KT 10SM FEW050 09/M01 A3031 (THREE ZERO THREE ONE). RNAV Z 33L, DEP 27. RY 33L ILS OTS. READBACK ALL HOLD SHORT INSTRCNS AND ASSIGNED ALTITUDES. ...ADVS YOU HAVE INFO C.",
+          "content": "BOS ATIS INFO C 1554Z. 32005KT 10SM FEW050 09/M01 A3031 (THREE ZERO THREE ONE). ILS RY 4R APCH IN USE. DEPG RY 33L. NOTAMS... RY 4L/22R CLSD, TWY T CLSD, TWY P CLSD BTN TWY E AND RY 22L, TWY D CLSD BTN RY 22L AND TWY C. READBACK ALL HOLD SHORT INSTRCNS AND ASSIGNED ALTITUDES. ...ADVS YOU HAVE INFO C.",
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": "2026-11-16T15:54:00.000Z",
-          "arrivalRunways": ["06467ecc-9a99-46d8-aa96-d9956601302f"],
-          "departureRunways": ["a32aeb2f-5f88-4a4b-9976-3791ef481815"]
+          "arrivalRunways": ["affab21d-be0d-4281-bb94-4944122e91e9"],
+          "departureRunways": ["06467ecc-9a99-46d8-aa96-d9956601302f"],
+          "closures": [
+            {
+              "facility": "runway",
+              "name": "04L",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null,
+              "text": "RY 4L/22R CLSD"
+            },
+            {
+              "facility": "runway",
+              "name": "22R",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null,
+              "text": "RY 4L/22R CLSD"
+            },
+            {
+              "facility": "taxiway",
+              "name": "T",
+              "extent": "whole",
+              "from": null,
+              "to": null,
+              "isLimited": false,
+              "maxWingspan": null,
+              "text": "TWY T CLSD"
+            },
+            {
+              "facility": "taxiway",
+              "name": "P",
+              "extent": "between",
+              "from": "E",
+              "to": "22L",
+              "isLimited": false,
+              "maxWingspan": null,
+              "text": "TWY P CLSD BTN TWY E AND RY 22L"
+            },
+            {
+              "facility": "taxiway",
+              "name": "D",
+              "extent": "between",
+              "from": "22L",
+              "to": "C",
+              "isLimited": false,
+              "maxWingspan": null,
+              "text": "TWY D CLSD BTN RY 22L AND TWY C"
+            }
+          ],
+          "hasUnreadClosures": false
         }
       ]
       """
@@ -1286,7 +1400,9 @@ Feature: Check in pilot for flight
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": null,
           "arrivalRunways": [],
-          "departureRunways": []
+          "departureRunways": [],
+          "closures": [],
+          "hasUnreadClosures": false
         },
         {
           "id": "@uuid",
@@ -1296,7 +1412,9 @@ Feature: Check in pilot for flight
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": null,
           "arrivalRunways": [],
-          "departureRunways": []
+          "departureRunways": [],
+          "closures": [],
+          "hasUnreadClosures": false
         },
         {
           "id": "@uuid",
@@ -1306,7 +1424,9 @@ Feature: Check in pilot for flight
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": null,
           "arrivalRunways": ["8324e63e-24ab-44d6-9e57-68be895f8afe"],
-          "departureRunways": ["6bbf43a4-9242-4f04-b195-6a7bcd1f14c4"]
+          "departureRunways": ["6bbf43a4-9242-4f04-b195-6a7bcd1f14c4"],
+          "closures": [],
+          "hasUnreadClosures": false
         },
         {
           "id": "@uuid",
@@ -1316,7 +1436,9 @@ Feature: Check in pilot for flight
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": null,
           "arrivalRunways": [],
-          "departureRunways": []
+          "departureRunways": [],
+          "closures": [],
+          "hasUnreadClosures": false
         },
         {
           "id": "@uuid",
@@ -1326,7 +1448,9 @@ Feature: Check in pilot for flight
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": null,
           "arrivalRunways": [],
-          "departureRunways": []
+          "departureRunways": [],
+          "closures": [],
+          "hasUnreadClosures": false
         },
         {
           "id": "@uuid",
@@ -1336,7 +1460,9 @@ Feature: Check in pilot for flight
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": "2026-11-16T23:51:00.000Z",
           "arrivalRunways": ["12881dbb-929e-466c-86a7-3639d8472269", "5caaed05-d5ec-4129-bfd2-3b2a2cf9f39f"],
-          "departureRunways": ["12881dbb-929e-466c-86a7-3639d8472269"]
+          "departureRunways": ["12881dbb-929e-466c-86a7-3639d8472269"],
+          "closures": [],
+          "hasUnreadClosures": false
         },
         {
           "id": "@uuid",
@@ -1346,7 +1472,9 @@ Feature: Check in pilot for flight
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": "2026-11-16T16:17:12.000Z",
           "arrivalRunways": ["5caaed05-d5ec-4129-bfd2-3b2a2cf9f39f"],
-          "departureRunways": ["12881dbb-929e-466c-86a7-3639d8472269"]
+          "departureRunways": ["12881dbb-929e-466c-86a7-3639d8472269"],
+          "closures": [],
+          "hasUnreadClosures": false
         }
       ]
       """
@@ -1377,7 +1505,9 @@ Feature: Check in pilot for flight
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": null,
           "arrivalRunways": ["b6a0f863-d46a-4d44-8102-59f395e0a851"],
-          "departureRunways": ["8b35ca2e-8b58-4021-b37c-b9d08c2ea4c3"]
+          "departureRunways": ["8b35ca2e-8b58-4021-b37c-b9d08c2ea4c3"],
+          "closures": [],
+          "hasUnreadClosures": false
         },
         {
           "id": "@uuid",
@@ -1387,7 +1517,9 @@ Feature: Check in pilot for flight
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": null,
           "arrivalRunways": [],
-          "departureRunways": []
+          "departureRunways": [],
+          "closures": [],
+          "hasUnreadClosures": false
         }
       ]
       """
@@ -1418,7 +1550,9 @@ Feature: Check in pilot for flight
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": "2026-11-16T15:54:00.000Z",
           "arrivalRunways": ["b6a0f863-d46a-4d44-8102-59f395e0a851", "98f8d86b-6d5c-439c-b1c2-e8d7c5a888fb"],
-          "departureRunways": []
+          "departureRunways": [],
+          "closures": [],
+          "hasUnreadClosures": false
         },
         {
           "id": "@uuid",
@@ -1428,7 +1562,9 @@ Feature: Check in pilot for flight
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": "2026-11-16T15:54:00.000Z",
           "arrivalRunways": [],
-          "departureRunways": ["8b35ca2e-8b58-4021-b37c-b9d08c2ea4c3", "98f8d86b-6d5c-439c-b1c2-e8d7c5a888fb"]
+          "departureRunways": ["8b35ca2e-8b58-4021-b37c-b9d08c2ea4c3", "98f8d86b-6d5c-439c-b1c2-e8d7c5a888fb"],
+          "closures": [],
+          "hasUnreadClosures": false
         }
       ]
       """
@@ -1445,7 +1581,9 @@ Feature: Check in pilot for flight
           "lastFetched": "@date('within 1 minute from now')",
           "publishedAt": "@date('in the past')",
           "arrivalRunways": ["b6a0f863-d46a-4d44-8102-59f395e0a851", "98f8d86b-6d5c-439c-b1c2-e8d7c5a888fb"],
-          "departureRunways": []
+          "departureRunways": [],
+          "closures": [],
+          "hasUnreadClosures": false
         }
       ]
       """

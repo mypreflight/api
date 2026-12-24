@@ -1,7 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from 'prisma/client/client';
 import { PrismaService } from '../../../../core/provider/prisma/prisma.service';
-import { AirportNotamData } from '../../model/airport-notam.model';
+import { HOUR_MS } from '../../../../core/utils/date';
+import { AirportNotamData, StoredNotam } from '../../model/airport-notam.model';
+import {
+  ESTIMATED_END_GRACE_DAYS,
+  NotamClassification,
+  NotamKey,
+  NotamSource,
+} from '../../model/notam-feed.model';
 
 const selectNotam = {
   notamId: true,
@@ -18,32 +25,78 @@ const selectNotam = {
   qcodeCategory: true,
   qcodeSubject: true,
   qcodeStatus: true,
+  source: true,
+  classification: true,
+  schedule: true,
+  isEndEstimated: true,
 } as const satisfies Prisma.AirportNotamSelect;
 
-export type AirportNotamView = Prisma.AirportNotamGetPayload<{
-  select: typeof selectNotam;
-}>;
+const LOAD_OPTIONS = { timeout: 30_000 };
+
+export type AirportNotamView = StoredNotam & { dateImported: Date };
 
 export type AirportNotamsToStore = {
   airportId: string;
   notams: AirportNotamData[];
 };
 
+export type AirportNotamToStore = StoredNotam & { airportId: string };
+
 @Injectable()
 export class AirportNotamsRepository {
   constructor(private readonly prisma: PrismaService) {}
 
   async findActiveByAirportId(airportId: string): Promise<AirportNotamView[]> {
-    return this.prisma.airportNotam.findMany({
+    const now = new Date();
+    const rows = await this.prisma.airportNotam.findMany({
       where: {
         airportId,
-        OR: [{ dateExpire: null }, { dateExpire: { gte: new Date() } }],
+        OR: [
+          { dateExpire: null },
+          { dateExpire: { gte: now } },
+          {
+            isEndEstimated: true,
+            dateExpire: {
+              gte: new Date(
+                now.getTime() - ESTIMATED_END_GRACE_DAYS * 24 * HOUR_MS,
+              ),
+            },
+          },
+        ],
       },
       orderBy: { dateEffective: 'desc' },
       select: selectNotam,
     });
+
+    return rows.map((row) => ({
+      ...row,
+      source: row.source as NotamSource,
+      classification: row.classification as NotamClassification | null,
+    }));
   }
 
+  async findNotamsLoadedAt(airportId: string): Promise<Date | null> {
+    const airport = await this.prisma.airport.findUnique({
+      where: { id: airportId },
+      select: { notamsLoadedAt: true },
+    });
+
+    return airport?.notamsLoadedAt ?? null;
+  }
+
+  async filterLoadedFromFaa(airportIds: string[]): Promise<Set<string>> {
+    const airports = await this.prisma.airport.findMany({
+      where: { id: { in: airportIds }, notamsLoadedAt: { not: null } },
+      select: { id: true },
+    });
+
+    return new Set(airports.map(({ id }) => id));
+  }
+
+  /**
+   * Stores what a plan brought, for airports the FAA isn't followed at. They
+   * count as not loaded from it, so the feed loads them again when it can.
+   */
   async replaceForAirports(entries: AirportNotamsToStore[]): Promise<void> {
     if (entries.length === 0) {
       return;
@@ -59,9 +112,107 @@ export class AirportNotamsRepository {
       this.prisma.airportNotam.deleteMany({
         where: { airportId: { in: airportIds } },
       }),
-      ...(rows.length > 0
-        ? [this.prisma.airportNotam.createMany({ data: rows })]
-        : []),
+      this.prisma.airport.updateMany({
+        where: { id: { in: airportIds }, notamsLoadedAt: { not: null } },
+        data: { notamsLoadedAt: null },
+      }),
+      this.prisma.airportNotam.createMany({ data: rows }),
     ]);
+  }
+
+  /** Everything the FAA holds for one airport, so whatever else is stored goes. */
+  async replaceAirport(
+    airportId: string,
+    notams: AirportNotamToStore[],
+    loadedAt: Date,
+  ): Promise<void> {
+    await this.prisma.$transaction([
+      this.prisma.airportNotam.deleteMany({ where: { airportId } }),
+      this.prisma.airportNotam.createMany({
+        data: notams,
+        skipDuplicates: true,
+      }),
+      this.prisma.airport.update({
+        where: { id: airportId },
+        data: { notamsLoadedAt: loadedAt },
+      }),
+    ]);
+  }
+
+  /**
+   * Everything the FAA holds of one class. The international one is loaded
+   * first and is what SimBrief brings, so it takes SimBrief's place.
+   */
+  async replaceClassification(
+    classification: NotamClassification,
+    airportIds: string[],
+    notams: AirportNotamToStore[],
+    loadedAt: Date,
+  ): Promise<void> {
+    const isFirst = classification === NotamClassification.International;
+
+    await this.prisma.$transaction(async (tx) => {
+      await tx.airportNotam.deleteMany({
+        where: {
+          airportId: { in: airportIds },
+          OR: [
+            { classification },
+            ...(isFirst ? [{ source: NotamSource.SimBrief }] : []),
+          ],
+        },
+      });
+      await this.write(tx, notams);
+
+      if (isFirst) {
+        await tx.airport.updateMany({
+          where: { id: { in: airportIds } },
+          data: { notamsLoadedAt: loadedAt },
+        });
+      }
+    }, LOAD_OPTIONS);
+  }
+
+  async applyChanges(
+    notams: AirportNotamToStore[],
+    ended: NotamKey[],
+  ): Promise<void> {
+    await this.prisma.$transaction(async (tx) => {
+      await this.remove(tx, ended);
+      await this.write(tx, notams);
+    }, LOAD_OPTIONS);
+  }
+
+  /** A NOTAM already stored under the same number is the older copy. */
+  private async write(
+    tx: Prisma.TransactionClient,
+    notams: AirportNotamToStore[],
+  ): Promise<void> {
+    await this.remove(tx, notams);
+    /** One number twice would refuse the whole read, and every one after it. */
+    await tx.airportNotam.createMany({ data: notams, skipDuplicates: true });
+  }
+
+  private async remove(
+    tx: Prisma.TransactionClient,
+    keys: NotamKey[],
+  ): Promise<void> {
+    const byAirport = new Map<string, string[]>();
+
+    for (const { airportId, notamId } of keys) {
+      byAirport.set(airportId, [...(byAirport.get(airportId) ?? []), notamId]);
+    }
+
+    if (byAirport.size === 0) {
+      return;
+    }
+
+    await tx.airportNotam.deleteMany({
+      where: {
+        OR: [...byAirport].map(([airportId, notamIds]) => ({
+          airportId,
+          notamId: { in: notamIds },
+        })),
+      },
+    });
   }
 }

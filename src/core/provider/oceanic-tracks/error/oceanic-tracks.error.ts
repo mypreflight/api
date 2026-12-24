@@ -5,3 +5,9 @@ export class OceanicTracksUnavailableError extends BadGatewayError {
     super('Oceanic tracks are unavailable.');
   }
 }
+
+export class FaaNotamsUnavailableError extends BadGatewayError {
+  constructor() {
+    super('The FAA NOTAM service is unavailable.');
+  }
+}

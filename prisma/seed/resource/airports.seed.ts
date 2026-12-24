@@ -188,6 +188,8 @@ export async function loadAirports(
       latitude: 42.36454,
     },
     ...productionOutline('KBOS'),
+    /** Followed at the FAA; the others still have SimBrief's NOTAMs. */
+    notamsLoadedAt: new Date('2026-08-01T06:00:00.000Z'),
   };
 
   const bremen: Prisma.AirportCreateManyInput = {
