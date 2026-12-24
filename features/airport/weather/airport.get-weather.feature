@@ -492,8 +492,8 @@ Feature: Get airport weather
           "source": "faa_datis",
           "informationType": "atis",
           "content": "BOS ATIS INFO E 1154Z. 21009KT 10SM FEW040 24/16 A3000 (THREE ZERO ZERO ZERO). ILS RY 4R APCH IN USE. DEPG RY 33L. NOTAMS... RY 4L/22R CLSD, TWY T CLSD, TWY P CLSD BTN TWY E AND RY 22L, TWY D CLSD BTN RY 22L AND TWY C. ...ADVS YOU HAVE INFO E.",
-          "lastFetched": "2026-07-08T12:05:00.000Z",
-          "publishedAt": "2026-07-08T11:54:00.000Z",
+          "lastFetched": "@date('in the past')",
+          "publishedAt": "@date('in the past')",
           "arrivalRunways": ["affab21d-be0d-4281-bb94-4944122e91e9"],
           "departureRunways": ["06467ecc-9a99-46d8-aa96-d9956601302f"],
           "closures": [

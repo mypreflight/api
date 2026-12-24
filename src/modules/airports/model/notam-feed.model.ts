@@ -34,6 +34,12 @@ export type NotamChangesWindow = {
   hasMissed: boolean;
 };
 
+/** The FAA allows one read every 3 minutes, whoever makes it. */
+export const FAA_READ_JOB = 'faa-notam-read';
+
+/** Five seconds over, because a job's lease ends that much early. */
+export const FAA_READ_SPACING_SECONDS = 185;
+
 /** One read of the FAA: a step of the feed, or one airport that joined since. */
 export enum NotamPull {
   Changes = 'changes',

@@ -176,6 +176,38 @@
           "callbacks": []
         },
         {
+          "uuid": "855b9d65-95a4-4180-883e-d7992cab19c0",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "icao=edxw",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "sayintentions/getWX-edxw.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "icao",
+              "value": "edxw",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
           "uuid": "e1de85d1-4a2b-419b-a5fe-3e5c0693a9be",
           "body": "",
           "latency": 0,

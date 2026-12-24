@@ -3,6 +3,7 @@ import { CreateAirportRequest } from '../../infra/http/request/airport.dto';
 import { AirportsRepository } from '../../infra/database/airports.repository';
 import { CitiesRepository } from '../../infra/database/cities.repository';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
+import { AirportWasCreatedEvent } from '../../../../core/domain/events/dto/airport.event';
 import { CityWasCreatedEvent } from '../../../../core/domain/events/dto/city.event';
 import { AirportDataChangesRepository } from '../../infra/database/airport-data-changes.repository';
 import { AirportDataChangeKind } from '../../model/airport-data-change.model';
@@ -45,5 +46,9 @@ export class CreateAirportHandler implements ICommandHandler<CreateAirportComman
       });
       this.eventEmitter.emit(event);
     }
+
+    this.eventEmitter.emit(
+      new AirportWasCreatedEvent({ airportId, icaoCode: data.icaoCode }),
+    );
   }
 }

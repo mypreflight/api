@@ -5,6 +5,8 @@ import {
 } from '../../../infra/database/airport-notams.repository';
 import { AirportsRepository } from '../../../infra/database/airports.repository';
 import { NotamFeedRepository } from '../../../infra/database/notam-feed.repository';
+import { DomainEventEmitter } from '../../../../../core/domain/events/domain-event-emitter';
+import { NotamRefreshWasRequestedEvent } from '../../../../../core/domain/events/dto/airport.event';
 import { notamsCheckedAt } from '../../../model/calculation/notam-feed.calculation';
 import {
   AirportNotamData,
@@ -21,6 +23,7 @@ export class ReplaceAirportNotamsHandler implements ICommandHandler<ReplaceAirpo
     private readonly notamsRepository: AirportNotamsRepository,
     private readonly airportsRepository: AirportsRepository,
     private readonly feedRepository: NotamFeedRepository,
+    private readonly eventEmitter: DomainEventEmitter,
   ) {}
 
   async execute(command: ReplaceAirportNotamsCommand): Promise<void> {
@@ -45,6 +48,12 @@ export class ReplaceAirportNotamsHandler implements ICommandHandler<ReplaceAirpo
     }
 
     await this.notamsRepository.replaceForAirports(entries);
+
+    if (followed.size > 0) {
+      this.eventEmitter.emit(
+        new NotamRefreshWasRequestedEvent({ airportIds: [...followed] }),
+      );
+    }
   }
 
   /** The FAA's are fresher than a plan's, for as long as it is being read. */

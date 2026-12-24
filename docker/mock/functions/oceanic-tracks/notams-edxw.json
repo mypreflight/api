@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "{{now}}",
+  "notams": [
+    {
+      "location": "EDXW",
+      "number": "C5201/26",
+      "classification": "international",
+      "type": "new",
+      "qcode": "QMRLC",
+      "issuedAt": "2026-12-20T09:42:00.000Z",
+      "updatedAt": "2026-12-20T09:42:00.000Z",
+      "validFrom": "2026-12-20T10:00:00.000Z",
+      "validTo": "2099-03-31T21:00:00.000Z",
+      "isEndEstimated": false,
+      "schedule": null,
+      "text": "RWY 06/24 CLSD",
+      "message": "C5201/26 NOTAMN\nQ) EDWW/QMRLC////000/999/5455N00820E005\nA) EDXW\nE) RWY 06/24 CLSD"
+    }
+  ]
+}

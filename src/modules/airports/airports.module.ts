@@ -108,6 +108,7 @@ import { ListClosuresAction } from './infra/http/action/notam/list-closures.acti
 import { LoadNotamsAction } from './infra/http/action/notam/load-notams.action';
 import { ListAirportClosuresHandler } from './application/query/notam/list-airport-closures.query';
 import { LoadAirportNotamsHandler } from './application/command/notam/load-airport-notams.command';
+import { ReadNotamChangesHandler } from './application/command/notam/read-notam-changes.command';
 import { RefreshNotamsHandler } from './application/command/notam/refresh-notams.command';
 import { NotamRefreshService } from './infra/service/notam-refresh.service';
 import { OceanicTracksModule } from '../../core/provider/oceanic-tracks/oceanic-tracks.module';
@@ -124,6 +125,7 @@ import { GetOsmPullAction } from './infra/http/action/enrich/get-osm-pull.action
 import { StartAirportOsmPullHandler } from './application/command/osm/start-airport-osm-pull.command';
 import { RunAirportOsmPullHandler } from './application/command/osm/run-airport-osm-pull.command';
 import { RunAirportOsmUpdateHandler } from './application/command/osm/run-airport-osm-update.command';
+import { AirportBriefingListener } from './application/event/internal/airport-briefing.listener';
 import { OsmUpdateListener } from './application/event/internal/osm-update.listener';
 import { OsmUpdateService } from './infra/service/osm-update.service';
 import { GetAirportOsmPullHandler } from './application/query/osm/get-airport-osm-pull.query';
@@ -280,6 +282,7 @@ import { RemoveGroundCorrectionAction } from './infra/http/action/ground-detail/
     NotamFeedRepository,
     ListAirportClosuresHandler,
     LoadAirportNotamsHandler,
+    ReadNotamChangesHandler,
     RefreshNotamsHandler,
     NotamRefreshService,
     OsmAirportDataService,
@@ -299,6 +302,7 @@ import { RemoveGroundCorrectionAction } from './infra/http/action/ground-detail/
     OsmPullJobsRepository,
     OsmPullListener,
     OsmUpdateListener,
+    AirportBriefingListener,
     OsmUpdateService,
   ],
 })

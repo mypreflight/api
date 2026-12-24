@@ -38,16 +38,16 @@ const LOADED = [
 ];
 
 describe('nextNotamPull', () => {
-  it('starts with the changes, then loads each class between reads of them', () => {
+  it('starts with the changes, then loads each class before an airport that waits', () => {
     const progress: NotamFeedProgress[] = [];
-    const pulls: NotamPull[] = [];
+    const pulls: (NotamPull | null)[] = [];
 
     for (let minute = 0; minute <= 30; minute += 5) {
       const now = new Date(NOW.getTime() + minute * 60_000);
       const pull = nextNotamPull(progress, true, now);
       pulls.push(pull);
 
-      const step = pull as unknown as NotamFeedStep;
+      const step = (pull ?? NotamPull.Airport) as unknown as NotamFeedStep;
       const known = progress.findIndex((entry) => entry.step === step);
       const entry = {
         ...done(step, 0),
@@ -62,21 +62,27 @@ describe('nextNotamPull', () => {
       NotamPull.Changes,
       NotamPull.International,
       NotamPull.Changes,
-      NotamPull.Domestic,
+      NotamPull.Airport,
       NotamPull.Changes,
-      NotamPull.Fdc,
+      NotamPull.Airport,
       NotamPull.Changes,
     ]);
   });
 
   it.each([
     ['an airport that waits', LOADED, true, NotamPull.Airport],
-    ['the changes when nothing else waits', LOADED, false, NotamPull.Changes],
+    ['nothing when nothing is due', LOADED, false, null],
     [
       'a class last loaded a day ago',
       [done(NotamFeedStep.International, 24 * 60), ...LOADED.slice(1)],
-      true,
+      false,
       NotamPull.International,
+    ],
+    [
+      'an airport that waits before a class last loaded a day ago',
+      [done(NotamFeedStep.International, 24 * 60), ...LOADED.slice(1)],
+      true,
+      NotamPull.Airport,
     ],
     [
       'the next one while a class that failed waits to be tried again',

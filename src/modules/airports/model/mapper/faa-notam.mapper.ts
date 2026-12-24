@@ -1,7 +1,11 @@
 import { FaaNotam } from '../../../../core/provider/oceanic-tracks/type/oceanic-tracks.types';
 import { decodeEntities } from '../../../../core/utils/html';
 import { NOTAM_CONDITIONS, NOTAM_SUBJECTS } from '../../data/notam-qcode.data';
-import { NotamLabels, StoredNotam } from '../airport-notam.model';
+import {
+  AirportNotamToStore,
+  NotamLabels,
+  StoredNotam,
+} from '../airport-notam.model';
 import { NotamClassification, NotamSource } from '../notam-feed.model';
 
 /** How a US NOTAM without a Q-code opens, and the Q-code letters that say the same. */
@@ -68,4 +72,18 @@ function labelsOf({ qcode, text }: FaaNotam): NotamLabels {
 
 function lettersFor(words: [RegExp, string][], text: string): string {
   return words.find(([word]) => word.test(text))?.[1] ?? OTHER;
+}
+
+/** Those at the airports we hold, by ICAO code. */
+export function toAirportNotams(
+  notams: FaaNotam[],
+  airportIds: Map<string, string>,
+): AirportNotamToStore[] {
+  return notams.flatMap((notam) => {
+    const airportId = airportIds.get(notam.location);
+
+    return airportId === undefined
+      ? []
+      : [{ airportId, ...toStoredNotam(notam) }];
+  });
 }

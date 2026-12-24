@@ -2,7 +2,10 @@ import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { SkyLinkClient } from '../../../../core/provider/skylink/client/skylink.client';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
 import { CityWasCreatedEvent } from '../../../../core/domain/events/dto/city.event';
-import { OsmUpdateWasRequestedEvent } from '../../../../core/domain/events/dto/airport.event';
+import {
+  AirportWasCreatedEvent,
+  OsmUpdateWasRequestedEvent,
+} from '../../../../core/domain/events/dto/airport.event';
 import {
   AirportsRepository,
   AirportView,
@@ -69,6 +72,9 @@ export class CreateAirportFromIataHandler implements ICommandHandler<CreateAirpo
       this.eventEmitter.emit(event);
     }
 
+    this.eventEmitter.emit(
+      new AirportWasCreatedEvent({ airportId, icaoCode: request.icaoCode }),
+    );
     this.eventEmitter.emit(new OsmUpdateWasRequestedEvent({ airportId }));
   }
 }
