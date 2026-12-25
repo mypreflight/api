@@ -1,4 +1,3 @@
-import { ICAO_CODE } from '../../model/notam-feed.model';
 import { AirportPosition } from '../../model/airport-notam.model';
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../core/provider/prisma/prisma.service';
@@ -360,19 +359,6 @@ export class AirportsRepository {
   }
 
   /** Every airport that carries a real ICAO code. */
-  async listIdsByIcaoCode(): Promise<Map<string, string>> {
-    const airports = await this.prisma.airport.findMany({
-      select: { id: true, icaoCode: true },
-      orderBy: { icaoCode: 'asc' },
-    });
-
-    return new Map(
-      airports
-        .filter(({ icaoCode }) => ICAO_CODE.test(icaoCode))
-        .map(({ id, icaoCode }) => [icaoCode, id]),
-    );
-  }
-
   async findPosition(airportId: string): Promise<AirportPosition | null> {
     const airport = await this.prisma.airport.findUnique({
       where: { id: airportId },

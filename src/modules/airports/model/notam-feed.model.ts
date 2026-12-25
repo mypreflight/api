@@ -1,3 +1,5 @@
+import { AerodromeType } from './airport.model';
+
 export enum NotamSource {
   SimBrief = 'simbrief',
   Faa = 'faa',
@@ -48,6 +50,15 @@ export enum NotamPull {
   Fdc = 'fdc',
   Airport = 'airport',
 }
+
+/**
+ * Kinds of airport whose NOTAMs are read only while a flight uses them: there
+ * are many, and hardly any is flown to on a given day.
+ */
+export const NOTAMS_ONLY_FOR_FLIGHTS: AerodromeType[] = [
+  AerodromeType.Local,
+  AerodromeType.Business,
+];
 
 /** An airport the FAA can be asked about; some of ours carry a local code. */
 export const ICAO_CODE = /^[A-Z]{4}$/;
