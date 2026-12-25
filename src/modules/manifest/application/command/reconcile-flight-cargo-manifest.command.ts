@@ -60,7 +60,7 @@ import { ULD_SPECS, UldType } from '../../model/uld.model';
 import { resolvePassengerLocale } from '../../model/calculation/passenger-name.calculation';
 import { CargoEndpoint } from './generate-flight-cargo-manifest.command';
 import { ListAllAirportsQuery } from '../../../airports/application/query/list-all-airports.query';
-import { GetAirportResponse } from '../../../airports/infra/http/request/airport.dto';
+import { ListedAirportResponse } from '../../../airports/infra/http/request/airport.dto';
 import { ListAllOperatorsQuery } from '../../../operators/application/query/list-all-operators.query';
 import { Operator } from '../../../operators/model/operator.model';
 import { GetLatestMetarQuery } from '../../../airports/application/query/weather/get-latest-metar.query';
@@ -220,7 +220,7 @@ export class ReconcileFlightCargoManifestHandler implements ICommandHandler<Reco
     );
 
     const [networkAirports, carriers] = await Promise.all([
-      this.queryBus.execute<ListAllAirportsQuery, GetAirportResponse[]>(
+      this.queryBus.execute<ListAllAirportsQuery, ListedAirportResponse[]>(
         new ListAllAirportsQuery({}),
       ),
       this.queryBus.execute<ListAllOperatorsQuery, Operator[]>(

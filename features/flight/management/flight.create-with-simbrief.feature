@@ -1101,8 +1101,7 @@ Feature: Create a flight with Simbrief
           "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
-          "lastDataUpdate": null,
-          "shape": "@coordinates"
+          "lastDataUpdate": null
         },
         {
           "id": "616cbdd7-ccfc-4687-8cf6-1e7236435046",
@@ -1126,8 +1125,7 @@ Feature: Create a flight with Simbrief
           "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
-          "lastDataUpdate": "2026-12-23T12:50:00.000Z",
-          "shape": "@coordinates"
+          "lastDataUpdate": "2026-12-23T12:50:00.000Z"
         },
         {
           "id": "3c721cc6-c653-4fad-be43-dc9d6a149383",
@@ -1151,8 +1149,7 @@ Feature: Create a flight with Simbrief
           "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
-          "lastDataUpdate": null,
-          "shape": "@coordinates"
+          "lastDataUpdate": null
         },
         {
           "id": "79b8f884-f67d-4585-b540-36b0be7f551e",
@@ -1176,8 +1173,7 @@ Feature: Create a flight with Simbrief
           "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
-          "lastDataUpdate": null,
-          "shape": "@coordinates"
+          "lastDataUpdate": null
         },
         {
           "id": "fa8ee2e9-fb94-4416-9ed0-4811efd488ae",
@@ -1201,8 +1197,7 @@ Feature: Create a flight with Simbrief
           "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
-          "lastDataUpdate": null,
-          "shape": "@coordinates"
+          "lastDataUpdate": null
         },
         {
           "id": "523b2d2f-9b60-405a-bd5a-90eed1b58e9a",
@@ -1226,8 +1221,7 @@ Feature: Create a flight with Simbrief
           "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
-          "lastDataUpdate": null,
-          "shape": "@coordinates"
+          "lastDataUpdate": null
         },
         {
           "id": "6cf1fcd8-d072-46b5-8132-bd885b43dd97",
@@ -1251,8 +1245,7 @@ Feature: Create a flight with Simbrief
           "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
-          "lastDataUpdate": null,
-          "shape": "@coordinates"
+          "lastDataUpdate": null
         },
         {
           "id": "e764251b-bb25-4e8b-8cc7-11b0397b4554",
@@ -1276,8 +1269,7 @@ Feature: Create a flight with Simbrief
           "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
-          "lastDataUpdate": null,
-          "shape": "@coordinates"
+          "lastDataUpdate": null
         },
         {
           "id": "c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3",
@@ -1301,8 +1293,7 @@ Feature: Create a flight with Simbrief
           "dataQuality": "flagship",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
-          "lastDataUpdate": null,
-          "shape": "@coordinates"
+          "lastDataUpdate": null
         },
         {
           "id": "5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf",
@@ -1326,8 +1317,7 @@ Feature: Create a flight with Simbrief
           "dataQuality": "low",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
-          "lastDataUpdate": null,
-          "shape": "@coordinates"
+          "lastDataUpdate": null
         },
         {
           "id": "93a9db1c-5047-489c-a018-178c3abd8a02",
@@ -1351,8 +1341,7 @@ Feature: Create a flight with Simbrief
           "dataQuality": "low",
           "awaitsOsmUpdate": true,
           "osmUpdateFailure": null,
-          "lastDataUpdate": null,
-          "shape": "@coordinates"
+          "lastDataUpdate": null
         },
         {
           "id": "2f1c5a84-6d3b-4e77-9a12-8c5b3e9d4f60",
@@ -1379,8 +1368,7 @@ Feature: Create a flight with Simbrief
             "reason": "unavailable",
             "failedAt": "2026-01-03T18:42:00.000Z"
           },
-          "lastDataUpdate": "2026-01-03T18:41:00.000Z",
-          "shape": "@coordinates"
+          "lastDataUpdate": "2026-01-03T18:41:00.000Z"
         },
         {
           "id": "8b47e2d1-3f96-4c58-b0a7-6d2e9f1c4a83",
@@ -1404,8 +1392,7 @@ Feature: Create a flight with Simbrief
           "dataQuality": "low",
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
-          "lastDataUpdate": null,
-          "shape": "@coordinates"
+          "lastDataUpdate": null
         },
         {
           "id": "c39d6f52-84a1-4b73-9e6c-1f8a3d7b5e29",
@@ -1432,8 +1419,7 @@ Feature: Create a flight with Simbrief
             "reason": "unavailable",
             "failedAt": "2026-01-03T18:52:00.000Z"
           },
-          "lastDataUpdate": "2026-01-03T18:41:00.000Z",
-          "shape": "@coordinates"
+          "lastDataUpdate": "2026-01-03T18:41:00.000Z"
         },
         {
           "id": "@uuid",
@@ -1457,8 +1443,7 @@ Feature: Create a flight with Simbrief
           "dataQuality": "low",
           "awaitsOsmUpdate": true,
           "osmUpdateFailure": null,
-          "lastDataUpdate": "@date('within 1 minute from now')",
-          "shape": null
+          "lastDataUpdate": "@date('within 1 minute from now')"
         }
       ]
       """
