@@ -42,7 +42,7 @@ import { toNewCargoUnit } from '../../model/mapper/cargo-unit-write.mapper';
 import { resolvePassengerLocale } from '../../model/calculation/passenger-name.calculation';
 import { Continent } from '../../../airports/model/airport.model';
 import { ListAllAirportsQuery } from '../../../airports/application/query/list-all-airports.query';
-import { GetAirportResponse } from '../../../airports/infra/http/request/airport.dto';
+import { ListedAirportResponse } from '../../../airports/infra/http/request/airport.dto';
 import { ListAllOperatorsQuery } from '../../../operators/application/query/list-all-operators.query';
 import { Operator } from '../../../operators/model/operator.model';
 import { GetLatestMetarQuery } from '../../../airports/application/query/weather/get-latest-metar.query';
@@ -143,7 +143,7 @@ export class GenerateFlightCargoManifestHandler implements ICommandHandler<Gener
     );
 
     const [networkAirports, carriers] = await Promise.all([
-      this.queryBus.execute<ListAllAirportsQuery, GetAirportResponse[]>(
+      this.queryBus.execute<ListAllAirportsQuery, ListedAirportResponse[]>(
         new ListAllAirportsQuery({}),
       ),
       this.queryBus.execute<ListAllOperatorsQuery, Operator[]>(

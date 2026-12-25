@@ -92,6 +92,10 @@ export class GetAirportResponse extends Airport {
   lastDataUpdate!: Date | null;
 }
 
+export class ListedAirportResponse extends OmitType(GetAirportResponse, [
+  'shape',
+]) {}
+
 export class AirportListFilters {
   @ApiProperty({ required: false, enum: Continent })
   @IsEnum(Continent)

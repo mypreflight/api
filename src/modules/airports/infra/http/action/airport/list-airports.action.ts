@@ -12,7 +12,7 @@ import { SkipAuth } from '../../../../../../core/http/auth/decorator/skip-auth.d
 import { UnauthorizedResponse } from '../../../../../../core/http/response/unauthorized.response';
 import {
   AirportListFilters,
-  GetAirportResponse,
+  ListedAirportResponse,
 } from '../../request/airport.dto';
 import { ListAllAirportsQuery } from '../../../../application/query/list-all-airports.query';
 
@@ -21,7 +21,11 @@ import { ListAllAirportsQuery } from '../../../../application/query/list-all-air
 export class ListAirportsAction {
   constructor(private readonly queryBus: QueryBus) {}
 
-  @ApiOperation({ summary: 'Retrieve all airports' })
+  @ApiOperation({
+    summary: 'Retrieve all airports',
+    description:
+      "Every airport without its outline, `shape`, which only the airport's own endpoint answers.",
+  })
   @ApiBearerAuth('jwt')
   @ApiParam({
     name: 'continent',
@@ -29,7 +33,7 @@ export class ListAirportsAction {
     description: 'Filter by continent',
   })
   @ApiOkResponse({
-    type: GetAirportResponse,
+    type: ListedAirportResponse,
     isArray: true,
   })
   @ApiUnauthorizedResponse({ type: UnauthorizedResponse })
@@ -37,7 +41,7 @@ export class ListAirportsAction {
   @Get()
   async run(
     @Query() filters: AirportListFilters,
-  ): Promise<GetAirportResponse[]> {
+  ): Promise<ListedAirportResponse[]> {
     const query = new ListAllAirportsQuery(filters);
     return this.queryBus.execute(query);
   }

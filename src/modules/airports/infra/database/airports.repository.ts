@@ -30,7 +30,7 @@ const ACTIVE_FLIGHT_STATUSES: FlightStatus[] = [
   FlightStatus.TaxiingIn,
 ];
 
-const selectAirport = {
+const selectAirportWithoutOutline = {
   id: true,
   icaoCode: true,
   iataCode: true,
@@ -41,11 +41,15 @@ const selectAirport = {
   location: true,
   continent: true,
   dataQuality: true,
-  shape: true,
   awaitsOsmUpdate: true,
   osmUpdateAttemptedAt: true,
   osmUpdateFailure: true,
   lastDataUpdate: true,
+} as const satisfies Prisma.AirportSelect;
+
+const selectAirport = {
+  ...selectAirportWithoutOutline,
+  shape: true,
 } as const satisfies Prisma.AirportSelect;
 
 const selectAirportMarker = {
@@ -62,6 +66,10 @@ const selectAirportMarker = {
 
 export type AirportMarkerView = Prisma.AirportGetPayload<{
   select: typeof selectAirportMarker;
+}>;
+
+export type AirportWithoutOutlineView = Prisma.AirportGetPayload<{
+  select: typeof selectAirportWithoutOutline;
 }>;
 
 export type AirportView = Prisma.AirportGetPayload<{
@@ -204,13 +212,16 @@ export class AirportsRepository {
     });
   }
 
-  async findAll(filters: AirportListFilters): Promise<AirportView[]> {
+  /** Without outlines: together they are about 97% of the airports' size. */
+  async findAll(
+    filters: AirportListFilters,
+  ): Promise<AirportWithoutOutlineView[]> {
     return this.prisma.airport.findMany({
       where: {
         continent: filters.continent,
         dataQuality: filters.dataQuality,
       },
-      select: selectAirport,
+      select: selectAirportWithoutOutline,
     });
   }
 
