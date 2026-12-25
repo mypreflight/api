@@ -1,4 +1,4 @@
--- Passenger counts for 54 of the 132 airports the first load found none for,
+-- Passenger counts for 53 of the 132 airports the first load found none for,
 -- collected on 25 December 2026. A count somebody has entered since is kept.
 UPDATE "airport"
 SET "annualPassengers" = "data"."count",
@@ -26,7 +26,6 @@ FROM (VALUES
   ('MYEF', 176500, 2015, 'Inter-American Development Bank'),
   ('MYEH', 137100, 2015, 'Inter-American Development Bank'),
   ('MYSM', 70800, 2015, 'Inter-American Development Bank'),
-  ('NCRG', 124000, 2015, 'Wikipedia'),
   ('NFTF', 275587, 2019, 'Logistics Cluster'),
   ('NFTV', 34748, 2015, 'Wikipedia'),
   ('NGTA', 100201, 2017, 'Wikipedia'),
