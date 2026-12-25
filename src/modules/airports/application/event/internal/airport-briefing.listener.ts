@@ -31,13 +31,17 @@ export class AirportBriefingListener {
     private readonly scheduledJobs: ScheduledJobs,
   ) {}
 
+  /**
+   * Only a flight plan's airport is worth one of the FAA's rationed reads. Any
+   * other gets its NOTAMs with the daily load, which brings every airport's.
+   */
   @OnEvent(AirportEventType.AirportWasCreated)
   async onAirportWasCreated(event: AirportWasCreatedEvent): Promise<void> {
-    const { airportId, icaoCode } = event.payload;
+    const { airportId, icaoCode, isFromFlightPlan } = event.payload;
 
     await Promise.all([
       this.refreshWeather(airportId),
-      ICAO_CODE.test(icaoCode)
+      isFromFlightPlan && ICAO_CODE.test(icaoCode)
         ? this.readFaa(new LoadAirportNotamsCommand(airportId))
         : null,
     ]);

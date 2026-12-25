@@ -50,6 +50,8 @@ export class OsmDataWasImportedEvent extends DomainEvent {
 type AirportWasCreatedPayload = {
   airportId: string;
   icaoCode: string;
+  /** A flight plan brought it, rather than Operations. */
+  isFromFlightPlan: boolean;
 };
 
 /** An airport joined the library, by hand or with a flight plan. */

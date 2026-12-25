@@ -38,7 +38,11 @@ export class CreateAirportHandler implements ICommandHandler<CreateAirportComman
     );
 
     this.eventEmitter.emit(
-      new AirportWasCreatedEvent({ airportId, icaoCode: data.icaoCode }),
+      new AirportWasCreatedEvent({
+        airportId,
+        icaoCode: data.icaoCode,
+        isFromFlightPlan: false,
+      }),
     );
   }
 }

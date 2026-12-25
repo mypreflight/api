@@ -16,8 +16,12 @@ describe('AirportBriefingListener', () => {
     commandBus as never,
     scheduledJobs as never,
   );
-  const created = (icaoCode: string) =>
-    new AirportWasCreatedEvent({ airportId: AIRPORT_ID, icaoCode });
+  const created = (icaoCode: string, isFromFlightPlan = true) =>
+    new AirportWasCreatedEvent({
+      airportId: AIRPORT_ID,
+      icaoCode,
+      isFromFlightPlan,
+    });
 
   beforeEach(() => {
     jest.resetAllMocks();
@@ -26,7 +30,7 @@ describe('AirportBriefingListener', () => {
     );
   });
 
-  it('brings the weather and the NOTAMs of a new airport', async () => {
+  it('brings the weather and the NOTAMs of an airport a flight plan brought', async () => {
     await listener.onAirportWasCreated(created('EDXW'));
 
     expect(commandBus.execute.mock.calls).toEqual([
@@ -43,6 +47,15 @@ describe('AirportBriefingListener', () => {
     expect(commandBus.execute.mock.calls).toEqual([
       [new RefreshWeatherCommand([AIRPORT_ID])],
     ]);
+  });
+
+  it('leaves the NOTAMs of an airport Operations add to the daily load', async () => {
+    await listener.onAirportWasCreated(created('EDXW', false));
+
+    expect(commandBus.execute.mock.calls).toEqual([
+      [new RefreshWeatherCommand([AIRPORT_ID])],
+    ]);
+    expect(scheduledJobs.runExclusively).not.toHaveBeenCalled();
   });
 
   it('never asks the FAA about a local code', async () => {
