@@ -122,7 +122,7 @@ describe('RefreshNotamsHandler', () => {
     );
   });
 
-  it('loads an airport added since by itself', async () => {
+  it('loads an airport a flight needs by itself', async () => {
     const loaded = { ...RECENT, attemptedAt: NOW, completedAt: NOW };
     feed.listProgress.mockResolvedValue([
       RECENT,

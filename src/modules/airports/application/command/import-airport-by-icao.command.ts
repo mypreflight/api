@@ -54,6 +54,7 @@ export class ImportAirportByIcaoHandler implements ICommandHandler<
       new AirportWasCreatedEvent({
         airportId: created.id,
         icaoCode: request.icaoCode,
+        isFromFlightPlan: true,
       }),
     );
 

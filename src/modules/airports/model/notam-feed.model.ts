@@ -40,7 +40,7 @@ export const FAA_READ_JOB = 'faa-notam-read';
 /** Five seconds over, because a job's lease ends that much early. */
 export const FAA_READ_SPACING_SECONDS = 185;
 
-/** One read of the FAA: a step of the feed, or one airport that joined since. */
+/** One read of the FAA: a step of the feed, or one airport a flight needs. */
 export enum NotamPull {
   Changes = 'changes',
   International = 'international',

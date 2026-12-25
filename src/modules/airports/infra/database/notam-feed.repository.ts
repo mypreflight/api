@@ -1,10 +1,16 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../core/provider/prisma/prisma.service';
+import { FlightStatus } from '../../../flights/model/flight.model';
 import {
   ICAO_CODE,
   NotamFeedProgress,
   NotamFeedStep,
 } from '../../model/notam-feed.model';
+
+const FINISHED_FLIGHT_STATUSES: FlightStatus[] = [
+  FlightStatus.Closed,
+  FlightStatus.Cancelled,
+];
 
 @Injectable()
 export class NotamFeedRepository {
@@ -56,11 +62,18 @@ export class NotamFeedRepository {
     });
   }
 
-  /** The airport to load by itself: one without NOTAMs from the FAA, tried longest ago. */
+  /**
+   * The airport to load by itself: one without NOTAMs from the FAA that a
+   * flight still needs, tried longest ago. The others wait for the daily load,
+   * so that adding many airports at once doesn't hold it up for days.
+   */
   async findWaitingAirport(triedBefore: Date): Promise<string | null> {
     const airports = await this.prisma.airport.findMany({
       where: {
         notamsLoadedAt: null,
+        airportsOnFlights: {
+          some: { flight: { status: { notIn: FINISHED_FLIGHT_STATUSES } } },
+        },
         OR: [
           { notamsAttemptedAt: null },
           { notamsAttemptedAt: { lt: triedBefore } },

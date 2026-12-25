@@ -65,7 +65,16 @@ Feature: Create an airport from its IATA code
         "lastDataUpdate": "@date('within 1 minute from now')"
       }
       """
-    When I send a "GET" request to "/api/v1/airport/{{airportId}}/notam" until the response body property "0.notamId" is no longer "undefined"
+    When I send a "GET" request to "/api/v1/airport/{{airportId}}/weather?source=say_intentions" until the response body property "0.arrivalRunways.0" is no longer "undefined"
+    Then the response status should be 200
+    And the response body property "0.informationType" should contain:
+      """json
+      "atis"
+      """
+    When I send a "GET" request to "/api/v1/airport/{{airportId}}/notam"
+    Then the response status should be 200
+    And the response body list "" should have 0 entries
+    When I send a "POST" request to "/api/v1/airport/{{airportId}}/notam/load"
     Then the response status should be 200
     And the response body list "" should have 1 entries
     And the response body property "0.notamId" should contain:
@@ -75,12 +84,6 @@ Feature: Create an airport from its IATA code
     And the response body property "0.source" should contain:
       """json
       "faa"
-      """
-    When I send a "GET" request to "/api/v1/airport/{{airportId}}/weather?source=say_intentions" until the response body property "0.arrivalRunways.0" is no longer "undefined"
-    Then the response status should be 200
-    And the response body property "0.informationType" should contain:
-      """json
-      "atis"
       """
     When I send a "GET" request to "/api/v1/airport/{{airportId}}/runway"
     Then the response status should be 200
