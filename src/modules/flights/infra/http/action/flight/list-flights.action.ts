@@ -2,6 +2,7 @@ import { Controller, Get, Query, Req, Res } from '@nestjs/common';
 import { Response } from 'express';
 import {
   ApiBearerAuth,
+  ApiForbiddenResponse,
   ApiOkResponse,
   ApiOperation,
   ApiQuery,
@@ -11,15 +12,19 @@ import {
 import { QueryBus } from '@nestjs/cqrs';
 import { FlightListFilters, GetFlightResponse } from '../../request/flight.dto';
 import { UnauthorizedResponse } from '../../../../../../core/http/response/unauthorized.response';
+import { ForbiddenResponse } from '../../../../../../core/http/response/forbidden.response';
 import { SkipAuth } from '../../../../../../core/http/auth/decorator/skip-auth.decorator';
 import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
 import {
+  FlightFlag,
   FlightListCaptain,
   FlightListOrder,
   FlightListSort,
   FlightPhase,
+  FlightStatus,
 } from '../../../../model/flight.model';
 import { ListAllFlightsQuery } from '../../../../application/query/list-all-flights.query';
+import { assertMayListByCaptain } from '../../../../model/policy/flight-list.policy';
 import { OwnFlightsRequireSignInError } from '../../../../model/error/flight.error';
 
 @ApiTags('flight')
@@ -27,7 +32,11 @@ import { OwnFlightsRequireSignInError } from '../../../../model/error/flight.err
 export class ListFlightsAction {
   constructor(private readonly queryBus: QueryBus) {}
 
-  @ApiOperation({ summary: 'Retrieve all flights' })
+  @ApiOperation({
+    summary: 'Retrieve all flights',
+    description:
+      'Every filter narrows the list further. A filter that takes several values is repeated (`status=ready&status=created`), 50 times at most, and matches flights with any of them.',
+  })
   @ApiQuery({
     name: 'phase',
     description:
@@ -71,6 +80,59 @@ export class ListFlightsAction {
     required: false,
   })
   @ApiQuery({
+    name: 'captainId',
+    description:
+      'Only flights with these captains, by user ID; `none` stands for flights without a captain. Only for `operations` and `admin`.',
+    type: 'string',
+    isArray: true,
+    required: false,
+  })
+  @ApiQuery({
+    name: 'departureAirportId',
+    description: 'Only flights departing from these airports, by airport ID',
+    type: 'string',
+    isArray: true,
+    required: false,
+  })
+  @ApiQuery({
+    name: 'destinationAirportId',
+    description:
+      'Only flights planned to these airports, by airport ID. An alternate or a diversion airport does not count.',
+    type: 'string',
+    isArray: true,
+    required: false,
+  })
+  @ApiQuery({
+    name: 'status',
+    description:
+      'Only flights in these statuses, or with these flags: `emergency` (declared and not resolved), `diverted`, `delayed`.',
+    enum: [...Object.values(FlightStatus), ...Object.values(FlightFlag)],
+    isArray: true,
+    required: false,
+  })
+  @ApiQuery({
+    name: 'scheduledFrom',
+    description: 'Only flights scheduled off-block on this UTC day or later',
+    type: 'string',
+    example: '2026-01-01',
+    required: false,
+  })
+  @ApiQuery({
+    name: 'scheduledTo',
+    description: 'Only flights scheduled off-block on this UTC day or earlier',
+    type: 'string',
+    example: '2026-01-03',
+    required: false,
+  })
+  @ApiQuery({
+    name: 'search',
+    description:
+      'Text to find in the flight number, callsign, airline name, aircraft registration or aircraft type, ignoring case',
+    type: 'string',
+    maxLength: 50,
+    required: false,
+  })
+  @ApiQuery({
     name: 'order',
     description: 'Direction of the ordering',
     type: 'string',
@@ -90,6 +152,7 @@ export class ListFlightsAction {
     },
   })
   @ApiUnauthorizedResponse({ type: UnauthorizedResponse })
+  @ApiForbiddenResponse({ type: ForbiddenResponse })
   @Get()
   @SkipAuth()
   async run(
@@ -101,6 +164,10 @@ export class ListFlightsAction {
 
     if (filters.captain === FlightListCaptain.Me && !request.user) {
       throw new OwnFlightsRequireSignInError();
+    }
+
+    if (filters.captainId) {
+      assertMayListByCaptain(request.user?.role ?? null);
     }
 
     const captainId =

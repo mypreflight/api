@@ -10,24 +10,30 @@ import {
   PickType,
 } from '@nestjs/swagger';
 import {
+  ArrayMaxSize,
   IsArray,
   IsBoolean,
   IsDate,
   IsEnum,
+  IsIn,
   IsInt,
+  IsISO8601,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
   IsUUID,
+  Matches,
   Max,
+  MaxLength,
   Min,
   ValidateIf,
   ValidateNested,
 } from 'class-validator';
 import { Loadsheet } from '../../../model/loadsheet.model';
-import { Type } from 'class-transformer';
+import { Transform, TransformFnParams, Type } from 'class-transformer';
 import {
+  FlightFlag,
   FlightListCaptain,
   FlightListOrder,
   FlightListSort,
@@ -44,7 +50,10 @@ import {
 import { Operator } from '../../../../operators/model/operator.model';
 import { LegacyCreateAircraftResponse } from '../../../../aircraft/infra/http/request/aircraft.request';
 import { ShortOperatorResponse } from './operator.request';
-import { FlightPilotDto } from '../../../../users/infra/http/request/get-user.dto';
+import {
+  FlightPilotDto,
+  PilotDto,
+} from '../../../../users/infra/http/request/get-user.dto';
 
 export class FlightDto {
   @ApiProperty({
@@ -385,6 +394,23 @@ export class CloseFlightRequest {
   actualFuelBurned?: number | null;
 }
 
+const FILTER_VALUES_LIMIT = 50;
+
+const LISTED_STATUSES = [
+  ...Object.values(FlightStatus),
+  ...Object.values(FlightFlag),
+];
+
+const UTC_DAY = /^[12]\d{3}-\d{2}-\d{2}$/;
+
+const CAPTAIN_ID_OR_NONE =
+  /^(none|[\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12})$/;
+
+// A query parameter sent once arrives as a string, sent more than once as an array
+function toList({ value }: TransformFnParams): unknown {
+  return value === undefined || Array.isArray(value) ? value : [value];
+}
+
 export class FlightListFilters {
   @IsOptional()
   @IsEnum(FlightPhase)
@@ -414,6 +440,88 @@ export class FlightListFilters {
   @IsOptional()
   @IsEnum(FlightListCaptain)
   captain?: FlightListCaptain;
+
+  @IsOptional()
+  @Transform(toList)
+  @ArrayMaxSize(FILTER_VALUES_LIMIT)
+  @Matches(CAPTAIN_ID_OR_NONE, {
+    each: true,
+    message: 'each value in captainId must be a UUID or none',
+  })
+  captainId?: string[];
+
+  @IsOptional()
+  @Transform(toList)
+  @ArrayMaxSize(FILTER_VALUES_LIMIT)
+  @IsUUID(undefined, { each: true })
+  departureAirportId?: string[];
+
+  @IsOptional()
+  @Transform(toList)
+  @ArrayMaxSize(FILTER_VALUES_LIMIT)
+  @IsUUID(undefined, { each: true })
+  destinationAirportId?: string[];
+
+  @IsOptional()
+  @Transform(toList)
+  @ArrayMaxSize(FILTER_VALUES_LIMIT)
+  @IsIn(LISTED_STATUSES, { each: true })
+  status?: (FlightStatus | FlightFlag)[];
+
+  @IsOptional()
+  @Matches(UTC_DAY, { message: 'scheduledFrom must be a YYYY-MM-DD day' })
+  @IsISO8601({ strict: true })
+  scheduledFrom?: string;
+
+  @IsOptional()
+  @Matches(UTC_DAY, { message: 'scheduledTo must be a YYYY-MM-DD day' })
+  @IsISO8601({ strict: true })
+  scheduledTo?: string;
+
+  @IsOptional()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(50)
+  search?: string;
+}
+
+export class FlightFilterOptionsFilters extends PickType(FlightListFilters, [
+  'phase',
+]) {}
+
+export class FlightFilterAirport extends PickType(AirportWithType, [
+  'id',
+  'icaoCode',
+  'iataCode',
+  'name',
+  'city',
+]) {}
+
+export class FlightFilterOptions {
+  @ApiProperty({
+    description: 'Airports the flights depart from, by IATA code',
+    type: [FlightFilterAirport],
+  })
+  departureAirports!: FlightFilterAirport[];
+
+  @ApiProperty({
+    description: 'Airports the flights are planned to, by IATA code',
+    type: [FlightFilterAirport],
+  })
+  destinationAirports!: FlightFilterAirport[];
+
+  @ApiProperty({
+    description: 'Captains of the flights, by name',
+    type: [PilotDto],
+  })
+  captains!: PilotDto[];
+
+  @ApiProperty({
+    description: 'Whether any of the flights has no captain yet',
+    example: true,
+  })
+  hasFlightsWithoutCaptain!: boolean;
 }
 
 export class UpdateFlightVisibilityRequest extends PickType(FlightDto, [

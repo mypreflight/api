@@ -20,6 +20,7 @@ import {
   FlightListFilters,
 } from '../../infra/http/request/flight.dto';
 import { FlightsWithNotocQuery } from '../../../manifest/application/query/has-flight-notoc.query';
+import { assertScheduledDaysInOrder } from '../../model/policy/flight-list.policy';
 import { toCountryRef } from '../../../countries/model/mapper/country.mapper';
 
 type ListAllFlightsResult = {
@@ -45,6 +46,11 @@ export class ListAllFlightsHandler implements IQueryHandler<ListAllFlightsQuery>
   ) {}
 
   async execute(query: ListAllFlightsQuery) {
+    assertScheduledDaysInOrder(
+      query.filters?.scheduledFrom,
+      query.filters?.scheduledTo,
+    );
+
     const { flights, totalCount } = await this.repository.findAll(
       query.filters,
       query.onlyPublic,

@@ -14,6 +14,7 @@ import {
 import { PlanIdentityChange } from '../../../model/flight-plan-revision.model';
 import { Flight } from '../../../model/aggregate/flight.aggregate';
 import { NewFlightCancellation } from '../../../model/flight-cancellation.model';
+import { inPhase, matchingFlights } from './flight-list.mapper';
 import { copyFlightAsReplacement } from './flight-replacement.copy';
 import { isOperationsUser } from './flight-planner.mapper';
 import { statusesWithin } from '../../../model/policy/lifecycle.policy';
@@ -47,6 +48,7 @@ import {
   AlternateAirportRequest,
   CreateFlightRequest,
   FlightDto,
+  FlightFilterAirport,
   FlightListFilters,
 } from '../../http/request/flight.dto';
 import { FullTimesheet } from '../../../model/timesheet.model';
@@ -200,6 +202,14 @@ export const flightWithAircraftAndAirportsFields = {
     },
   },
 } as const satisfies Prisma.FlightSelect;
+
+const filterAirportFields = {
+  id: true,
+  icaoCode: true,
+  iataCode: true,
+  name: true,
+  city: { select: { id: true, name: true } },
+} as const satisfies Prisma.AirportSelect;
 
 const flightHistoryFields = {
   id: true,
@@ -978,36 +988,12 @@ export class FlightsRepository {
     onlyPublic?: boolean,
     captainId?: string | null,
   ): Promise<FlightsWithCount> {
-    const where: Prisma.FlightWhereInput = {};
+    const where: Prisma.FlightWhereInput = filters
+      ? matchingFlights(filters)
+      : {};
 
     if (captainId) {
       where.captainId = captainId;
-    }
-
-    if (filters?.phase === FlightPhase.Upcoming) {
-      where.status = {
-        in: [FlightStatus.Created, FlightStatus.Ready],
-      };
-    } else if (filters?.phase === FlightPhase.Ongoing) {
-      where.status = {
-        in: [
-          FlightStatus.CheckedIn,
-          FlightStatus.BoardingStarted,
-          FlightStatus.BoardingFinished,
-          FlightStatus.TaxiingOut,
-          FlightStatus.InCruise,
-          FlightStatus.TaxiingIn,
-          FlightStatus.OnBlock,
-          FlightStatus.OffboardingStarted,
-          FlightStatus.OffboardingFinished,
-        ],
-      };
-    } else if (filters?.phase === FlightPhase.Finished) {
-      where.status = { in: [FlightStatus.Closed, FlightStatus.Cancelled] };
-    } else if (filters?.phase === FlightPhase.Closed) {
-      where.status = FlightStatus.Closed;
-    } else if (filters?.phase === FlightPhase.Emergency) {
-      where.emergency = { some: { resolvedAt: null } };
     }
 
     if (onlyPublic) {
@@ -1032,6 +1018,33 @@ export class FlightsRepository {
     ]);
 
     return { flights: flights.map(toFlightResponse), totalCount };
+  }
+
+  async findAirportsOfFlights(
+    airportType: AirportType,
+    phase?: FlightPhase,
+  ): Promise<FlightFilterAirport[]> {
+    const rows = await this.prisma.airportsOnFlights.findMany({
+      where: { airportType, flight: inPhase(phase) },
+      distinct: ['airportId'],
+      select: { airport: { select: filterAirportFields } },
+      orderBy: [
+        { airport: { iataCode: 'asc' } },
+        { airport: { icaoCode: 'asc' } },
+      ],
+    });
+
+    return rows.map((row) => row.airport);
+  }
+
+  // Null stands for the flights without a captain
+  async findCaptainIds(phase?: FlightPhase): Promise<(string | null)[]> {
+    const groups = await this.prisma.flight.groupBy({
+      by: ['captainId'],
+      where: inPhase(phase),
+    });
+
+    return groups.map((group) => group.captainId);
   }
 
   async findHistoryByAircraftId(
