@@ -1,1 +1,21 @@
-* @oskarbarcz
+# By default, the developers team reviews every change
+*                    @mypreflight/developers
+
+# Files and directories required to be reviewed by the admins
+/.github/            @mypreflight/admins
+/docker/             @mypreflight/admins
+/infra/              @mypreflight/admins
+/.dockerignore       @mypreflight/admins
+/.env.dist           @mypreflight/admins
+/.gitignore          @mypreflight/admins
+/.prettierignore     @mypreflight/admins
+/.prettierrc         @mypreflight/admins
+/compose.yaml        @mypreflight/admins
+/cucumber.js         @mypreflight/admins
+/Dockerfile          @mypreflight/admins
+/eslint.config.mjs   @mypreflight/admins
+/jest.config.js      @mypreflight/admins
+/nest-cli.json       @mypreflight/admins
+/prisma.config.ts    @mypreflight/admins
+/tsconfig.build.json @mypreflight/admins
+/tsconfig.json       @mypreflight/admins
