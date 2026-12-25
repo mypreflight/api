@@ -45,6 +45,14 @@ export enum FlightListCaptain {
   Me = 'me',
 }
 
+export enum FlightFlag {
+  Emergency = 'emergency',
+  Diverted = 'diverted',
+  Delayed = 'delayed',
+}
+
+export const NO_CAPTAIN = 'none';
+
 export enum FlightSource {
   Manual = 'manual',
   Simbrief = 'simbrief',
