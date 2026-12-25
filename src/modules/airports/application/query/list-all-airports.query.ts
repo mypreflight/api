@@ -5,7 +5,13 @@ import {
   AirportWithoutOutlineView,
 } from '../../infra/database/airports.repository';
 import { toCountryRef } from '../../../countries/model/mapper/country.mapper';
-import { Continent, Coordinates, DataQuality } from '../../model/airport.model';
+import {
+  AerodromeType,
+  Continent,
+  Coordinates,
+  DataQuality,
+} from '../../model/airport.model';
+import { toAnnualPassengers } from '../../model/mapper/annual-passengers.mapper';
 import { OsmPullFailureReason } from '../../model/osm-pull.model';
 import {
   AirportListFilters,
@@ -42,7 +48,14 @@ export function toAirportResponse(airport: AirportView): GetAirportResponse {
 function toListedAirport(
   airport: AirportWithoutOutlineView,
 ): ListedAirportResponse {
-  const { osmUpdateAttemptedAt, osmUpdateFailure, ...fields } = airport;
+  const {
+    osmUpdateAttemptedAt,
+    osmUpdateFailure,
+    annualPassengers,
+    annualPassengersYear,
+    annualPassengersSource,
+    ...fields
+  } = airport;
 
   return {
     ...fields,
@@ -50,6 +63,12 @@ function toListedAirport(
     country: toCountryRef(airport.country),
     continent: airport.continent as Continent,
     dataQuality: airport.dataQuality as DataQuality,
+    aerodromeType: airport.aerodromeType as AerodromeType | null,
+    annualPassengers: toAnnualPassengers({
+      annualPassengers,
+      annualPassengersYear,
+      annualPassengersSource,
+    }),
     osmUpdateFailure:
       osmUpdateFailure === null || osmUpdateAttemptedAt === null
         ? null

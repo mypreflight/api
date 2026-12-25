@@ -89,6 +89,12 @@ Feature: Propose a change to an airport
         },
         "continent": "europe",
         "dataQuality": "flagship",
+        "aerodromeType": "international_hub",
+        "annualPassengers": {
+          "count": 24079757,
+          "year": 2025,
+          "source": "Eurostat"
+        },
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "lastDataUpdate": "2026-12-23T12:50:00.000Z",

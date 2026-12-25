@@ -1,5 +1,8 @@
 import { Prisma } from '../../client/client';
-import { Continent } from '../../../src/modules/airports/model/airport.model';
+import {
+  AerodromeType,
+  Continent,
+} from '../../../src/modules/airports/model/airport.model';
 import { OsmPullFailureReason } from '../../../src/modules/airports/model/osm-pull.model';
 import { CITY_IDS } from './cities.seed';
 import { productionOutline } from './airport-data';
@@ -25,7 +28,9 @@ export const AIRPORT_IDS = {
 // gates and runways, read from `airport-data/<icao>.json`. Gander isn't in
 // production, so its file holds what an import from OpenStreetMap creates.
 // Orly, flagship in production, stays low here, like every airport whose
-// import nobody has reviewed.
+// import nobody has reviewed. Every airport has production's type and passenger
+// count, except Gander, which has a type and no count, and Knock, which has
+// neither, like any airport an import has just created.
 export const PRODUCTION_AIRPORT_IDS = {
   EDDF: AIRPORT_IDS.frankfurt,
   EPWA: AIRPORT_IDS.warsaw,
@@ -47,6 +52,10 @@ export async function loadAirports(
   const frankfurt: Prisma.AirportCreateManyInput = {
     id: AIRPORT_IDS.frankfurt,
     icaoCode: 'EDDF',
+    aerodromeType: AerodromeType.InternationalHub,
+    annualPassengers: 63100559,
+    annualPassengersYear: 2025,
+    annualPassengersSource: 'Eurostat',
     iataCode: 'FRA',
     cityId: CITY_IDS.frankfurt,
     name: 'Frankfurt Rhein/Main',
@@ -63,6 +72,10 @@ export async function loadAirports(
   const warsaw: Prisma.AirportCreateManyInput = {
     id: AIRPORT_IDS.warsaw,
     icaoCode: 'EPWA',
+    aerodromeType: AerodromeType.InternationalHub,
+    annualPassengers: 24079757,
+    annualPassengersYear: 2025,
+    annualPassengersSource: 'Eurostat',
     lastDataUpdate: new Date('2026-12-23T12:50:00.000Z'),
     iataCode: 'WAW',
     cityId: CITY_IDS.warsaw,
@@ -81,6 +94,10 @@ export async function loadAirports(
   const newYork: Prisma.AirportCreateManyInput = {
     id: AIRPORT_IDS.newYork,
     icaoCode: 'KJFK',
+    aerodromeType: AerodromeType.InternationalHub,
+    annualPassengers: 61585612,
+    annualPassengersYear: 2025,
+    annualPassengersSource: 'FAA',
     iataCode: 'JFK',
     cityId: CITY_IDS.newYork,
     name: 'New York JFK',
@@ -97,6 +114,10 @@ export async function loadAirports(
   const paris: Prisma.AirportCreateManyInput = {
     id: AIRPORT_IDS.paris,
     icaoCode: 'LFPG',
+    aerodromeType: AerodromeType.InternationalHub,
+    annualPassengers: 72002540,
+    annualPassengersYear: 2025,
+    annualPassengersSource: 'Eurostat',
     iataCode: 'CDG',
     cityId: CITY_IDS.paris,
     name: 'Paris Charles de Gaulle',
@@ -113,6 +134,10 @@ export async function loadAirports(
   const gooseBay: Prisma.AirportCreateManyInput = {
     id: AIRPORT_IDS.gooseBay,
     icaoCode: 'CYYR',
+    aerodromeType: AerodromeType.Local,
+    annualPassengers: 182158,
+    annualPassengersYear: 2019,
+    annualPassengersSource: 'Wikidata',
     iataCode: 'YYR',
     cityId: CITY_IDS.gooseBay,
     name: 'Goose Bay Intl',
@@ -129,6 +154,10 @@ export async function loadAirports(
   const reykjavik: Prisma.AirportCreateManyInput = {
     id: AIRPORT_IDS.reykjavik,
     icaoCode: 'BIKF',
+    aerodromeType: AerodromeType.Commercial,
+    annualPassengers: 8129930,
+    annualPassengersYear: 2025,
+    annualPassengersSource: 'Eurostat',
     iataCode: 'KEF',
     cityId: CITY_IDS.reykjavik,
     name: 'Reykjavik Keflavik',
@@ -145,6 +174,10 @@ export async function loadAirports(
   const stJohns: Prisma.AirportCreateManyInput = {
     id: AIRPORT_IDS.stJohns,
     icaoCode: 'CYYT',
+    aerodromeType: AerodromeType.Commercial,
+    annualPassengers: 1260000,
+    annualPassengersYear: 2023,
+    annualPassengersSource: 'Wikidata',
     iataCode: 'YYT',
     cityId: CITY_IDS.stJohns,
     name: 'St. Johns Intl',
@@ -161,6 +194,10 @@ export async function loadAirports(
   const philadelphia: Prisma.AirportCreateManyInput = {
     id: AIRPORT_IDS.philadelphia,
     icaoCode: 'KPHL',
+    aerodromeType: AerodromeType.Commercial,
+    annualPassengers: 29559698,
+    annualPassengersYear: 2025,
+    annualPassengersSource: 'FAA',
     iataCode: 'PHL',
     cityId: CITY_IDS.philadelphia,
     name: 'Philadelphia Intl',
@@ -177,6 +214,10 @@ export async function loadAirports(
   const boston: Prisma.AirportCreateManyInput = {
     id: AIRPORT_IDS.boston,
     icaoCode: 'KBOS',
+    aerodromeType: AerodromeType.InternationalHub,
+    annualPassengers: 42042306,
+    annualPassengersYear: 2025,
+    annualPassengersSource: 'FAA',
     iataCode: 'BOS',
     cityId: CITY_IDS.boston,
     name: 'Boston Logan Intl',
@@ -195,6 +236,10 @@ export async function loadAirports(
   const bremen: Prisma.AirportCreateManyInput = {
     id: AIRPORT_IDS.bremen,
     icaoCode: 'EDDW',
+    aerodromeType: AerodromeType.Commercial,
+    annualPassengers: 1991086,
+    annualPassengersYear: 2025,
+    annualPassengersSource: 'Eurostat',
     iataCode: 'BRE',
     cityId: CITY_IDS.bremen,
     name: 'Bremen',
@@ -255,6 +300,10 @@ export async function loadAirports(
   const orly: Prisma.AirportCreateManyInput = {
     id: AIRPORT_IDS.orly,
     icaoCode: 'LFPO',
+    aerodromeType: AerodromeType.InternationalHub,
+    annualPassengers: 34920768,
+    annualPassengersYear: 2025,
+    annualPassengersSource: 'Eurostat',
     iataCode: 'ORY',
     cityId: CITY_IDS.paris,
     name: 'Paris Orly',
@@ -273,6 +322,10 @@ export async function loadAirports(
   const shannon: Prisma.AirportCreateManyInput = {
     id: AIRPORT_IDS.shannon,
     icaoCode: 'EINN',
+    aerodromeType: AerodromeType.Commercial,
+    annualPassengers: 2219842,
+    annualPassengersYear: 2025,
+    annualPassengersSource: 'Eurostat',
     lastDataUpdate: new Date('2026-01-03T18:41:00.000Z'),
     iataCode: 'SNN',
     cityId: CITY_IDS.shannon,
@@ -295,6 +348,7 @@ export async function loadAirports(
   const gander: Prisma.AirportCreateManyInput = {
     id: AIRPORT_IDS.gander,
     icaoCode: 'CYQX',
+    aerodromeType: AerodromeType.Local,
     iataCode: 'YQX',
     cityId: CITY_IDS.gander,
     name: 'Gander Intl',

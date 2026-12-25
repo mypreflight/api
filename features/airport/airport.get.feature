@@ -22,6 +22,12 @@ Feature: Get airport
         "timezone": "Europe/Berlin",
         "continent": "europe",
         "dataQuality": "flagship",
+        "aerodromeType": "international_hub",
+        "annualPassengers": {
+          "count": 63100559,
+          "year": 2025,
+          "source": "Eurostat"
+        },
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "lastDataUpdate": null,
@@ -55,6 +61,12 @@ Feature: Get airport
         "timezone": "Europe/Berlin",
         "continent": "europe",
         "dataQuality": "flagship",
+        "aerodromeType": "international_hub",
+        "annualPassengers": {
+          "count": 63100559,
+          "year": 2025,
+          "source": "Eurostat"
+        },
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "lastDataUpdate": null,
@@ -88,6 +100,12 @@ Feature: Get airport
         "timezone": "Europe/Berlin",
         "continent": "europe",
         "dataQuality": "flagship",
+        "aerodromeType": "international_hub",
+        "annualPassengers": {
+          "count": 63100559,
+          "year": 2025,
+          "source": "Eurostat"
+        },
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "lastDataUpdate": null,
@@ -147,6 +165,12 @@ Feature: Get airport
         "timezone": "Europe/Paris",
         "continent": "europe",
         "dataQuality": "low",
+        "aerodromeType": "international_hub",
+        "annualPassengers": {
+          "count": 34920768,
+          "year": 2025,
+          "source": "Eurostat"
+        },
         "awaitsOsmUpdate": true,
         "osmUpdateFailure": null,
         "lastDataUpdate": null,
@@ -180,6 +204,12 @@ Feature: Get airport
         "timezone": "Europe/Paris",
         "continent": "europe",
         "dataQuality": "flagship",
+        "aerodromeType": "international_hub",
+        "annualPassengers": {
+          "count": 72002540,
+          "year": 2025,
+          "source": "Eurostat"
+        },
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "lastDataUpdate": null,

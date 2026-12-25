@@ -1099,6 +1099,12 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "flagship",
+          "aerodromeType": "international_hub",
+          "annualPassengers": {
+            "count": 63100559,
+            "year": 2025,
+            "source": "Eurostat"
+          },
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "lastDataUpdate": null
@@ -1123,6 +1129,12 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "flagship",
+          "aerodromeType": "international_hub",
+          "annualPassengers": {
+            "count": 24079757,
+            "year": 2025,
+            "source": "Eurostat"
+          },
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "lastDataUpdate": "2026-12-23T12:50:00.000Z"
@@ -1147,6 +1159,12 @@ Feature: Create a flight with Simbrief
           },
           "continent": "north_america",
           "dataQuality": "flagship",
+          "aerodromeType": "international_hub",
+          "annualPassengers": {
+            "count": 61585612,
+            "year": 2025,
+            "source": "FAA"
+          },
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "lastDataUpdate": null
@@ -1171,6 +1189,12 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "flagship",
+          "aerodromeType": "international_hub",
+          "annualPassengers": {
+            "count": 72002540,
+            "year": 2025,
+            "source": "Eurostat"
+          },
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "lastDataUpdate": null
@@ -1195,6 +1219,12 @@ Feature: Create a flight with Simbrief
           },
           "continent": "north_america",
           "dataQuality": "flagship",
+          "aerodromeType": "local",
+          "annualPassengers": {
+            "count": 182158,
+            "year": 2019,
+            "source": "Wikidata"
+          },
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "lastDataUpdate": null
@@ -1219,6 +1249,12 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "flagship",
+          "aerodromeType": "commercial",
+          "annualPassengers": {
+            "count": 8129930,
+            "year": 2025,
+            "source": "Eurostat"
+          },
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "lastDataUpdate": null
@@ -1243,6 +1279,12 @@ Feature: Create a flight with Simbrief
           },
           "continent": "north_america",
           "dataQuality": "flagship",
+          "aerodromeType": "commercial",
+          "annualPassengers": {
+            "count": 1260000,
+            "year": 2023,
+            "source": "Wikidata"
+          },
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "lastDataUpdate": null
@@ -1267,6 +1309,12 @@ Feature: Create a flight with Simbrief
           },
           "continent": "north_america",
           "dataQuality": "flagship",
+          "aerodromeType": "commercial",
+          "annualPassengers": {
+            "count": 29559698,
+            "year": 2025,
+            "source": "FAA"
+          },
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "lastDataUpdate": null
@@ -1291,6 +1339,12 @@ Feature: Create a flight with Simbrief
           },
           "continent": "north_america",
           "dataQuality": "flagship",
+          "aerodromeType": "international_hub",
+          "annualPassengers": {
+            "count": 42042306,
+            "year": 2025,
+            "source": "FAA"
+          },
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "lastDataUpdate": null
@@ -1315,6 +1369,12 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "low",
+          "aerodromeType": "commercial",
+          "annualPassengers": {
+            "count": 1991086,
+            "year": 2025,
+            "source": "Eurostat"
+          },
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "lastDataUpdate": null
@@ -1339,6 +1399,12 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "low",
+          "aerodromeType": "international_hub",
+          "annualPassengers": {
+            "count": 34920768,
+            "year": 2025,
+            "source": "Eurostat"
+          },
           "awaitsOsmUpdate": true,
           "osmUpdateFailure": null,
           "lastDataUpdate": null
@@ -1363,6 +1429,12 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "low",
+          "aerodromeType": "commercial",
+          "annualPassengers": {
+            "count": 2219842,
+            "year": 2025,
+            "source": "Eurostat"
+          },
           "awaitsOsmUpdate": true,
           "osmUpdateFailure": {
             "reason": "unavailable",
@@ -1390,6 +1462,8 @@ Feature: Create a flight with Simbrief
           },
           "continent": "north_america",
           "dataQuality": "low",
+          "aerodromeType": "local",
+          "annualPassengers": null,
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": null,
           "lastDataUpdate": null
@@ -1414,6 +1488,8 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "low",
+          "aerodromeType": null,
+          "annualPassengers": null,
           "awaitsOsmUpdate": false,
           "osmUpdateFailure": {
             "reason": "unavailable",
@@ -1441,6 +1517,8 @@ Feature: Create a flight with Simbrief
           },
           "continent": "europe",
           "dataQuality": "low",
+          "aerodromeType": null,
+          "annualPassengers": null,
           "awaitsOsmUpdate": true,
           "osmUpdateFailure": null,
           "lastDataUpdate": "@date('within 1 minute from now')"

@@ -18,6 +18,7 @@ import { Coordinates } from '../../model/airport.model';
 import { NearestAirportCandidate } from '../../model/nearest-airport.model';
 import { OsmPullFailureReason } from '../../model/osm-pull.model';
 import { OsmUpdateClaim } from '../../model/osm-update.model';
+import { toAnnualPassengersRow } from '../../model/mapper/annual-passengers.mapper';
 
 export type WeatherAirport = { airportId: string; icaoCode: string };
 
@@ -41,6 +42,10 @@ const selectAirportWithoutOutline = {
   location: true,
   continent: true,
   dataQuality: true,
+  aerodromeType: true,
+  annualPassengers: true,
+  annualPassengersYear: true,
+  annualPassengersSource: true,
   awaitsOsmUpdate: true,
   osmUpdateAttemptedAt: true,
   osmUpdateFailure: true,
@@ -62,6 +67,10 @@ const selectAirportMarker = {
   timezone: true,
   location: true,
   dataQuality: true,
+  aerodromeType: true,
+  annualPassengers: true,
+  annualPassengersYear: true,
+  annualPassengersSource: true,
 } as const satisfies Prisma.AirportSelect;
 
 export type AirportMarkerView = Prisma.AirportGetPayload<{
@@ -123,6 +132,8 @@ export class AirportsRepository {
         timezone: data.timezone,
         continent: data.continent,
         dataQuality: data.dataQuality,
+        aerodromeType: data.aerodromeType,
+        ...toAnnualPassengersRow(data.annualPassengers),
         location: data.location as unknown as Prisma.JsonObject,
         shape:
           data.shape == null
@@ -286,6 +297,8 @@ export class AirportsRepository {
         timezone: data.timezone,
         continent: data.continent,
         dataQuality: data.dataQuality,
+        aerodromeType: data.aerodromeType,
+        ...toAnnualPassengersRow(data.annualPassengers),
         location: data.location as unknown as Prisma.JsonObject,
         shape:
           data.shape === undefined

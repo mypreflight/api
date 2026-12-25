@@ -3,13 +3,16 @@ import {
   ArrayMinSize,
   IsArray,
   IsEnum,
+  IsInt,
   IsNotEmpty,
   IsNumber,
+  IsObject,
   IsOptional,
   IsString,
   IsTimeZone,
   Length,
   Max,
+  MaxLength,
   Min,
   ValidateNested,
 } from 'class-validator';
@@ -31,6 +34,44 @@ export enum DataQuality {
   Low = 'low',
   High = 'high',
   Flagship = 'flagship',
+}
+
+export enum AerodromeType {
+  InternationalHub = 'international_hub',
+  Commercial = 'commercial',
+  Local = 'local',
+  Business = 'business',
+}
+
+export class AnnualPassengers {
+  @ApiProperty({
+    description:
+      'Passengers in a year, arriving and departing. A source that counts boardings only is doubled before it is stored.',
+    example: 63100559,
+  })
+  @IsInt()
+  @Min(0)
+  @Max(1_000_000_000)
+  count!: number;
+
+  @ApiProperty({
+    description:
+      'The year counted. A financial year goes by the calendar year it starts in.',
+    example: 2025,
+  })
+  @IsInt()
+  @Min(1950)
+  @Max(2100)
+  year!: number;
+
+  @ApiProperty({
+    description: 'Who published the count, worded to be shown beside it',
+    example: 'Eurostat',
+  })
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(100)
+  source!: string;
 }
 
 export class Coordinates {
@@ -134,6 +175,31 @@ export class Airport {
   @IsOptional()
   @IsEnum(DataQuality)
   dataQuality?: DataQuality;
+
+  @ApiProperty({
+    description:
+      "What kind of airport this is, by its significance and not by how complete its data is: a hub for long-haul connections, an airport airlines serve with a million passengers a year or more, a smaller one, or one used mostly by business jets. Operations set it; nothing works it out from the passenger count. Null until someone has. A flight's airports leave it out.",
+    example: AerodromeType.InternationalHub,
+    enum: AerodromeType,
+    required: false,
+    nullable: true,
+  })
+  @IsOptional()
+  @IsEnum(AerodromeType)
+  aerodromeType?: AerodromeType | null;
+
+  @ApiProperty({
+    description:
+      "How many passengers the airport handles in a year, with the year and the source. Null when no published count is known, which is never estimated. A flight's airports leave it out.",
+    type: AnnualPassengers,
+    required: false,
+    nullable: true,
+  })
+  @IsOptional()
+  @IsObject()
+  @ValidateNested()
+  @Type(() => AnnualPassengers)
+  annualPassengers?: AnnualPassengers | null;
 
   @ApiProperty({
     description: 'Airport boundary polygon as a list of coordinates',

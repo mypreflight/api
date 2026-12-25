@@ -45,6 +45,12 @@ Feature: Update airport
         "timezone": "Europe/Berlin",
         "continent": "europe",
         "dataQuality": "flagship",
+        "aerodromeType": "international_hub",
+        "annualPassengers": {
+          "count": 63100559,
+          "year": 2025,
+          "source": "Eurostat"
+        },
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "lastDataUpdate": "@date('within 1 minute from now')",
@@ -84,6 +90,12 @@ Feature: Update airport
         "timezone": "Europe/Berlin",
         "continent": "europe",
         "dataQuality": "flagship",
+        "aerodromeType": "international_hub",
+        "annualPassengers": {
+          "count": 63100559,
+          "year": 2025,
+          "source": "Eurostat"
+        },
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "lastDataUpdate": "@date('within 1 minute from now')",
@@ -123,6 +135,12 @@ Feature: Update airport
         "timezone": "Europe/Paris",
         "continent": "europe",
         "dataQuality": "flagship",
+        "aerodromeType": "international_hub",
+        "annualPassengers": {
+          "count": 72002540,
+          "year": 2025,
+          "source": "Eurostat"
+        },
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "lastDataUpdate": "@date('within 1 minute from now')",
@@ -153,6 +171,12 @@ Feature: Update airport
         "timezone": "Europe/Paris",
         "continent": "europe",
         "dataQuality": "low",
+        "aerodromeType": "international_hub",
+        "annualPassengers": {
+          "count": 34920768,
+          "year": 2025,
+          "source": "Eurostat"
+        },
         "awaitsOsmUpdate": true,
         "osmUpdateFailure": null,
         "lastDataUpdate": null,
@@ -276,6 +300,12 @@ Feature: Update airport
         "timezone": "Europe/Berlin",
         "continent": "europe",
         "dataQuality": "high",
+        "aerodromeType": "commercial",
+        "annualPassengers": {
+          "count": 1991086,
+          "year": 2025,
+          "source": "Eurostat"
+        },
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "lastDataUpdate": "@date('within 1 minute from now')",
@@ -342,3 +372,109 @@ Feature: Update airport
         "statusCode": 401
       }
       """
+
+  Scenario: As operations I can set an airport's type and passenger count, and clear them again
+    Given I am signed in as "operations"
+    When I send a "PATCH" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a" with body:
+      """json
+      {
+        "aerodromeType": "commercial",
+        "annualPassengers": {
+          "count": 70560987,
+          "year": 2019,
+          "source": "Fraport"
+        }
+      }
+      """
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      {
+        "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+        "icaoCode": "EDDF",
+        "iataCode": "FRA",
+        "city": {
+          "id": "e8e8d77d-4b22-42cb-b163-13d54eec3597",
+          "name": "Frankfurt"
+        },
+        "name": "Frankfurt Rhein/Main",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        },
+        "timezone": "Europe/Berlin",
+        "continent": "europe",
+        "dataQuality": "flagship",
+        "aerodromeType": "commercial",
+        "annualPassengers": {
+          "count": 70560987,
+          "year": 2019,
+          "source": "Fraport"
+        },
+        "awaitsOsmUpdate": false,
+        "osmUpdateFailure": null,
+        "lastDataUpdate": "@date('within 1 minute from now')",
+        "location": {
+          "longitude": 8.57397,
+          "latitude": 50.04693
+        },
+        "shape": "@coordinates"
+      }
+      """
+    When I send a "PATCH" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a" with body:
+      """json
+      {
+        "aerodromeType": null,
+        "annualPassengers": null
+      }
+      """
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      {
+        "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
+        "icaoCode": "EDDF",
+        "iataCode": "FRA",
+        "city": {
+          "id": "e8e8d77d-4b22-42cb-b163-13d54eec3597",
+          "name": "Frankfurt"
+        },
+        "name": "Frankfurt Rhein/Main",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        },
+        "timezone": "Europe/Berlin",
+        "continent": "europe",
+        "dataQuality": "flagship",
+        "aerodromeType": null,
+        "annualPassengers": null,
+        "awaitsOsmUpdate": false,
+        "osmUpdateFailure": null,
+        "lastDataUpdate": "@date('within 1 minute from now')",
+        "location": {
+          "longitude": 8.57397,
+          "latitude": 50.04693
+        },
+        "shape": "@coordinates"
+      }
+      """
+    And I set database to initial state
+
+  Scenario Outline: As operations I cannot set <case>
+    Given I am signed in as "operations"
+    When I send a "PATCH" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a" with body:
+      """json
+      <body>
+      """
+    Then the response status should be 400
+
+    Examples:
+      | case                                | body                                                                    |
+      | an unknown airport type             | { "aerodromeType": "spaceport" }                                        |
+      | a passenger count without a source  | { "annualPassengers": { "count": 100, "year": 2025 } }                  |
+      | a passenger count without a year    | { "annualPassengers": { "count": 100, "source": "FAA" } }               |
+      | a negative passenger count          | { "annualPassengers": { "count": -1, "year": 2025, "source": "FAA" } }  |
+      | a passenger count that isn't whole  | { "annualPassengers": { "count": 1.5, "year": 2025, "source": "FAA" } } |
+      | a list in place of the count        | { "annualPassengers": [] }                                              |
+      | a bare number in place of the count | { "annualPassengers": 63100559 }                                        |

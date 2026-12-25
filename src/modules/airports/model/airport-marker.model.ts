@@ -11,4 +11,6 @@ export class AirportMarker extends PickType(Airport, [
   'timezone',
   'location',
   'dataQuality',
+  'aerodromeType',
+  'annualPassengers',
 ] as const) {}
