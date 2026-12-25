@@ -6,17 +6,13 @@ import {
   CitiesRepository,
 } from '../../infra/database/cities.repository';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
-import {
-  CityWasCreatedEvent,
-  CityWasRenamedEvent,
-} from '../../../../core/domain/events/dto/city.event';
+import { CityWasRenamedEvent } from '../../../../core/domain/events/dto/city.event';
 import { AirportDataChangesRepository } from '../../infra/database/airport-data-changes.repository';
 import { DataChangeOrigin } from '../../model/airport-data-change.model';
 import { updatedAirport } from '../../model/calculation/data-change.calculation';
 
 type ResolvedCityChange = {
   id: string;
-  created: boolean;
   renamedFrom: CityRecord | null;
 };
 
@@ -63,17 +59,6 @@ export class UpdateAirportHandler implements ICommandHandler<UpdateAirportComman
       updatedAirport(airport, updated),
     );
 
-    if (city.created) {
-      const event = new CityWasCreatedEvent({
-        cityId: city.id,
-        name: data.city,
-        country,
-      });
-      this.eventEmitter.emit(event);
-
-      return;
-    }
-
     if (city.renamedFrom) {
       const event = new CityWasRenamedEvent({
         cityId: city.id,
@@ -94,23 +79,23 @@ export class UpdateAirportHandler implements ICommandHandler<UpdateAirportComman
     const current = await this.cities.findById(currentCityId);
 
     if (current?.name === name && current?.country === country) {
-      return { id: currentCityId, created: false, renamedFrom: null };
+      return { id: currentCityId, renamedFrom: null };
     }
 
     const existing = await this.cities.findOneBy({ name, country });
 
     if (existing) {
-      return { id: existing.id, created: false, renamedFrom: null };
+      return { id: existing.id, renamedFrom: null };
     }
 
     if (current && (await this.cities.countAirports(current.id)) === 1) {
       await this.cities.rename(current.id, name, country);
 
-      return { id: current.id, created: false, renamedFrom: current };
+      return { id: current.id, renamedFrom: current };
     }
 
     const resolved = await this.cities.findOrCreate(name, country);
 
-    return { ...resolved, renamedFrom: null };
+    return { id: resolved.id, renamedFrom: null };
   }
 }

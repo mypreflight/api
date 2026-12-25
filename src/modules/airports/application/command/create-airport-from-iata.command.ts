@@ -1,7 +1,6 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { SkyLinkClient } from '../../../../core/provider/skylink/client/skylink.client';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
-import { CityWasCreatedEvent } from '../../../../core/domain/events/dto/city.event';
 import {
   AirportWasCreatedEvent,
   OsmUpdateWasRequestedEvent,
@@ -62,15 +61,6 @@ export class CreateAirportFromIataHandler implements ICommandHandler<CreateAirpo
       },
       [addedRecord(ProposedResource.Airport, null)],
     );
-
-    if (city.created) {
-      const event = new CityWasCreatedEvent({
-        cityId: city.id,
-        name: request.city,
-        country: request.country,
-      });
-      this.eventEmitter.emit(event);
-    }
 
     this.eventEmitter.emit(
       new AirportWasCreatedEvent({ airportId, icaoCode: request.icaoCode }),

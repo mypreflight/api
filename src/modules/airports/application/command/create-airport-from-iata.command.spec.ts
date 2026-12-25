@@ -1,4 +1,3 @@
-import { CityWasCreatedEvent } from '../../../../core/domain/events/dto/city.event';
 import {
   AirportWasCreatedEvent,
   OsmUpdateWasRequestedEvent,
@@ -101,16 +100,16 @@ describe('CreateAirportFromIataHandler', () => {
     );
   });
 
-  it('announces a city it creates, so its postcard is drawn', async () => {
+  it('asks for no postcard of a city it creates, because no flight is planned there yet', async () => {
     cities.findOrCreate.mockResolvedValue({ id: CITY_ID, created: true });
 
     await handler.execute(command);
 
-    const [event] = eventEmitter.emit.mock.calls[0] as [unknown];
-    expect(event).toBeInstanceOf(CityWasCreatedEvent);
-    expect(event).toMatchObject({
-      payload: { cityId: CITY_ID, name: 'Bremen', country: 'DE' },
-    });
+    const events = eventEmitter.emit.mock.calls.flat() as unknown[];
+    expect(events).toEqual([
+      expect.any(AirportWasCreatedEvent),
+      expect.any(OsmUpdateWasRequestedEvent),
+    ]);
   });
 
   it('refuses an IATA code already held without asking SkyLink', async () => {

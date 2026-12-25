@@ -225,7 +225,7 @@ Feature: Get the postcards I have collected
             ]
           }
         ],
-        "total": 13
+        "total": 12
       }
       """
 
@@ -237,7 +237,7 @@ Feature: Get the postcards I have collected
       """json
       {
         "postcards": [],
-        "total": 13
+        "total": 12
       }
       """
 
@@ -249,7 +249,7 @@ Feature: Get the postcards I have collected
       """json
       {
         "postcards": [],
-        "total": 13
+        "total": 12
       }
       """
 

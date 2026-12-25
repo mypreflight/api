@@ -27,7 +27,7 @@ export class ListCitiesAction {
     summary: 'Get every city an airport serves',
     description:
       'Answers every city, with whether a postcard exists for it. Pass `hasPostcard=false` for the cities ' +
-      'that have none, which are the ones drawing the missing art would give one to.\n\n' +
+      'that have none: a postcard is drawn once the first flight is planned to its city.\n\n' +
       '**NOTE:** This endpoint is only available for users with `operations` role.',
   })
   @ApiBearerAuth('jwt')

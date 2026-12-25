@@ -2,20 +2,22 @@ import { Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { CommandBus } from '@nestjs/cqrs';
 import {
-  CityEventType,
-  CityWasCreatedEvent,
-} from '../../../../core/domain/events/dto/city.event';
+  PostcardDrawingWasRequestedEvent,
+  PostcardEventType,
+} from '../../../../core/domain/events/dto/postcard.event';
 import { GeneratePostcardCommand } from '../command/postcard/generate-postcard.command';
 import { getErrorMessage } from '../../../../core/utils/error-message';
 
 @Injectable()
-export class CityCreatedListener {
-  private readonly logger = new Logger(CityCreatedListener.name);
+export class PostcardDrawingListener {
+  private readonly logger = new Logger(PostcardDrawingListener.name);
 
   constructor(private readonly commandBus: CommandBus) {}
 
-  @OnEvent(CityEventType.CityWasCreated)
-  async onCityWasCreated(event: CityWasCreatedEvent): Promise<void> {
+  @OnEvent(PostcardEventType.PostcardDrawingWasRequested)
+  async onDrawingWasRequested(
+    event: PostcardDrawingWasRequestedEvent,
+  ): Promise<void> {
     const { cityId, name, country } = event.payload;
 
     const command = new GeneratePostcardCommand(cityId, name, country);

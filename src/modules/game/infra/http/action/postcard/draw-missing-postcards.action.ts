@@ -21,9 +21,9 @@ export class DrawMissingPostcardsAction {
   constructor(private readonly commandBus: CommandBus) {}
 
   @ApiOperation({
-    summary: 'Draw art for every city that has none',
+    summary: 'Draw the art postcards are missing',
     description:
-      'Queues art for every city with no postcard, and for every postcard whose art is missing because it was never drawn or could not be drawn. Cities arriving through a database migration never announce themselves, so this is how they are given art after a deployment.\n\n' +
+      'Queues art for every postcard whose art is missing because it was never drawn or could not be drawn, and for every city a flight is planned to that has no postcard yet. A city no flight has been planned to is left alone: its postcard is drawn with the first flight planned there.\n\n' +
       'Drawing happens in the background, so this answers as soon as the work is queued rather than when the art exists. Safe to call again: a city that already has art is skipped.\n\n' +
       '**NOTE:** This endpoint is only available for users with `operations` role.',
   })

@@ -1,6 +1,6 @@
-Feature: Draw art for every city that has none
+Feature: Draw the art postcards are missing
 
-  Scenario: As operations I draw only the art a city is still missing
+  Scenario: As operations I draw only the art a postcard is still missing, and nothing for a city no flight was planned to
     Given I am signed in as "operations"
     When I send a "POST" request to "/api/v1/postcard/draw-missing"
     Then the response status should be 200

@@ -2,7 +2,7 @@ import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { v4 } from 'uuid';
 import { PostcardsRepository } from '../../../infra/database/postcard/postcards.repository';
 import { DomainEventEmitter } from '../../../../../core/domain/events/domain-event-emitter';
-import { CityWasCreatedEvent } from '../../../../../core/domain/events/dto/city.event';
+import { PostcardDrawingWasRequestedEvent } from '../../../../../core/domain/events/dto/postcard.event';
 import { DrawMissingPostcardsResponse } from '../../../model/postcard/postcard.model';
 
 export class DrawMissingPostcardsCommand {}
@@ -21,7 +21,7 @@ export class DrawMissingPostcardsHandler implements ICommandHandler<DrawMissingP
       const claimed = await this.repository.claimForCity(v4(), city.id);
       await this.repository.startDrawing(claimed.id, v4());
 
-      const event = new CityWasCreatedEvent({
+      const event = new PostcardDrawingWasRequestedEvent({
         cityId: city.id,
         name: city.name,
         country: city.country,
