@@ -2,37 +2,37 @@ Feature: Filtering the flight list
 
   Scenario: As operations I can list the flights departing from any of several airports
     Given I am signed in as "operations"
-    When I send a "GET" request to "/api/v2/flight?departureAirportId=f35c094a-bec5-4803-be32-bd80a14b441a&departureAirportId=3c721cc6-c653-4fad-be43-dc9d6a149383"
+    When I send a "GET" request to "/api/v2/flight?departure=f35c094a-bec5-4803-be32-bd80a14b441a&departure=3c721cc6-c653-4fad-be43-dc9d6a149383"
     Then the response status should be 200
     And the response header "X-Total-Count" should be "31"
 
   Scenario: As operations I can list the flights planned to an airport
     Given I am signed in as "operations"
-    When I send a "GET" request to "/api/v2/flight?destinationAirportId=616cbdd7-ccfc-4687-8cf6-1e7236435046"
+    When I send a "GET" request to "/api/v2/flight?arrival=616cbdd7-ccfc-4687-8cf6-1e7236435046"
     Then the response status should be 200
     And the response header "X-Total-Count" should be "4"
 
   Scenario: As operations I can list a pilot's flights
     Given I am signed in as "operations"
-    When I send a "GET" request to "/api/v2/flight?captainId=3b56438e-b8c9-4c82-b23e-5897aab2b662"
+    When I send a "GET" request to "/api/v2/flight?captain=3b56438e-b8c9-4c82-b23e-5897aab2b662"
     Then the response status should be 200
     And the response header "X-Total-Count" should be "2"
 
   Scenario: As operations I can list the flights without a captain
     Given I am signed in as "operations"
-    When I send a "GET" request to "/api/v2/flight?captainId=none"
+    When I send a "GET" request to "/api/v2/flight?captain=none"
     Then the response status should be 200
     And the response header "X-Total-Count" should be "21"
 
   Scenario: As operations I can list a pilot's flights together with those without a captain
     Given I am signed in as "operations"
-    When I send a "GET" request to "/api/v2/flight?captainId=none&captainId=3b56438e-b8c9-4c82-b23e-5897aab2b662"
+    When I send a "GET" request to "/api/v2/flight?captain=none&captain=3b56438e-b8c9-4c82-b23e-5897aab2b662"
     Then the response status should be 200
     And the response header "X-Total-Count" should be "23"
 
   Scenario: As an admin I can list a pilot's flights
     Given I am signed in as "admin"
-    When I send a "GET" request to "/api/v2/flight?captainId=3b56438e-b8c9-4c82-b23e-5897aab2b662"
+    When I send a "GET" request to "/api/v2/flight?captain=3b56438e-b8c9-4c82-b23e-5897aab2b662"
     Then the response status should be 200
     And the response header "X-Total-Count" should be "2"
 
@@ -78,24 +78,24 @@ Feature: Filtering the flight list
 
   Scenario: As operations I can combine filters with a phase
     Given I am signed in as "operations"
-    When I send a "GET" request to "/api/v2/flight?phase=upcoming&captainId=none&departureAirportId=f35c094a-bec5-4803-be32-bd80a14b441a&destinationAirportId=616cbdd7-ccfc-4687-8cf6-1e7236435046"
+    When I send a "GET" request to "/api/v2/flight?phase=upcoming&captain=none&departure=f35c094a-bec5-4803-be32-bd80a14b441a&arrival=616cbdd7-ccfc-4687-8cf6-1e7236435046"
     Then the response status should be 200
     And the response header "X-Total-Count" should be "3"
 
   Scenario: As cabin crew I can filter flights by airport
     Given I am signed in as "cabin crew"
-    When I send a "GET" request to "/api/v2/flight?destinationAirportId=616cbdd7-ccfc-4687-8cf6-1e7236435046"
+    When I send a "GET" request to "/api/v2/flight?arrival=616cbdd7-ccfc-4687-8cf6-1e7236435046"
     Then the response status should be 200
     And the response header "X-Total-Count" should be "4"
 
   Scenario: As an unauthorized user I can filter only among the public flights
-    When I send a "GET" request to "/api/v2/flight?departureAirportId=f35c094a-bec5-4803-be32-bd80a14b441a"
+    When I send a "GET" request to "/api/v2/flight?departure=f35c094a-bec5-4803-be32-bd80a14b441a"
     Then the response status should be 200
     And the response header "X-Total-Count" should be "1"
 
   Scenario: As cabin crew I cannot list another pilot's flights
     Given I am signed in as "cabin crew"
-    When I send a "GET" request to "/api/v2/flight?captainId=3b56438e-b8c9-4c82-b23e-5897aab2b662"
+    When I send a "GET" request to "/api/v2/flight?captain=3b56438e-b8c9-4c82-b23e-5897aab2b662"
     Then the response status should be 403
     And the response body should contain:
       """json
@@ -107,7 +107,7 @@ Feature: Filtering the flight list
       """
 
   Scenario: As an unauthorized user I cannot list flights by their captain
-    When I send a "GET" request to "/api/v2/flight?captainId=3b56438e-b8c9-4c82-b23e-5897aab2b662"
+    When I send a "GET" request to "/api/v2/flight?captain=3b56438e-b8c9-4c82-b23e-5897aab2b662"
     Then the response status should be 401
     And the response body should contain:
       """json
@@ -133,7 +133,7 @@ Feature: Filtering the flight list
 
   Scenario: As operations I cannot filter by values the list does not know
     Given I am signed in as "operations"
-    When I send a "GET" request to "/api/v2/flight?departureAirportId=FRA&captainId=me&scheduledFrom=2026-02-30&search="
+    When I send a "GET" request to "/api/v2/flight?departure=FRA&captain=someone&scheduledFrom=2026-02-30&search="
     Then the response status should be 400
     And the response body should contain:
       """json
@@ -142,8 +142,8 @@ Feature: Filtering the flight list
         "message": "Request validation failed.",
         "error": "Bad Request",
         "violations": {
-          "departureAirportId": ["each value in departureAirportId must be a UUID"],
-          "captainId": ["each value in captainId must be a UUID or none"],
+          "departure": ["each value in departure must be a UUID"],
+          "captain": ["each value in captain must be a UUID, me or none"],
           "scheduledFrom": ["scheduledFrom must be a valid ISO 8601 date string"],
           "search": ["search should not be empty"]
         }
@@ -173,5 +173,23 @@ Feature: Filtering the flight list
         "violations": {
           "status": ["property status should not exist"]
         }
+      }
+      """
+
+  Scenario: As a pilot I list my own finished flights
+    Given I am signed in as "cabin crew"
+    When I send a "GET" request to "/api/v2/flight?phase=finished&captain=me"
+    Then the response status should be 200
+    And the response header "X-Total-Count" should be "4"
+
+  Scenario: As an unauthorized user I cannot list my own flights
+    When I send a "GET" request to "/api/v2/flight?captain=me"
+    Then the response status should be 401
+    And the response body should contain:
+      """json
+      {
+        "statusCode": 401,
+        "error": "Unauthorized",
+        "message": "Sign in to list your own flights."
       }
       """

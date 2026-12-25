@@ -105,10 +105,6 @@ import { PinFlightCabinLayoutHandler } from './application/command/pin-flight-ca
 import { GetFlightManifestContextHandler } from './application/query/get-flight-manifest-context.query';
 import { GetFlightHandler } from './application/query/get-flight.query';
 import { ListFlightsV2Action } from './infra/http/action/flight-v2/list-flights-v2.action';
-import { ListFlightAirportsAction } from './infra/http/action/flight-v2/list-flight-airports.action';
-import { ListFlightCaptainsAction } from './infra/http/action/flight-v2/list-flight-captains.action';
-import { ListFlightAirportsHandler } from './application/query/list-flight-airports.query';
-import { ListFlightCaptainsHandler } from './application/query/list-flight-captains.query';
 import { ListAllFlightsHandler } from './application/query/list-all-flights.query';
 import { GetAircraftFlightHistoryHandler } from './application/query/get-aircraft-flight-history.query';
 import { RemoveFlightHandler } from './application/command/remove-flight.command';
@@ -212,8 +208,6 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     CreateFlightFromSimbriefAction,
     ListFlightsAction,
     ListFlightsV2Action,
-    ListFlightAirportsAction,
-    ListFlightCaptainsAction,
     ListDelayReportsAction,
     GetFlightAction,
     UpdateFlightAction,
@@ -313,8 +307,6 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     GetFlightManifestContextHandler,
     GetFlightHandler,
     ListAllFlightsHandler,
-    ListFlightAirportsHandler,
-    ListFlightCaptainsHandler,
     GetAircraftFlightHistoryHandler,
     RemoveFlightHandler,
     ListAbandonedFlightsHandler,

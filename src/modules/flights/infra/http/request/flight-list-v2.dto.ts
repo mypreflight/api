@@ -13,10 +13,6 @@ import {
   MaxLength,
 } from 'class-validator';
 import {
-  AirportType,
-  AirportWithType,
-} from '../../../../airports/model/airport.model';
-import {
   FlightFlag,
   FlightListSort,
   FlightStatus,
@@ -32,8 +28,8 @@ const LISTED_STATUSES = [
 
 const UTC_DAY = /^[12]\d{3}-\d{2}-\d{2}$/;
 
-const CAPTAIN_ID_OR_NONE =
-  /^(none|[\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12})$/;
+const CAPTAIN =
+  /^(me|none|[\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12})$/;
 
 // A query parameter sent once arrives as a string, sent more than once as an array
 function toList({ value }: TransformFnParams): unknown {
@@ -45,7 +41,6 @@ export class FlightListV2Filters extends PickType(FlightListFilters, [
   'page',
   'limit',
   'order',
-  'captain',
 ]) {
   @IsOptional()
   @IsEnum(FlightListSort)
@@ -54,23 +49,23 @@ export class FlightListV2Filters extends PickType(FlightListFilters, [
   @IsOptional()
   @Transform(toList)
   @ArrayMaxSize(FILTER_VALUES_LIMIT)
-  @Matches(CAPTAIN_ID_OR_NONE, {
+  @Matches(CAPTAIN, {
     each: true,
-    message: 'each value in captainId must be a UUID or none',
+    message: 'each value in captain must be a UUID, me or none',
   })
-  captainId?: string[];
+  captain?: string[];
 
   @IsOptional()
   @Transform(toList)
   @ArrayMaxSize(FILTER_VALUES_LIMIT)
   @IsUUID(undefined, { each: true })
-  departureAirportId?: string[];
+  departure?: string[];
 
   @IsOptional()
   @Transform(toList)
   @ArrayMaxSize(FILTER_VALUES_LIMIT)
   @IsUUID(undefined, { each: true })
-  destinationAirportId?: string[];
+  arrival?: string[];
 
   @IsOptional()
   @Transform(toList)
@@ -97,25 +92,7 @@ export class FlightListV2Filters extends PickType(FlightListFilters, [
 }
 
 // What either version of the flight list can ask for
-export type FlightListCriteria = FlightListFilters &
-  Partial<Omit<FlightListV2Filters, keyof FlightListFilters>>;
-
-export class FlightCaptainListFilters extends PickType(FlightListV2Filters, [
-  'phase',
-]) {}
-
-export class FlightAirportListFilters extends PickType(FlightListV2Filters, [
-  'phase',
-]) {
-  @IsOptional()
-  @IsEnum(AirportType)
-  type?: AirportType;
-}
-
-export class FlightAirport extends PickType(AirportWithType, [
-  'id',
-  'icaoCode',
-  'iataCode',
-  'name',
-  'city',
-]) {}
+export type FlightListCriteria = Omit<FlightListFilters, 'captain'> &
+  Partial<Omit<FlightListV2Filters, keyof FlightListFilters>> & {
+    captainIds?: string[];
+  };

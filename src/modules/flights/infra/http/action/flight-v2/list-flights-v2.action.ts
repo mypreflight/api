@@ -75,28 +75,20 @@ export class ListFlightsV2Action {
   @ApiQuery({
     name: 'captain',
     description:
-      'Only the flights the signed-in user captains: released to them by Operations, or checked in to. Requires signing in.',
-    type: 'string',
-    enum: FlightListCaptain,
-    required: false,
-  })
-  @ApiQuery({
-    name: 'captainId',
-    description:
-      'Only flights with these captains, by user ID; `none` stands for flights without a captain. Only for `operations` and `admin`.',
+      'Only flights with these captains, by user ID. `me` stands for the signed-in user and `none` for flights without a captain. Anything but `me` is only for `operations` and `admin`.',
     type: 'string',
     isArray: true,
     required: false,
   })
   @ApiQuery({
-    name: 'departureAirportId',
+    name: 'departure',
     description: 'Only flights departing from these airports, by airport ID',
     type: 'string',
     isArray: true,
     required: false,
   })
   @ApiQuery({
-    name: 'destinationAirportId',
+    name: 'arrival',
     description:
       'Only flights planned to these airports, by airport ID. An alternate or a diversion airport does not count.',
     type: 'string',
@@ -163,17 +155,23 @@ export class ListFlightsV2Action {
   ): Promise<void> {
     const onlyPublic = !request.user;
 
-    if (filters.captain === FlightListCaptain.Me && !request.user) {
+    const captains = filters.captain ?? [];
+
+    if (captains.includes(FlightListCaptain.Me) && !request.user) {
       throw new OwnFlightsRequireSignInError();
     }
 
-    if (filters.captainId) {
+    if (captains.some((captain) => captain !== FlightListCaptain.Me)) {
       assertMayListByCaptain(request.user?.role ?? null);
     }
 
-    const captainId =
-      filters.captain === FlightListCaptain.Me ? request.user.sub : null;
-    const query = new ListAllFlightsQuery(onlyPublic, filters, captainId);
+    const captainIds = filters.captain?.map((captain) =>
+      captain === FlightListCaptain.Me ? request.user.sub : captain,
+    );
+    const query = new ListAllFlightsQuery(onlyPublic, {
+      ...filters,
+      captainIds,
+    });
     const { flights, totalCount } = await this.queryBus.execute(query);
 
     response.setHeader('X-Total-Count', totalCount.toString());

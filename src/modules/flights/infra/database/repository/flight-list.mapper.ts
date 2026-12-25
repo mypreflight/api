@@ -116,9 +116,7 @@ function mentions(search: string): Prisma.FlightWhereInput {
   };
 }
 
-export function inPhase(
-  phase: FlightPhase | undefined,
-): Prisma.FlightWhereInput {
+function inPhase(phase: FlightPhase | undefined): Prisma.FlightWhereInput {
   return phase === undefined ? {} : PHASE_CONDITIONS[phase];
 }
 
@@ -128,9 +126,9 @@ export function matchingFlights(
 ): Prisma.FlightWhereInput {
   const {
     phase,
-    captainId,
-    departureAirportId,
-    destinationAirportId,
+    captainIds,
+    departure,
+    arrival,
     status,
     scheduledFrom,
     scheduledTo,
@@ -138,14 +136,12 @@ export function matchingFlights(
   } = filters;
   const conditions = [inPhase(phase)];
 
-  if (captainId) conditions.push(hasAnyCaptain(captainId));
-  if (departureAirportId) {
-    conditions.push(usesAnyAirport(AirportType.Departure, departureAirportId));
+  if (captainIds) conditions.push(hasAnyCaptain(captainIds));
+  if (departure) {
+    conditions.push(usesAnyAirport(AirportType.Departure, departure));
   }
-  if (destinationAirportId) {
-    conditions.push(
-      usesAnyAirport(AirportType.Destination, destinationAirportId),
-    );
+  if (arrival) {
+    conditions.push(usesAnyAirport(AirportType.Destination, arrival));
   }
   if (status) conditions.push(hasAnyStatus(status));
   if (scheduledFrom || scheduledTo) {
