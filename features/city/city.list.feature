@@ -60,7 +60,7 @@ Feature: Get every city an airport serves
               "code": "IE",
               "name": "Ireland"
             },
-            "hasPostcard": true
+            "hasPostcard": false
           },
           {
             "id": "6ef8953e-7c45-417a-b850-7e3c53de54cd",
@@ -129,14 +129,24 @@ Feature: Get every city an airport serves
       }
       """
 
-  Scenario: As operations no city is waiting for a postcard to exist
+  Scenario: As operations I ask only for the cities no flight was ever planned to, which have no postcard
     Given I am signed in as "operations"
     When I send a "GET" request to "/api/v1/city?hasPostcard=false"
     Then the response status should be 200
     And the response body should contain:
       """json
       {
-        "cities": []
+        "cities": [
+          {
+            "id": "b6e3a827-4d19-4f52-9c7a-3e8b5d1f6a94",
+            "name": "Knock",
+            "country": {
+              "code": "IE",
+              "name": "Ireland"
+            },
+            "hasPostcard": false
+          }
+        ]
       }
       """
 
@@ -190,15 +200,6 @@ Feature: Get every city an airport serves
             "country": {
               "code": "CA",
               "name": "Canada"
-            },
-            "hasPostcard": true
-          },
-          {
-            "id": "b6e3a827-4d19-4f52-9c7a-3e8b5d1f6a94",
-            "name": "Knock",
-            "country": {
-              "code": "IE",
-              "name": "Ireland"
             },
             "hasPostcard": true
           },
