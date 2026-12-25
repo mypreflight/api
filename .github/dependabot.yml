@@ -13,6 +13,8 @@ updates:
     ignore:
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
+      - dependency-name: uuid
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     patterns: ['*']
