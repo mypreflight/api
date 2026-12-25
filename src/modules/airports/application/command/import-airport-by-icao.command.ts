@@ -6,7 +6,6 @@ import { ImportedAirport } from '../../model/airport.model';
 import { CitiesRepository } from '../../infra/database/cities.repository';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
 import { AirportWasCreatedEvent } from '../../../../core/domain/events/dto/airport.event';
-import { CityWasCreatedEvent } from '../../../../core/domain/events/dto/city.event';
 import { skylinkAirportToRequest } from '../../model/mapper/skylink-airport.mapper';
 import { AirportDataChangesRepository } from '../../infra/database/airport-data-changes.repository';
 import { AirportDataChangeKind } from '../../model/airport-data-change.model';
@@ -50,15 +49,6 @@ export class ImportAirportByIcaoHandler implements ICommandHandler<
       { kind: AirportDataChangeKind.CreatedFromSkylink, changedById: null },
       [addedRecord(ProposedResource.Airport, null)],
     );
-
-    if (city.created) {
-      const event = new CityWasCreatedEvent({
-        cityId: city.id,
-        name: request.city,
-        country: request.country,
-      });
-      this.eventEmitter.emit(event);
-    }
 
     this.eventEmitter.emit(
       new AirportWasCreatedEvent({

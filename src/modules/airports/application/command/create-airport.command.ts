@@ -4,7 +4,6 @@ import { AirportsRepository } from '../../infra/database/airports.repository';
 import { CitiesRepository } from '../../infra/database/cities.repository';
 import { DomainEventEmitter } from '../../../../core/domain/events/domain-event-emitter';
 import { AirportWasCreatedEvent } from '../../../../core/domain/events/dto/airport.event';
-import { CityWasCreatedEvent } from '../../../../core/domain/events/dto/city.event';
 import { AirportDataChangesRepository } from '../../infra/database/airport-data-changes.repository';
 import { AirportDataChangeKind } from '../../model/airport-data-change.model';
 import { addedRecord } from '../../model/calculation/data-change.calculation';
@@ -37,15 +36,6 @@ export class CreateAirportHandler implements ICommandHandler<CreateAirportComman
       { kind: AirportDataChangeKind.Created, changedById: createdById },
       [addedRecord(ProposedResource.Airport, null)],
     );
-
-    if (city.created) {
-      const event = new CityWasCreatedEvent({
-        cityId: city.id,
-        name: data.city,
-        country: data.country,
-      });
-      this.eventEmitter.emit(event);
-    }
 
     this.eventEmitter.emit(
       new AirportWasCreatedEvent({ airportId, icaoCode: data.icaoCode }),

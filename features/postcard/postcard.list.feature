@@ -99,24 +99,6 @@ Feature: Get every postcard and its art
             "heldBy": 0
           },
           {
-            "id": "9a5c3e71-8d24-4fab-9b17-5c8e2a4d6f19",
-            "city": {
-              "id": "b6e3a827-4d19-4f52-9c7a-3e8b5d1f6a94",
-              "name": "Knock"
-            },
-            "country": {
-              "code": "IE",
-              "name": "Ireland"
-            },
-            "imageUrl": "http://functions-mock:1089/mypreflight-files/postcards/4f9b6c13-7e28-45da-8f61-3a5d2b7e9c64.png",
-            "width": 1152,
-            "height": 1536,
-            "status": "ready",
-            "statusChangedAt": null,
-            "failureReason": null,
-            "heldBy": 0
-          },
-          {
             "id": "ede93ece-e158-44d9-9f5b-4bd295b605ec",
             "city": {
               "id": "6ef8953e-7c45-417a-b850-7e3c53de54cd",

@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { City } from 'prisma/client/client';
 import { PrismaService } from '../../../../../core/provider/prisma/prisma.service';
+import { AirportType } from '../../../../airports/model/airport.model';
 import { PostcardStatus } from '../../../model/postcard/postcard.model';
 
 const selectPostcard = {
@@ -28,6 +29,8 @@ export type PostcardRecord = {
   updatedAt: Date | null;
   city: { id: string; name: string; country: string };
 };
+
+export type CityToDraw = Pick<City, 'id' | 'name' | 'country'>;
 
 export type ClaimedPostcard = {
   id: string;
@@ -126,6 +129,33 @@ export class PostcardsRepository {
     return started;
   }
 
+  /**
+   * Starts the city's first drawing. Null when one was ever started, however it
+   * ended, so of two requests at once only one pays for a drawing.
+   */
+  async startFirstDrawing(
+    cityId: string,
+    artUuid: string,
+  ): Promise<CityToDraw | null> {
+    const { count } = await this.prisma.postcard.updateMany({
+      where: { cityId, artUuid: null, imageUrl: null },
+      data: {
+        status: PostcardStatus.Pending,
+        artUuid,
+        updatedAt: new Date(),
+      },
+    });
+
+    if (count === 0) {
+      return null;
+    }
+
+    return this.prisma.city.findUniqueOrThrow({
+      where: { id: cityId },
+      select: { id: true, name: true, country: true },
+    });
+  }
+
   async recordArtSize(
     id: string,
     artUuid: string,
@@ -182,13 +212,24 @@ export class PostcardsRepository {
     return count > 0;
   }
 
-  async listCitiesWithoutArt(): Promise<
-    Pick<City, 'id' | 'name' | 'country'>[]
-  > {
+  /**
+   * The cities owed a drawing: those whose postcard has no art, and those with
+   * no postcard that a flight is planned to. A city no flight goes to waits.
+   */
+  async listCitiesWithoutArt(): Promise<CityToDraw[]> {
     return this.prisma.city.findMany({
       where: {
         OR: [
-          { postcard: { is: null } },
+          {
+            postcard: { is: null },
+            airports: {
+              some: {
+                airportsOnFlights: {
+                  some: { airportType: AirportType.Destination },
+                },
+              },
+            },
+          },
           { postcard: { imageUrl: null, artUuid: null } },
           { postcard: { imageUrl: null, status: PostcardStatus.Failed } },
         ],

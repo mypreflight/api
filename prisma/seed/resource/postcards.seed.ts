@@ -1,6 +1,7 @@
 import { Prisma } from '../../client/client';
 import { CITY_IDS } from './cities.seed';
 
+// Knock has none, because no flight was ever planned there.
 export const POSTCARD_IDS = {
   frankfurt: '057741fa-357e-462e-a5c6-0d4e6091c685',
   warsaw: '78e684b8-a61e-40df-b0bc-1dc96c180267',
@@ -14,7 +15,6 @@ export const POSTCARD_IDS = {
   bremen: '6bae6830-8794-434e-89ca-2aa118fc9335',
   shannon: '1c8f4a26-5b73-4e91-a2d6-7f3b9c5e8d40',
   gander: '6e2d9b58-4a17-4c63-b8f5-2d1a7e6c9b34',
-  knock: '9a5c3e71-8d24-4fab-9b17-5c8e2a4d6f19',
 } as const;
 
 const ART_UUIDS = {
@@ -30,7 +30,6 @@ const ART_UUIDS = {
   bremen: 'cefddab1-b5dc-4764-bb7d-43bf1f606208',
   shannon: 'b74e1f38-9c52-4a67-8d13-6e2b5f9a3c48',
   gander: 'e51a8d27-3f64-4b92-a7c5-1d8f6b3e9a52',
-  knock: '4f9b6c13-7e28-45da-8f61-3a5d2b7e9c64',
 } as const;
 
 const ART_BASE_URL = 'http://functions-mock:1089/mypreflight-files/postcards';

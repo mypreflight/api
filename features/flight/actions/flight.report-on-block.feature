@@ -3142,7 +3142,7 @@ Feature: Report on-block
             ]
           }
         ],
-        "total": 13
+        "total": 12
       }
       """
     And I clear Discord messages directory
