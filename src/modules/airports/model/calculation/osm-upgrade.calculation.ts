@@ -550,15 +550,16 @@ const WRITE_RANK: Record<ProposedResource, number> = {
 };
 
 /**
- * Removals run first, children before parents, so a terminal is empty by the
- * time it goes. Writes then run parents before children, so a stand has a
- * terminal to hang off.
+ * Writes run first, parents before children, so a stand has a terminal to hang
+ * off. Removals then run children before parents: by the time a terminal goes,
+ * what is still in use has moved to another one, and what is not is gone.
+ * Deleting it any earlier would take its gates along and orphan its stands.
  */
 export function inApplyOrder(changes: ProposedChange[]): ProposedChange[] {
   const rank = (change: ProposedChange): number =>
     change.status === ProposedStatus.Removed
-      ? REMOVAL_RANK[change.resource]
-      : 10 + WRITE_RANK[change.resource];
+      ? 10 + REMOVAL_RANK[change.resource]
+      : WRITE_RANK[change.resource];
 
   return [...changes].sort((a, b) => rank(a) - rank(b));
 }

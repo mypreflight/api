@@ -752,7 +752,7 @@ describe('summarize', () => {
 });
 
 describe('inApplyOrder', () => {
-  it('empties a terminal before removing it, and removes before it writes', () => {
+  it('empties a terminal before removing it', () => {
     const changes = propose(
       osm(),
       current({
@@ -791,7 +791,7 @@ describe('inApplyOrder', () => {
     ]);
   });
 
-  it('runs every removal before any write', () => {
+  it('runs every write before any removal', () => {
     const changes = propose(
       osm({ terminals: [osmTerminal()] }),
       current({
@@ -807,8 +807,39 @@ describe('inApplyOrder', () => {
     );
 
     expect(inApplyOrder(changes).map((entry) => entry.key)).toEqual([
-      'gate:G1',
       'terminal:HT',
+      'gate:G1',
+    ]);
+  });
+
+  it('moves the stands and gates still in use off a terminal before removing it', () => {
+    const changes = propose(
+      osm({
+        terminals: [osmTerminal()],
+        parkingPositions: [osmStand()],
+        gates: [osmGate()],
+      }),
+      current({
+        terminals: [{ shortName: 'OLD', shape: null }],
+        parkingPositions: [
+          { name: '05', terminal: 'OLD', location: 'gate', coordinates: null },
+        ],
+        gates: [
+          {
+            name: '5',
+            terminal: 'OLD',
+            parkingPosition: '05',
+            coordinates: null,
+          },
+        ],
+      }),
+    );
+
+    expect(inApplyOrder(changes).map((entry) => entry.key)).toEqual([
+      'terminal:HT',
+      'parkingPosition:05',
+      'gate:5',
+      'terminal:OLD',
     ]);
   });
 
