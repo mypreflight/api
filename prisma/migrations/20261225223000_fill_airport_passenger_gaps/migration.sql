@@ -1,4 +1,4 @@
--- Passenger counts for 53 of the 132 airports the first load found none for,
+-- Passenger counts for 52 of the 132 airports the first load found none for,
 -- collected on 25 December 2026. A count somebody has entered since is kept.
 UPDATE "airport"
 SET "annualPassengers" = "data"."count",
@@ -19,7 +19,6 @@ FROM (VALUES
   ('FWCL', 145000, 2023, 'Airport Developments Limited'),
   ('GBYD', 646543, 2025, 'Gambia Bureau of Statistics'),
   ('HCMM', 439879, 2014, 'Wikipedia'),
-  ('HJJJ', 1200000, 2024, 'South Sudan Civil Aviation Authority, via Capmad'),
   ('MTCH', 167000, 2025, 'Haiti National Airport Authority, via Juno7'),
   ('MUSC', 612756, 2023, 'Cuban transport ministry, via Prensa Latina'),
   ('MYAM', 308100, 2015, 'Inter-American Development Bank'),
@@ -41,7 +40,7 @@ FROM (VALUES
   ('SDCO', 43627, 2019, 'Wikipedia'),
   ('SLAL', 521844, 2023, 'Bolivian civil aviation authority'),
   ('SLOR', 43463, 2023, 'Bolivian civil aviation authority'),
-  ('TGPY', 447522, 2019, 'NOW Grenada'),
+  ('TGPY', 447522, 2019, 'Grenada Airports Authority'),
   ('TKPK', 399706, 2008, 'Wikipedia'),
   ('TVSA', 282261, 2024, 'Office of the Prime Minister, Saint Vincent'),
   ('UAIT', 359500, 2023, 'Ontustik TV'),
@@ -61,16 +60,3 @@ FROM (VALUES
 ) AS "data" ("icao", "count", "year", "source")
 WHERE "airport"."icaoCode" = "data"."icao"
   AND "airport"."annualPassengers" IS NULL;
-
--- The count puts these on the other side of the million that parts commercial
--- airports from local ones. A type somebody has changed since is kept.
-UPDATE "airport"
-SET "aerodromeType" = "data"."to"::"AerodromeType"
-FROM (VALUES
-  ('OMRK', 'local', 'commercial'),
-  ('OOSA', 'local', 'commercial'),
-  ('TGPY', 'commercial', 'local'),
-  ('VDSA', 'local', 'commercial')
-) AS "data" ("icao", "from", "to")
-WHERE "airport"."icaoCode" = "data"."icao"
-  AND "airport"."aerodromeType" = "data"."from"::"AerodromeType";
