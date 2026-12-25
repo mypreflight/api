@@ -193,3 +193,27 @@ Feature: Filtering the flight list
         "message": "Sign in to list your own flights."
       }
       """
+
+  Scenario: As operations I see who captains each flight in the list
+    Given I am signed in as "operations"
+    When I send a "GET" request to "/api/v2/flight?captain=3b56438e-b8c9-4c82-b23e-5897aab2b662&phase=upcoming"
+    Then the response status should be 200
+    And the response header "X-Total-Count" should be "1"
+    And the response body property "0.pilot" should contain:
+      """json
+      {
+        "id": "3b56438e-b8c9-4c82-b23e-5897aab2b662",
+        "name": "Vera Doe",
+        "pilotLicenseId": "UK-40418",
+        "totalFlightTime": "@any"
+      }
+      """
+
+  Scenario: As operations I see that a flight has no captain in the list
+    Given I am signed in as "operations"
+    When I send a "GET" request to "/api/v2/flight?captain=none&limit=1"
+    Then the response status should be 200
+    And the response body property "0.pilot" should contain:
+      """json
+      null
+      """
