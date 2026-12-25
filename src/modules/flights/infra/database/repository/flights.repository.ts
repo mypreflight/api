@@ -48,9 +48,11 @@ import {
   AlternateAirportRequest,
   CreateFlightRequest,
   FlightDto,
-  FlightFilterAirport,
-  FlightListFilters,
 } from '../../http/request/flight.dto';
+import {
+  FlightAirport,
+  FlightListCriteria,
+} from '../../http/request/flight-list-v2.dto';
 import { FullTimesheet } from '../../../model/timesheet.model';
 import {
   toTimesheetData,
@@ -203,7 +205,7 @@ export const flightWithAircraftAndAirportsFields = {
   },
 } as const satisfies Prisma.FlightSelect;
 
-const filterAirportFields = {
+const flightAirportFields = {
   id: true,
   icaoCode: true,
   iataCode: true,
@@ -984,7 +986,7 @@ export class FlightsRepository {
   }
 
   async findAll(
-    filters?: FlightListFilters,
+    filters?: FlightListCriteria,
     onlyPublic?: boolean,
     captainId?: string | null,
   ): Promise<FlightsWithCount> {
@@ -1021,13 +1023,13 @@ export class FlightsRepository {
   }
 
   async findAirportsOfFlights(
-    airportType: AirportType,
     phase?: FlightPhase,
-  ): Promise<FlightFilterAirport[]> {
+    airportType?: AirportType,
+  ): Promise<FlightAirport[]> {
     const rows = await this.prisma.airportsOnFlights.findMany({
       where: { airportType, flight: inPhase(phase) },
       distinct: ['airportId'],
-      select: { airport: { select: filterAirportFields } },
+      select: { airport: { select: flightAirportFields } },
       orderBy: [
         { airport: { iataCode: 'asc' } },
         { airport: { icaoCode: 'asc' } },
@@ -1037,14 +1039,15 @@ export class FlightsRepository {
     return rows.map((row) => row.airport);
   }
 
-  // Null stands for the flights without a captain
-  async findCaptainIds(phase?: FlightPhase): Promise<(string | null)[]> {
+  async findCaptainIds(phase?: FlightPhase): Promise<string[]> {
     const groups = await this.prisma.flight.groupBy({
       by: ['captainId'],
-      where: inPhase(phase),
+      where: { AND: [inPhase(phase), { captainId: { not: null } }] },
     });
 
-    return groups.map((group) => group.captainId);
+    return groups
+      .map((group) => group.captainId)
+      .filter((captainId) => captainId !== null);
   }
 
   async findHistoryByAircraftId(

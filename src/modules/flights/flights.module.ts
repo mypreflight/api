@@ -104,8 +104,11 @@ import { AssignCaptainHandler } from './application/command/assign-captain.comma
 import { PinFlightCabinLayoutHandler } from './application/command/pin-flight-cabin-layout.command';
 import { GetFlightManifestContextHandler } from './application/query/get-flight-manifest-context.query';
 import { GetFlightHandler } from './application/query/get-flight.query';
-import { GetFlightFilterOptionsAction } from './infra/http/action/flight/get-flight-filter-options.action';
-import { GetFlightFilterOptionsHandler } from './application/query/get-flight-filter-options.query';
+import { ListFlightsV2Action } from './infra/http/action/flight-v2/list-flights-v2.action';
+import { ListFlightAirportsAction } from './infra/http/action/flight-v2/list-flight-airports.action';
+import { ListFlightCaptainsAction } from './infra/http/action/flight-v2/list-flight-captains.action';
+import { ListFlightAirportsHandler } from './application/query/list-flight-airports.query';
+import { ListFlightCaptainsHandler } from './application/query/list-flight-captains.query';
 import { ListAllFlightsHandler } from './application/query/list-all-flights.query';
 import { GetAircraftFlightHistoryHandler } from './application/query/get-aircraft-flight-history.query';
 import { RemoveFlightHandler } from './application/command/remove-flight.command';
@@ -208,7 +211,9 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     CreateFlightAction,
     CreateFlightFromSimbriefAction,
     ListFlightsAction,
-    GetFlightFilterOptionsAction,
+    ListFlightsV2Action,
+    ListFlightAirportsAction,
+    ListFlightCaptainsAction,
     ListDelayReportsAction,
     GetFlightAction,
     UpdateFlightAction,
@@ -308,7 +313,8 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     GetFlightManifestContextHandler,
     GetFlightHandler,
     ListAllFlightsHandler,
-    GetFlightFilterOptionsHandler,
+    ListFlightAirportsHandler,
+    ListFlightCaptainsHandler,
     GetAircraftFlightHistoryHandler,
     RemoveFlightHandler,
     ListAbandonedFlightsHandler,

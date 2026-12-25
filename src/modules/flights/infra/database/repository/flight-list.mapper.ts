@@ -7,7 +7,7 @@ import {
 } from '../../../model/flight.model';
 import { AirportType } from '../../../../airports/model/airport.model';
 import { HOUR_MS } from '../../../../../core/utils/date';
-import { FlightListFilters } from '../../http/request/flight.dto';
+import { FlightListCriteria } from '../../http/request/flight-list-v2.dto';
 
 const PHASE_CONDITIONS: Record<FlightPhase, Prisma.FlightWhereInput> = {
   [FlightPhase.Upcoming]: {
@@ -124,7 +124,7 @@ export function inPhase(
 
 // Every condition stands on its own under AND, so a status filter narrows the phase instead of replacing it
 export function matchingFlights(
-  filters: FlightListFilters,
+  filters: FlightListCriteria,
 ): Prisma.FlightWhereInput {
   const {
     phase,

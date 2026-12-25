@@ -10,44 +10,50 @@ import {
 } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
 import { UserRole } from '../../../../../users/model/user-role.model';
+import { AirportType } from '../../../../../airports/model/airport.model';
 import {
-  FlightFilterOptions,
-  FlightFilterOptionsFilters,
-} from '../../request/flight.dto';
+  FlightAirport,
+  FlightAirportListFilters,
+} from '../../request/flight-list-v2.dto';
+import { ListFlightAirportsQuery } from '../../../../application/query/list-flight-airports.query';
 import { UnauthorizedResponse } from '../../../../../../core/http/response/unauthorized.response';
 import { ForbiddenResponse } from '../../../../../../core/http/response/forbidden.response';
 import { Role } from '../../../../../../core/http/auth/decorator/role.decorator';
 import { FlightPhase } from '../../../../model/flight.model';
-import { GetFlightFilterOptionsQuery } from '../../../../application/query/get-flight-filter-options.query';
 
 @ApiTags('flight')
-@Controller('api/v1/flight/filter-options')
-export class GetFlightFilterOptionsAction {
+@Controller('api/v2/flight/airport')
+export class ListFlightAirportsAction {
   constructor(private readonly queryBus: QueryBus) {}
 
   @ApiOperation({
-    summary: 'Retrieve what the flight list can be filtered by',
+    summary: 'List the airports flights use',
     description:
-      'The airports and captains found among the flights of a phase, or among all flights, to offer as filters of the flight list. ' +
-      '**NOTE:** This endpoint is only available for users with `operations` or `admin` role.',
+      'Each airport once, by IATA code. **NOTE:** This endpoint is only available for users with `operations` or `admin` role.',
   })
   @ApiQuery({
     name: 'phase',
-    description: 'Only the flights the list answers for this phase',
+    description: 'Only the flights the flight list answers for this phase',
     enum: FlightPhase,
     required: false,
   })
+  @ApiQuery({
+    name: 'type',
+    description: 'Only airports the flights use in this role',
+    enum: AirportType,
+    required: false,
+  })
   @ApiBearerAuth('jwt')
-  @ApiOkResponse({ type: FlightFilterOptions })
+  @ApiOkResponse({ type: FlightAirport, isArray: true })
   @ApiUnauthorizedResponse({ type: UnauthorizedResponse })
   @ApiForbiddenResponse({ type: ForbiddenResponse })
   @Get()
   @Role(UserRole.Operations, UserRole.Admin)
   async run(
-    @Query() filters: FlightFilterOptionsFilters,
-  ): Promise<FlightFilterOptions> {
+    @Query() filters: FlightAirportListFilters,
+  ): Promise<FlightAirport[]> {
     return this.queryBus.execute(
-      new GetFlightFilterOptionsQuery(filters.phase),
+      new ListFlightAirportsQuery(filters.phase, filters.type),
     );
   }
 }

@@ -15,10 +15,8 @@ import {
   Coordinates,
   DataQuality,
 } from '../../../airports/model/airport.model';
-import {
-  GetFlightResponse,
-  FlightListFilters,
-} from '../../infra/http/request/flight.dto';
+import { GetFlightResponse } from '../../infra/http/request/flight.dto';
+import { FlightListCriteria } from '../../infra/http/request/flight-list-v2.dto';
 import { FlightsWithNotocQuery } from '../../../manifest/application/query/has-flight-notoc.query';
 import { assertScheduledDaysInOrder } from '../../model/policy/flight-list.policy';
 import { toCountryRef } from '../../../countries/model/mapper/country.mapper';
@@ -31,7 +29,7 @@ type ListAllFlightsResult = {
 export class ListAllFlightsQuery extends Query<ListAllFlightsResult> {
   constructor(
     public readonly onlyPublic: boolean,
-    public readonly filters?: FlightListFilters,
+    public readonly filters?: FlightListCriteria,
     public readonly captainId: string | null = null,
   ) {
     super();
