@@ -5,7 +5,6 @@ import {
   FlightListSort,
   FlightOfpDetails,
   FlightPathElement,
-  FlightPhase,
   FlightServiceType,
   FlightSource,
   FlightStatus,
@@ -14,6 +13,7 @@ import {
 import { PlanIdentityChange } from '../../../model/flight-plan-revision.model';
 import { Flight } from '../../../model/aggregate/flight.aggregate';
 import { NewFlightCancellation } from '../../../model/flight-cancellation.model';
+import { matchingFlights } from './flight-list.mapper';
 import { copyFlightAsReplacement } from './flight-replacement.copy';
 import { isOperationsUser } from './flight-planner.mapper';
 import { statusesWithin } from '../../../model/policy/lifecycle.policy';
@@ -47,8 +47,8 @@ import {
   AlternateAirportRequest,
   CreateFlightRequest,
   FlightDto,
-  FlightListFilters,
 } from '../../http/request/flight.dto';
+import { FlightListCriteria } from '../../http/request/flight-list-v2.dto';
 import { FullTimesheet } from '../../../model/timesheet.model';
 import {
   toTimesheetData,
@@ -974,40 +974,16 @@ export class FlightsRepository {
   }
 
   async findAll(
-    filters?: FlightListFilters,
+    filters?: FlightListCriteria,
     onlyPublic?: boolean,
     captainId?: string | null,
   ): Promise<FlightsWithCount> {
-    const where: Prisma.FlightWhereInput = {};
+    const where: Prisma.FlightWhereInput = filters
+      ? matchingFlights(filters)
+      : {};
 
     if (captainId) {
       where.captainId = captainId;
-    }
-
-    if (filters?.phase === FlightPhase.Upcoming) {
-      where.status = {
-        in: [FlightStatus.Created, FlightStatus.Ready],
-      };
-    } else if (filters?.phase === FlightPhase.Ongoing) {
-      where.status = {
-        in: [
-          FlightStatus.CheckedIn,
-          FlightStatus.BoardingStarted,
-          FlightStatus.BoardingFinished,
-          FlightStatus.TaxiingOut,
-          FlightStatus.InCruise,
-          FlightStatus.TaxiingIn,
-          FlightStatus.OnBlock,
-          FlightStatus.OffboardingStarted,
-          FlightStatus.OffboardingFinished,
-        ],
-      };
-    } else if (filters?.phase === FlightPhase.Finished) {
-      where.status = { in: [FlightStatus.Closed, FlightStatus.Cancelled] };
-    } else if (filters?.phase === FlightPhase.Closed) {
-      where.status = FlightStatus.Closed;
-    } else if (filters?.phase === FlightPhase.Emergency) {
-      where.emergency = { some: { resolvedAt: null } };
     }
 
     if (onlyPublic) {
