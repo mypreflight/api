@@ -76,6 +76,8 @@ Feature: Accept a change request
         },
         "continent": "europe",
         "dataQuality": "low",
+        "aerodromeType": null,
+        "annualPassengers": null,
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": {
           "reason": "unavailable",
@@ -206,6 +208,12 @@ Feature: Accept a change request
         },
         "continent": "europe",
         "dataQuality": "low",
+        "aerodromeType": "international_hub",
+        "annualPassengers": {
+          "count": 34920768,
+          "year": 2025,
+          "source": "Eurostat"
+        },
         "awaitsOsmUpdate": true,
         "osmUpdateFailure": null,
         "lastDataUpdate": "@date('within 1 minute from now')",
@@ -321,6 +329,12 @@ Feature: Accept a change request
         },
         "continent": "europe",
         "dataQuality": "flagship",
+        "aerodromeType": "international_hub",
+        "annualPassengers": {
+          "count": 24079757,
+          "year": 2025,
+          "source": "Eurostat"
+        },
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "lastDataUpdate": "@date('within 1 minute from now')",
@@ -405,6 +419,12 @@ Feature: Accept a change request
         },
         "continent": "europe",
         "dataQuality": "flagship",
+        "aerodromeType": "international_hub",
+        "annualPassengers": {
+          "count": 24079757,
+          "year": 2025,
+          "source": "Eurostat"
+        },
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "lastDataUpdate": "@date('within 1 minute from now')",

@@ -41,6 +41,12 @@ Feature: Push reviewed OpenStreetMap data into an airport
         "timezone": "Europe/Berlin",
         "continent": "europe",
         "dataQuality": "flagship",
+        "aerodromeType": "commercial",
+        "annualPassengers": {
+          "count": 1991086,
+          "year": 2025,
+          "source": "Eurostat"
+        },
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "lastDataUpdate": "@date('within 1 minute from now')",
@@ -220,6 +226,12 @@ Feature: Push reviewed OpenStreetMap data into an airport
         "timezone": "Europe/Berlin",
         "continent": "europe",
         "dataQuality": "low",
+        "aerodromeType": "commercial",
+        "annualPassengers": {
+          "count": 1991086,
+          "year": 2025,
+          "source": "Eurostat"
+        },
         "awaitsOsmUpdate": false,
         "osmUpdateFailure": null,
         "lastDataUpdate": null,

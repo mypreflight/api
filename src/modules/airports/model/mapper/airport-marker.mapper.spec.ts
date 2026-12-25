@@ -1,5 +1,5 @@
 import { AirportMarkerView } from '../../infra/database/airports.repository';
-import { DataQuality } from '../airport.model';
+import { AerodromeType, DataQuality } from '../airport.model';
 import { toAirportMarkers } from './airport-marker.mapper';
 
 function row(icaoCode: string, location: unknown): AirportMarkerView {
@@ -13,6 +13,10 @@ function row(icaoCode: string, location: unknown): AirportMarkerView {
     timezone: 'Europe/Berlin',
     location: location as AirportMarkerView['location'],
     dataQuality: DataQuality.Flagship,
+    aerodromeType: AerodromeType.InternationalHub,
+    annualPassengers: 63100559,
+    annualPassengersYear: 2025,
+    annualPassengersSource: 'Eurostat',
   };
 }
 
@@ -31,6 +35,8 @@ describe('toAirportMarkers', () => {
         timezone: 'Europe/Berlin',
         location: { latitude: 50.03, longitude: 8.57 },
         dataQuality: DataQuality.Flagship,
+        aerodromeType: AerodromeType.InternationalHub,
+        annualPassengers: { count: 63100559, year: 2025, source: 'Eurostat' },
       },
     ]);
   });

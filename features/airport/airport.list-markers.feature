@@ -25,7 +25,13 @@ Feature: List every airport as a point on a map
             "latitude": 63.985,
             "longitude": -22.6056
           },
-          "dataQuality": "flagship"
+          "dataQuality": "flagship",
+          "aerodromeType": "commercial",
+          "annualPassengers": {
+            "count": 8129930,
+            "year": 2025,
+            "source": "Eurostat"
+          }
         },
         {
           "id": "8b47e2d1-3f96-4c58-b0a7-6d2e9f1c4a83",
@@ -45,7 +51,9 @@ Feature: List every airport as a point on a map
             "latitude": 48.936901,
             "longitude": -54.5681
           },
-          "dataQuality": "low"
+          "dataQuality": "low",
+          "aerodromeType": "local",
+          "annualPassengers": null
         },
         {
           "id": "fa8ee2e9-fb94-4416-9ed0-4811efd488ae",
@@ -65,7 +73,13 @@ Feature: List every airport as a point on a map
             "latitude": 53.319168,
             "longitude": -60.409444
           },
-          "dataQuality": "flagship"
+          "dataQuality": "flagship",
+          "aerodromeType": "local",
+          "annualPassengers": {
+            "count": 182158,
+            "year": 2019,
+            "source": "Wikidata"
+          }
         },
         {
           "id": "6cf1fcd8-d072-46b5-8132-bd885b43dd97",
@@ -85,7 +99,13 @@ Feature: List every airport as a point on a map
             "latitude": 47.61861,
             "longitude": -52.751945
           },
-          "dataQuality": "flagship"
+          "dataQuality": "flagship",
+          "aerodromeType": "commercial",
+          "annualPassengers": {
+            "count": 1260000,
+            "year": 2023,
+            "source": "Wikidata"
+          }
         },
         {
           "id": "f35c094a-bec5-4803-be32-bd80a14b441a",
@@ -105,7 +125,13 @@ Feature: List every airport as a point on a map
             "latitude": 50.04693,
             "longitude": 8.57397
           },
-          "dataQuality": "flagship"
+          "dataQuality": "flagship",
+          "aerodromeType": "international_hub",
+          "annualPassengers": {
+            "count": 63100559,
+            "year": 2025,
+            "source": "Eurostat"
+          }
         },
         {
           "id": "5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf",
@@ -125,7 +151,13 @@ Feature: List every airport as a point on a map
             "latitude": 53.0475,
             "longitude": 8.786667
           },
-          "dataQuality": "low"
+          "dataQuality": "low",
+          "aerodromeType": "commercial",
+          "annualPassengers": {
+            "count": 1991086,
+            "year": 2025,
+            "source": "Eurostat"
+          }
         },
         {
           "id": "c39d6f52-84a1-4b73-9e6c-1f8a3d7b5e29",
@@ -145,7 +177,9 @@ Feature: List every airport as a point on a map
             "latitude": 53.910278,
             "longitude": -8.818611
           },
-          "dataQuality": "low"
+          "dataQuality": "low",
+          "aerodromeType": null,
+          "annualPassengers": null
         },
         {
           "id": "2f1c5a84-6d3b-4e77-9a12-8c5b3e9d4f60",
@@ -165,7 +199,13 @@ Feature: List every airport as a point on a map
             "latitude": 52.701978,
             "longitude": -8.924817
           },
-          "dataQuality": "low"
+          "dataQuality": "low",
+          "aerodromeType": "commercial",
+          "annualPassengers": {
+            "count": 2219842,
+            "year": 2025,
+            "source": "Eurostat"
+          }
         },
         {
           "id": "616cbdd7-ccfc-4687-8cf6-1e7236435046",
@@ -185,7 +225,13 @@ Feature: List every airport as a point on a map
             "latitude": 52.16575,
             "longitude": 20.967123
           },
-          "dataQuality": "flagship"
+          "dataQuality": "flagship",
+          "aerodromeType": "international_hub",
+          "annualPassengers": {
+            "count": 24079757,
+            "year": 2025,
+            "source": "Eurostat"
+          }
         },
         {
           "id": "c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3",
@@ -205,7 +251,13 @@ Feature: List every airport as a point on a map
             "latitude": 42.36454,
             "longitude": -71.01663
           },
-          "dataQuality": "flagship"
+          "dataQuality": "flagship",
+          "aerodromeType": "international_hub",
+          "annualPassengers": {
+            "count": 42042306,
+            "year": 2025,
+            "source": "FAA"
+          }
         },
         {
           "id": "3c721cc6-c653-4fad-be43-dc9d6a149383",
@@ -225,7 +277,13 @@ Feature: List every airport as a point on a map
             "latitude": 40.6413,
             "longitude": -73.7781
           },
-          "dataQuality": "flagship"
+          "dataQuality": "flagship",
+          "aerodromeType": "international_hub",
+          "annualPassengers": {
+            "count": 61585612,
+            "year": 2025,
+            "source": "FAA"
+          }
         },
         {
           "id": "e764251b-bb25-4e8b-8cc7-11b0397b4554",
@@ -245,7 +303,13 @@ Feature: List every airport as a point on a map
             "latitude": 39.87113,
             "longitude": -75.24349
           },
-          "dataQuality": "flagship"
+          "dataQuality": "flagship",
+          "aerodromeType": "commercial",
+          "annualPassengers": {
+            "count": 29559698,
+            "year": 2025,
+            "source": "FAA"
+          }
         },
         {
           "id": "79b8f884-f67d-4585-b540-36b0be7f551e",
@@ -265,7 +329,13 @@ Feature: List every airport as a point on a map
             "latitude": 49.00896,
             "longitude": 2.55412
           },
-          "dataQuality": "flagship"
+          "dataQuality": "flagship",
+          "aerodromeType": "international_hub",
+          "annualPassengers": {
+            "count": 72002540,
+            "year": 2025,
+            "source": "Eurostat"
+          }
         },
         {
           "id": "93a9db1c-5047-489c-a018-178c3abd8a02",
@@ -285,7 +355,13 @@ Feature: List every airport as a point on a map
             "latitude": 48.7233,
             "longitude": 2.35944
           },
-          "dataQuality": "low"
+          "dataQuality": "low",
+          "aerodromeType": "international_hub",
+          "annualPassengers": {
+            "count": 34920768,
+            "year": 2025,
+            "source": "Eurostat"
+          }
         }
       ]
       """
