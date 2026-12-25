@@ -4,7 +4,6 @@ import { OceanicTracksClient } from '../../../../../core/provider/oceanic-tracks
 import { ScheduledJobs } from '../../../../../core/scheduling/scheduled-jobs.service';
 import { HOUR_MS } from '../../../../../core/utils/date';
 import { AirportNotamsRepository } from '../../../infra/database/airport-notams.repository';
-import { AirportsRepository } from '../../../infra/database/airports.repository';
 import { NotamFeedRepository } from '../../../infra/database/notam-feed.repository';
 import {
   changesToReplayAfter,
@@ -32,7 +31,6 @@ export class RefreshNotamsHandler implements ICommandHandler<RefreshNotamsComman
 
   constructor(
     private readonly tracksClient: OceanicTracksClient,
-    private readonly airportsRepository: AirportsRepository,
     private readonly notamsRepository: AirportNotamsRepository,
     private readonly feedRepository: NotamFeedRepository,
     private readonly commandBus: CommandBus,
@@ -41,7 +39,7 @@ export class RefreshNotamsHandler implements ICommandHandler<RefreshNotamsComman
 
   async execute(): Promise<void> {
     const now = new Date();
-    const airportIds = await this.airportsRepository.listIdsByIcaoCode();
+    const airportIds = await this.feedRepository.listFollowedAirports();
 
     if (airportIds.size === 0) {
       return;

@@ -174,6 +174,31 @@ export class AirportNotamsRepository {
     }, LOAD_OPTIONS);
   }
 
+  /**
+   * Drops what the FAA brought for airports no longer followed, loaded or only
+   * changed. Without the changes it would go out of date, and an airport that
+   * counts as loaded wouldn't be read again when the next flight uses it.
+   */
+  async forgetUnfollowed(followedAirportIds: string[]): Promise<number> {
+    const [, { count }] = await this.prisma.$transaction([
+      this.prisma.airportNotam.deleteMany({
+        where: {
+          airportId: { notIn: followedAirportIds },
+          source: NotamSource.Faa,
+        },
+      }),
+      this.prisma.airport.updateMany({
+        where: {
+          id: { notIn: followedAirportIds },
+          notamsLoadedAt: { not: null },
+        },
+        data: { notamsLoadedAt: null, notamsAttemptedAt: null },
+      }),
+    ]);
+
+    return count;
+  }
+
   async applyChanges(
     notams: AirportNotamToStore[],
     ended: NotamKey[],
