@@ -34,9 +34,9 @@ const RECENT: NotamFeedProgress = {
 
 describe('RefreshNotamsHandler', () => {
   const client = { listAllNotams: jest.fn() };
-  const airports = { listIdsByIcaoCode: jest.fn() };
   const notams = { replaceClassification: jest.fn() };
   const feed = {
+    listFollowedAirports: jest.fn(),
     listProgress: jest.fn(),
     findWaitingAirport: jest.fn(),
     recordAttempt: jest.fn(),
@@ -46,7 +46,6 @@ describe('RefreshNotamsHandler', () => {
   const scheduledJobs = { runExclusively: jest.fn() };
   const handler = new RefreshNotamsHandler(
     client as never,
-    airports as never,
     notams as never,
     feed as never,
     commandBus as never,
@@ -56,7 +55,7 @@ describe('RefreshNotamsHandler', () => {
   beforeEach(() => {
     jest.resetAllMocks();
     jest.useFakeTimers({ now: NOW });
-    airports.listIdsByIcaoCode.mockResolvedValue(
+    feed.listFollowedAirports.mockResolvedValue(
       new Map([
         ['EDDF', 'frankfurt'],
         ['KBOS', 'boston'],
@@ -103,7 +102,7 @@ describe('RefreshNotamsHandler', () => {
     expect(commandBus.execute).not.toHaveBeenCalled();
   });
 
-  it('loads a class for every airport, those without NOTAMs included', async () => {
+  it('loads a class for every airport followed, those without NOTAMs included', async () => {
     feed.listProgress.mockResolvedValue([RECENT]);
     client.listAllNotams.mockResolvedValue({ notams: [NOTAM] });
 

@@ -33,16 +33,15 @@ const RECENT: NotamFeedProgress = {
 
 describe('ReadNotamChangesHandler', () => {
   const client = { listNotamChanges: jest.fn() };
-  const airports = { listIdsByIcaoCode: jest.fn() };
-  const notams = { applyChanges: jest.fn() };
+  const notams = { applyChanges: jest.fn(), forgetUnfollowed: jest.fn() };
   const feed = {
+    listFollowedAirports: jest.fn(),
     listProgress: jest.fn(),
     recordAttempt: jest.fn(),
     recordChanges: jest.fn(),
   };
   const handler = new ReadNotamChangesHandler(
     client as never,
-    airports as never,
     notams as never,
     feed as never,
   );
@@ -50,7 +49,7 @@ describe('ReadNotamChangesHandler', () => {
   beforeEach(() => {
     jest.resetAllMocks();
     jest.useFakeTimers({ now: NOW });
-    airports.listIdsByIcaoCode.mockResolvedValue(
+    feed.listFollowedAirports.mockResolvedValue(
       new Map([
         ['EDDF', 'frankfurt'],
         ['KBOS', 'boston'],
@@ -86,6 +85,18 @@ describe('ReadNotamChangesHandler', () => {
       new Date('2026-12-23T11:59:00.000Z'),
       false,
     );
+  });
+
+  it('forgets the airports no longer followed before it reads', async () => {
+    feed.listProgress.mockResolvedValue([RECENT]);
+    client.listNotamChanges.mockRejectedValue(new Error('down'));
+
+    await expect(handler.execute()).rejects.toThrow('down');
+
+    expect(notams.forgetUnfollowed).toHaveBeenCalledWith([
+      'frankfurt',
+      'boston',
+    ]);
   });
 
   it.each(['the FAA', 'the database'])(
