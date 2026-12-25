@@ -121,6 +121,61 @@ Feature: Push reviewed OpenStreetMap data into an airport
       """
     And I set database to initial state
 
+  Scenario: A gate still in use moves to its new terminal before the old one is removed
+    Given I am signed in as "operations"
+    When I send a "PATCH" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/terminal/2b70a9cc-5c9e-4239-90d6-de30e60e2b27" with body:
+      """json
+      { "shortName": "OLD" }
+      """
+    Then the response status should be 200
+    When I send a "PATCH" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/gate/83456027-c380-4d53-953d-288a022efe2d" with body:
+      """json
+      { "name": "6" }
+      """
+    Then the response status should be 200
+    When I send a "GET" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/enrich?refresh=true"
+    Then the response status should be 200
+    When I send a "POST" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/enrich" with body:
+      """json
+      { "items": ["terminal:OLD", "terminal:HT", "parkingPosition:05", "parkingPosition:06", "gate:6"] }
+      """
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      {
+        "airportId": "5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf",
+        "icaoCode": "EDDW",
+        "totals": { "added": 2, "removed": 1, "updated": 2, "skipped": 0, "failed": 0 },
+        "changes": [
+          { "key": "terminal:HT", "outcome": "added", "reason": null },
+          { "key": "parkingPosition:05", "outcome": "updated", "reason": null },
+          { "key": "parkingPosition:06", "outcome": "added", "reason": null },
+          { "key": "gate:6", "outcome": "updated", "reason": null },
+          { "key": "terminal:OLD", "outcome": "removed", "reason": null }
+        ]
+      }
+      """
+    When I send a "GET" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/terminal"
+    Then the response status should be 200
+    And I remember the response body property "0.id" as "terminalId"
+    When I send a "GET" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/gate"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      [
+        {
+          "id": "83456027-c380-4d53-953d-288a022efe2d",
+          "airportId": "5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf",
+          "terminalId": "{{terminalId}}",
+          "name": "6",
+          "category": "schengen",
+          "parkingPositionId": "@uuid",
+          "coordinates": "@coordinates"
+        }
+      ]
+      """
+    And I set database to initial state
+
   Scenario: A change the airport has caught up with is skipped rather than written twice
     Given I am signed in as "operations"
     When I send a "GET" request to "/api/v1/airport/5c88ea21-f482-47ff-8b1f-3d0c9bbd6caf/enrich?refresh=true"
