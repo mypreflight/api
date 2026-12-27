@@ -127,6 +127,7 @@ export function matchingFlights(
   const {
     phase,
     captainIds,
+    aircraft,
     departure,
     arrival,
     status,
@@ -137,6 +138,7 @@ export function matchingFlights(
   const conditions = [inPhase(phase)];
 
   if (captainIds) conditions.push(hasAnyCaptain(captainIds));
+  if (aircraft) conditions.push({ aircraftId: { in: aircraft } });
   if (departure) {
     conditions.push(usesAnyAirport(AirportType.Departure, departure));
   }

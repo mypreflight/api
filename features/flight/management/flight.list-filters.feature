@@ -12,6 +12,12 @@ Feature: Filtering the flight list
     Then the response status should be 200
     And the response header "X-Total-Count" should be "4"
 
+  Scenario: As operations I can list an aircraft's flights
+    Given I am signed in as "operations"
+    When I send a "GET" request to "/api/v2/flight?aircraft=9f5da1a4-f09e-4961-8299-82d688337d1f"
+    Then the response status should be 200
+    And the response header "X-Total-Count" should be "2"
+
   Scenario: As operations I can list a pilot's flights
     Given I am signed in as "operations"
     When I send a "GET" request to "/api/v2/flight?captain=3b56438e-b8c9-4c82-b23e-5897aab2b662"
@@ -133,7 +139,7 @@ Feature: Filtering the flight list
 
   Scenario: As operations I cannot filter by values the list does not know
     Given I am signed in as "operations"
-    When I send a "GET" request to "/api/v2/flight?departure=FRA&captain=someone&scheduledFrom=2026-02-30&search="
+    When I send a "GET" request to "/api/v2/flight?aircraft=D-AIMC&departure=FRA&captain=someone&scheduledFrom=2026-02-30&search="
     Then the response status should be 400
     And the response body should contain:
       """json
@@ -142,6 +148,7 @@ Feature: Filtering the flight list
         "message": "Request validation failed.",
         "error": "Bad Request",
         "violations": {
+          "aircraft": ["each value in aircraft must be a UUID"],
           "departure": ["each value in departure must be a UUID"],
           "captain": ["each value in captain must be a UUID, me or none"],
           "scheduledFrom": ["scheduledFrom must be a valid ISO 8601 date string"],
