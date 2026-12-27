@@ -1,14 +1,20 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
+  ApiBearerAuth,
+  ApiForbiddenResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
   ApiParam,
   ApiTags,
+  ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import { QueryBus } from '@nestjs/cqrs';
-import { SkipAuth } from '../../../../../../core/http/auth/decorator/skip-auth.decorator';
+import { AllowClient } from '../../../../../../core/http/auth/decorator/allow-client.decorator';
+import { ForbiddenResponse } from '../../../../../../core/http/response/forbidden.response';
+import { UnauthorizedResponse } from '../../../../../../core/http/response/unauthorized.response';
+import { SessionClient } from '../../../../../auth/model/session-client.model';
 import { GenericBadRequestResponse } from '../../../../../../core/http/response/bad-request.response';
 import { GenericNotFoundResponse } from '../../../../../../core/http/response/not-found.response';
 import { UuidParam } from '../../../../../../core/validation/uuid.param';
@@ -29,11 +35,14 @@ export class ListClosuresAction {
       'is never guessed: a closure with hours in an unknown form answers `isClosed: null`, and NOTAMs that close ' +
       'something else in an unknown form are listed in `unreadNotamIds`.',
   })
+  @ApiBearerAuth('jwt')
   @ApiParam({ name: 'airportId', description: 'Airport unique identifier' })
   @ApiOkResponse({ type: GetAirportClosuresResponse })
   @ApiBadRequestResponse({ type: GenericBadRequestResponse })
+  @ApiUnauthorizedResponse({ type: UnauthorizedResponse })
+  @ApiForbiddenResponse({ type: ForbiddenResponse })
   @ApiNotFoundResponse({ type: GenericNotFoundResponse })
-  @SkipAuth()
+  @AllowClient(SessionClient.Web, SessionClient.Maps)
   @Get()
   async run(
     @UuidParam('airportId') airportId: string,

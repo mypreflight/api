@@ -20,6 +20,7 @@ import { DiscordStrategy } from './infra/http/strategy/discord.strategy';
 import { GoogleAccountStrategy } from './infra/http/strategy/google-account.strategy';
 import { DiscordAccountStrategy } from './infra/http/strategy/discord-account.strategy';
 import { DeviceCodeStrategy } from './infra/http/strategy/device-code.strategy';
+import { MapsCodeStrategy } from './infra/http/strategy/maps-code.strategy';
 import { VerifyGoogleAccountHandler } from './application/query/verify-google-account.query';
 import { VerifyDiscordAccountHandler } from './application/query/verify-discord-account.query';
 import { VerifyGoogleSignInHandler } from './application/query/verify-google-sign-in.query';
@@ -59,12 +60,17 @@ import { RedeemDeviceAuthorizationAction } from './infra/http/action/redeem-devi
 import { GetDeviceAuthorizationAction } from './infra/http/action/get-device-authorization.action';
 import { ApproveDeviceAuthorizationAction } from './infra/http/action/approve-device-authorization.action';
 import { DenyDeviceAuthorizationAction } from './infra/http/action/deny-device-authorization.action';
+import { StartMapsAuthorizationAction } from './infra/http/action/start-maps-authorization.action';
+import { RedeemMapsAuthorizationAction } from './infra/http/action/redeem-maps-authorization.action';
 import { ListSessionsAction } from './infra/http/action/list-sessions.action';
 import { RevokeSessionAction } from './infra/http/action/revoke-session.action';
 import { StartDeviceAuthorizationHandler } from './application/command/start-device-authorization.command';
 import { RedeemDeviceAuthorizationHandler } from './application/command/redeem-device-authorization.command';
 import { DecideDeviceAuthorizationHandler } from './application/command/decide-device-authorization.command';
 import { GetDeviceAuthorizationHandler } from './application/query/get-device-authorization.query';
+import { StartMapsAuthorizationHandler } from './application/command/start-maps-authorization.command';
+import { RedeemMapsAuthorizationHandler } from './application/command/redeem-maps-authorization.command';
+import { MapsAuthorizationRepository } from './infra/database/repository/maps-authorization.repository';
 import { ListSessionsHandler } from './application/query/list-sessions.query';
 import { RevokeSessionHandler } from './application/command/revoke-session.command';
 
@@ -85,12 +91,15 @@ import { RevokeSessionHandler } from './application/command/revoke-session.comma
     GetDeviceAuthorizationAction,
     ApproveDeviceAuthorizationAction,
     DenyDeviceAuthorizationAction,
+    StartMapsAuthorizationAction,
+    RedeemMapsAuthorizationAction,
     ListSessionsAction,
     RevokeSessionAction,
   ],
   providers: [
     SessionRepository,
     DeviceAuthorizationRepository,
+    MapsAuthorizationRepository,
     SessionService,
     SignInHandler,
     LinkGoogleAccountHandler,
@@ -106,6 +115,8 @@ import { RevokeSessionHandler } from './application/command/revoke-session.comma
     RedeemDeviceAuthorizationHandler,
     DecideDeviceAuthorizationHandler,
     GetDeviceAuthorizationHandler,
+    StartMapsAuthorizationHandler,
+    RedeemMapsAuthorizationHandler,
     ListSessionsHandler,
     RevokeSessionHandler,
     JwtTokenVerifier,
@@ -117,6 +128,7 @@ import { RevokeSessionHandler } from './application/command/revoke-session.comma
     GoogleAccountStrategy,
     DiscordAccountStrategy,
     DeviceCodeStrategy,
+    MapsCodeStrategy,
     VerifyCredentialsHandler,
     VerifyGoogleSignInHandler,
     VerifyDiscordSignInHandler,

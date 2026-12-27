@@ -27,6 +27,15 @@ Feature: As a user I can sign one of my sessions out
           "lastUsedAt": "2026-10-31T18:30:00.000Z",
           "expiresAt": "2036-01-01T00:00:00.000Z",
           "current": false
+        },
+        {
+          "id": "2d0c5b0e-6a7f-4c53-9a35-0f5f6a1f7c42",
+          "client": "maps",
+          "deviceName": null,
+          "createdAt": "2026-10-18T09:20:00.000Z",
+          "lastUsedAt": "2026-10-30T16:45:00.000Z",
+          "expiresAt": "2036-01-01T00:00:00.000Z",
+          "current": false
         }
       ]
       """

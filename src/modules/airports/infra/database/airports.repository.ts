@@ -1,6 +1,7 @@
 import { AirportPosition } from '../../model/airport-notam.model';
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../core/provider/prisma/prisma.service';
+import { MINUTE_MS } from '../../../../core/utils/date';
 import { Airport, Prisma } from 'prisma/client/client';
 import {
   AirportIcaoAlreadyExistsError,
@@ -392,6 +393,41 @@ export class AirportsRepository {
       airportId: airport.id,
       icaoCode: airport.icaoCode,
     }));
+  }
+
+  /**
+   * Whether the weather of an airport nobody monitors may be asked for now:
+   * once per `holdMs` for one airport, and at most `perMinute` airports a
+   * minute together. The try is what counts, because an airport may have no
+   * weather to store.
+   */
+  async claimWeatherRequest(
+    airportId: string,
+    holdMs: number,
+    perMinute: number,
+  ): Promise<boolean> {
+    const now = Date.now();
+    const lately = await this.prisma.airport.count({
+      where: { weatherRequestedAt: { gt: new Date(now - MINUTE_MS) } },
+    });
+
+    if (lately >= perMinute) {
+      return false;
+    }
+
+    const { count } = await this.prisma.airport.updateMany({
+      where: {
+        id: airportId,
+        monitorWeather: false,
+        OR: [
+          { weatherRequestedAt: null },
+          { weatherRequestedAt: { lte: new Date(now - holdMs) } },
+        ],
+      },
+      data: { weatherRequestedAt: new Date(now) },
+    });
+
+    return count > 0;
   }
 
   async startMonitoring(airportIds: string[]): Promise<void> {

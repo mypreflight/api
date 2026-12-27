@@ -3,6 +3,7 @@ import axios, { AxiosResponse } from 'axios';
 import expect from 'expect';
 import { deepCompare } from '../_helper/deep-compare';
 import { SignInResponse } from '../../src/modules/auth/infra/http/request/sign-in.dto';
+import { randomToken, sha256Base64Url } from '../../src/core/utils/crypto';
 import * as http from 'node:http';
 import * as https from 'node:https';
 
@@ -129,6 +130,24 @@ async function signInToTransponder(user: ApiUserType): Promise<SignInResponse> {
   return redeemed.data;
 }
 
+async function signInToMaps(user: ApiUserType): Promise<SignInResponse> {
+  const codeVerifier = randomToken(32);
+  const started = await apiClient.post(
+    '/api/v1/auth/maps',
+    { codeChallenge: sha256Base64Url(codeVerifier) },
+    { headers: { Authorization: `Bearer ${await accessTokenFor(user)}` } },
+  );
+  expect(started.status).toBe(201);
+
+  const redeemed = await apiClient.post<SignInResponse>(
+    '/api/v1/auth/maps/token',
+    { code: started.data.code, codeVerifier },
+  );
+  expect(redeemed.status).toBe(200);
+
+  return redeemed.data;
+}
+
 export async function accessTokenFor(user: ApiUserType): Promise<string> {
   const minted = accessTokens.get(user);
 
@@ -201,6 +220,20 @@ Given(
   'I hold a Transponder refresh token as {string}',
   async (user: ApiUserType) => {
     bearerToken = (await signInToTransponder(user)).refreshToken;
+  },
+);
+
+Given(
+  'I am signed in to MyPreflight Maps as {string}',
+  async (user: ApiUserType) => {
+    bearerToken = (await signInToMaps(user)).accessToken;
+  },
+);
+
+Given(
+  'I hold a MyPreflight Maps refresh token as {string}',
+  async (user: ApiUserType) => {
+    bearerToken = (await signInToMaps(user)).refreshToken;
   },
 );
 

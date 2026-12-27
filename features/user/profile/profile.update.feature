@@ -1014,3 +1014,41 @@ Feature: Update own profile
         }
       }
       """
+
+  Scenario: On MyPreflight Maps I can choose the sources I read first
+    Given I am signed in to MyPreflight Maps as "cabin crew"
+    When I send a "PATCH" request to "/api/v1/user/me" with body:
+      """json
+      {
+        "defaultWeatherSource": "say_intentions",
+        "defaultAtisSource": "faa_datis"
+      }
+      """
+    Then the response status should be 200
+    And the response body property "defaultWeatherSource" should contain:
+      """json
+      "say_intentions"
+      """
+    And the response body property "defaultAtisSource" should contain:
+      """json
+      "faa_datis"
+      """
+    And I set database to initial state
+
+  Scenario: The Transponder cannot change my profile
+    Given I am signed in to the Transponder as "cabin crew"
+    When I send a "PATCH" request to "/api/v1/user/me" with body:
+      """json
+      {
+        "defaultWeatherSource": "say_intentions"
+      }
+      """
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "This action is not available to the Transponder.",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+      """

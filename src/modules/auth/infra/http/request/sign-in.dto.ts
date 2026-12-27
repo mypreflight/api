@@ -29,7 +29,7 @@ export class SignInResponse {
       '`name` - user name and surname,<br />' +
       '`email` - user email address,<br />' +
       '`role` — a role that is assigned to a user,<br />' +
-      '`client` — `web` for the browser, `transponder` for the Transponder.',
+      '`client` — `web` for the browser, `transponder` for the Transponder, `maps` for MyPreflight Maps.',
     example: 'eyJhbGci...',
   })
   accessToken!: string;

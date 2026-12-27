@@ -3,6 +3,7 @@ import {
   ApiBadRequestResponse,
   ApiBearerAuth,
   ApiBody,
+  ApiForbiddenResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
@@ -16,6 +17,9 @@ import { GetOwnUserQuery } from '../../../application/query/get-own-user.query';
 import { GenericBadRequestResponse } from '../../../../../core/http/response/bad-request.response';
 import { UnauthorizedResponse } from '../../../../../core/http/response/unauthorized.response';
 import { AuthorizedRequest } from '../../../../../core/http/request/authorized.request';
+import { ForbiddenResponse } from '../../../../../core/http/response/forbidden.response';
+import { AllowClient } from '../../../../../core/http/auth/decorator/allow-client.decorator';
+import { SessionClient } from '../../../../auth/model/session-client.model';
 
 @ApiTags('user')
 @Controller('/api/v1/user')
@@ -43,7 +47,12 @@ export class UpdateOwnProfileAction {
     description: 'User is not authorized (token is missing)',
     type: UnauthorizedResponse,
   })
+  @ApiForbiddenResponse({
+    description: 'The Transponder cannot change a profile',
+    type: ForbiddenResponse,
+  })
   @Patch('/me')
+  @AllowClient(SessionClient.Web, SessionClient.Maps)
   async run(
     @Body() body: UpdateOwnProfileDto,
     @Req() request: AuthorizedRequest,

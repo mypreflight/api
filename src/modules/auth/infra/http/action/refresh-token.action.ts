@@ -30,7 +30,7 @@ export class RefreshTokenAction {
     description: 'JWT refresh token is invalid, outdated or missing',
     type: UnauthorizedResponse,
   })
-  @AllowClient(SessionClient.Web, SessionClient.Transponder)
+  @AllowClient(SessionClient.Web, SessionClient.Transponder, SessionClient.Maps)
   @UsesRefreshToken()
   @Post('/refresh')
   @HttpCode(HttpStatus.OK)

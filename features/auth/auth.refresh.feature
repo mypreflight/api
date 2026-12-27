@@ -52,6 +52,19 @@ Feature: As a user I can exchange a refresh token for fresh access and refresh t
       """
     And I set database to initial state
 
+  Scenario: MyPreflight Maps can refresh its session and stays a Maps session
+    Given I hold a MyPreflight Maps refresh token as "operations"
+    When I send a "POST" request to "/api/v1/auth/refresh"
+    Then the response status should be 200
+    And the response body should contain:
+      """json
+      {
+        "accessToken": "@jwt_maps_access_token",
+        "refreshToken": "@jwt_maps_refresh_token"
+      }
+      """
+    And I set database to initial state
+
   Scenario: I cannot refresh using an access token
     Given I am signed in as "admin"
     When I send a "POST" request to "/api/v1/auth/refresh"

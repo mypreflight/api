@@ -93,9 +93,11 @@ import { OpenAiModule } from '../../core/provider/openai/openai.module';
 import { AtisRunwaysResolver } from './infra/service/atis-runways.resolver';
 import { AirportWeatherRepository } from './infra/database/airport-weather.repository';
 import { GetWeatherAction } from './infra/http/action/weather/get-weather.action';
+import { RefreshWeatherAction } from './infra/http/action/weather/refresh-weather.action';
 import { GetAirportWeatherHandler } from './application/query/weather/get-airport-weather.query';
 import { GetLatestMetarHandler } from './application/query/weather/get-latest-metar.query';
 import { RefreshWeatherHandler } from './application/command/weather/refresh-weather.command';
+import { RequestAirportWeatherHandler } from './application/command/weather/request-airport-weather.command';
 import { StartMonitoringAirportsWeatherHandler } from './application/command/weather/start-monitoring-airports-weather.command';
 import { StopMonitoringAirportsWeatherHandler } from './application/command/weather/stop-monitoring-airports-weather.command';
 import { WeatherFlightLifecycleListener } from './application/event/external/weather-flight-lifecycle.listener';
@@ -194,6 +196,7 @@ import { RemoveGroundCorrectionAction } from './infra/http/action/ground-detail/
     UpdateRunwayAction,
     DeleteRunwayAction,
     GetWeatherAction,
+    RefreshWeatherAction,
     ListNotamsAction,
     LoadNotamsAction,
     ListClosuresAction,
@@ -271,6 +274,7 @@ import { RemoveGroundCorrectionAction } from './infra/http/action/ground-detail/
     GetAirportWeatherHandler,
     GetLatestMetarHandler,
     RefreshWeatherHandler,
+    RequestAirportWeatherHandler,
     StartMonitoringAirportsWeatherHandler,
     StopMonitoringAirportsWeatherHandler,
     WeatherFlightLifecycleListener,

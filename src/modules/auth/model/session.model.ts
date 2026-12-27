@@ -27,7 +27,7 @@ export class Session {
 
   @ApiProperty({
     description:
-      'Name the Transponder gave its machine when it signed in. `null` for browser sessions.',
+      'Name the Transponder gave its machine when it signed in. `null` for browser and MyPreflight Maps sessions.',
     example: 'SIM-PC',
     nullable: true,
     type: 'string',

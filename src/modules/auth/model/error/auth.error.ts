@@ -48,6 +48,12 @@ export class DeviceAuthorizationDeniedError extends ForbiddenError {
   }
 }
 
+export class InvalidMapsAuthorizationError extends UnauthorizedError {
+  constructor() {
+    super('Sign-in to MyPreflight Maps has expired or was already used.');
+  }
+}
+
 export class TransponderNeedsPilotError extends ForbiddenError {
   constructor() {
     super('Only pilots can sign in to the Transponder.');
