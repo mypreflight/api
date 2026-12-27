@@ -15,7 +15,7 @@ import { QueryBus } from '@nestjs/cqrs';
 import { AircraftRepository } from '../../../infra/database/repository/aircraft.repository';
 import { AircraftState } from '../../../model/aircraft.model';
 import { aircraftStateFrom } from '../../../model/calculation/aircraft-state.calculation';
-import { GetAircraftFlightHistoryQuery } from '../../../../flights/application/query/get-aircraft-flight-history.query';
+import { ListAircraftFlightStatusesQuery } from '../../../../flights/application/query/list-aircraft-flight-statuses.query';
 import { GetArrivalParkingPositionQuery } from '../../../../flights/application/query/get-arrival-parking-position.query';
 
 @Injectable()
@@ -27,13 +27,16 @@ export class FlightLifecycleListener {
 
   @OnEvent(FlightEventType.FlightWasCreated)
   @OnEvent(FlightEventType.ReplacementFlightWasScheduled)
-  async onFlightWasCreated(
-    event: FlightWasCreatedEvent | ReplacementFlightWasScheduledEvent,
+  @OnEvent(FlightEventType.FlightWasCancelled)
+  @OnEvent(FlightEventType.FlightWasRemoved)
+  async onFlightsChanged(
+    event:
+      | FlightWasCreatedEvent
+      | ReplacementFlightWasScheduledEvent
+      | FlightWasCancelledEvent
+      | FlightWasRemovedEvent,
   ): Promise<void> {
-    await this.aircraftRepository.updateState(
-      event.payload.aircraftId,
-      AircraftState.Planned,
-    );
+    await this.updateStateFromFlights(event.payload.aircraftId);
   }
 
   @OnEvent(FlightEventType.PilotCheckedIn)
@@ -41,26 +44,6 @@ export class FlightLifecycleListener {
     await this.aircraftRepository.updateState(
       event.payload.aircraftId,
       AircraftState.CheckedIn,
-    );
-  }
-
-  @OnEvent(FlightEventType.FlightWasCancelled)
-  async onFlightWasCancelled(event: FlightWasCancelledEvent): Promise<void> {
-    await this.aircraftRepository.updateState(
-      event.payload.aircraftId,
-      AircraftState.Idle,
-    );
-  }
-
-  @OnEvent(FlightEventType.FlightWasRemoved)
-  async onFlightWasRemoved(event: FlightWasRemovedEvent): Promise<void> {
-    const { aircraftId } = event.payload;
-    const remainingFlightsQuery = new GetAircraftFlightHistoryQuery(aircraftId);
-    const { flights } = await this.queryBus.execute(remainingFlightsQuery);
-
-    await this.aircraftRepository.updateState(
-      aircraftId,
-      aircraftStateFrom(flights.map(({ status }) => status)),
     );
   }
 
@@ -84,7 +67,7 @@ export class FlightLifecycleListener {
   async onFlightWasClosed(event: FlightWasClosedEvent): Promise<void> {
     const { aircraftId, flightId, closedBeforeOnBlock } = event.payload;
 
-    await this.aircraftRepository.updateState(aircraftId, AircraftState.Idle);
+    await this.updateStateFromFlights(aircraftId);
 
     if (closedBeforeOnBlock) {
       await this.parkAtArrival(
@@ -93,6 +76,16 @@ export class FlightLifecycleListener {
         closedBeforeOnBlock.landingAirportId,
       );
     }
+  }
+
+  private async updateStateFromFlights(aircraftId: string): Promise<void> {
+    const statusesQuery = new ListAircraftFlightStatusesQuery(aircraftId);
+    const statuses = await this.queryBus.execute(statusesQuery);
+
+    await this.aircraftRepository.updateState(
+      aircraftId,
+      aircraftStateFrom(statuses),
+    );
   }
 
   private async parkAtArrival(

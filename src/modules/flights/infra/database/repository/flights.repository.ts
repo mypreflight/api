@@ -1036,6 +1036,15 @@ export class FlightsRepository {
     };
   }
 
+  async listStatusesByAircraftId(aircraftId: string): Promise<FlightStatus[]> {
+    const held = await this.prisma.flight.groupBy({
+      by: ['status'],
+      where: { aircraftId },
+    });
+
+    return held.map(({ status }) => status as FlightStatus);
+  }
+
   async findAbandoned(before: Date): Promise<AbandonedFlights> {
     const checkedInBefore: Prisma.FlightWhereInput = {
       flightEvent: {
