@@ -3,7 +3,10 @@ import { AircraftState } from '../../../model/aircraft.model';
 import {
   FlightEventScope,
   FlightWasClosedEvent,
+  FlightWasRemovedEvent,
 } from '../../../../../core/domain/events/dto/flight.events';
+import { GetAircraftFlightHistoryQuery } from '../../../../flights/application/query/get-aircraft-flight-history.query';
+import { FlightStatus } from '../../../../flights/model/flight.model';
 import { GetArrivalParkingPositionQuery } from '../../../../flights/application/query/get-arrival-parking-position.query';
 
 const FLIGHT_ID = '241c0afe-f90b-4a53-9627-55410e971398';
@@ -75,4 +78,34 @@ describe('FlightLifecycleListener (aircraft)', () => {
       expect.any(Date),
     );
   });
+
+  it.each([
+    { remaining: [], state: AircraftState.Idle },
+    { remaining: [FlightStatus.Ready], state: AircraftState.Planned },
+    { remaining: [FlightStatus.InCruise], state: AircraftState.Cruise },
+  ])(
+    'leaves the aircraft $state after a removal when $remaining remain',
+    async ({ remaining, state }) => {
+      queryBus.execute.mockResolvedValue({
+        flights: remaining.map((status) => ({ status })),
+      });
+
+      await listener.onFlightWasRemoved(
+        new FlightWasRemovedEvent({
+          flightId: FLIGHT_ID,
+          scope: FlightEventScope.Operations,
+          actorId: null,
+          aircraftId: AIRCRAFT_ID,
+        }),
+      );
+
+      expect(queryBus.execute).toHaveBeenCalledWith(
+        new GetAircraftFlightHistoryQuery(AIRCRAFT_ID),
+      );
+      expect(aircraftRepository.updateState).toHaveBeenCalledWith(
+        AIRCRAFT_ID,
+        state,
+      );
+    },
+  );
 });
