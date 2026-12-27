@@ -72,7 +72,8 @@ model Airport {
   location Json  @default("{\"latitude\": 0, \"longitude\": 0}")
   shape    Json?
 
-  monitorWeather Boolean @default(false)
+  monitorWeather     Boolean   @default(false)
+  weatherRequestedAt DateTime?
 
   awaitsOsmUpdate      Boolean           @default(false)
   osmUpdateAttempts    Int               @default(0)
