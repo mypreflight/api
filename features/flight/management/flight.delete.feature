@@ -29,6 +29,36 @@ Feature: Delete flight
       """
     And I set database to initial state
 
+  Scenario: Deleting an aircraft's only planned flight makes the aircraft idle again
+    Given I am signed in as "operations"
+    When I send a "GET" request to "/api/v1/operator/1f630d38-ad24-47cc-950b-3783e71bbd10/aircraft/ed247c36-58f0-43ff-81fd-ffae548a73e2"
+    Then the response status should be 200
+    And the response body property "currentState" should contain:
+      """json
+      "planned"
+      """
+    When I send a "DELETE" request to "/api/v1/flight/e91e13a9-09d8-48bf-8453-283cef467b88"
+    Then the response status should be 204
+    When I send a "GET" request to "/api/v1/operator/1f630d38-ad24-47cc-950b-3783e71bbd10/aircraft/ed247c36-58f0-43ff-81fd-ffae548a73e2"
+    Then the response status should be 200
+    And the response body property "currentState" should contain:
+      """json
+      "idle"
+      """
+    And I set database to initial state
+
+  Scenario: Deleting a flight leaves the aircraft planned while it has another planned flight
+    Given I am signed in as "operations"
+    When I send a "DELETE" request to "/api/v1/flight/3c8ba7a7-1085-423c-8cc3-d51f5ab0cd05"
+    Then the response status should be 204
+    When I send a "GET" request to "/api/v1/operator/40b1b34e-aea1-4cec-acbe-f2bf97c06d7d/aircraft/9f5da1a4-f09e-4961-8299-82d688337d1f"
+    Then the response status should be 200
+    And the response body property "currentState" should contain:
+      """json
+      "planned"
+      """
+    And I set database to initial state
+
   Scenario: As a cabin crew I cannot delete a flight
     Given I am signed in as "cabin crew"
     When I send a "DELETE" request to "/api/v1/flight/3c8ba7a7-1085-423c-8cc3-d51f5ab0cd05"

@@ -1,4 +1,4 @@
-import { Controller, Delete, HttpCode, HttpStatus } from '@nestjs/common';
+import { Controller, Delete, HttpCode, HttpStatus, Req } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
@@ -16,6 +16,7 @@ import { GenericBadRequestResponse } from '../../../../../../core/http/response/
 import { GenericNotFoundResponse } from '../../../../../../core/http/response/not-found.response';
 import { UnauthorizedResponse } from '../../../../../../core/http/response/unauthorized.response';
 import { ForbiddenResponse } from '../../../../../../core/http/response/forbidden.response';
+import { AuthorizedRequest } from '../../../../../../core/http/request/authorized.request';
 import { Role } from '../../../../../../core/http/auth/decorator/role.decorator';
 import { UuidParam } from '../../../../../../core/validation/uuid.param';
 import { RemoveFlightCommand } from '../../../../application/command/remove-flight.command';
@@ -44,8 +45,11 @@ export class RemoveFlightAction {
   @Delete(':id')
   @Role(UserRole.Operations)
   @HttpCode(HttpStatus.NO_CONTENT)
-  async run(@UuidParam('id') id: string): Promise<void> {
-    const command = new RemoveFlightCommand(id);
+  async run(
+    @Req() request: AuthorizedRequest,
+    @UuidParam('id') id: string,
+  ): Promise<void> {
+    const command = new RemoveFlightCommand(id, request.user.sub);
     await this.commandBus.execute(command);
   }
 }

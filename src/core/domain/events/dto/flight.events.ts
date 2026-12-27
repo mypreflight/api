@@ -63,6 +63,7 @@ export enum FlightEventType {
   FlightWasClosed = 'flight.closed',
   FlightWasCancelled = 'flight.cancelled',
   ReplacementFlightWasScheduled = 'flight.replacement-scheduled',
+  FlightWasRemoved = 'flight.removed',
   FlightTrackWasSaved = 'flight.track-saved',
   LivePositionReceived = 'flight.live-position-received',
   FlightPathWasUpdated = 'flight.path-updated',
@@ -284,6 +285,10 @@ export class FlightWasCancelledEvent extends FlightLifecycleEvent<FlightCancelle
 
 export class ReplacementFlightWasScheduledEvent extends FlightLifecycleEvent<ReplacementScheduledEventPayload> {
   static readonly name = FlightEventType.ReplacementFlightWasScheduled;
+}
+
+export class FlightWasRemovedEvent extends FlightLifecycleEvent<AircraftFlightEventPayload> {
+  static readonly name = FlightEventType.FlightWasRemoved;
 }
 
 export class FlightTrackWasSavedEvent extends FlightLifecycleEvent {
