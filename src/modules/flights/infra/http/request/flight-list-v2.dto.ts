@@ -59,6 +59,12 @@ export class FlightListV2Filters extends PickType(FlightListFilters, [
   @Transform(toList)
   @ArrayMaxSize(FILTER_VALUES_LIMIT)
   @IsUUID(undefined, { each: true })
+  aircraft?: string[];
+
+  @IsOptional()
+  @Transform(toList)
+  @ArrayMaxSize(FILTER_VALUES_LIMIT)
+  @IsUUID(undefined, { each: true })
   departure?: string[];
 
   @IsOptional()

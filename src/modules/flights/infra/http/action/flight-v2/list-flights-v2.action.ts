@@ -81,6 +81,13 @@ export class ListFlightsV2Action {
     required: false,
   })
   @ApiQuery({
+    name: 'aircraft',
+    description: 'Only flights flown by these aircraft, by aircraft ID',
+    type: 'string',
+    isArray: true,
+    required: false,
+  })
+  @ApiQuery({
     name: 'departure',
     description: 'Only flights departing from these airports, by airport ID',
     type: 'string',
