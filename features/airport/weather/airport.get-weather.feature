@@ -68,40 +68,37 @@ Feature: Get airport weather
       ]
       """
 
-  Scenario: As an unauthorized user I can read the weather of a monitored airport
+  Scenario: As an unauthorized user I cannot read the weather of an airport
     When I send a "GET" request to "/api/v1/airport/616cbdd7-ccfc-4687-8cf6-1e7236435046/weather"
-    Then the response status should be 200
+    Then the response status should be 401
     And the response body should contain:
       """json
-      [
-        {
-          "id": "bf427471-4e87-4b4c-a5f9-24f5e295ab05",
-          "source": "aviation_weather_gov",
-          "informationType": "metar",
-          "content": "EPWA 081200Z 20006KT 9999 SCT040 24/13 Q1016 NOSIG",
-          "lastFetched": "2026-07-08T12:00:00.000Z",
-          "publishedAt": null,
-          "arrivalRunways": [],
-          "departureRunways": [],
-          "closures": [],
-          "hasUnreadClosures": false
-        },
-        {
-          "id": "9ea4d8fe-e098-466f-a3f1-e997d34031c3",
-          "source": "aviation_weather_gov",
-          "informationType": "taf",
-          "content": "EPWA 081100Z 0812/0918 20008KT 9999 SCT040 BECMG 0900/0902 24010KT",
-          "lastFetched": "2026-07-08T12:00:00.000Z",
-          "publishedAt": null,
-          "arrivalRunways": [],
-          "departureRunways": [],
-          "closures": [],
-          "hasUnreadClosures": false
-        }
-      ]
+      {
+        "message": "Unauthorized",
+        "statusCode": 401
+      }
+      """
+
+  Scenario: MyPreflight Maps can read an airport's weather
+    Given I am signed in to MyPreflight Maps as "cabin crew"
+    When I send a "GET" request to "/api/v1/airport/616cbdd7-ccfc-4687-8cf6-1e7236435046/weather"
+    Then the response status should be 200
+
+  Scenario: The Transponder cannot read an airport's weather
+    Given I am signed in to the Transponder as "cabin crew"
+    When I send a "GET" request to "/api/v1/airport/616cbdd7-ccfc-4687-8cf6-1e7236435046/weather"
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "This action is not available to the Transponder.",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
       """
 
   Scenario: Retained reports of an airport that is not monitored are still readable
+    Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a/weather"
     Then the response status should be 200
     And the response body should contain:
@@ -135,6 +132,7 @@ Feature: Get airport weather
       """
 
   Scenario: An airport that holds no reports returns an empty collection
+    Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/airport/523b2d2f-9b60-405a-bd5a-90eed1b58e9a/weather"
     Then the response status should be 200
     And the response body should contain:
@@ -143,6 +141,7 @@ Feature: Get airport weather
       """
 
   Scenario: The airport does not exist
+    Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/airport/e1d4be0e-90cd-4b0a-9a86-2b1bd8b96b83/weather"
     Then the response status should be 404
     And the response body should contain:
@@ -155,6 +154,7 @@ Feature: Get airport weather
       """
 
   Scenario: The airport id is not a valid uuid
+    Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/airport/incorrect-uuid/weather"
     Then the response status should be 400
     And the response body should contain:
@@ -292,40 +292,8 @@ Feature: Get airport weather
       ]
       """
 
-  Scenario: As an unauthorized user the default source resolves to aviation weather gov
-    When I send a "GET" request to "/api/v1/airport/616cbdd7-ccfc-4687-8cf6-1e7236435046/weather?source=user_default"
-    Then the response status should be 200
-    And the response body should contain:
-      """json
-      [
-        {
-          "id": "bf427471-4e87-4b4c-a5f9-24f5e295ab05",
-          "source": "aviation_weather_gov",
-          "informationType": "metar",
-          "content": "EPWA 081200Z 20006KT 9999 SCT040 24/13 Q1016 NOSIG",
-          "lastFetched": "2026-07-08T12:00:00.000Z",
-          "publishedAt": null,
-          "arrivalRunways": [],
-          "departureRunways": [],
-          "closures": [],
-          "hasUnreadClosures": false
-        },
-        {
-          "id": "9ea4d8fe-e098-466f-a3f1-e997d34031c3",
-          "source": "aviation_weather_gov",
-          "informationType": "taf",
-          "content": "EPWA 081100Z 0812/0918 20008KT 9999 SCT040 BECMG 0900/0902 24010KT",
-          "lastFetched": "2026-07-08T12:00:00.000Z",
-          "publishedAt": null,
-          "arrivalRunways": [],
-          "departureRunways": [],
-          "closures": [],
-          "hasUnreadClosures": false
-        }
-      ]
-      """
-
   Scenario: Every source is requested, ordered by source then information type
+    Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/airport/616cbdd7-ccfc-4687-8cf6-1e7236435046/weather?source=all"
     Then the response status should be 200
     And the response body should contain:
@@ -428,7 +396,8 @@ Feature: Get airport weather
       ]
       """
 
-  Scenario: A named source is requested by an unauthorized user
+  Scenario: A named source other than the reader's default is requested
+    Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/airport/616cbdd7-ccfc-4687-8cf6-1e7236435046/weather?source=say_intentions"
     Then the response status should be 200
     And the response body should contain:
@@ -474,6 +443,7 @@ Feature: Get airport weather
       """
 
   Scenario: The filter matches no stored report
+    Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a/weather?source=say_intentions"
     Then the response status should be 200
     And the response body should contain:
@@ -482,6 +452,7 @@ Feature: Get airport weather
       """
 
   Scenario: The FAA publishes one ATIS for an airport with a single ATIS
+    Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/airport/c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3/weather?source=faa_datis"
     Then the response status should be 200
     And the response body should contain:
@@ -554,6 +525,7 @@ Feature: Get airport weather
       """
 
   Scenario: atis.guru keeps the arrival and departure ATIS apart, each with the time it was received
+    Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a/weather?source=atis_guru"
     Then the response status should be 200
     And the response body should contain:
@@ -587,6 +559,7 @@ Feature: Get airport weather
       """
 
   Scenario: VATSIM ATIS is read on its own, and says when it closes something that has to be read
+    Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a/weather?source=vatsim"
     Then the response status should be 200
     And the response body should contain:
@@ -629,6 +602,7 @@ Feature: Get airport weather
       """
 
   Scenario: The filter value is not recognised
+    Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/airport/616cbdd7-ccfc-4687-8cf6-1e7236435046/weather?source=bogus_source"
     Then the response status should be 400
     And the response body should contain:

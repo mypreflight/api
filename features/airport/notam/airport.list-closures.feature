@@ -11,7 +11,37 @@ Feature: List airport closures
       | operations          | operations |
       | a cabin crew member | cabin crew |
 
-  Scenario: As an unauthorized user I can read what is closed at an airport at a given time
+  Scenario: As an unauthorized user I cannot read what is closed at an airport
+    When I send a "GET" request to "/api/v1/airport/c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3/closure"
+    Then the response status should be 401
+    And the response body should contain:
+      """json
+      {
+        "message": "Unauthorized",
+        "statusCode": 401
+      }
+      """
+
+  Scenario: MyPreflight Maps can read what is closed at an airport
+    Given I am signed in to MyPreflight Maps as "cabin crew"
+    When I send a "GET" request to "/api/v1/airport/c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3/closure"
+    Then the response status should be 200
+
+  Scenario: The Transponder cannot read what is closed at an airport
+    Given I am signed in to the Transponder as "cabin crew"
+    When I send a "GET" request to "/api/v1/airport/c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3/closure"
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "This action is not available to the Transponder.",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+      """
+
+  Scenario: What NOTAMs close at an airport is read from their text
+    Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/airport/c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3/closure?at=2026-12-24T12:00:00.000Z"
     Then the response status should be 200
     And the response body should contain:
@@ -138,6 +168,7 @@ Feature: List airport closures
       """
 
   Scenario: A closure with nightly hours is closed at night
+    Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/airport/c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3/closure?at=2026-12-24T23:00:00.000Z"
     Then the response status should be 200
     And the only entry of the response body list "closures" with "notamId" set to "A5504/26" should contain:
@@ -161,6 +192,7 @@ Feature: List airport closures
       """
 
   Scenario: Closures at an airport that is not followed at the FAA come from SimBrief
+    Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/airport/616cbdd7-ccfc-4687-8cf6-1e7236435046/closure?at=2026-12-24T12:00:00.000Z"
     Then the response status should be 200
     And the response body should contain:
@@ -174,6 +206,7 @@ Feature: List airport closures
       """
 
   Scenario: Closures cannot be read at a malformed time
+    Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/airport/c03a79fb-c5ae-46c3-95fe-f3b5dc7b85f3/closure?at=tonight"
     Then the response status should be 400
     And the response body should contain:
@@ -187,6 +220,7 @@ Feature: List airport closures
       """
 
   Scenario: Closures of a non existing airport cannot be read
+    Given I am signed in as "admin"
     When I send a "GET" request to "/api/v1/airport/11111111-1111-4111-8111-111111111111/closure"
     Then the response status should be 404
     And the response body should contain:
