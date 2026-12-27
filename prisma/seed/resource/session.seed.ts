@@ -14,6 +14,9 @@ export const SEEDED_CABIN_CREW_BROWSER_SESSION_ID =
 export const SEEDED_CABIN_CREW_TRANSPONDER_SESSION_ID =
   'f3748658-8191-4e5f-8ae1-76bd2d0a1a3e';
 
+export const SEEDED_CABIN_CREW_MAPS_SESSION_ID =
+  '2d0c5b0e-6a7f-4c53-9a35-0f5f6a1f7c42';
+
 export const SEEDED_CABIN_CREW_EXPIRED_SESSION_ID =
   '7cd436ac-8f14-4a18-9307-5704031763aa';
 
@@ -81,6 +84,20 @@ export async function loadSessions(
       deviceName: 'SIM-PC',
       createdAt: new Date('2026-10-05T07:15:00.000Z'),
       lastUsedAt: new Date('2026-10-31T21:05:00.000Z'),
+      expiresAt: new Date('2036-01-01T00:00:00.000Z'),
+    },
+  });
+
+  await tx.jwtRefreshToken.create({
+    data: {
+      id: SEEDED_CABIN_CREW_MAPS_SESSION_ID,
+      userId: 'fcf6f4bc-290d-43a9-843c-409cd47e143d',
+      // Not the hash of any token: this session is only listed and revoked.
+      token: 'maps-session-without-a-token',
+      client: 'maps',
+      deviceName: null,
+      createdAt: new Date('2026-10-18T09:20:00.000Z'),
+      lastUsedAt: new Date('2026-10-30T16:45:00.000Z'),
       expiresAt: new Date('2036-01-01T00:00:00.000Z'),
     },
   });

@@ -34,6 +34,15 @@ Feature: As a user I can see where I am signed in
           "lastUsedAt": "2026-10-31T18:30:00.000Z",
           "expiresAt": "2036-01-01T00:00:00.000Z",
           "current": false
+        },
+        {
+          "id": "2d0c5b0e-6a7f-4c53-9a35-0f5f6a1f7c42",
+          "client": "maps",
+          "deviceName": null,
+          "createdAt": "2026-10-18T09:20:00.000Z",
+          "lastUsedAt": "2026-10-30T16:45:00.000Z",
+          "expiresAt": "2036-01-01T00:00:00.000Z",
+          "current": false
         }
       ]
       """
@@ -87,6 +96,20 @@ Feature: As a user I can see where I am signed in
       """json
       {
         "message": "This action is not available to the Transponder.",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+      """
+    And I set database to initial state
+
+  Scenario: MyPreflight Maps cannot see my sessions
+    Given I am signed in to MyPreflight Maps as "cabin crew"
+    When I send a "GET" request to "/api/v1/user/me/session"
+    Then the response status should be 403
+    And the response body should contain:
+      """json
+      {
+        "message": "This action is not available to MyPreflight Maps.",
         "error": "Forbidden",
         "statusCode": 403
       }

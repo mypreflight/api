@@ -25,7 +25,7 @@ export class SignOutAction {
     description: 'User is not authorized (token is missing)',
     type: UnauthorizedResponse,
   })
-  @AllowClient(SessionClient.Web, SessionClient.Transponder)
+  @AllowClient(SessionClient.Web, SessionClient.Transponder, SessionClient.Maps)
   @Post('/sign-out')
   @HttpCode(HttpStatus.NO_CONTENT)
   async signOut(@Req() req: AuthorizedRequest): Promise<void> {

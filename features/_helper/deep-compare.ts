@@ -36,6 +36,16 @@ export const deepCompare = (actual: any, expected: any) => {
     return;
   }
 
+  if (expected === '@jwt_maps_access_token') {
+    validateJwtAccessToken(actual, 'maps');
+    return;
+  }
+
+  if (expected === '@jwt_maps_refresh_token') {
+    validateJwtRefreshToken(actual, 'maps');
+    return;
+  }
+
   const defaultLiveryMatch =
     typeof expected === 'string' &&
     expected.match(/^@defaultLivery\('(.*)'\)$/);

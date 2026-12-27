@@ -19,6 +19,7 @@ const ACCESS_TOKEN_TTL_SECONDS = 15 * 60;
 const REFRESH_TOKEN_TTL_SECONDS: Record<SessionClient, number> = {
   [SessionClient.Web]: 7 * DAY_IN_SECONDS,
   [SessionClient.Transponder]: 90 * DAY_IN_SECONDS,
+  [SessionClient.Maps]: 7 * DAY_IN_SECONDS,
 };
 
 type IssuedTokens = SignInResponse & { expiresAt: Date };

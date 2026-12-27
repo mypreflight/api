@@ -5,7 +5,7 @@ const isProduction = process.env.NODE_ENV === 'production';
 const appOrigin = isProduction
   ? 'https://app.mypreflight.io'
   : 'http://localhost:5173';
-const mapsOrigin = isProduction
+export const mapsOrigin = isProduction
   ? 'https://maps.mypreflight.io'
   : 'http://localhost:5180';
 

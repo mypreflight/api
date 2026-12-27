@@ -993,6 +993,7 @@ model User {
   lastAirport           Airport?                  @relation("UserLastAirport", fields: [lastAirportId], references: [id], onDelete: SetNull)
   jwtRefreshToken       JwtRefreshToken[]
   deviceAuthorizations  DeviceAuthorization[]
+  mapsAuthorizations    MapsAuthorization[]
   currentFlight         Flight?                   @relation("UserCurrentFlight", fields: [currentFlightId], references: [id])
   flightEvent           FlightEvent[]
   diversion             Diversion[]
@@ -1264,6 +1265,19 @@ model DeviceAuthorization {
   @@map("device_authorization")
 }
 
+model MapsAuthorization {
+  id            String   @id @default(uuid()) @db.Uuid
+  code          String   @unique
+  codeChallenge String   @db.VarChar(43)
+  userId        String   @db.Uuid
+  createdAt     DateTime
+  expiresAt     DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("maps_authorization")
+}
+
 model FlightEvent {
   id        String           @id @default(uuid()) @db.Uuid
   scope     FlightEventScope
@@ -1337,6 +1351,7 @@ enum ChangeRequestResource {
 enum SessionClient {
   web
   transponder
+  maps
 
   @@map("session_client")
 }
