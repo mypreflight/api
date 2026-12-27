@@ -199,7 +199,7 @@ Feature: Create a flight
         "livery": "Team USA (2023)",
         "registration": "N78881",
         "selcal": "KY-JO",
-        "currentState": "planned",
+        "currentState": "cruise",
         "etopsThresholdMinutes": 180,
         "isConfirmed": true,
         "cabinLayout": {
@@ -414,7 +414,7 @@ Feature: Create a flight
         "livery": "Team USA (2023)",
         "registration": "N78881",
         "selcal": "KY-JO",
-        "currentState": "planned",
+        "currentState": "cruise",
         "etopsThresholdMinutes": 180,
         "isConfirmed": true,
         "cabinLayout": {

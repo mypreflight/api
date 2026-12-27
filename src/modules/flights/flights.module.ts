@@ -107,6 +107,7 @@ import { GetFlightHandler } from './application/query/get-flight.query';
 import { ListFlightsV2Action } from './infra/http/action/flight-v2/list-flights-v2.action';
 import { ListAllFlightsHandler } from './application/query/list-all-flights.query';
 import { GetAircraftFlightHistoryHandler } from './application/query/get-aircraft-flight-history.query';
+import { ListAircraftFlightStatusesHandler } from './application/query/list-aircraft-flight-statuses.query';
 import { RemoveFlightHandler } from './application/command/remove-flight.command';
 import { ListAbandonedFlightsHandler } from './application/query/list-abandoned-flights.query';
 import { CloseAbandonedFlightHandler } from './application/command/close-abandoned-flight.command';
@@ -308,6 +309,7 @@ import { ScheduledJobsModule } from '../../core/scheduling/scheduled-jobs.module
     GetFlightHandler,
     ListAllFlightsHandler,
     GetAircraftFlightHistoryHandler,
+    ListAircraftFlightStatusesHandler,
     RemoveFlightHandler,
     ListAbandonedFlightsHandler,
     CloseAbandonedFlightHandler,

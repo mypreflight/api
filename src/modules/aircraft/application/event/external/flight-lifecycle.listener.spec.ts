@@ -3,9 +3,9 @@ import { AircraftState } from '../../../model/aircraft.model';
 import {
   FlightEventScope,
   FlightWasClosedEvent,
-  FlightWasRemovedEvent,
+  FlightWasCreatedEvent,
 } from '../../../../../core/domain/events/dto/flight.events';
-import { GetAircraftFlightHistoryQuery } from '../../../../flights/application/query/get-aircraft-flight-history.query';
+import { ListAircraftFlightStatusesQuery } from '../../../../flights/application/query/list-aircraft-flight-statuses.query';
 import { FlightStatus } from '../../../../flights/model/flight.model';
 import { GetArrivalParkingPositionQuery } from '../../../../flights/application/query/get-arrival-parking-position.query';
 
@@ -29,6 +29,13 @@ function closedEvent(closedBeforeOnBlock = false): FlightWasClosedEvent {
   });
 }
 
+const AIRCRAFT_EVENT = {
+  flightId: FLIGHT_ID,
+  scope: FlightEventScope.Operations,
+  actorId: null,
+  aircraftId: AIRCRAFT_ID,
+};
+
 const STAND_ID = '6f61b791-841a-4fd3-b071-7918ad20d559';
 
 describe('FlightLifecycleListener (aircraft)', () => {
@@ -39,12 +46,21 @@ describe('FlightLifecycleListener (aircraft)', () => {
   let queryBus: { execute: jest.Mock };
   let listener: FlightLifecycleListener;
 
+  function flightsNowHold(statuses: FlightStatus[]): void {
+    queryBus.execute.mockImplementation((query: unknown) =>
+      Promise.resolve(
+        query instanceof GetArrivalParkingPositionQuery ? STAND_ID : statuses,
+      ),
+    );
+  }
+
   beforeEach(() => {
     aircraftRepository = {
       updateState: jest.fn(),
       updateLastLocation: jest.fn(),
     };
-    queryBus = { execute: jest.fn().mockResolvedValue(STAND_ID) };
+    queryBus = { execute: jest.fn() };
+    flightsNowHold([FlightStatus.Closed]);
     listener = new FlightLifecycleListener(
       aircraftRepository as never,
       queryBus as never,
@@ -79,28 +95,39 @@ describe('FlightLifecycleListener (aircraft)', () => {
     );
   });
 
-  it.each([
-    { remaining: [], state: AircraftState.Idle },
-    { remaining: [FlightStatus.Ready], state: AircraftState.Planned },
-    { remaining: [FlightStatus.InCruise], state: AircraftState.Cruise },
-  ])(
-    'leaves the aircraft $state after a removal when $remaining remain',
-    async ({ remaining, state }) => {
-      queryBus.execute.mockResolvedValue({
-        flights: remaining.map((status) => ({ status })),
-      });
+  it('keeps the aircraft planned when a flight closes while another is planned', async () => {
+    flightsNowHold([FlightStatus.Closed, FlightStatus.Ready]);
 
-      await listener.onFlightWasRemoved(
-        new FlightWasRemovedEvent({
-          flightId: FLIGHT_ID,
-          scope: FlightEventScope.Operations,
-          actorId: null,
-          aircraftId: AIRCRAFT_ID,
-        }),
+    await listener.onFlightWasClosed(closedEvent());
+
+    expect(aircraftRepository.updateState).toHaveBeenCalledWith(
+      AIRCRAFT_ID,
+      AircraftState.Planned,
+    );
+  });
+
+  it.each([
+    { held: [], state: AircraftState.Idle },
+    { held: [FlightStatus.Ready], state: AircraftState.Planned },
+    {
+      held: [FlightStatus.Created, FlightStatus.CheckedIn],
+      state: AircraftState.CheckedIn,
+    },
+    {
+      held: [FlightStatus.Created, FlightStatus.InCruise],
+      state: AircraftState.Cruise,
+    },
+  ])(
+    'leaves the aircraft $state when its flights are $held',
+    async ({ held, state }) => {
+      flightsNowHold(held);
+
+      await listener.onFlightsChanged(
+        new FlightWasCreatedEvent(AIRCRAFT_EVENT),
       );
 
       expect(queryBus.execute).toHaveBeenCalledWith(
-        new GetAircraftFlightHistoryQuery(AIRCRAFT_ID),
+        new ListAircraftFlightStatusesQuery(AIRCRAFT_ID),
       );
       expect(aircraftRepository.updateState).toHaveBeenCalledWith(
         AIRCRAFT_ID,
