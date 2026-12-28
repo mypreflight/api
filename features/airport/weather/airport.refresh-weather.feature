@@ -1,4 +1,4 @@
-Feature: Refresh the weather of an airport opened on MyPreflight Maps
+Feature: Refresh the weather of an airport opened in the app or on MyPreflight Maps
 
   Scenario: The weather of an airport no flight is using is brought up to date, once in a while
     Given I am signed in to MyPreflight Maps as "cabin crew"
@@ -36,18 +36,18 @@ Feature: Refresh the weather of an airport opened on MyPreflight Maps
       """
     And I set database to initial state
 
-  Scenario: The app cannot ask for the weather of an airport
-    Given I am signed in as "operations"
+  Scenario: The app brings the weather of an airport up to date too
+    Given I am signed in as "cabin crew"
     When I send a "POST" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a/weather/refresh"
-    Then the response status should be 403
-    And the response body should contain:
+    Then the response status should be 204
+    When I send a "GET" request to "/api/v1/airport/f35c094a-bec5-4803-be32-bd80a14b441a/weather?source=aviation_weather_gov"
+    Then the response status should be 200
+    And the response body property "0.lastFetched" should contain:
       """json
-      {
-        "message": "This action is not available to the browser.",
-        "error": "Forbidden",
-        "statusCode": 403
-      }
+      "@date('within 1 minute from now')"
       """
+    And the weather at "EDDF" should not be monitored
+    And I set database to initial state
 
   Scenario: The Transponder cannot ask for the weather of an airport
     Given I am signed in to the Transponder as "cabin crew"
