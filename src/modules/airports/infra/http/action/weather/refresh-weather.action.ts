@@ -31,7 +31,7 @@ export class RefreshWeatherAction {
       'Asks every source for the weather of an airport no flight is using, which nothing else refreshes, and answers ' +
       'once it is stored. It asks at most once every 5 minutes for an airport and answers at once in between, as it ' +
       'does for an airport a flight is using.\n\n' +
-      '**NOTE:** This endpoint is only available to MyPreflight Maps.',
+      '**NOTE:** This endpoint is available to the web app and MyPreflight Maps, not to the Transponder.',
   })
   @ApiBearerAuth('jwt')
   @ApiParam({ name: 'airportId', description: 'Airport unique identifier' })
@@ -42,7 +42,7 @@ export class RefreshWeatherAction {
   @ApiNotFoundResponse({ type: GenericNotFoundResponse })
   @Post()
   @HttpCode(HttpStatus.NO_CONTENT)
-  @AllowClient(SessionClient.Maps)
+  @AllowClient(SessionClient.Web, SessionClient.Maps)
   async run(@UuidParam('airportId') airportId: string): Promise<void> {
     const command = new RequestAirportWeatherCommand(airportId);
 
